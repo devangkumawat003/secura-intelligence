@@ -1,0 +1,166 @@
+{
+ "events": [
+  {
+   "key": "ise24",
+   "item": "9477fd60-66d9-4b01-a490-157afa95c897",
+   "name": "International Security Expo",
+   "year": 2024,
+   "city": "London",
+   "country": "GB"
+  },
+  {
+   "key": "ise26",
+   "item": "21e8921f-97a3-46b5-843f-586778c42411",
+   "name": "International Security Expo",
+   "year": 2026,
+   "city": "London",
+   "country": "GB"
+  },
+  {
+   "key": "gsx26",
+   "item": "5b7e71a3-fa35-4c3a-aa3e-ab60255f01c6",
+   "name": "GSX",
+   "year": 2026,
+   "city": "Atlanta",
+   "country": "US"
+  }
+ ],
+ "people": [
+  {
+   "key": "unsworth",
+   "item": "040576ba-d5d7-46c2-8e00-28fb49d3cea9",
+   "name": "John Unsworth",
+   "fullName": "John Unsworth",
+   "country": "GB",
+   "account": "Mitie Security Limited",
+   "titleWords": "Director of Crime & Intelligence - Mitie Security",
+   "title": "Director of Crime & Intelligence",
+   "verified": false
+  },
+  {
+   "key": "aedwards",
+   "item": "2da346c0-ba9c-4c35-9b7d-ae08e67e55c5",
+   "name": "Andy Edwards",
+   "fullName": "Andy Edwards",
+   "country": "CA",
+   "account": "GardaWorld",
+   "titleWords": "VP of Strategic Development - GardaWorld",
+   "title": "VP of Strategic Development",
+   "verified": false
+  },
+  {
+   "key": "quirke",
+   "item": "2da346c0-ba9c-4c35-9b7d-ae08e67e55c5",
+   "name": "Gemma Quirke",
+   "fullName": "Gemma Quirke",
+   "country": "GB",
+   "account": "Wilson James Limited",
+   "titleWords": "Chief Operating Officer - Wilson James Ltd",
+   "title": "Chief Operating Officer",
+   "verified": false
+  },
+  {
+   "key": "dawson",
+   "item": "1d9a53ef-5f10-48ae-919b-2735944a7cfc",
+   "name": "Rob Dawson",
+   "fullName": "Rob Dawson",
+   "country": "CA",
+   "account": "GardaWorld",
+   "titleWords": "Director - GardaWorld",
+   "title": "Director",
+   "verified": true
+  },
+  {
+   "key": "humphreys",
+   "item": "28d8c3eb-c8c1-41bc-8f76-1a738cebcaa2",
+   "name": "Bella Humphreys",
+   "fullName": "Bella Humphreys",
+   "country": "GB",
+   "account": "Corps Security (UK) Limited",
+   "titleWords": "Senior Security & Technology Specialist - Corps Security",
+   "title": "Senior Security & Technology Specialist",
+   "verified": true
+  },
+  {
+   "key": "pharrison",
+   "item": "28d8c3eb-c8c1-41bc-8f76-1a738cebcaa2",
+   "name": "Peter Harrison",
+   "fullName": "Peter Harrison",
+   "country": "GB",
+   "account": "FGH Security",
+   "titleWords": "Managing Director for FGH Security",
+   "title": "Managing Director",
+   "verified": true
+  },
+  {
+   "key": "camara",
+   "item": "057a2ff4-e62a-4730-b122-e7b2f82528de",
+   "name": "Youssouf Camara",
+   "fullName": "Youssouf Camara",
+   "country": "CA",
+   "account": "GardaWorld",
+   "titleWords": "Youssouf Camara - GardaWorld",
+   "title": "",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "unsworth",
+   "event": "ise24",
+   "role": "speaker",
+   "topic": "Developing Public / Private Sector Partnerships to Prevent and Respond to Organised Crime",
+   "item": "040576ba-d5d7-46c2-8e00-28fb49d3cea9",
+   "words": "John Unsworth, Director of Crime & Intelligence - Mitie Security"
+  },
+  {
+   "person": "aedwards",
+   "event": "ise24",
+   "role": "panellist",
+   "topic": "SCEG PANEL | Intelligence, Cyber Security and Due Diligence – the Bedrock of Resilience",
+   "item": "2da346c0-ba9c-4c35-9b7d-ae08e67e55c5",
+   "words": "Andy Edwards, VP of Strategic Development - GardaWorld"
+  },
+  {
+   "person": "quirke",
+   "event": "ise24",
+   "role": "panellist",
+   "topic": "PANEL | Women in Security: Leading the Way",
+   "item": "2da346c0-ba9c-4c35-9b7d-ae08e67e55c5",
+   "words": "Gemma Quirke, Chief Operating Officer - Wilson James Ltd"
+  },
+  {
+   "person": "dawson",
+   "event": "ise26",
+   "role": "panellist",
+   "topic": "SCEG PANEL | Optimising Resilience - Leveraging Private Sector Capabilities",
+   "item": "1d9a53ef-5f10-48ae-919b-2735944a7cfc",
+   "words": "Rob Dawson, Director - GardaWorld"
+  },
+  {
+   "person": "humphreys",
+   "event": "ise26",
+   "role": "speaker",
+   "topic": "Body Armour Hasn't Changed... Until Now",
+   "item": "28d8c3eb-c8c1-41bc-8f76-1a738cebcaa2",
+   "words": "Bella Humphreys, Senior Security & Technology Specialist - Corps Security"
+  },
+  {
+   "person": "pharrison",
+   "event": "ise26",
+   "role": "panellist",
+   "topic": "PANEL | Identifying Opportunity: Raising Standards Across UK Private Security",
+   "item": "28d8c3eb-c8c1-41bc-8f76-1a738cebcaa2",
+   "words": "Peter Harrison, Managing Director for FGH Security"
+  },
+  {
+   "person": "camara",
+   "event": "gsx26",
+   "role": "speaker",
+   "topic": "Beyond the Schedule: Building the Operational Cockpit for Real-Time Security Operations",
+   "item": "057a2ff4-e62a-4730-b122-e7b2f82528de",
+   "words": "**Speakers:** Mat Diab - WorkAxle, Youssouf Camara - GardaWorld"
+  }
+ ],
+ "presences": []
+}

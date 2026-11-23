@@ -61,7 +61,7 @@ import { DETECT_CHANGES_JOB, runDetectChangesJob } from "@/modules/recommendatio
 import { AI_DRIFT_JOB, AI_QUALITY_JOB, AI_TEXT_JOB, TEXT_TRANSLATE_JOB, runAiQualityJob, runAiTextJob, runDriftJob, runTextTranslateJob } from "@/modules/extraction/server";
 
 type Lane = RadarLane | "reading" | "accepting" | "indexing" | "scoring" | "crm" | "crmcalls" | "checks" | "changes" | "aitext" | "aiquality" | "aidrift" | "translating" | "events";
-const ALL_LANES: Lane[] = ["news", "web", "registers", "reading", "accepting", "indexing", "scoring", "crm", "crmcalls", "checks", "changes", "aitext", "aiquality", "aidrift", "translating", "events"];
+const ALL_LANES: Lane[] = ["news", "web", "registers", "reading", "accepting", "indexing", "scoring", "crm", "crmcalls", "checks", "changes", "aitext", "aiquality", "aidrift", "events"];
 
 function flag(name: string): string | null {
   const i = process.argv.indexOf(`--${name}`);
@@ -600,7 +600,7 @@ const aiTextLane = () =>
     },
   });
 
-/** English for every text that is not English (S-local-70): contact titles first, at most 400 texts a run, hourly. */
+/** Retired by owner decision 29 (translation runs in Chrome); left out of ALL_LANES, the job answers "off". */
 const translatingLane = () =>
   scheduledLane({
     lane: "translating",

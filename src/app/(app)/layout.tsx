@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { LanguageDownloadBar } from "@/modules/extraction";
 import { ResearcherDock } from "@/modules/researcher/server";
 import { V7Shell } from "@/shared/shell/v7-shell";
 
@@ -12,6 +13,8 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         </Suspense>
       }
     >
+      {/* Owner decision 29: the one-time Chrome language download, shown only while a language waits for it. */}
+      <LanguageDownloadBar />
       {children}
     </V7Shell>
   );

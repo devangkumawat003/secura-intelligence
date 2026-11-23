@@ -1,0 +1,1713 @@
+[
+ {
+  "account_id": "ae1e4760-ce68-4088-aafd-3f5a63d68567",
+  "name": "PortEyes NV",
+  "country": "BE",
+  "website": {
+   "url": "https://porteyes.be/",
+   "status": "ok",
+   "note": "Plain curl gets HTTP 403 and Firecrawl fails (all engines); WebFetch reads it. WordPress site, NL + FR. Footer: \"© PortEyes NV | Registered guarding company id 16.0122.11\". Enterprise number 0477.952.751 (NBB filing)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/porteyes",
+   "found_via": "lead's LinkedIn check in Chrome (out/linkedin.json, page name \"PortEyes (Equans)\", Aartselaar)",
+   "found_on": "out/linkedin.json; no LinkedIn link on porteyes.be home or Over ons page, and web search returned no company page"
+  },
+  "revenue": [
+   {
+    "amount": 5185023,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/569a3914-761e-11f1-b130-ab61fc2e993e",
+    "quote": "Omzet 6.10 70 5.185.023 5.427.124",
+    "note": "Re-read from the NBB PDF: boekjaar 01-01-2025 tot 31-12-2025; prior year (2024) 5.427.124. No newer filing expected (FY2025 is the latest closed year)."
+   }
+  ],
+  "employees": {
+   "value": "19.8 FTE average in 2025 (21 at year end); 18.3 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/569a3914-761e-11f1-b130-ab61fc2e993e",
+   "quote": "Gemiddeld personeelsbestand berekend in voltijdse equivalenten 9087 19,8 18,3"
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "GR Technics (maker of STALICO camera masts) says Infrabel invested, together with its partner PortEyes (Equans), in the STALICO Drone Hub, a mobile steel drone base where the drone is stored and charged and deployed remotely. Who flies the drone, the drone maker and the dock maker are not named; PortEyes' exact role (operator vs. channel) is not stated.",
+    "maker": "Unknown (housing: GR Technics STALICO Drone Hub)",
+    "model": "STALICO Drone Hub",
+    "client_or_site": "Infrabel (Belgian rail network)",
+    "quote": "Infrabel présente une méthode innovante de sécurité et de contrôle sur le réseau ferroviaire belge. C'est pourquoi ils ont investi avec notre partenaire PortEyes (Equans) dans le STALICO DRONE HUB, notre toute dernière génération de sécurité mobile. Ce drone est parfaitement intégré à notre système, ce qui permet de le ranger en toute sécurité et de le recharger électriquement.",
+    "quote_en": "Infrabel is introducing an innovative method of safety and control on the Belgian rail network. That is why they invested with our partner PortEyes (Equans) in the STALICO DRONE HUB, our latest generation of mobile security. This drone is fully integrated in our system, so it can be stored safely and charged electrically.",
+    "source_url": "GR TECHNICS LinkedIn post, seen in the lead's LinkedIn check (out/linkedin.json); also surfaced as a WebSearch snippet; post URL not captured",
+    "page_date": "post shown as \"7mo\" old at the time of the LinkedIn check (no exact date)"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "STALICO Drone Hub (GR Technics housing with lift platform, 'prepared for a drone docking station'); dock maker inside not named",
+    "role": "operates",
+    "client_or_site": "Infrabel",
+    "status_words": "\"ils ont investi avec notre partenaire PortEyes (Equans) dans le STALICO DRONE HUB\" (invested); role of PortEyes beyond 'partner' not stated",
+    "quote": "C'est pourquoi ils ont investi avec notre partenaire PortEyes (Equans) dans le STALICO DRONE HUB, notre toute dernière génération de sécurité mobile. Ce drone est parfaitement intégré à notre système, ce qui permet de le ranger en toute sécurité et de le recharger électriquement. Grâce à notre ingénieux système de levage, le drone peut être déployé à distance.",
+    "quote_en": "That is why they invested with our partner PortEyes (Equans) in the STALICO DRONE HUB, our latest generation of mobile security. This drone is fully integrated into our system, so it can be stored safely and charged. Thanks to our lifting system, the drone can be deployed remotely.",
+    "source_url": "GR TECHNICS LinkedIn post (out/linkedin.json, lead's Chrome check)",
+    "page_date": "shown as \"7mo\""
+   },
+   {
+    "maker": "Unknown",
+    "model": "STALICO Drone Hub (product page)",
+    "role": "writes_about",
+    "client_or_site": "GR Technics' railway sector page lists \"Equans-Porteyes\" as a reference next to the Drone Hub (reference may be for camera masts only)",
+    "status_words": "product page: \"Het platform is voorbereid op een drone-dockingstation\"",
+    "quote": "De STALICO® Drone Hub is een beveiligde, mobiele basis voor een drone, met of zonder dockingstation.",
+    "quote_en": "The STALICO Drone Hub is a secured, mobile base for a drone, with or without a docking station.",
+    "source_url": "https://www.stalico.com/nl/product/stalico-r-drone-hub",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "GR Technics (STALICO)",
+    "relation": "Supplier of STALICO camera masts (Box, Solar Tower) linked to PortEyes' 24/7 alarm centre, and of the STALICO Drone Hub bought with Infrabel. Not in our partner list.",
+    "quote": "PortEyes × STALICO® Mobiele bewaking van werven en terreinen, gekoppeld aan de 24/7 alarmcentrale van PortEyes.",
+    "source_url": "https://www.stalico.com/nl/referentie/porteyes"
+   },
+   {
+    "name": "GR Technics (STALICO)",
+    "relation": "Railway sector page names Equans-Porteyes as a reference beside the Drone Hub.",
+    "quote": "STALICO® Drone Hub: voor zeer lange tracés, als aanvulling op de vaste cameraposities. ... Referenties: Equans-Porteyes · Strukton · ETF",
+    "source_url": "https://www.stalico.com/nl/sectoren/spoorwegen"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "EQUANS SA/NV (71%) and EQUANS SERVICES SA/NV (29%); ultimate consolidating parent Bouygues SA",
+    "quote": "Wij maken deel uit van de EQUANS groep",
+    "source_url": "https://porteyes.be/ (shareholders and 'Bouygues sa Consoliderende moederonderneming - Grootste geheel' from the NBB FY2025 filing)"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.linkedin.com/company/gr-technics/",
+    "why": "blocked",
+    "looking_for": "the GR TECHNICS post about Infrabel + PortEyes + STALICO Drone Hub: exact date, post URL, drone/dock maker, number of hubs"
+   },
+   {
+    "url": "https://infrabel.be/en/privacy/cameras",
+    "why": "blocked",
+    "looking_for": "web search says it names Porteyes as control-room and camera operator for Infrabel; page returned an error to WebFetch and curl"
+   },
+   {
+    "url": "https://www.linkedin.com/company/porteyes",
+    "why": "blocked",
+    "looking_for": "PortEyes' own posts about the Drone Hub / Infrabel drones"
+   }
+  ],
+  "searches": [
+   "SearXNG: \"PortEyes\" drone (0 results: brave/google cse suspended, duckduckgo CAPTCHA; switched to WebSearch)",
+   "WebSearch: PortEyes drone Equans telebewaking",
+   "WebSearch: \"PortEyes\" drone OR drones OR dronebewaking",
+   "WebSearch: \"PortEyes\" linkedin company",
+   "WebSearch: Stalico Drone Hub Infrabel PortEyes",
+   "WebSearch: \"Stalico\" drone hub GR Technics",
+   "WebSearch (extended): Stalico \"drone hub\" OR \"dronehub\" Infrabel spoor",
+   "WebSearch: \"PortEyes\" Equans \"drone hub\" OR \"Stalico\" Infrabel",
+   "site search: https://porteyes.be/?s=drone (Niets gevonden)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://porteyes.be/",
+    "result": "ok"
+   },
+   {
+    "url": "https://porteyes.be/?s=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://porteyes.be/news/",
+    "result": "ok"
+   },
+   {
+    "url": "https://porteyes.be/over-ons/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.stalico.com/nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.stalico.com/in-de-media-blog/dronebeveiliging-van-grote-terreinen",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.stalico.com/in-de-media-blog/gr-technics-lanceert-vier-nieuwe-beveiligingsinnovaties-voor-grootschalige-terreinen",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.stalico.com/nl/sectoren/spoorwegen",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.stalico.com/nl/referenties",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.stalico.com/nl/referentie/porteyes",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.stalico.com/nl/product/stalico-r-drone-hub",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.stalico.com/nl/in-de-media",
+    "result": "ok"
+   },
+   {
+    "url": "https://infrabel.be/en/privacy/cameras",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.belganewsagency.eu/infrabel-plans-nationwide-drone-rollout-despite-airspace-constraints",
+    "result": "404"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/569a3914-761e-11f1-b130-ab61fc2e993e",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG unusable (engines suspended / CAPTCHA); WebSearch has thin Belgian coverage. The Infrabel Drone Hub link rests on a GR Technics LinkedIn post (seen only via the lead's LinkedIn check and a search snippet); drone maker, dock maker, number of units and PortEyes' operating role are not stated anywhere we could read. porteyes.be has no drone content (site search empty, news page has one 2018 post).",
+  "summary": "PortEyes (Equans/Bouygues) runs mobile camera masts and a 24/7 alarm centre; its own site never mentions drones. GR Technics says Infrabel invested with PortEyes in a STALICO Drone Hub (mobile drone base 'prepared for a docking station'), so PortEyes is linked to a docked-drone set-up on the rail network, maker unnamed. No DJI Dock, no partner from our list, revenue €5.19M (2025 filing)."
+ },
+ {
+  "account_id": "65bc9c9b-c4b6-4cb4-aa2e-64a1130ec201",
+  "name": "Protection Unit SRL",
+  "country": "BE",
+  "website": {
+   "url": "https://www.protectionunit.com/fr/",
+   "status": "ok",
+   "note": "Redirects to /fr/; NL (/nl/) and EN (/en/) versions exist. Enterprise number 0457.632.142 (NBB filing)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/protection-unit/",
+   "found_via": "website footer",
+   "found_on": "https://www.protectionunit.com/fr/"
+  },
+  "revenue": [
+   {
+    "amount": 145815622,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/58df7224-3fe7-11f1-8329-c76d6fc2f35f",
+    "quote": "Chiffre d'affaires 6.10 70 145.815.622 138.125.057",
+    "note": "Re-read from the NBB PDF: exercice 01-01-2025 au 31-12-2025; 2024: 138.125.057. FY2025 is the newest."
+   }
+  ],
+  "employees": {
+   "value": "2,196.9 FTE average in 2025 (2,329 at year end); 2,328.1 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/58df7224-3fe7-11f1-8329-c76d6fc2f35f",
+   "quote": "Effectif moyen du personnel calculé en équivalents temps plein 9087 2.196,9 2.328,1"
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Runs its own drone unit ('Drones UNIT') with licensed pilots who are also certified guards; offers tethered, fixed-wing and multirotor drones for sites, events, police and emergency services, ports and insurers.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Nos solutions de prévention, de contrôle et de surveillance humaine peuvent encore gagner en efficacité avec notre large gamme de drones. ... Drones UNIT se compose d’un pool de pilotes expérimentés disposant de la licence de télépilote A1/A2/A3 et de l’attestation « Agent de gardiennage ».",
+    "quote_en": "Our prevention, control and human surveillance solutions can become even more efficient with our wide range of drones. ... Drones UNIT is made up of a pool of experienced pilots holding the A1/A2/A3 remote pilot licence and the 'security guard' certificate.",
+    "source_url": "https://www.protectionunit.com/fr/gardiennage/drones/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Tethered drone with anomaly-detection software used non-stop at the Knokke horse show and the Belgian F1 Grand Prix (via subsidiary SKY UNIT); the company joined Drone Port in Sint-Truiden.",
+    "maker": "",
+    "model": "drone filaire (tethered)",
+    "client_or_site": "Knokke hippique; Grand Prix de F1 de Belgique",
+    "quote": "Protection UNIT, via sa filiale SKY UNIT, est devenue le leader des drones en matière de sécurité en Belgique, notamment avec son un drone filaire doté d’un logiciel de détection des anomalies, utilisé pour la première fois l’été dernier pour surveiller en non-stop, sur un rayon de plusieurs kilomètres, l’événement Knokke hippique et le Grand Prix de F1 de Belgique.",
+    "quote_en": "Protection UNIT, through its subsidiary SKY UNIT, has become Belgium's leader in security drones, notably with a tethered drone with anomaly-detection software, first used last summer to monitor the Knokke horse show and the Belgian F1 Grand Prix non-stop over a radius of several kilometres.",
+    "source_url": "https://www.protectionunit.com/fr/protection-unit-prend-ses-quartiers-a-drone-port/",
+    "page_date": "2019-05-05 (datePublished)"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Bought a Songbird VTOL fixed-wing aircraft for its drone subsidiary Sky UNIT (maker not named on the page).",
+    "maker": "",
+    "model": "Songbird",
+    "client_or_site": "",
+    "quote": "Aujourd’hui, nous sommes fiers de pouvoir annoncer l’acquisition du Songbird, un appareil à la pointe des dernières technologies qu’on peut situer entre l‘avion planeur et le drone et qui vient s’ajouter à la gamme de drones déjà opérationnels chez Sky UNIT.",
+    "quote_en": "Today we are proud to announce the acquisition of the Songbird, a state-of-the-art aircraft between a glider and a drone, which joins the range of drones already operational at Sky UNIT.",
+    "source_url": "https://www.protectionunit.com/fr/protection-unit-se-dote-dun-nouveau-drone-revolutionnaire/",
+    "page_date": "2019-10-30 (datePublished)"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "A Protection UNIT drone flew a first blind, night-time surveillance mission (no further detail on the page).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Un Drone de Protection UNIT aréalisé, avec Succès, une première mission de surveillance en aveugle et de nuit.",
+    "quote_en": "A Protection UNIT drone successfully carried out a first blind, night-time surveillance mission.",
+    "source_url": "https://www.protectionunit.com/fr/une-premiere-en-europe-pour-le-departement-drones-de-protection-unit/",
+    "page_date": "Fév 28 2022"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Le Soir (2022) describes six pilots, a 9 kg tethered drone hovering up to 70 m, and 249 g mini drones.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "stadiums (Anderlecht, Standard), F1 Grand Prix, festivals, European Council",
+    "quote": "Pour ces différentes missions, l’entreprise dispose de plusieurs types de drones. Il y a ce « filaire » de 9 kilos qui reste en vol stationnaire jusqu’à 70 m du sol et qui, alimenté en électricité par un fil, peut rester en l’air constamment et fournir images, zoom, infrarouge…",
+    "quote_en": "For these missions the company has several types of drones: a 9 kg tethered drone that hovers up to 70 m above ground and, powered through a cable, can stay airborne constantly and provide images, zoom, infrared...",
+    "source_url": "https://www.cra.wallonie.be/uploads/2023/01/le-soir-27062022-dossier-drone-en-belgique-le-business-des-drones-peine-a-decoller.pdf",
+    "page_date": "Le Soir 27/06/2022 (file name)"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "writes_about",
+    "summary": "In 2021 the company said automatic drones would need a change in the law and that it could leave three or four drones running continuously at Spa-Francorchamps (an idea, not a deployment).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Circuit de Spa-Francorchamps (idea)",
+    "quote": "Pour le moment, il faut absolument un pilote pour pouvoir en utiliser, mais la loi devrait changer et nous pourrions avoir des drones automatiques. Par exemple, nous travaillons sur le circuit de Spa-Francorchamps où nous pourrions laisser trois ou quatre drones fonctionner continuellement.",
+    "quote_en": "For now a pilot is absolutely required, but the law should change and we could have automatic drones. For example, we work at the Spa-Francorchamps circuit where we could leave three or four drones running continuously.",
+    "source_url": "https://www.dhnet.be/conso/consommation/2021/07/12/un-bunker-pour-avoir-un-oeil-partout-47SYEDJODFBZPID3QEFBD6A7LE/",
+    "page_date": "2021-07-12 (URL)"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Offers anti-drone services: detection, identification, threat assessment and neutralisation by RF jamming.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Drone UNIT propose aussi des solutions anti-drones qui se concrétisent par des techniques de détections, d’identification, d’évaluation de menace et de neutralisation de drones.",
+    "quote_en": "Drone UNIT also offers anti-drone solutions: detection, identification, threat assessment and neutralisation of drones.",
+    "source_url": "https://www.protectionunit.com/fr/gardiennage/drones/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "DGS-8 Group (Angleur, enterprise no. 0805175521), consolidating parent",
+    "quote": "DGS-8 Group Entreprise mère consolidante - Ensemble le plus grand 0805175521 Route du Condroz 119 4031 Angleur BELGIQUE",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/58df7224-3fe7-11f1-8329-c76d6fc2f35f"
+   },
+   "regional_bodies": [
+    {
+     "name": "Sky UNIT (drone subsidiary, 'filiale')",
+     "place": "Drone Port, Sint-Truiden (per 2019 post)",
+     "source_url": "https://www.protectionunit.com/fr/protection-unit-prend-ses-quartiers-a-drone-port/"
+    },
+    {
+     "name": "Fact GROUP (acquired Dec 2019)",
+     "place": "Belgium",
+     "source_url": "https://www.protectionunit.com/fr/protection-unit-et-fact-group-sunissent-pour-devenir-la-1ere-entreprise-belge-de-gardiennage/"
+    },
+    {
+     "name": "Protection UNIT Luxembourg",
+     "place": "Luxembourg",
+     "source_url": "https://www.protectionunit.com/fr/la-marque-protection-unit-simplante-au-luxembourg/"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.linkedin.com/company/protection-unit/",
+    "why": "blocked",
+    "looking_for": "recent drone posts (current fleet, any dock or drone-in-a-box trial, drone makers)"
+   }
+  ],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: \"Protection Unit\" OR \"Sky Unit\" drone gardiennage Belgique dock OR \"drone autonome\"",
+   "WebSearch: \"Protection UNIT\" drone DJI Belgium security",
+   "site search: https://www.protectionunit.com/fr/?s=drone",
+   "site search: https://www.protectionunit.com/fr/?s=drones",
+   "site search: https://www.protectionunit.com/fr/?s=dock",
+   "site search: https://www.protectionunit.com/fr/?s=station d'accueil"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.protectionunit.com/fr/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.protectionunit.com/fr/gardiennage/drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.protectionunit.com/fr/une-premiere-en-europe-pour-le-departement-drones-de-protection-unit/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.protectionunit.com/fr/protection-unit-se-dote-dun-nouveau-drone-revolutionnaire/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.protectionunit.com/fr/protection-unit-prend-ses-quartiers-a-drone-port/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.protectionunit.com/fr/protection-unit-partenaire-de-drone-days-2020/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.protectionunit.com/fr/protection-unit-et-fact-group-sunissent-pour-devenir-la-1ere-entreprise-belge-de-gardiennage/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.protectionunit.com/fr/qui-sommes-nous/historique/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.dhnet.be/conso/consommation/2021/07/12/un-bunker-pour-avoir-un-oeil-partout-47SYEDJODFBZPID3QEFBD6A7LE/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.cra.wallonie.be/uploads/2023/01/le-soir-27062022-dossier-drone-en-belgique-le-business-des-drones-peine-a-decoller.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/58df7224-3fe7-11f1-8329-c76d6fc2f35f",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No page names a drone maker or model for the fleet (beyond 'Songbird'). Newest drone post on the site is Feb 2022; nothing found on docks or drone-in-a-box. LinkedIn not opened (by rule). SearXNG unusable; WebSearch coverage of Belgian press is thin.",
+  "summary": "Protection Unit (DGS-8 Group, ~2,200 FTE, €145.8M 2025) has run its own drone unit (Sky UNIT / Drones UNIT) since about 2018: tethered drones at events like the F1 Grand Prix, fixed-wing and multirotor drones, licensed pilot-guards, plus anti-drone services. No dock, no drone-in-a-box and no partner from our list found; makers are never named."
+ },
+ {
+  "account_id": "3aa70207-4189-48c8-a3f5-1c6dbaef9271",
+  "name": "Relaitron",
+  "country": "BE",
+  "website": {
+   "url": "https://www.relaitron.be/fr",
+   "status": "ok",
+   "note": "Veolia-branded Drupal site (FR/NL). Electronic security integrator: access control, intrusion detection/monitoring, CCTV, fire and gas detection. Enterprise number 0407.178.680."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/relaitron/",
+   "found_via": "website footer",
+   "found_on": "https://www.relaitron.be/fr"
+  },
+  "revenue": [
+   {
+    "amount": 16999326,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/331b8e4d-8760-11f1-84dc-8580431ecc16",
+    "quote": "Omzet 6.10 70 16.999.326 15.103.869",
+    "note": "Boekjaar 01-01-2025 tot 31-12-2025; the directors' report says: 'Tijdens het boekjaar 2025 heeft de Vennootschap een omzetcijfer van 16.999.325,64 EUR gerealiseerd'. Newest year."
+   }
+  ],
+  "employees": {
+   "value": "100.5 FTE average in 2025 (105 at year end); 88.8 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/331b8e4d-8760-11f1-84dc-8580431ecc16",
+   "quote": "Gemiddeld personeelsbestand berekend in voltijdse equivalenten 9087 100,5 88,8"
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Veolia nv-sa (100% shareholder, Sint-Gillis); consolidating parent Veolia Environnement S.A. (Paris)",
+    "quote": "Veolia nv-sa 0406129003 Boulevard Poincaré 78-79 1060 Sint-Gillis BELGIË ... Aandelen 4.843 100 / Veolia Environnement S.A. Consoliderende moederonderneming - Grootste geheel",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/331b8e4d-8760-11f1-84dc-8580431ecc16"
+   },
+   "regional_bodies": [
+    {
+     "name": "Relaitron operating sites (sièges d'exploitation)",
+     "place": "Bruxelles, Anvers, Louvain, Mons (head office Anderlecht)",
+     "source_url": "https://www.relaitron.be/fr/propos/histoire"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.relaitron.be/fr/contact/nos-bureaux",
+    "why": "blocked",
+    "looking_for": "office addresses (HTTP 403 to curl)"
+   }
+  ],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: Relaitron drone OR drones OR dronedetectie Veolia beveiliging",
+   "WebSearch: \"Relaitron\"",
+   "site search: https://www.relaitron.be/fr/search?keys=drone (no results)",
+   "site search: https://www.relaitron.be/nl/search?keys=drone (no results)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.relaitron.be/fr",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.relaitron.be/fr/propos/histoire",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.relaitron.be/fr/nos-references",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.relaitron.be/fr/nos-solutions/surveillance-par-camera",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.relaitron.be/fr/nos-solutions/detection-intrusionmonitoring",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.relaitron.be/fr/contact/nos-bureaux",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.relaitron.be/fr/search?keys=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.relaitron.be/nl/search?keys=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.relaitron.be/fr/rss-press-releases",
+    "result": "empty"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/331b8e4d-8760-11f1-84dc-8580431ecc16",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No news section on the site (press RSS empty). Web search returns nothing for the name. LinkedIn not opened (by rule). SearXNG unusable.",
+  "summary": "Relaitron is Veolia's Belgian electronic security integrator (access control, intrusion, CCTV, fire detection; 4 sites; ~100 FTE; €17.0M 2025). Nothing on its site or in search mentions drones, docks or any of our partners."
+ },
+ {
+  "account_id": "aa4fe752-3147-47f8-8e8f-b48ccc477726",
+  "name": "Securitas Technology BV",
+  "country": "BE",
+  "website": {
+   "url": "https://www.securitas.be/",
+   "status": "ok",
+   "note": "securitas.be is the shared Securitas Belgium site (guarding + technology pages under /producten-en-diensten/technologie/). The global Securitas Technology site https://www.securitastechnology.com/be returns HTTP 403 to curl and WebFetch. Enterprise number of Securitas Technology BV: 0541.717.482."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/securitas-technology-belgium",
+   "found_via": "lead's LinkedIn check in Chrome (out/linkedin.json: 'Securitas Technology Belgium', Anderlecht)",
+   "found_on": "out/linkedin.json. The securitas.be footer links https://www.linkedin.com/company/securitas-belgium/ (the guarding company Securitas NV's page)."
+  },
+  "revenue": [
+   {
+    "amount": 32090938,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/3b582643-7395-11f1-ab7b-7fdccd46f312",
+    "quote": "Omzet 6.10 70 32.090.938 32.284.591",
+    "note": "Boekjaar 01-01-2025 tot 31-12-2025; 2024: 32.284.591. Newest year."
+   }
+  ],
+  "employees": {
+   "value": "187.8 FTE average in 2025 (178 at year end); 208.4 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/3b582643-7395-11f1-ab7b-7fdccd46f312",
+   "quote": "Gemiddeld personeelsbestand berekend in voltijdse equivalenten 9087 187,8 208,4"
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "trial",
+    "summary": "Securitas (Belgium), with Citymesh, Phoenix AI, Dotocean and the Federal Mobility Service, presented 5G-Seacurity: radars, cameras and AI-driven autonomous vehicles, including offshore drone (UAV) flights, to protect offshore wind farms. The page does not say which Securitas entity or which drone maker.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Belgian offshore wind farms (North Sea)",
+    "quote": "Securitas, Citymesh, Phoenix AI, Dotocean en FOD Mobiliteit sloegen de handen in elkaar en presenteren 5G-Seacurity, een innovatieve aanpak voor de beveiliging van offshore infrastructuur. ... Het vermogen om offshore te kunnen vliegen met drones (UAV’s) en vanop afstand autonome vaartuigen aan te sturen, is een belangrijke stap vooruit",
+    "quote_en": "Securitas, Citymesh, Phoenix AI, Dotocean and the Federal Public Service Mobility joined forces and present 5G-Seacurity, an innovative approach to securing offshore infrastructure. ... Being able to fly drones (UAVs) offshore and remotely control autonomous vessels is an important step forward",
+    "source_url": "https://www.securitas.be/nieuws-inzichten/newsroom/5g-seacurity-innovatieve-bescherming-van-windmolenparken-op-zee/",
+    "page_date": "31 mei 2024"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "trial",
+    "summary": "Securitas Belgium and Securitas Technology Belgium gave demonstrations with partners in drone detection and security robots at an Arxia event; SkeyDrone demonstrated its drone detection with Securitas Belgium to the Interior Minister (LinkedIn posts, seen in the lead's check).",
+    "maker": "SkeyDrone (detection)",
+    "model": "",
+    "client_or_site": "Arxia event (Zaventem)",
+    "quote": "On the program: inspiring demonstrations by Securitas Belgium and Securitas Technology Belgium and our partners in biometrics, drone detection and security robots, among others.",
+    "quote_en": "",
+    "source_url": "LinkedIn post by Karolien Verbeiren, seen in the lead's LinkedIn check (out/linkedin.json); post URL not captured",
+    "page_date": "shown as \"6mo\""
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "In 2015 Securitas Belgium said it planned to use drones for guarding, e.g. fully autonomous GPS flights in chemical zones (plan only; commercial drone use was then restricted).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Gerrit Bellon, Legal, Risk & Public Affairs Director bij Securitas, verklaart: “Drones kunnen zo bijvoorbeeld op basis van GPS-gegevens volledig autonoom rondvliegen in gevaarlijke chemische industriezones.",
+    "quote_en": "Gerrit Bellon, Legal, Risk & Public Affairs Director at Securitas: 'Drones could for example fly fully autonomously on GPS data in dangerous chemical industry zones.'",
+    "source_url": "https://www.made-in.be/oost-vlaanderen/securitas-wil-drones-inzetten-voor-bewakingsopdrachten/",
+    "page_date": "08 maart, 2015"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Citymesh",
+    "relation": "Joint 5G-Seacurity offshore security project with Securitas (Belgium), Phoenix AI, Dotocean and FOD Mobiliteit; entity within Securitas Belgium not named.",
+    "quote": "Securitas, Citymesh, Phoenix AI, Dotocean en FOD Mobiliteit sloegen de handen in elkaar en presenteren 5G-Seacurity",
+    "source_url": "https://www.securitas.be/nieuws-inzichten/newsroom/5g-seacurity-innovatieve-bescherming-van-windmolenparken-op-zee/",
+    "page_date": "31 mei 2024"
+   },
+   {
+    "partner": "Skeydrone",
+    "relation": "SkeyDrone joined Securitas Belgium at an Arxia event and demonstrated its drone detection solution to the Interior Minister (Securitas Belgium = guarding sister company Securitas NV, the 100% parent of this account).",
+    "quote": "Yesterday we joined Securitas Belgium at an event organised by Arxia, the federation of the private security sector. Didier Decaestecker demonstrated our drone detection solution to Belgian Minister of the Interior Bernard Quintin",
+    "source_url": "SkeyDrone LinkedIn post, seen in the lead's LinkedIn check (out/linkedin.json)",
+    "page_date": "shown as \"6mo\""
+   },
+   {
+    "partner": "Securitas Spain",
+    "relation": "Sister company in the Securitas AB group; no direct link to the Belgian company found.",
+    "quote": "",
+    "source_url": "",
+    "page_date": ""
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "Phoenix AI, Dotocean",
+    "relation": "Co-partners in the 5G-Seacurity project",
+    "quote": "Securitas, Citymesh, Phoenix AI, Dotocean en FOD Mobiliteit sloegen de handen in elkaar",
+    "source_url": "https://www.securitas.be/nieuws-inzichten/newsroom/5g-seacurity-innovatieve-bescherming-van-windmolenparken-op-zee/"
+   },
+   {
+    "name": "GR Technics (STALICO)",
+    "relation": "Supplies mobile camera masts to Securitas Belgium (no drone link stated)",
+    "quote": "Securitas België × STALICO® Een partner voor de volledige levenscyclus van de mobiele cameramasten van Securitas.",
+    "source_url": "https://www.stalico.com/nl/referentie/securitas-belgie"
+   }
+  ],
+  "crm_known": [
+   "flytforce: prospect (open_deal) as \"Securitas\"",
+   "flytforce: prospect (open_deal) as \"Securitas\"",
+   "flytforce: prospect (inbound) as \"Securitas NV BE\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "Securitas NV (Diegem, 0427.388.334) holds 100%; group Securitas AB",
+    "quote": "Securitas NV 0427388334 Kouterveldstraat 7A 001 1831 Diegem BELGIË Aandelen op naam 57.321 100",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/3b582643-7395-11f1-ab7b-7fdccd46f312"
+   },
+   "regional_bodies": [
+    {
+     "name": "Securitas België, vestiging Oost- en West-Vlaanderen (2015 article)",
+     "place": "Tielt",
+     "source_url": "https://www.made-in.be/oost-vlaanderen/securitas-wil-drones-inzetten-voor-bewakingsopdrachten/"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.securitastechnology.com/be",
+    "why": "blocked",
+    "looking_for": "Securitas Technology Belgium's own pages: drone detection, drones, docks, partners (HTTP 403)"
+   },
+   {
+    "url": "https://www.linkedin.com/company/securitas-technology-belgium",
+    "why": "blocked",
+    "looking_for": "drone / drone detection / robot posts and the exact dates of the Arxia event posts"
+   },
+   {
+    "url": "https://www.brusselstimes.com/2128928/security-firms-want-closer-cooperation-with-public-authorities",
+    "why": "javascript",
+    "looking_for": "which companies demonstrated drones at the Arxia event with Minister Quintin (curl got no article text)"
+   }
+  ],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: \"Securitas\" Belgium drone-in-a-box OR \"drone dock\" OR dronebox Citymesh",
+   "WebSearch: \"Securitas Technology\" Belgium OR België drone OR drones OR dronedetectie",
+   "WebSearch: Securitas België drones bewaking Arxia SkeyDrone dronedetectie demonstratie minister Quintin",
+   "sitemap: https://www.securitas.be/sitemap.xml (289 URLs) filtered for drone|dock|robot|5g|citymesh|technology|innov|autonom|detect"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.securitas.be/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.be/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.be/nieuws-inzichten/newsroom/5g-seacurity-innovatieve-bescherming-van-windmolenparken-op-zee/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.be/beveiligingsoplossingen/per-sector/haven/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitastechnology.com/be",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.made-in.be/oost-vlaanderen/securitas-wil-drones-inzetten-voor-bewakingsopdrachten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.brusselstimes.com/2128928/security-firms-want-closer-cooperation-with-public-authorities",
+    "result": "empty"
+   },
+   {
+    "url": "https://www.stalico.com/nl/referentie/securitas-belgie",
+    "result": "ok"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/3b582643-7395-11f1-ab7b-7fdccd46f312",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Securitas Technology's own Belgian site is blocked (403). No dock or drone-in-a-box evidence for Belgium found; the Securitas group's drone programmes in other countries were not researched for this Belgian entity. CRM already holds Securitas prospects (open deals) - not re-researched.",
+  "summary": "Securitas Technology BV (100% Securitas NV, ~188 FTE, €32.1M 2025) is the Belgian tech arm. Securitas Belgium ran the 5G-Seacurity offshore project with our partner Citymesh (drones/UAVs, 2024) and showed drone detection with Skeydrone at an Arxia event; no docks or DJI Dock found. CRM already has open Securitas deals."
+ },
+ {
+  "account_id": "1720cebf-bb8c-4da9-b094-b0431f431628",
+  "name": "Security Masters",
+  "country": "BE",
+  "website": {
+   "url": "https://securitymasters.be/",
+   "status": "ok",
+   "note": "Small static PHP site (Over ons, Vergunning, Diensten, Troeven, E-guard, Vacatures, Contact). Address Oostkaai 9-12A, 2170 Antwerpen. Formerly FPS. Enterprise number 0892.819.672."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "",
+   "found_on": "No LinkedIn link on securitymasters.be (home, contact, diensten); web search found none; the lead's LinkedIn check (out/linkedin.json) also found no Belgian Security Masters page"
+  },
+  "revenue": [
+   {
+    "amount": 8069876,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/93e952ab-79fb-11f1-93bc-afd3c5454561",
+    "quote": "Omzet 6.10 70 8.069.876 7.758.475",
+    "note": "Boekjaar 01-01-2025 tot 31-12-2025; 2024: 7.758.475. Newest year. Below the €10M universe floor."
+   }
+  ],
+  "employees": {
+   "value": "111.2 FTE average in 2025 (114 at year end); 116.8 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/93e952ab-79fb-11f1-93bc-afd3c5454561",
+   "quote": "Gemiddeld personeelsbestand berekend in voltijdse equivalenten 9087 111,2 116,8"
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Multi Masters Group (majority shareholder since June 2018), itself wholly owned by Samsic; consolidating parent SAMSIC SAS (Cesson-Sévigné, France)",
+    "quote": "In juni 2018 werd de toonaangevende Belgische faciliteitengroep Multi Masters Group meerderheidsaandeelhouder in FPS en werd vervolgens de naam veranderd in Security Masters. Multi Masters Group is een volle dochter van de Franse internationale dienstengroep Samsic.",
+    "source_url": "https://securitymasters.be/ (SAMSIC SAS as 'Consoliderende moederonderneming - Grootste geheel' in the NBB FY2025 filing)"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: \"Security Masters\" Antwerpen bewaking drone OR drones Multi Masters Samsic",
+   "group site search: https://www.mm-group.eu/nl/?s=drone (only 'Drone cleaning met de Masters-drone' under Cleaning Masters)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://securitymasters.be/",
+    "result": "ok"
+   },
+   {
+    "url": "https://securitymasters.be/diensten.php",
+    "result": "ok"
+   },
+   {
+    "url": "https://securitymasters.be/eguard.php",
+    "result": "ok"
+   },
+   {
+    "url": "https://securitymasters.be/troeven.php",
+    "result": "ok"
+   },
+   {
+    "url": "https://securitymasters.be/contact.php",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.mm-group.eu/nl/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.mm-group.eu/nl/?s=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/93e952ab-79fb-11f1-93bc-afd3c5454561",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The site has no news or technology section and no search. The group's only drone mention is window/facade cleaning by drone (Cleaning Masters), not security. Samsic group's security drone activity in France not researched for this Belgian entity.",
+  "summary": "Security Masters (ex-FPS, Antwerp; Multi Masters Group / Samsic) is a ~110 FTE guarding firm focused on maritime and industrial sites, €8.1M 2025. No drones, docks or partner links found; no LinkedIn company page found."
+ },
+ {
+  "account_id": "cd8ac92e-e589-4e00-808e-1688535fa7ca",
+  "name": "SERIS Security NV",
+  "country": "BE",
+  "website": {
+   "url": "https://www.seris.be/nl",
+   "status": "ok",
+   "note": "Shared site for all SERIS Belgium companies (NL/FR/EN). Enterprise number 0404.770.607 (VAT BE 0404 770 607 on contact page)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/seris/",
+   "found_via": "website footer",
+   "found_on": "https://www.seris.be/nl"
+  },
+  "revenue": [
+   {
+    "amount": 90173385,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/ea7a0000-4467-11f1-924f-3dc8c8634a6f",
+    "quote": "Omzet 6.10 70 90.173.385 87.544.996",
+    "note": "Boekjaar 01-01-2025 tot 31-12-2025; 2024: 87.544.996. Newest year."
+   }
+  ],
+  "employees": {
+   "value": "1,274.6 FTE average in 2025 (1,276 at year end); 1,291.8 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/ea7a0000-4467-11f1-924f-3dc8c8634a6f",
+   "quote": "Gemiddeld personeelsbestand berekend in voltijdse equivalenten 9087 1.274,6 1.291,8"
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "SERIS Belgium offers drone services flown by certified pilots trained in drone operations and security protocols: perimeter surveillance, incident response, inspections at height, events, night surveillance with infrared.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Drone-oplossingen van SERIS maken gebruik van onbemande luchtvaartuigen (UAV’s) die zijn uitgerust met geavanceerde camera's, sensoren of andere communicatiesystemen. ... Onze drones worden bediend door gecertificeerde en ervaren piloten , die volledig getraind zijn in zowel drone-operaties als beveiligingsprotocollen .",
+    "quote_en": "SERIS drone solutions use unmanned aerial vehicles (UAVs) fitted with advanced cameras, sensors or other communication systems. ... Our drones are flown by certified, experienced pilots fully trained in both drone operations and security protocols.",
+    "source_url": "https://www.seris.be/nl/diensten-oplossingen/drones",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "SiteSecure: SERIS's drone detection and airspace governance platform (RF, radar, camera, acoustic sensors; locates the pilot), sold as Detection-as-a-Service or as customer-owned infrastructure. Underlying sensor makers not named.",
+    "maker": "",
+    "model": "SiteSecure",
+    "client_or_site": "critical infrastructure operators",
+    "quote": "SiteSecure is beschikbaar als Detection-as-a-Service of als infrastructuur in eigendom van de klant, geïntegreerd in SERIS Services & Solutions.",
+    "quote_en": "SiteSecure is available as Detection-as-a-Service or as customer-owned infrastructure, integrated into SERIS Services & Solutions.",
+    "source_url": "https://www.seris.be/nl/diensten-oplossingen/drones/site-secure",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "operates",
+    "summary": "Group level (SERIS Security France, not the Belgian company): with start-up Drone XTR, won a DSNA contract to watch eight French airports for drones (from a search-result snippet; article page blocked).",
+    "maker": "Drone XTR",
+    "model": "",
+    "client_or_site": "DSNA, eight French airports",
+    "quote": "Premier groupe français sur le marché de la sécurité, l'entreprise parisienne Seris Security, spécialisée dans les solutions globales de sécurité et de sûreté professionnelles (7 000 collaborateurs), s'est adossée à la start-up havraise Drone XTR.",
+    "quote_en": "France's leading security group, Paris-based Seris Security (7,000 staff), teamed up with Le Havre start-up Drone XTR.",
+    "source_url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318 (quote from WebSearch snippet; page returned 429/502)",
+    "page_date": "not seen"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Drone XTR",
+    "relation": "SERIS Security (France) teamed up with Drone XTR for DSNA airport counter-drone surveillance (group level, not Belgium)",
+    "quote": "s'est adossée à la start-up havraise Drone XTR",
+    "source_url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Sépargefi SAS (Paris, 100% shareholder and consolidating parent, smallest whole) - Groupe SERIS",
+    "quote": "Ruim 65 jaar geleden opgericht in Frankrijk, groeide SERIS — gesteund door een stabiel familiaal aandeelhouderschap — uit tot een Franse marktleider met internationale reikwijdte.",
+    "source_url": "https://www.seris.be/nl/about/seris-group ('Sépargefi SAS Kapitaalsaandelen 523.180 100' in the NBB FY2025 filing)"
+   },
+   "regional_bodies": [
+    {
+     "name": "SERIS Security nv (HQ; incl. SERIS Monitoring department)",
+     "place": "Telecomlaan 8, 1831 Diegem",
+     "source_url": "https://www.seris.be/nl/contact"
+    },
+    {
+     "name": "SERIS Technology nv",
+     "place": "Kleine Mechelsebaan 52a, 3200 Aarschot",
+     "source_url": "https://www.seris.be/nl/contact"
+    },
+    {
+     "name": "SERIS Logistics nv",
+     "place": "Hellestraat 89, 1800 Vilvoorde",
+     "source_url": "https://www.seris.be/nl/contact"
+    },
+    {
+     "name": "SERIS Academy/SBD nv",
+     "place": "Telecomlaan 8b, 1831 Diegem",
+     "source_url": "https://www.seris.be/nl/contact"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.linkedin.com/company/seris/",
+    "why": "blocked",
+    "looking_for": "drone service posts: makers, clients, any dock or drone-in-a-box trial"
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318",
+    "why": "blocked",
+    "looking_for": "date and details of the SERIS France + Drone XTR DSNA counter-drone contract"
+   }
+  ],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: SERIS Belgium drones bewaking OR \"SiteSecure\" OR \"drone-in-a-box\" OR DJI",
+   "WebSearch: Groupe SERIS drone sécurité \"station\" OR \"dock\" OR \"drone autonome\" OR \"levée de doute\"",
+   "site: seris.be news list checked (9 posts, none on drones); sitemap.xml empty"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.seris.be/nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/diensten-oplossingen/drones",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/diensten-oplossingen/drones/site-secure",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/diensten-oplossingen/technology",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/nieuws",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/contact",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/about/seris-group",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/sitemap.xml",
+    "result": "empty"
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318",
+    "result": "blocked"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/ea7a0000-4467-11f1-924f-3dc8c8634a6f",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No page names SERIS Belgium's drone makers, clients or flight volumes; no dock or drone-in-a-box mention anywhere on seris.be. SERIS news page has no drone posts. Group drone work in France only seen via a search snippet. SearXNG unusable.",
+  "summary": "SERIS Security NV (Groupe SERIS / Sépargefi, ~1,275 FTE, €90.2M 2025) offers pilot-flown security drones and sells SiteSecure drone detection (as a service or owned). No docks, no DJI Dock, no partner from our list found; makers are not named."
+ },
+ {
+  "account_id": "759b19e7-f58b-477f-955f-f9528b5db928",
+  "name": "SERIS Technology NV",
+  "country": "BE",
+  "website": {
+   "url": "https://www.seris.be/nl",
+   "status": "ok",
+   "note": "No separate site: SERIS Technology nv (Kleine Mechelsebaan 52a, 3200 Aarschot) is listed on the shared SERIS Belgium contact page. Enterprise number 0475.583.377."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/seris/",
+   "found_via": "website footer",
+   "found_on": "https://www.seris.be/nl (shared SERIS Belgium page; no separate SERIS Technology page seen)"
+  },
+  "revenue": [
+   {
+    "amount": 35110338,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/d6059906-4466-11f1-ac6f-f5ed25906558",
+    "quote": "Omzet 6.10 70 35.110.338 32.158.111",
+    "note": "Boekjaar 01-01-2025 tot 31-12-2025; 2024: 32.158.111. Newest year."
+   }
+  ],
+  "employees": {
+   "value": "148.1 FTE average in 2025 (155 at year end); 138.8 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/d6059906-4466-11f1-ac6f-f5ed25906558",
+   "quote": "Gemiddeld personeelsbestand berekend in voltijdse equivalenten 9087 148,1 138,8"
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "sells",
+    "summary": "The SERIS technology page lists drones among its integrator solutions (entity not named; SERIS Technology is the group's integrator).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Technologie: Als technologische integrator biedt SERIS innovatieve oplossingen zoals camerabewaking, toegangscontrole, detectiesystemen (inbraak en brand), drones en nog veel meer.",
+    "quote_en": "Technology: as a technology integrator SERIS offers innovative solutions such as CCTV, access control, detection systems (intrusion and fire), drones and much more.",
+    "source_url": "https://www.seris.be/nl",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "SERIS Belgium offers drone services flown by certified pilots trained in drone operations and security protocols: perimeter surveillance, incident response, inspections at height, events, night surveillance with infrared.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Drone-oplossingen van SERIS maken gebruik van onbemande luchtvaartuigen (UAV’s) die zijn uitgerust met geavanceerde camera's, sensoren of andere communicatiesystemen. ... Onze drones worden bediend door gecertificeerde en ervaren piloten , die volledig getraind zijn in zowel drone-operaties als beveiligingsprotocollen .",
+    "quote_en": "SERIS drone solutions use unmanned aerial vehicles (UAVs) fitted with advanced cameras, sensors or other communication systems. ... Our drones are flown by certified, experienced pilots fully trained in both drone operations and security protocols.",
+    "source_url": "https://www.seris.be/nl/diensten-oplossingen/drones",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "SiteSecure: SERIS's drone detection and airspace governance platform (RF, radar, camera, acoustic sensors; locates the pilot), sold as Detection-as-a-Service or as customer-owned infrastructure. Underlying sensor makers not named.",
+    "maker": "",
+    "model": "SiteSecure",
+    "client_or_site": "critical infrastructure operators",
+    "quote": "SiteSecure is beschikbaar als Detection-as-a-Service of als infrastructuur in eigendom van de klant, geïntegreerd in SERIS Services & Solutions.",
+    "quote_en": "SiteSecure is available as Detection-as-a-Service or as customer-owned infrastructure, integrated into SERIS Services & Solutions.",
+    "source_url": "https://www.seris.be/nl/diensten-oplossingen/drones/site-secure",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "operates",
+    "summary": "Group level (SERIS Security France, not the Belgian company): with start-up Drone XTR, won a DSNA contract to watch eight French airports for drones (from a search-result snippet; article page blocked).",
+    "maker": "Drone XTR",
+    "model": "",
+    "client_or_site": "DSNA, eight French airports",
+    "quote": "Premier groupe français sur le marché de la sécurité, l'entreprise parisienne Seris Security, spécialisée dans les solutions globales de sécurité et de sûreté professionnelles (7 000 collaborateurs), s'est adossée à la start-up havraise Drone XTR.",
+    "quote_en": "France's leading security group, Paris-based Seris Security (7,000 staff), teamed up with Le Havre start-up Drone XTR.",
+    "source_url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318 (quote from WebSearch snippet; page returned 429/502)",
+    "page_date": "not seen"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Drone XTR",
+    "relation": "SERIS Security (France) teamed up with Drone XTR for DSNA airport counter-drone surveillance (group level, not Belgium)",
+    "quote": "s'est adossée à la start-up havraise Drone XTR",
+    "source_url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "SERIS Security NV (100% shareholder); consolidating parent Sépargefi SAS (Groupe SERIS)",
+    "quote": "SERIS Security NV Kapitaalsaandelen 360 100",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/d6059906-4466-11f1-ac6f-f5ed25906558"
+   },
+   "regional_bodies": [
+    {
+     "name": "SERIS Security nv (HQ; incl. SERIS Monitoring department)",
+     "place": "Telecomlaan 8, 1831 Diegem",
+     "source_url": "https://www.seris.be/nl/contact"
+    },
+    {
+     "name": "SERIS Technology nv",
+     "place": "Kleine Mechelsebaan 52a, 3200 Aarschot",
+     "source_url": "https://www.seris.be/nl/contact"
+    },
+    {
+     "name": "SERIS Logistics nv",
+     "place": "Hellestraat 89, 1800 Vilvoorde",
+     "source_url": "https://www.seris.be/nl/contact"
+    },
+    {
+     "name": "SERIS Academy/SBD nv",
+     "place": "Telecomlaan 8b, 1831 Diegem",
+     "source_url": "https://www.seris.be/nl/contact"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.linkedin.com/company/seris/",
+    "why": "blocked",
+    "looking_for": "drone service posts: makers, clients, any dock or drone-in-a-box trial"
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318",
+    "why": "blocked",
+    "looking_for": "date and details of the SERIS France + Drone XTR DSNA counter-drone contract"
+   }
+  ],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: SERIS Belgium drones bewaking OR \"SiteSecure\" OR \"drone-in-a-box\" OR DJI",
+   "WebSearch: Groupe SERIS drone sécurité \"station\" OR \"dock\" OR \"drone autonome\" OR \"levée de doute\"",
+   "site: seris.be news list checked (9 posts, none on drones); sitemap.xml empty"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.seris.be/nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/diensten-oplossingen/drones",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/diensten-oplossingen/drones/site-secure",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/diensten-oplossingen/technology",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/nieuws",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/contact",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/nl/about/seris-group",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.seris.be/sitemap.xml",
+    "result": "empty"
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318",
+    "result": "blocked"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/d6059906-4466-11f1-ac6f-f5ed25906558",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The shared site does not say which SERIS company delivers the drone services or SiteSecure. The technology page lists drones among SERIS's integrator offerings ('Als technologische integrator biedt SERIS ... drones'), which fits SERIS Technology, but the entity is not named. No dock evidence. SearXNG unusable.",
+  "summary": "SERIS Technology NV (Aarschot; 100% SERIS Security NV, ~148 FTE, €35.1M 2025) is SERIS Belgium's technology integrator; the shared site lists drones and the SiteSecure drone detection platform among SERIS's technology offerings. No docks, DJI Dock or partner links found."
+ },
+ {
+  "account_id": "7c4110eb-1d89-446e-af8a-a70ea41b4a81",
+  "name": "The Belgian",
+  "country": "BE",
+  "website": {
+   "url": "https://www.thebelgian.be/",
+   "status": "ok",
+   "note": "Odoo site (NL/FR). Fire detection, firefighting, CCTV, intrusion, access control, building management, intercom. Address Slozenstraat 86, 1861 Meise. Founded 1958 (Tonoli family). Enterprise number 0434.631.165."
+  },
+  "linkedin": {
+   "url": "http://www.linkedin.com/company/the-belgian-nv/",
+   "found_via": "website footer",
+   "found_on": "https://www.thebelgian.be/"
+  },
+  "revenue": [
+   {
+    "amount": 17711132,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/ae6e95c3-63d6-11f1-9ec1-f587a96b67b5",
+    "quote": "Omzet 6.10 70 17.711.132 15.968.127",
+    "note": "Boekjaar 01-01-2025 tot 31-12-2025; 2024: 15.968.127. Filing also splits 'Omzet in België 17.355.682'. Newest year."
+   }
+  ],
+  "employees": {
+   "value": "59.4 FTE average in 2025 (61 at year end); 54.9 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/ae6e95c3-63d6-11f1-9ec1-f587a96b67b5",
+   "quote": "Gemiddeld personeelsbestand berekend in voltijdse equivalenten 9087 59,4 54,9"
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Sekofer bv (Erps-Kwerps, 0769.313.334), named as parent in the NBB filing",
+    "quote": "Sekofer bv 0769313334 Weebroekweg 2B 3071 Erps-Kwerps BELGIË",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/ae6e95c3-63d6-11f1-9ec1-f587a96b67b5"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "http://www.linkedin.com/company/the-belgian-nv/",
+    "why": "blocked",
+    "looking_for": "any drone, drone detection or robot posts"
+   }
+  ],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: \"The Belgian\" Tonoli beveiliging brandbeveiliging drone OR drones",
+   "site search: https://www.thebelgian.be/website/search?search=drone ('Je zoekopdracht 'drone' kwam met niets overeen.')",
+   "sitemap: https://www.thebelgian.be/sitemap.xml checked for news/drone pages"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.thebelgian.be/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/nieuws",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/nieuws-2",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/nieuws-3",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/over-ons",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/smart-security-forum-2025",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/camerabewaking",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/beveiligingsoplossingen",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/referenties",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/contactus",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/website/search?search=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.thebelgian.be/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/ae6e95c3-63d6-11f1-9ec1-f587a96b67b5",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The name is generic, so web search is noisy; no third-party page links The Belgian to drones. LinkedIn not opened (by rule). SearXNG unusable.",
+  "summary": "The Belgian (Meise; founded 1958; ~59 FTE; €17.7M 2025) is a fire and security systems installer (fire detection, CCTV, intrusion, access control). Its site search for 'drone' is empty and nothing else links it to drones, docks or our partners."
+ },
+ {
+  "account_id": "c1eadbdb-1052-4fb6-b1e6-c431bcf04b41",
+  "name": "TND Security",
+  "country": "BE",
+  "website": {
+   "url": "https://www.tnd-group.eu/",
+   "status": "ok",
+   "note": "Framer site for TND Group (TND Security, TND DSOC, TND Technology, Kumbaja, Mundo Security). TND Group, Dublinstraat 35/0016, 9000 Gent. Legal name Tutela Novitas Defensio Security, KBO BE 0830 397 501."
+  },
+  "linkedin": {
+   "url": "https://be.linkedin.com/company/tndgroup",
+   "found_via": "website footer",
+   "found_on": "https://www.tnd-group.eu/"
+  },
+  "revenue": [
+   {
+    "amount": 24423127,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/2b55c018-60ab-11f1-99fb-29f4ce26be38",
+    "quote": "Omzet 6.10 70 24.423.127 18.064.931",
+    "note": "Boekjaar 01-01-2025 tot 31-12-2025; +35.2% on 2024 (18.064.931) per the filing's own comparison line 'Omzet 24.423.126,82 18.064.930,99 6.358.195,83 35,20%'. Newest year. TND Security entity only, not the whole TND Group."
+   }
+  ],
+  "employees": {
+   "value": "404.3 FTE average in 2025 (489 at year end); 300.1 FTE in 2024. Group site says '+800 Medewerkers'.",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/2b55c018-60ab-11f1-99fb-29f4ce26be38",
+   "quote": "Gemiddeld personeelsbestand berekend in voltijdse equivalenten 9087 404,3 300,1"
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "TND Group's own news says the group combines on-site guarding with mobile interventions, technology, drones, control-room work and hospitality. No drone service page, maker, client or volume is given; whether drones are run in-house or bought in is not stated.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "De groep combineert bewaking op locatie met mobiele interventies, technologie, drones, meldkameractiviteiten en hospitality.",
+    "quote_en": "The group combines on-site guarding with mobile interventions, technology, drones, control-room activities and hospitality.",
+    "source_url": "https://www.tnd-group.eu/nieuws/samenwerking-tussen-tnd-group-en-mundo-security-is-beklonken",
+    "page_date": "11 jun 2025"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "The group's home page labels its TND DSOC unit 'Drone Security Operating Centre', but the TND DSOC page itself only describes a 24/7 alarm and call centre (no drone content).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "TND DSOC Drone Security Operating Centre",
+    "quote_en": "",
+    "source_url": "https://www.tnd-group.eu/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "TND Group Europe (founder and reference shareholder Michiel Minjauw); the NBB filing names no parent company",
+    "quote": "Michiel Minjauw , stichter en referentieaandeelhouder van TND Group Europe, verwelkomt de oprichters van Mundo Security, Jan De Loof en Peter Renty , en het sleutelmanagement van Mundo als mede-aandeelhouders van de groep.",
+    "source_url": "https://www.tnd-group.eu/nieuws/samenwerking-tussen-tnd-group-en-mundo-security-is-beklonken"
+   },
+   "regional_bodies": [
+    {
+     "name": "TND DSOC (alarm / 'Drone Security Operating Centre')",
+     "place": "Gent",
+     "source_url": "https://www.tnd-group.eu/tnd-dsoc"
+    },
+    {
+     "name": "TND Technology (Tutela Novitas Defensio Technology, KBO 0766.663.155 per busibee search result)",
+     "place": "Gent",
+     "source_url": "https://www.tnd-group.eu/tnd-technology"
+    },
+    {
+     "name": "Mundo Security (event security, taken over June 2025)",
+     "place": "",
+     "source_url": "https://mundo-security.be/"
+    },
+    {
+     "name": "Kumbaja (hosting services)",
+     "place": "",
+     "source_url": "https://www.tnd-group.eu/kumbaja"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://be.linkedin.com/company/tndgroup",
+    "why": "blocked",
+    "looking_for": "what the 'Drone Security Operating Centre' actually runs: drones, docks, makers, clients"
+   },
+   {
+    "url": "https://www.tnd-group.eu/partners",
+    "why": "javascript",
+    "looking_for": "partner logos (Framer page shows only the heading as text; no alt texts)"
+   }
+  ],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: \"TND Group\" OR \"TND Security\" drone OR drones OR DSOC Gent bewaking",
+   "WebSearch: \"TND\" \"Drone Security Operating Centre\"",
+   "sitemap: https://www.tnd-group.eu/sitemap_nl-BE.xml (218 URLs) filtered for drone|mundo|dsoc|partner"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.tnd-group.eu/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.tnd-group.eu/tnd-dsoc",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.tnd-group.eu/tnd-dsoc/diensten",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.tnd-group.eu/partners",
+    "result": "empty"
+   },
+   {
+    "url": "https://www.tnd-group.eu/over-ons",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.tnd-group.eu/bedrijven",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.tnd-group.eu/nieuws/samenwerking-tussen-tnd-group-en-mundo-security-is-beklonken",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.tnd-group.eu/sitemap_nl-BE.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/2b55c018-60ab-11f1-99fb-29f4ce26be38",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The 'Drone Security Operating Centre' label is not backed by any drone text on the DSOC pages; no third-party source mentions TND drones. Mundo Security's own site (mundo-security.be) not read. SearXNG unusable.",
+  "summary": "TND Security (Gent; TND Group Europe; ~404 FTE; €24.4M 2025, +35%) is a fast-growing guarding group that says it combines guarding with drones and brands its alarm centre 'TND DSOC - Drone Security Operating Centre'. No drone maker, dock, DJI Dock or partner link found; worth a LinkedIn check of what DSOC flies."
+ },
+ {
+  "account_id": "c6966b83-79b9-451a-81e5-89ededc1e6cf",
+  "name": "Torann NV",
+  "country": "BE",
+  "website": {
+   "url": "https://www.torann.be/nl",
+   "status": "ok",
+   "note": "Torann België, Noorderplaats 5 bus 1, 2000 Antwerpen. Enterprise number 0468.693.805. Small site (27 URLs in sitemap); news page has no posts in its HTML."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/torann-be/",
+   "found_via": "website footer",
+   "found_on": "https://www.torann.be/nl/technologie"
+  },
+  "revenue": [
+   {
+    "amount": 9402587,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/d5ebe9f6-754f-11f1-8f2d-99e7b5ad5c16",
+    "quote": "Omzet 6.10 70 9.402.587 9.656.537",
+    "note": "Boekjaar 01-01-2025 tot 31-12-2025; 2024: 9.656.537 (filing: 'Omzet beveiliging 9.402.587', all in Belgium). Newest year. Below the €10M universe floor."
+   }
+  ],
+  "employees": {
+   "value": "165.1 FTE average in 2025 (180 at year end); 175.6 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/d5ebe9f6-754f-11f1-8f2d-99e7b5ad5c16",
+   "quote": "Gemiddeld personeelsbestand berekend in voltijdse equivalenten 9087 165,1 175,6"
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "sells",
+    "summary": "The technology page lists 'drone security & management systems' among the technology it offers with guarding; no service detail, maker or client.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Slimme technologie zoals live monitoring en digitale ondersteuning brengt elke beweging op jouw site in kaart, zoals ook CCTV, access control, intrusion, fire detection, drone security & management systems.",
+    "quote_en": "Smart technology such as live monitoring and digital support maps every movement on your site, as do CCTV, access control, intrusion, fire detection, drone security & management systems.",
+    "source_url": "https://www.torann.be/nl/technologie",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Torann (Torann-France, Courbevoie), consolidating parent (smallest whole); part of the Torann Groep since 2023",
+    "quote": "Al sinds 2010 bouwen we aan deze expertise, en sinds 2023 doen we dat als trots onderdeel van de Torann Groep.",
+    "source_url": "https://www.torann.be/nl/over-ons (NBB FY2025 filing: 'Torann Consoliderende moederonderneming - Kleinste geheel ... Rue Raspail 22-28 92400 Courbevoie')"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.linkedin.com/company/torann-be/",
+    "why": "blocked",
+    "looking_for": "what 'drone security & management systems' means in practice: drones flown, detection, makers, clients"
+   }
+  ],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: Torann groupe sécurité drone OR drones \"Torann\"",
+   "sitemap: https://www.torann.be/sitemap.xml (27 URLs) checked"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.torann.be/nl/technologie",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.torann.be/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.torann.be/nl/nieuws",
+    "result": "empty"
+   },
+   {
+    "url": "https://www.torann.be/nl/over-ons",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.torann.be/nl/contact",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.torann.be/nl/haven",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.torann.be/nl/cases",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.torann.be/nl/french-security-days",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.torann.be/nl/industrie",
+    "result": "ok"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/d5ebe9f6-754f-11f1-8f2d-99e7b5ad5c16",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Only one generic drone line on the site; the French parent's drone activity not found by search. The French Security Days page mentions 'dronespecialisten' among attendees, not Torann's own drones. SearXNG unusable.",
+  "summary": "Torann NV (Antwerp; Torann-France group since 2023; ~165 FTE; €9.4M 2025) lists 'drone security & management systems' among its technology offers, without detail. No docks, DJI Dock or partner links found."
+ },
+ {
+  "account_id": "8ce8ec75-5f81-42b1-82d7-fbcd9ea63217",
+  "name": "Verisure NV",
+  "country": "BE",
+  "website": {
+   "url": "https://www.verisure.be/nl",
+   "status": "ok",
+   "note": "Consumer and small-business alarm monitoring (NL/FR). Enterprise number 0459.866.904."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/verisure-belgium",
+   "found_via": "website footer",
+   "found_on": "https://www.verisure.be/nl"
+  },
+  "revenue": [
+   {
+    "amount": 142711432,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/a6dc33d4-7b82-11f1-9e9f-2b1734f6ba50",
+    "quote": "Omzet 6.10 70 142.711.432 130.149.422",
+    "note": "Boekjaar 01-01-2025 tot 31-12-2025; 2024: 130.149.422. Directors' report: 'De vennootschap realiseerde tijdens het behandelde boekjaar een omzet van 142.711.432'. Newest year."
+   }
+  ],
+  "employees": {
+   "value": "200.6 FTE average in 2025 (207 at year end); 199.5 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/a6dc33d4-7b82-11f1-9e9f-2b1734f6ba50",
+   "quote": "Gemiddeld personeelsbestand berekend in voltijdse equivalenten 9087 200,6 199,5"
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Verisure Group Topholding AB (Malmö), consolidating parent (largest whole)",
+    "quote": "Verisure Group Topholding AB Consoliderende moederonderneming - Grootste geheel 559336-2071 Box 392 201 23 Malmö ZWEDEN",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/a6dc33d4-7b82-11f1-9e9f-2b1734f6ba50"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: Verisure drone OR drones OR \"drone dock\" security Belgium OR Europe",
+   "sitemap: https://www.verisure.be/sitemap.xml (791 URLs) filtered for drone|dock|robot|press|news"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.verisure.be/nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.verisure.be/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.verisure.be/nl/alarm-bedrijf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.verisure.com/innovation",
+    "result": "ok"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/a6dc33d4-7b82-11f1-9e9f-2b1734f6ba50",
+    "result": "ok"
+   }
+  ],
+  "gaps": "None of 791 sitemap URLs nor the group innovation page mention drones. SearXNG unusable.",
+  "summary": "Verisure NV (Verisure Group, ~200 FTE, €142.7M 2025) sells home and small-business alarms with monitoring. No drones, docks or partner links found; a weak fit for docked drones."
+ },
+ {
+  "account_id": "87c89e45-8f03-4fdd-bad6-8fc318f23771",
+  "name": "VLV SA",
+  "country": "BE",
+  "website": {
+   "url": "https://www.vlvsa.be/fr/",
+   "status": "ok",
+   "note": "WordPress site (FR/NL). Fire detection, CCTV, access control, intrusion, monitoring, intercom, PA/voice evacuation. Rue Mabîme 73, 4432 Ans. Enterprise number 0421.948.911."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/vlv-sa/",
+   "found_via": "website footer",
+   "found_on": "https://www.vlvsa.be/"
+  },
+  "revenue": [
+   {
+    "amount": 16787318,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/f39a7ff7-4ee2-11f1-a19d-03358af7d0e2",
+    "quote": "Chiffre d'affaires 6.10 70 16.787.318 15.346.075",
+    "note": "Exercice 01-01-2025 au 31-12-2025; 2024: 15.346.075. Newest year."
+   }
+  ],
+  "employees": {
+   "value": "113.4 FTE average in 2025 (127 at year end); 102.3 FTE in 2024",
+   "source_url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/f39a7ff7-4ee2-11f1-a19d-03358af7d0e2",
+   "quote": "Effectif moyen du personnel calculé en équivalents temps plein 9087 113,4 102,3"
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Milestone Systems",
+    "relation": "Listed with a logo link to milestonesys.com in the homepage 'Nos partenaires' strip (supplier/technology partner, VMS; no drone link)",
+    "quote": "Nos partenaires",
+    "source_url": "https://www.vlvsa.be/",
+    "page_date": "no date on page"
+   }
+  ],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "No parent named in the NBB filing; the site footer calls VLV part of a 'network of fire-safety expert companies' and links Réseau DEF (reseau-def.com)",
+    "quote": "Réseau d’entreprises expertes en sécurité incendie",
+    "source_url": "https://www.vlvsa.be/fr/contact/"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "SearXNG unusable this run (engines suspended); used WebSearch",
+   "WebSearch: \"VLV\" Ans sécurité incendie DEF groupe drone OR drones",
+   "site search: https://www.vlvsa.be/fr/?s=drone (No Results Found)",
+   "site search: https://www.vlvsa.be/fr/?s=drones (No Results Found)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.vlvsa.be/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.vlvsa.be/fr/?s=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.vlvsa.be/fr/?s=drones",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.vlvsa.be/fr/contact/",
+    "result": "ok"
+   },
+   {
+    "url": "https://consult.cbso.nbb.be/api/external/broker/public/deposits/pdf/f39a7ff7-4ee2-11f1-a19d-03358af7d0e2",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Shareholder of VLV not stated in the filing extract; the Réseau DEF link was not opened. Web search for the short name 'VLV' is noisy. SearXNG unusable.",
+  "summary": "VLV SA (Ans, Liège; ~113 FTE; €16.8M 2025) installs fire detection, CCTV and access control and lists Milestone Systems among its partners. No drones, docks or DJI Dock found."
+ }
+]

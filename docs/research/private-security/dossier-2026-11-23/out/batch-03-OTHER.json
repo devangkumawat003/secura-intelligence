@@ -1,0 +1,2108 @@
+[
+ {
+  "account_id": "edfe7582-d75a-4885-a1f9-fcf493c45304",
+  "name": "GardaWorld",
+  "country": "CA",
+  "website": {
+   "url": "https://www.garda.com",
+   "status": "ok",
+   "note": "Group investor pages also under gardaworld.com; security business at garda.com."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/gardaworld",
+   "found_via": "existing LinkedIn pass (out/linkedin.json, lead's browser check); not linked in garda.com page HTML",
+   "found_on": "out/linkedin.json"
+  },
+  "revenue": [
+   {
+    "amount": 7390708000,
+    "currency": "CAD",
+    "fiscal_year": 2026,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://uploads1.craft.co/uploads/unified_record/source/document/2179250/916a00e9077fdaef.pdf",
+    "quote": "Revenues 17 7,390,708 6,732,028 (in thousands of Canadian dollars) ... For the years ended January 31, 2026, and 2025",
+    "note": "Garda World Security Corporation audited consolidated financial statements (PwC report dated 16 Apr 2026); fiscal year ended 31 Jan 2026. Copy hosted on craft.co. Prior year C$6,732,028 thousand."
+   },
+   {
+    "amount": 4100000000,
+    "currency": "CAD",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "annual_report",
+    "source_url": "https://www.garda.com/investors",
+    "quote": "$4.1B FY25 revenues",
+    "note": "Investor page figure for the GardaWorld Security business only (shown beside its logo, '#3 in the U.S.', '#1 in Canada'); currency not stated on page. The $13.5 billion on the same page is enterprise value, not revenue."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "sells",
+    "summary": "GardaWorld's ports and logistics page lists drone-in-a-box patrol systems among the technologies it deploys for port terminals; no maker, client or site named.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Here are some of the sophisticated technologies we deploy: ... Drone-in-a-box patrol systems for large terminal areas",
+    "quote_en": "",
+    "source_url": "https://www.garda.com/en-int/solutions/ports-and-logistics-solutions",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Same ports page lists anti-drone technology.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Anti-drone technology to detect and neutralize UAV threats",
+    "quote_en": "",
+    "source_url": "https://www.garda.com/en-int/solutions/ports-and-logistics-solutions",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "At an unnamed 1.4 million sq ft industrial site in Canada, a GardaWorld drone pilot became a daily perimeter-surveillance mandate.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Unnamed large industrial site in Canada (~1.4 million sq ft, ~4,500 workers)",
+    "quote": "A pilot drone project has since evolved into a daily mandate supporting perimeter surveillance in areas unreachable by traditional patrols, enhancing visibility and real-time monitoring.",
+    "quote_en": "",
+    "source_url": "https://www.insidelogistics.ca/sponsored-content/how-gardaworld-security-secures-a-1-4m-sq-ft-industrial-site/",
+    "page_date": "2025-09-09 (sponsored content by GardaWorld)"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "GardaWorld's own article on the same Canadian industrial site repeats that the drone pilot became a daily perimeter-surveillance mandate and lists drone surveillance among its services.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Unnamed large industrial site in Canada",
+    "quote": "A pilot drone project has since evolved into a daily mandate—supporting perimeter surveillance in areas unreachable by traditional patrols, enhancing visibility and real-time monitoring.",
+    "quote_en": "",
+    "source_url": "https://www.garda.com/en-ca/articles/gardaworld-security-at-your-service-for-scalable-industrial-security-and-protection",
+    "page_date": "2025-06-26"
+   },
+   {
+    "kind": "drones",
+    "role": "sells",
+    "summary": "GardaWorld Security Africa's supply-chain page lists a tactical air layer of rotor-wing drones for security patrols, HSE and blast inspections at extractive operations.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Africa extractive operations (generic)",
+    "quote": "TACTICAL AIR LAYER ROTOR WING DRONES * SECURITY PATROLS * HSE INSPECTIONS * PRE AND POST BLAST INSPECTION * SUPPORT OF TACTICAL TEAMS",
+    "quote_en": "",
+    "source_url": "https://www.garda.com/en-zw/industries/supply-chain",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "sells",
+    "client_or_site": "port and logistics terminals (generic)",
+    "status_words": "technologies we deploy",
+    "quote": "Drone-in-a-box patrol systems for large terminal areas",
+    "quote_en": "",
+    "source_url": "https://www.garda.com/en-int/solutions/ports-and-logistics-solutions",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Group itself (Garda World Security Corporation)",
+    "source_url": "https://uploads1.craft.co/uploads/unified_record/source/document/2179250/916a00e9077fdaef.pdf"
+   },
+   "regional_bodies": [
+    {
+     "name": "GardaWorld Security",
+     "place": "business (#3 in the U.S., #1 in Canada)",
+     "source_url": "https://www.garda.com/investors"
+    },
+    {
+     "name": "Crisis24",
+     "place": "business (crisis response, risk intelligence)",
+     "source_url": "https://www.garda.com/investors"
+    },
+    {
+     "name": "ECAM",
+     "place": "business (AI-driven live video surveillance, North America)",
+     "source_url": "https://www.garda.com/investors"
+    },
+    {
+     "name": "Sesami",
+     "place": "business (cash automation)",
+     "source_url": "https://www.garda.com/investors"
+    },
+    {
+     "name": "GardaWorld Security Systems",
+     "place": "security systems and alarms business",
+     "source_url": "https://securitysystems.garda.com/"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "SearXNG: GardaWorld drone (no results, engines suspended)",
+   "GardaWorld drone security dock",
+   "GardaWorld revenue 2025 billion",
+   "GardaWorld announces results fourth quarter fiscal year ended January 31, 2026 revenues",
+   "\"GardaWorld\" \"drone-in-a-box\" OR \"drone patrol\" OR \"docked drone\"",
+   "site:garda.com drone",
+   "GardaWorld audited results fiscal 2026 revenues April 16 2026",
+   "GardaWorld Security drones surveillance program 2026",
+   "GardaWorld drone surveillance Canada \"drone\" sécurité Garda"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.garda.com",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.garda.com/en-int/solutions/ports-and-logistics-solutions",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.garda.com/investors",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.newswire.ca/news-releases/gardaworld-announces-financial-guidance-for-the-fiscal-year-ending-january-31-2026-850873245.html",
+    "result": "ok"
+   },
+   {
+    "url": "https://uploads1.craft.co/uploads/unified_record/source/document/2179250/916a00e9077fdaef.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.garda.com/solutions",
+    "result": "ok"
+   },
+   {
+    "url": "https://securitysystems.garda.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.insidelogistics.ca/sponsored-content/how-gardaworld-security-secures-a-1-4m-sq-ft-industrial-site/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.garda.com/solutions/hybrid-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.garda.com/en-zw/solutions/integrated-technology-solutions",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.garda.com/en-zw/industries/supply-chain",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.garda.com/en-ca/articles/gardaworld-security-at-your-service-for-scalable-industrial-security-and-protection",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited (brave suspended, duckduckgo CAPTCHA, google cse too many requests); used WebSearch. No GardaWorld page names a dock maker, a DJI relationship or dock software. The Africa integrated-technology page's rendered text shows no drone words although a search snippet mentioned drone surveillance and tactical UAV solutions. LinkedIn company link not in site HTML.",
+  "summary": "GardaWorld markets drone surveillance, drone-in-a-box patrol systems (no maker named) and anti-drone technology for ports, and a sponsored article says a drone pilot at a large Canadian industrial site became a daily perimeter mandate. No DJI Dock, dock maker, software or partner link found. Group revenue C$7.39 billion for the year ended 31 Jan 2026 (audited statements)."
+ },
+ {
+  "account_id": "40fdd058-d35d-47db-b56c-58f603f8bce0",
+  "name": "Ambos Security",
+  "country": "DE",
+  "website": {
+   "url": "https://www.ambos-security.com",
+   "status": "changed",
+   "note": "Live site is now only a closure notice: 'Die Ambos Security GmbH wird ihren operativen Geschäftsbetrieb zum 31.10.2026 einstellen. Wir nehmen keine neuen Aufträge mehr an.' (EN page: 'Ambos Security GmbH will cease its business operations on 31 October 2026. We are no longer accepting new orders.'). Earlier content read from Wayback copies of 21 Jul 2026."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/ambos-security-gmbh/about/",
+   "found_via": "website footer",
+   "found_on": "https://web.archive.org/web/20260721201548/https://www.ambos-security.com/en/autonomous-systems"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "sells",
+    "summary": "Ambos planned and integrated drone-assisted monitoring for site protection (aerial overview on alarms), integrated with Genetec Security Center or Milestone XProtect; no drone maker named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Drone-assisted monitoring. Drones expand your security concept with an aerial perspective. They reach areas that are difficult to access from the ground and provide a quick overview—for example in case of suspected incidents or alarm notifications.",
+    "quote_en": "",
+    "source_url": "https://web.archive.org/web/20260721201548/https://www.ambos-security.com/en/autonomous-systems",
+    "page_date": "no date on page (Wayback copy 2026-07-21)"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "References page describes drone-based intervention at the perimeter after a fence alarm, shown in an Ambos LinkedIn video; no site or client named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "If the situation is unclear, for example in darkness, blind spots or over long distances, the drone can be used as an intervention unit. It provides a reliable situational picture directly at the incident location.",
+    "quote_en": "",
+    "source_url": "https://web.archive.org/web/20260721200455/https://www.ambos-security.com/en/references",
+    "page_date": "no date on page (Wayback copy 2026-07-21)"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "sells",
+    "summary": "German autonomous-systems page says its drones and robots monitor sites on their own around the clock.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Unsere Drohnen und Roboter überwachen Ihr Gelände selbstständig, erkennen Vorfälle in Echtzeit und maximieren die Sicherheit – effizient, intelligent und ohne Pause, rund um die Uhr.",
+    "quote_en": "Our drones and robots monitor your site on their own, detect incidents in real time and maximise security – efficiently, intelligently and without a break, around the clock.",
+    "source_url": "https://web.archive.org/web/20251217093631/https://www.ambos-security.com/autonome-systeme",
+    "page_date": "no date on page (Wayback copy 2025-12-17)"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "operates",
+    "summary": "Autonomous security robots on a Clearpath AMP / Husky AMP platform, with an unboxing and first field deployment shown.",
+    "maker": "Clearpath",
+    "model": "AMP (Husky AMP)",
+    "client_or_site": "",
+    "quote": "How a robot platform becomes an autonomous security robot. Three short insights: from unboxing to technical platform expansion and the first field deployment. Unboxing Clearpath AMP ... Erster Einsatz des Clearpath AMP im Gelände",
+    "quote_en": "... First deployment of the Clearpath AMP in the field",
+    "source_url": "https://web.archive.org/web/20260721201548/https://www.ambos-security.com/en/autonomous-systems",
+    "page_date": "no date on page (Wayback copy 2026-07-21)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [
+   {
+    "name": "Genetec Security Center / Milestone XProtect (VMS integration of drones and robots)",
+    "quote": "Through platforms such as Genetec Security Center or Milestone XProtect, robots, drones, cameras, fence sensors, and access-control solutions can be managed centrally and coordinated responses can be defined.",
+    "source_url": "https://web.archive.org/web/20260721201548/https://www.ambos-security.com/en/autonomous-systems"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Genetec",
+    "relation": "listed as technology partner on Ambos homepage",
+    "quote": "Our technology partners ... Bosch ... Genetec ... Milestone ... Clearpath ... AXIS ... U-ROB",
+    "source_url": "https://web.archive.org/web/20260721185734/https://www.ambos-security.com/en",
+    "page_date": "no date on page (Wayback copy 2026-07-21)"
+   },
+   {
+    "partner": "Milestone Systems",
+    "relation": "listed as technology partner (Milestone) on Ambos homepage",
+    "quote": "Our technology partners ... Genetec ... Milestone",
+    "source_url": "https://web.archive.org/web/20260721185734/https://www.ambos-security.com/en",
+    "page_date": "no date on page (Wayback copy 2026-07-21)"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "Clearpath",
+    "relation": "ground robot platform maker, listed as technology partner",
+    "quote": "Unboxing Clearpath AMP",
+    "source_url": "https://web.archive.org/web/20260721201548/https://www.ambos-security.com/en/autonomous-systems"
+   },
+   {
+    "name": "U-ROB",
+    "relation": "listed as technology partner (robotics)",
+    "quote": "Our technology partners ... U-ROB",
+    "source_url": "https://web.archive.org/web/20260721185734/https://www.ambos-security.com/en"
+   }
+  ],
+  "crm_known": [
+   "flytforce: customer (live) as \"Ambossecurity\"",
+   "flytforce: prospect (inbound) as \"Ambos Security GmbH\"",
+   "flytforce: partner (live) as \"Ambos Security\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Ambos Security GmbH, Vertreten durch: Martin Ambos, Müglitztalstraße 43, Haus B, 01809 Dohna, Sitz der Gesellschaft: Dresden, Registergericht: Amtsgericht Dresden, Registernummer: HRB 44069",
+    "source_url": "https://www.ambos-security.com/impressum"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"Ambos Security\" Drohne DJI Dock",
+   "\"Ambos Security\" drone FlytBase dock Dohna",
+   "Wayback CDX: ambos-security.com*"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.ambos-security.com",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.ambos-security.com/en",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.ambos-security.com/impressum",
+    "result": "ok"
+   },
+   {
+    "url": "https://web.archive.org/web/20260721201548/https://www.ambos-security.com/en/autonomous-systems",
+    "result": "ok"
+   },
+   {
+    "url": "https://web.archive.org/web/20251217093631/https://www.ambos-security.com/autonome-systeme",
+    "result": "ok"
+   },
+   {
+    "url": "https://web.archive.org/web/20260721200455/https://www.ambos-security.com/en/references",
+    "result": "ok"
+   },
+   {
+    "url": "https://web.archive.org/web/20260721192414/https://www.ambos-security.com/en/company",
+    "result": "ok"
+   },
+   {
+    "url": "https://web.archive.org/web/20260721184705/https://www.ambos-security.com/en/outdoor-area-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://web.archive.org/web/20260721195023/https://www.ambos-security.com/en/services",
+    "result": "ok"
+   },
+   {
+    "url": "https://web.archive.org/web/20260721193132/https://www.ambos-security.com/branchen-referenzen",
+    "result": "ok"
+   },
+   {
+    "url": "https://web.archive.org/web/20260721185734/https://www.ambos-security.com/en",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Company is closing (ceases operations 31 Oct 2026 per its own site). No page names a drone maker, dock or dock software; the FlytForce CRM shows it as customer and partner, so its FlytBase use is known to us but not stated on its site. One homepage partner logo is unlabelled ('Partner logo'). Revenue not found: small GmbH (HRB 44069 Dresden), no turnover published on reachable pages; Unternehmensregister not checked (needs search form). Web search returned nothing about the company.",
+  "summary": "Ambos Security GmbH (Dohna, near Dresden) planned and integrated video, fence sensors, Clearpath AMP security robots and drone-assisted perimeter intervention, tied into Genetec and Milestone. No dock, DJI Dock or dock software is named on its pages. Its live site says it ceases operations on 31 October 2026 and takes no new orders."
+ },
+ {
+  "account_id": "da901ada-7761-4b4a-8df7-563b133864fc",
+  "name": "ISS A/S",
+  "country": "DK",
+  "website": {
+   "url": "https://www.issworld.com",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/iss-facility-services-a-s",
+   "found_via": "existing LinkedIn pass (out/linkedin.json, lead's browser check); issworld.com HTML only has a share link",
+   "found_on": "out/linkedin.json"
+  },
+  "revenue": [
+   {
+    "amount": 84684000000,
+    "currency": "DKK",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://brand.issworld.com/m/54a1d9248b1d29e0/original/ISS-Annual-Report-2025.pdf",
+    "quote": "Energy intensity is calculated based on Group revenue of DKK 84,684 million (2024: DKK 83,761 million).",
+    "note": "Also 'Group revenue was DKK 84.7 billion' in the same report. Five-year table: Revenue 84,684 / 83,761 / 78,681 / 73,838 / 71,363 (DKK million)."
+   }
+  ],
+  "employees": {
+   "value": "more than 325,000",
+   "source_url": "https://brand.issworld.com/m/54a1d9248b1d29e0/original/ISS-Annual-Report-2025.pdf",
+   "quote": "As a global company with more than 325,000 employees"
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "resells",
+    "summary": "ISS Facility Services Norway offers drone-based facade cleaning to property clients, delivered by subcontractor KTV Working Drone under a framework agreement (cleaning, not security).",
+    "maker": "KTV Working Drone",
+    "model": "",
+    "client_or_site": "real estate clients in Norway",
+    "quote": "The Norwegian division of ISS Facility Services is preparing to launch its own drone cleaning concept for its real estate clients.",
+    "quote_en": "",
+    "source_url": "https://ktvworkingdrone.com/iss-to-offer-cleaning-drones-to-its-customers/",
+    "page_date": "2025-06-20"
+   },
+   {
+    "kind": "drones",
+    "role": "resells",
+    "summary": "Framework agreement for facade and window cleaning across Norway using KTV Working Drone technology.",
+    "maker": "KTV Working Drone",
+    "model": "",
+    "client_or_site": "Norway",
+    "quote": "The framework agreement is based on the delivery of facade and window cleaning services across Norway, utilizing KTV Working Drone’s advanced technology as a key execution method.",
+    "quote_en": "",
+    "source_url": "https://ktvworkingdrone.com/framework-agreement-with-iss-facility-services/",
+    "page_date": "2025-03-28"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "KTV Working Drone",
+    "relation": "subcontractor for drone facade cleaning in Norway",
+    "quote": "Ronander explains that ISS conducted a thorough market analysis and collected references before selecting KTV as their partner.",
+    "source_url": "https://ktvworkingdrone.com/iss-to-offer-cleaning-drones-to-its-customers/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "ISS A/S, Buddingevej 197, DK-2860 Søborg, CVR no 33 77 12 31 (group parent itself)",
+    "source_url": "https://brand.issworld.com/m/54a1d9248b1d29e0/original/ISS-Annual-Report-2025.pdf"
+   },
+   "regional_bodies": [
+    {
+     "name": "Northern Europe (largest country UK, ~37% of region revenue)",
+     "place": "region; revenue DKK 32,286 million 2025",
+     "source_url": "https://brand.issworld.com/m/54a1d9248b1d29e0/original/ISS-Annual-Report-2025.pdf"
+    },
+    {
+     "name": "Central & Southern Europe (incl. Switzerland, Spain, Austria, Türkiye; Germany 7% of group)",
+     "place": "region; revenue DKK 29,307 million 2025",
+     "source_url": "https://brand.issworld.com/m/54a1d9248b1d29e0/original/ISS-Annual-Report-2025.pdf"
+    },
+    {
+     "name": "Asia & Pacific (incl. Australia & New Zealand, Hong Kong, Singapore, Indonesia, India, China)",
+     "place": "region",
+     "source_url": "https://brand.issworld.com/m/54a1d9248b1d29e0/original/ISS-Annual-Report-2025.pdf"
+    },
+    {
+     "name": "Americas (North America, Mexico, Chile)",
+     "place": "region",
+     "source_url": "https://brand.issworld.com/m/54a1d9248b1d29e0/original/ISS-Annual-Report-2025.pdf"
+    },
+    {
+     "name": "ISS Facility Services Norway",
+     "place": "Norway",
+     "source_url": "https://ktvworkingdrone.com/iss-to-offer-cleaning-drones-to-its-customers/"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.issworld.com/our-services/security",
+    "why": "empty",
+    "looking_for": "Group security services page (Firecrawl 404); any drone or technology mention."
+   }
+  ],
+  "searches": [
+   "ISS A/S facility services drone security dock",
+   "ISS A/S annual report 2025 revenue DKK billion",
+   "ISS Facility Services drone droner sikkerhet OR overvåking OR rengjøring",
+   "site:issworld.com drone",
+   "Annual report 2025 text search: drone|robot|dock (no hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.issworld.com",
+    "result": "ok"
+   },
+   {
+    "url": "https://brand.issworld.com/m/54a1d9248b1d29e0/original/ISS-Annual-Report-2025.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.issworld.com/our-services/security",
+    "result": "404"
+   },
+   {
+    "url": "https://www.uk.issworld.com/our-solutions/security",
+    "result": "ok"
+   },
+   {
+    "url": "https://ktvworkingdrone.com/iss-to-offer-cleaning-drones-to-its-customers/",
+    "result": "ok"
+   },
+   {
+    "url": "https://ktvworkingdrone.com/framework-agreement-with-iss-facility-services/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. The 2025 annual report has no drone, robot or dock words. No security drone use found for any ISS country company; only Norwegian drone facade cleaning via KTV Working Drone (source is KTV's own site). Danish-language searches not run separately beyond the Norwegian query.",
+  "summary": "ISS is a facility-services group (DKK 84.7 billion revenue in 2025, 325,000+ staff) whose security line shows no drone, dock or counter-drone offering on its pages. The only drone use found is ISS Norway's drone facade-cleaning concept delivered by KTV Working Drone. No DJI Dock, software or partner link."
+ },
+ {
+  "account_id": "b5477d51-5201-49fe-860c-96254524853f",
+  "name": "Prosegur",
+  "country": "ES",
+  "website": {
+   "url": "https://www.prosegur.com",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/prosegur",
+   "found_via": "website footer",
+   "found_on": "https://www.prosegur.com/"
+  },
+  "revenue": [
+   {
+    "amount": 4930000000,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento",
+    "quote": "The group strengthened its position in the market with record revenues of €4.930 billion in 2025, up 0.5% YoY",
+    "note": "Group results press release, Madrid 27 Feb 2026 (results presentation, not the annual report PDF). Same release: 'Prosegur Security recorded its highest-ever turnover of €2.604 billion in 2025'; Europe sales €2.012 billion; Latin America over €2.310 billion."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Prosegur runs more than 120 drone surveillance services for clients worldwide, mainly in Brazil, Chile, Spain, Mexico and Paraguay, with Peru planned.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Brazil, Chile, Spain, Mexico, Paraguay; Peru planned",
+    "quote": "En la actualidad, Prosegur opera más de 120 servicios de vigilancia con drones para clientes en espacios, eventos e instalaciones estratégicas en todo el mundo, con presencia destacada en Brasil, Chile, España, México y Paraguay, estando prevista su próxima entrada en Perú.",
+    "quote_en": "Today Prosegur operates more than 120 drone surveillance services for clients at sites, events and strategic facilities worldwide, with a strong presence in Brazil, Chile, Spain, Mexico and Paraguay, and entry into Peru planned soon.",
+    "source_url": "https://www.estrategiasdeinversion.com/actualidad/noticias/empresas/prosegur-lanza-su-sistema-antidrones-para-reforzar-n-883527",
+    "page_date": "2026-01-27"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Prosegur launched an anti-drone system (detect, track, and where law allows neutralise UAS) for critical infrastructure, data centres, transport and large events, built with technology partners.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Prosegur ... pone en marcha su sistema de protección antidrones para preservar la seguridad en espacios aéreos sensibles, como infraestructuras críticas, instalaciones industriales, centros de datos y de transporte, así como grandes eventos culturales, musicales y deportivos al aire libre.",
+    "quote_en": "Prosegur launches its anti-drone protection system to preserve security in sensitive airspace such as critical infrastructure, industrial sites, data and transport centres, and large outdoor cultural, music and sports events.",
+    "source_url": "https://www.estrategiasdeinversion.com/actualidad/noticias/empresas/prosegur-lanza-su-sistema-antidrones-para-reforzar-n-883527",
+    "page_date": "2026-01-27"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "trial",
+    "summary": "In 2018 Avansig and Skysense developed an autonomous indoor surveillance drone for Prosegur that patrols and lands on a Skysense charging pad to recharge without people.",
+    "maker": "Avansig (drone) / Skysense (charging pad)",
+    "model": "",
+    "client_or_site": "indoor surveillance",
+    "quote": "The resulting drones produced by Avansig can fly an autonomous patrol route and land on the Skysense charging pad to recharge without human intervention.",
+    "quote_en": "",
+    "source_url": "https://dronelife.com/2018/07/27/skysense-charger-powers-new-autonomous-security-drone/",
+    "page_date": "2018-07-27"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Prosegur Security Spain and Portugal's director says drone surveillance is part of its hybrid security model, supervised from iSOCs (Madrid and A Coruña in Spain).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Spain and Portugal",
+    "quote": "Contamos con iSOCs de última generación, sistemas de videovigilancia inteligente, herramientas de análisis predictivo, vigilancia mediante drones y soluciones de control de accesos biométricos, entre otras.",
+    "quote_en": "We have state-of-the-art iSOCs, intelligent video surveillance systems, predictive analytics tools, drone surveillance and biometric access control solutions, among others.",
+    "source_url": "https://www.interempresas.net/Seguridad/607141-Entrevista-a-Jose-Gil-director-general-de-Espana-y-Portugal-de-Prosegur-Security.html",
+    "page_date": "2025-09-10"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Skysense",
+    "model": "charging pad / UAV charging station (indoor)",
+    "role": "trial",
+    "client_or_site": "Prosegur indoor surveillance project",
+    "status_words": "partnering ... to develop (2018); no later status found",
+    "quote": "Skysense produced quick-charging, lightweight, UAV-charging stations which allow users to land a drone on the station to await a full charge without swapping batteries.",
+    "quote_en": "",
+    "source_url": "https://dronelife.com/2018/07/27/skysense-charger-powers-new-autonomous-security-drone/",
+    "page_date": "2018-07-27"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Avansig",
+    "relation": "developed the 2018 autonomous indoor surveillance drone for Prosegur",
+    "quote": "Skysense ... is partnering with Spanish information and communication technology developer, Avansig, to develop an autonomous indoor surveillance UAV for Spanish security company Prosegur",
+    "source_url": "https://dronelife.com/2018/07/27/skysense-charger-powers-new-autonomous-security-drone/"
+   },
+   {
+    "name": "Skysense",
+    "relation": "charging pad supplier for the 2018 indoor drone project",
+    "quote": "We were in contact with other companies, but we chose Skysense because we felt that their solution was more mature.",
+    "source_url": "https://dronelife.com/2018/07/27/skysense-charger-powers-new-autonomous-security-drone/"
+   }
+  ],
+  "crm_known": [
+   "flytforce: prospect (open_deal) as \"Prosegur\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Group parent itself (Prosegur Compañía de Seguridad, Madrid)",
+    "source_url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento"
+   },
+   "regional_bodies": [
+    {
+     "name": "Prosegur Security",
+     "place": "business unit (turnover €2.604 billion 2025; led by Spain and the United States)",
+     "source_url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento"
+    },
+    {
+     "name": "Prosegur Cash",
+     "place": "business unit, securities logistics and cash management subsidiary",
+     "source_url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento"
+    },
+    {
+     "name": "Prosegur Alarms",
+     "place": "business unit (named on homepage innovation links)",
+     "source_url": "https://www.prosegur.com/"
+    },
+    {
+     "name": "Prosegur Security España y Portugal",
+     "place": "Spain and Portugal; iSOCs in Madrid and A Coruña",
+     "source_url": "https://www.interempresas.net/Seguridad/607141-Entrevista-a-Jose-Gil-director-general-de-Espana-y-Portugal-de-Prosegur-Security.html"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "Prosegur dron estación autónoma DJI Dock seguridad",
+   "Prosegur Security drone-in-a-box autonomous drone docking station",
+   "Prosegur informe anual 2025 ventas millones de euros",
+   "Prosegur \"drones\" vigilancia servicios 2025 OR 2026 nota de prensa prosegur.com",
+   "Prosegur Security drones USA OR Brasil OR Chile \"drone\" base de carga autónomo",
+   "\"Prosegur\" DJI drones partnership OR \"DJI Enterprise\" OR \"Matrice\""
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.prosegur.com",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.estrategiasdeinversion.com/actualidad/noticias/empresas/prosegur-lanza-su-sistema-antidrones-para-reforzar-n-883527",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.com/en/innovation/technology/effective-affordable-more-powerful-new-generation-robots",
+    "result": "ok"
+   },
+   {
+    "url": "https://dronelife.com/2018/07/27/skysense-charger-powers-new-autonomous-security-drone/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.interempresas.net/Seguridad/607141-Entrevista-a-Jose-Gil-director-general-de-Espana-y-Portugal-de-Prosegur-Security.html",
+    "result": "ok"
+   },
+   {
+    "url": "https://roams.es/actualidad/alarmas-seguridad/por-que-prosegur-entra-defensa-terreno-poco-gris-seguridad-privada-militar/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. No page names the drone maker behind the 120+ drone surveillance services, any dock maker beyond the 2018 Skysense charging pad, any DJI relationship or dock software. Annual report PDF not opened (results release used). Country drone teams in Brazil/Chile not researched page by page. Prosegur Security USA is a separate account in another batch.",
+  "summary": "Prosegur operates 120+ drone surveillance services (mostly Brazil, Chile, Spain, Mexico, Paraguay), launched an anti-drone system in January 2026 and is moving into defence with drones and robotics. The only dock-like item found is a 2018 Skysense indoor charging pad trial with Avansig; no DJI Dock, dock software or partner link found. Group revenue €4.93 billion in 2025."
+ },
+ {
+  "account_id": "a7a08a10-f762-4eaa-a0a7-2f62e5fd92c8",
+  "name": "Securitas Spain",
+  "country": "ES",
+  "website": {
+   "url": "https://www.securitas.es",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/securitases/",
+   "found_via": "website footer",
+   "found_on": "https://www.securitas.es/"
+  },
+  "revenue": [
+   {
+    "amount": 809700000,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "annual_report",
+    "source_url": "https://www.securitas.es/globalassets/spain/2025_web/sobre-nosotros/esg/memoria-sostenibilidad-2025_af_media.pdf",
+    "quote": "Económico y gobernanza 809,7M€ Ventas (2024:796 M€)",
+    "note": "Securitas España, Memoria de Sostenibilidad 2025, 'de un vistazo' page. 2024: €796M."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Securitas Spain sells drone surveillance for large sites, flown by security guards trained and licensed to operate drones; no maker named on the page.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Vigilantes de seguridad habilitados y formados específicamente para operar drones.",
+    "quote_en": "Security guards licensed and specifically trained to operate drones.",
+    "source_url": "https://www.securitas.es/servicios/vigilancia-presencial/vigilancia-drones-empresas/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "trial",
+    "summary": "Drone video-surveillance pilot at TMB's Horta bus depot in Barcelona under Securitas's TMB security contract (to 2028), with a remotely piloted DJI M30T mobile unit flown by Securitas pilots.",
+    "maker": "DJI",
+    "model": "M30T",
+    "client_or_site": "TMB (Transports Metropolitans de Barcelona), Horta bus depot, Barcelona",
+    "quote": "El servicio se realiza con un dron de control remoto, la nave es tipo DJI M30T ... La unidad móvil que se está ahora probando en la cochera de Horta está operada por pilotos de drones certificados de la empresa Securitas.",
+    "quote_en": "The service uses a remote-controlled drone, a DJI M30T-type aircraft ... The mobile unit now being tested at the Horta depot is operated by certified drone pilots from Securitas.",
+    "source_url": "https://casadomo.com/2024/09/02/cochera-autobuses-horta-barcelona-forma-parte-piloto-drones-videovigilancia",
+    "page_date": "2024-09-02"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [
+   "flytforce: partner (live) as \"Securitas Spain\"",
+   "flytforce: prospect (open_deal) as \"Securitas\"",
+   "flytforce: prospect (none) as \"Securitas Spain\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "Securitas AB (Grupo Securitas)",
+    "quote": "Securitas: un socio de soluciones de seguridad con alcance global y presencia local - Grupo Securitas - Securitas en España",
+    "source_url": "https://www.securitas.es/globalassets/spain/2025_web/sobre-nosotros/esg/memoria-sostenibilidad-2025_af_media.pdf"
+   },
+   "regional_bodies": [
+    {
+     "name": "Zona Norte",
+     "place": "Spain (one of four geographic areas; 50+ delegaciones in Spain)",
+     "source_url": "https://www.securitas.es/globalassets/spain/2025_web/sobre-nosotros/esg/memoria-sostenibilidad-2025_af_media.pdf"
+    },
+    {
+     "name": "Zona Noroeste y Canarias",
+     "place": "Spain",
+     "source_url": "https://www.securitas.es/globalassets/spain/2025_web/sobre-nosotros/esg/memoria-sostenibilidad-2025_af_media.pdf"
+    },
+    {
+     "name": "Zona Centro",
+     "place": "Spain",
+     "source_url": "https://www.securitas.es/globalassets/spain/2025_web/sobre-nosotros/esg/memoria-sostenibilidad-2025_af_media.pdf"
+    },
+    {
+     "name": "Zona Sur",
+     "place": "Spain",
+     "source_url": "https://www.securitas.es/globalassets/spain/2025_web/sobre-nosotros/esg/memoria-sostenibilidad-2025_af_media.pdf"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://noticies.tmb.cat/sala-de-premsa/tmb-inicia-proves-amb-drons-de-videovigilancia-seves-installacions",
+    "why": "empty",
+    "looking_for": "TMB's own release on the Securitas drone pilot (Firecrawl returned only the cookie banner)."
+   }
+  ],
+  "searches": [
+   "Securitas Seguridad España dron autónomo estación DJI Dock",
+   "Securitas España drones vigilancia FlytBase",
+   "\"Securitas\" España \"dron\" \"dock\" OR \"estación\" OR \"drone in a box\" 2025 2026",
+   "Securitas Seguridad España facturación 2024 millones",
+   "Memoria de Sostenibilidad 2025 text search: dron|dock|DJI|flytbase|robot (no hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.securitas.es",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.es/servicios/vigilancia-presencial/vigilancia-drones-empresas/",
+    "result": "ok"
+   },
+   {
+    "url": "https://casadomo.com/2024/09/02/cochera-autobuses-horta-barcelona-forma-parte-piloto-drones-videovigilancia",
+    "result": "ok"
+   },
+   {
+    "url": "https://noticies.tmb.cat/sala-de-premsa/tmb-inicia-proves-amb-drons-de-videovigilancia-seves-installacions",
+    "result": "empty"
+   },
+   {
+    "url": "https://www.securitas.es/globalassets/spain/2025_web/sobre-nosotros/esg/memoria-sostenibilidad-2025_af_media.pdf",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. No page shows a dock, DJI Dock, dock software or a DJI dealer relationship for Securitas Spain; the CRM lists it as a live FlytBase partner but its public pages do not say so. The 2025 sustainability report has no drone words.",
+  "summary": "Securitas Spain sells and operates drone surveillance flown by trained, licensed guards, and piloted a DJI M30T mobile drone unit at TMB's Horta bus depot in Barcelona in 2024. No dock, DJI Dock or dock software is named on its public pages. Sales €809.7M in 2025."
+ },
+ {
+  "account_id": "e6e2ea15-ca3f-4b86-b115-6947b8190d38",
+  "name": "Fichet Security Solutions France",
+  "country": "FR",
+  "website": {
+   "url": "https://fichetgroup.com/fr-fr",
+   "status": "changed",
+   "note": "Input had no website. Fichet Group site (France / International / Belgique pages). fichet.fr is an unrelated leather business (Maison Fichet)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/fichet-security-solutions-france-sas",
+   "found_via": "existing LinkedIn pass (out/linkedin.json, lead's browser check); no LinkedIn link in fichetgroup.com HTML",
+   "found_on": "out/linkedin.json"
+  },
+  "revenue": [
+   {
+    "amount": 88328000,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=549850253",
+    "quote": "FICHET SECURITY SOLUTIONS FRANCE ... finances {'2025': {'ca': 88328000, 'resultat_net': 4134000}}",
+    "note": "French government company register API (annuaire des entreprises, from filed accounts), SIREN 549850253. Net result €4.134M."
+   },
+   {
+    "amount": 90000000,
+    "currency": "EUR",
+    "fiscal_year": null,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://fichetgroup.com/fr-fr",
+    "quote": "Chiffres ... 90 M€ De chiffre d'affaires ... 600",
+    "note": "Fichet Group homepage figure; no year stated on the page."
+   }
+  ],
+  "employees": {
+   "value": "600+ (group)",
+   "source_url": "https://cdn.prod.website-files.com/6a5f45d244b1d069e58a813f/6abc0b87f8f3128783c9e518_communique-de-presse-arnaud-surpas-est-nomme-a-la-presidence-de-fichet-group.pdf",
+   "quote": "ce spécialiste reconnu qui emploie plus de 600 ingénieur·e·s et technicien·ne·s et fabrique en France, sur ses deux sites industriels situés en Alsace et dans la Marne"
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Fichet Group",
+    "quote": "Arnaud Surpas est nommé à la présidence de Fichet Group (25 Aug 2025); register lists SURPAS as Président de SAS of FICHET SECURITY SOLUTIONS FRANCE",
+    "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=549850253"
+   },
+   "regional_bodies": [
+    {
+     "name": "Fichet Security Solutions France (siège)",
+     "place": "7 Rue Paul Dautier, 78140 Vélizy-Villacoublay (15 open establishments in the register)",
+     "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=549850253"
+    },
+    {
+     "name": "Fichet Group Belgique / België",
+     "place": "Belgium (country site)",
+     "source_url": "https://fichetgroup.com/fr-fr"
+    },
+    {
+     "name": "Bazancourt industrial site",
+     "place": "Bazancourt (Marne)",
+     "source_url": "https://cdn.prod.website-files.com/6a5f45d244b1d069e58a813f/6ad9c9f7f40f124be480cb99_Communique%20de%20presse%20Marne%20Fichet%20Group.pdf"
+    },
+    {
+     "name": "Alsace industrial site",
+     "place": "Alsace",
+     "source_url": "https://cdn.prod.website-files.com/6a5f45d244b1d069e58a813f/6abc0b87f8f3128783c9e518_communique-de-presse-arnaud-surpas-est-nomme-a-la-presidence-de-fichet-group.pdf"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.lejournaldesentreprises.com/entreprise/fichet-security-solutions-france",
+    "why": "blocked",
+    "looking_for": "Revenue series by year (502 to Firecrawl)."
+   },
+   {
+    "url": "https://travail-industrie.com/employeurs/fichet-security-solutions-france-549850253",
+    "why": "blocked",
+    "looking_for": "2024 revenue €102M claimed in search snippet (Cloudflare 'Just a moment')."
+   }
+  ],
+  "searches": [
+   "Fichet Security Solutions France site officiel drone",
+   "\"Fichet Security Solutions\" chiffre d'affaires 2024",
+   "recherche-entreprises.api.gouv.fr q=549850253",
+   "fichetgroup.com text search: drone (0 hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://fichetgroup.com/fr-fr",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.fichet.fr/",
+    "result": "ok"
+   },
+   {
+    "url": "https://cdn.prod.website-files.com/6a5f45d244b1d069e58a813f/6ad9c9f7f40f124be480cb99_Communique%20de%20presse%20Marne%20Fichet%20Group.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://cdn.prod.website-files.com/6a5f45d244b1d069e58a813f/6abc0b87f8f3128783c9e518_communique-de-presse-arnaud-surpas-est-nomme-a-la-presidence-de-fichet-group.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=549850253",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/entreprise/fichet-security-solutions-france",
+    "result": "blocked"
+   },
+   {
+    "url": "https://travail-industrie.com/employeurs/fichet-security-solutions-france-549850253",
+    "result": "blocked"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. Fichet is a physical-security manufacturer (safes, security doors, electronic security, access control, cash management); no drone, dock or counter-drone word on its site or in search. Search snippet said 2024 revenue €102M (travail-industrie, blocked); the register API gives €88.3M for 2025.",
+  "summary": "Fichet Security Solutions France (Vélizy-Villacoublay, part of Fichet Group) makes and installs high-security doors, safes, electronic security and cash handling; nothing about drones, docks or counter-drone was found. Revenue €88.3M in 2025 per the French company register; Fichet Group states €90M and 600+ staff."
+ },
+ {
+  "account_id": "5ab4797b-420d-436c-923f-168a9009b03a",
+  "name": "Groupe SERIS",
+  "country": "FR",
+  "website": {
+   "url": "https://seris.com",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/11017878",
+   "found_via": "website footer",
+   "found_on": "https://seris.com/"
+  },
+  "revenue": [
+   {
+    "amount": 850000000,
+    "currency": "EUR",
+    "fiscal_year": 2026,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://seris.com/fr/groupe-seris",
+    "quote": "Le Groupe SERIS réalise en 2026 un chiffre d’affaires de 850 M€ dans les métiers de la sécurité et de la sûreté.",
+    "note": "Company's own website key figure; the year '2026' is the page's wording (likely current/expected), not audited accounts."
+   },
+   {
+    "amount": 224947025,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=788213825",
+    "quote": "788213825 SERIS SECURITY ... 75015 PARIS ... finances {'2025': {'ca': 224947025, 'resultat_net': -2442924}}",
+    "note": "French company register (filed accounts) for SERIS SECURITY SAS, the French operating company only. Group holding SEPARGEFI (SERIS GROUP), SIREN 487676249, shows CA €7.95M (holding fees only)."
+   }
+  ],
+  "employees": {
+   "value": "30,000 (group)",
+   "source_url": "https://seris.com/fr/groupe-seris",
+   "quote": "Le Groupe SERIS réunit aujourd’hui 30 000 collaborateurs à travers le monde."
+  },
+  "drone_operations": [
+   {
+    "kind": "ground_robots",
+    "role": "writes_about",
+    "summary": "Group homepage names robots among the technologies of its 'People & Technology' approach; no product, maker or site named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Notre philosophie, People & Technology, repose sur une sécurité nouvelle génération où l’expertise terrain de nos équipes s’allie aux innovations les plus avancées : IA, robots, caméras intelligentes et détection augmentée.",
+    "quote_en": "Our People & Technology philosophy rests on next-generation security where our teams' field expertise is combined with the most advanced innovations: AI, robots, smart cameras and augmented detection.",
+    "source_url": "https://seris.com/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [
+   "flytforce: prospect (none) as \"SERIS\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "SEPARGEFI (SERIS GROUP), family-owned holding",
+    "quote": "487676249 SEPARGEFI (SERIS GROUP) 6 RUE DU GENERAL DE LARMINAT 75015 PARIS",
+    "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=separgefi"
+   },
+   "regional_bodies": [
+    {
+     "name": "SERIS Security (France)",
+     "place": "6 rue du Général de Larminat, 75015 Paris",
+     "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=788213825"
+    },
+    {
+     "name": "SERIS Belgique",
+     "place": "Belgium",
+     "source_url": "https://seris.com/"
+    },
+    {
+     "name": "SERIS Pays-Bas",
+     "place": "Netherlands",
+     "source_url": "https://seris.com/"
+    },
+    {
+     "name": "SERIS Pologne",
+     "place": "Poland",
+     "source_url": "https://seris.com/"
+    },
+    {
+     "name": "SERIS Afrique / AMARANTE International (20+ subsidiaries abroad: Africa, Latin America, Middle East)",
+     "place": "Africa and other",
+     "source_url": "https://seris.com/fr/expertise-surete-securite/implantations-internationales"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318",
+    "why": "blocked",
+    "looking_for": "Search snippet: Drone XTR and SERIS Security consortium won the DSNA contract for drone detection at eight French airports, with XTR SERIS operators and SERIS TLS (502 to Firecrawl and WebFetch)."
+   },
+   {
+    "url": "https://ted.europa.eu/en/notice/-/detail/21817-2024",
+    "why": "javascript",
+    "looking_for": "DSNA award notice (12 Jan 2024, Athis-Mons, 'Support services for air transport') naming SERIS Security and Drone XTR as winners for drone detection; page, PDF and XML came back empty."
+   }
+  ],
+  "searches": [
+   "SERIS groupe sécurité drone \"station d'accueil\" OR \"drone autonome\" OR \"drone-in-a-box\"",
+   "SERIS Group chiffre d'affaires 2025 millions euros sécurité",
+   "\"SERIS Security\" drone OR drones OR robot surveillance France",
+   "recherche-entreprises.api.gouv.fr q=788213825 and q=separgefi",
+   "TED API search publication-number=21817-2024"
+  ],
+  "pages_read": [
+   {
+    "url": "https://seris.com",
+    "result": "ok"
+   },
+   {
+    "url": "https://seris.com/fr/securite-privee-seris-ouvre-lannee-2026-sous-le-signe-de-lengagement-et-de-linnovation",
+    "result": "ok"
+   },
+   {
+    "url": "https://seris.com/fr/expertise-surete-securite/implantations-internationales",
+    "result": "ok"
+   },
+   {
+    "url": "https://seris.com/fr/groupe-seris",
+    "result": "ok"
+   },
+   {
+    "url": "https://seris.com/fr/expertise-surete-securite",
+    "result": "ok"
+   },
+   {
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=788213825",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318",
+    "result": "blocked"
+   },
+   {
+    "url": "https://ted.europa.eu/en/notice/21817-2024/pdf",
+    "result": "empty"
+   },
+   {
+    "url": "https://ted.europa.eu/en/notice/-/detail/21817-2024",
+    "result": "empty"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. Counter-drone lead (Drone XTR + SERIS Security, DSNA drone detection at eight French airports, TED notice 21817-2024 dated 12 Jan 2024) seen only in search snippets: the article and TED pages could not be read, so it is not recorded as a finding. A 2019 Futura article snippet listed SERIS among firms Azur Drones hoped to sell its Skeyetech to (prospect only, not opened). No dock, DJI Dock or dock software found. Belgian and Dutch SERIS companies are separate accounts in other batches.",
+  "summary": "Groupe SERIS (Paris, 30,000 staff, €850M stated revenue) lists robots and augmented detection in its 'People & Technology' pitch but names no drone or dock programme on its pages. Search snippets point to a DSNA airport drone-detection contract won with Drone XTR (needs a browser check). No DJI Dock, dock software or partner link found."
+ },
+ {
+  "account_id": "6f0c7e26-7269-4fbb-8c43-0a6f8b126184",
+  "name": "Sodexo S.A.",
+  "country": "FR",
+  "website": {
+   "url": "https://www.sodexo.com",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/sodexo/",
+   "found_via": "website footer",
+   "found_on": "https://www.sodexo.com/"
+  },
+  "revenue": [
+   {
+    "amount": 23963000000,
+    "currency": "EUR",
+    "fiscal_year": 2026,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://www.webdisclosure.com/press-release/sodexo-fiscal-2026-results-organic-growth-above-guidance-fiscal-2027-outlook-confirmed-JMiOXuH4pIc",
+    "quote": "Fiscal 2026 consolidated revenues amounted to 24.0 billion euros, down -0.5% year-on-year. ... Revenues 23,963 24,074 (0.5%) (in million euros)",
+    "note": "Fiscal year ended 31 Aug 2026; results release Issy-les-Moulineaux, 23 Oct 2026 (via webdisclosure). Prior year €24,074M."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "ground_robots",
+    "role": "resells",
+    "summary": "Sodexo runs autonomous food-delivery robots on North American campuses through Robot.com (formerly Kiwibot) under a seven-year agreement; not security robots.",
+    "maker": "Robot.com (Kiwibot)",
+    "model": "",
+    "client_or_site": "Sodexo-operated college campuses, North America",
+    "quote": "Robot.com, an autonomous delivery robots company, has announced a seven-year commercial agreement with Sodexo, a provider of food and facilities management serving 80 million consumers daily",
+    "quote_en": "",
+    "source_url": "https://roboticsandautomationnews.com/2026/09/24/robot-com-and-sodexo-sign-seven-year-deal-to-expand-autonomous-delivery-robots-across-north-american-campuses/105083/",
+    "page_date": "2026-09-24"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Group parent itself (Sodexo S.A., Issy-les-Moulineaux)",
+    "source_url": "https://www.webdisclosure.com/press-release/sodexo-fiscal-2026-results-organic-growth-above-guidance-fiscal-2027-outlook-confirmed-JMiOXuH4pIc"
+   },
+   "regional_bodies": [
+    {
+     "name": "North America",
+     "place": "region; revenue €10,491M FY2026",
+     "source_url": "https://www.webdisclosure.com/press-release/sodexo-fiscal-2026-results-organic-growth-above-guidance-fiscal-2027-outlook-confirmed-JMiOXuH4pIc"
+    },
+    {
+     "name": "Europe",
+     "place": "region; revenue €8,852M FY2026",
+     "source_url": "https://www.webdisclosure.com/press-release/sodexo-fiscal-2026-results-organic-growth-above-guidance-fiscal-2027-outlook-confirmed-JMiOXuH4pIc"
+    },
+    {
+     "name": "Rest of the World (incl. India, Australia, Brazil)",
+     "place": "region; revenue €4,620M FY2026",
+     "source_url": "https://www.webdisclosure.com/press-release/sodexo-fiscal-2026-results-organic-growth-above-guidance-fiscal-2027-outlook-confirmed-JMiOXuH4pIc"
+    },
+    {
+     "name": "Sodexo Live!",
+     "place": "sports and events, stadiums, conference centres, airport lounges",
+     "source_url": "https://www.webdisclosure.com/press-release/sodexo-fiscal-2026-results-organic-growth-above-guidance-fiscal-2027-outlook-confirmed-JMiOXuH4pIc"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "Sodexo drone security OR surveillance OR \"drone-in-a-box\" facilities",
+   "Sodexo fiscal 2026 revenues billion annual results",
+   "Sodexo drones campus OR \"Sodexo Live\" OR hospital drone pilot robot security services",
+   "sodexo.com homepage HTML: drone (0 hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.sodexo.com",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.webdisclosure.com/press-release/sodexo-fiscal-2026-results-organic-growth-above-guidance-fiscal-2027-outlook-confirmed-JMiOXuH4pIc",
+    "result": "ok"
+   },
+   {
+    "url": "https://roboticsandautomationnews.com/2026/09/24/robot-com-and-sodexo-sign-seven-year-deal-to-expand-autonomous-delivery-robots-across-north-american-campuses/105083/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. Sodexo is a food and facilities group; no security drone, dock, counter-drone or security-robot use found. Only campus delivery robots (Starship, Kiwibot/Robot.com, Avride) and hospital service robots (Bear Robotics, from search snippets). Sodexo UK is a separate account.",
+  "summary": "Sodexo is a food and facilities-management group (€24.0 billion revenue, FY to Aug 2026) with no drone, dock or security-robot programme found. It runs autonomous food-delivery robots on North American campuses via Robot.com. No DJI Dock, software or partner link."
+ },
+ {
+  "account_id": "cdbf0797-e56a-4ea7-8859-744c00f042ce",
+  "name": "Torann",
+  "country": "FR",
+  "website": {
+   "url": "https://www.torann-france.fr",
+   "status": "changed",
+   "note": "Input had no website. torann.fr and torann.com do not resolve; torann.be is the Belgian Torann NV site (separate account)."
+  },
+  "linkedin": {
+   "url": "https://fr.linkedin.com/company/torann-france",
+   "found_via": "website footer",
+   "found_on": "https://www.torann-france.fr/"
+  },
+  "revenue": [
+   {
+    "amount": 105825555,
+    "currency": "EUR",
+    "fiscal_year": 2024,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=343321618",
+    "quote": "343321618 TORANN-FRANCE ... 92400 COURBEVOIE finances {'2024': {'ca': 105825555, 'resultat_net': 244306}}",
+    "note": "French company register API (filed accounts), Torann-France SAS. Group site shows 'Chiffre d'affaires ... M€' but the number is rendered by script and was not in the page text."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Depuis 1987, nous sommes une entreprise indépendante résolument axée sur le créneau de la qualité de service, engagée pour votre sécurité sur tout le territoire Français.",
+    "source_url": "https://www.torann-france.fr/"
+   },
+   "regional_bodies": [
+    {
+     "name": "Vigilane (remote security management, APSAD P5 control room)",
+     "place": "France (subsidiary)",
+     "source_url": "https://www.torann-france.fr/solutions-de-securite/"
+    },
+    {
+     "name": "Fergus Autorité (close protection)",
+     "place": "France (subsidiary)",
+     "source_url": "https://www.torann-france.fr/solutions-de-securite/"
+    },
+    {
+     "name": "NovaScotia (reception and multi-services)",
+     "place": "France (subsidiary)",
+     "source_url": "https://www.torann-france.fr/solutions-de-securite/"
+    },
+    {
+     "name": "Asgarth Consultants (security training)",
+     "place": "France (subsidiary)",
+     "source_url": "https://www.torann-france.fr/solutions-de-securite/"
+    },
+    {
+     "name": "14 agences de proximité",
+     "place": "France; head office 22 rue Raspail, 92400 Courbevoie",
+     "source_url": "https://www.torann-france.fr/le-groupe/"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.torann-france.fr/le-groupe/",
+    "why": "javascript",
+    "looking_for": "'Torann-France en chiffres' revenue (M€) and staff count, filled by script."
+   }
+  ],
+  "searches": [
+   "Torann France sécurité drone groupe Torann chiffre d'affaires",
+   "recherche-entreprises.api.gouv.fr q=343321618",
+   "torann-france.fr pages text search: drone|robot|dock (0 hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.torann-france.fr/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.torann-france.fr/solutions-de-securite/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.torann-france.fr/le-groupe/",
+    "result": "ok"
+   },
+   {
+    "url": "https://recherche-entreprises.api.gouv.fr/search?q=343321618",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. No drone, dock, robot or counter-drone word on Torann-France pages or in search. The site does not say whether Torann-France owns Torann NV (Belgium); the Vigilane subsidiary site was not opened.",
+  "summary": "Torann-France (Courbevoie, independent since 1987) provides guarding, fire safety, close protection and remote monitoring through 14 agencies and four subsidiaries; no drone or dock activity found. Revenue €105.8M in 2024 per the French company register."
+ },
+ {
+  "account_id": "1dabc2c0-d04f-4db9-8117-d8106f62dbc8",
+  "name": "Johnson Controls International plc",
+  "country": "IE",
+  "website": {
+   "url": "https://www.johnsoncontrols.com",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/johnson-controls",
+   "found_via": "website footer",
+   "found_on": "https://www.johnsoncontrols.com/"
+  },
+  "revenue": [
+   {
+    "amount": 25666000000,
+    "currency": "USD",
+    "fiscal_year": 2026,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://s21.q4cdn.com/502874060/files/doc_news/Johnson-Controls-Reports-Q4-and-FY26-Results-Initiates-FY27-Guidance-2026.pdf",
+    "quote": "Net sales Twelve Months Ended September 30, ... Net sales - 2026 $ 17,398 $ 5,119 $ 3,149 $ 25,666 (in millions; Americas, EMEA, APAC, Total)",
+    "note": "Q4 and FY26 results release, Cork, Ireland, 27 Oct 2026 (continuing operations, unaudited tables). FY2025: $23,596M."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Dedrone's counter-drone detection was integrated into the Johnson Controls security portfolio by open API, sold as cloud airspace security as a service.",
+    "maker": "Dedrone",
+    "model": "",
+    "client_or_site": "critical infrastructure, correctional facilities, stadiums and event venues (target markets)",
+    "quote": "As part of the collaboration, Dedrone’s AI/ML driven counter-drone technology will be integrated into Johnson Controls product portfolio via an open Application Programming Interface (API), providing cloud-based airspace security as a service to customers worldwide.",
+    "quote_en": "",
+    "source_url": "https://dedrone.com/press/dedrone-and-johnson-controls-collaborate-to-deliver-ai-ml-powered-airspace-security-worldwide",
+    "page_date": "2022-11-01"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "operates",
+    "summary": "Johnson Controls chose Ava Robotics' Tyco Security Robot (with Tyco Illustra cameras) for patrols in buildings it manages.",
+    "maker": "Ava Robotics",
+    "model": "Tyco Security Robot",
+    "client_or_site": "buildings managed by Johnson Controls",
+    "quote": "Johnson Controls has chosen Ava Robotics, a developer of robots for workplace applications, to provide its new Tyco Security Robot for patrols in the buildings it manages.",
+    "quote_en": "",
+    "source_url": "https://roboticsandautomationnews.com/2021/12/30/ava-robotics-to-provide-its-tyco-robot-for-security-patrols-at-buildings-managed-by-johnson-controls-chooses/47972",
+    "page_date": "2021-12-30"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Dedrone",
+    "relation": "strategic collaboration: Dedrone counter-drone technology integrated into Johnson Controls' portfolio via API",
+    "quote": "Dedrone, the market leader in smart airspace security, and Johnson Controls, (NYSE: JCI), the global leader for smart, healthy and sustainable buildings, has announced a strategic collaboration to address the security threats posed by unauthorized drone activity.",
+    "source_url": "https://dedrone.com/press/dedrone-and-johnson-controls-collaborate-to-deliver-ai-ml-powered-airspace-security-worldwide",
+    "page_date": "2022-11-01"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "Ava Robotics",
+    "relation": "security robot supplier (Tyco Security Robot)",
+    "quote": "has chosen Ava Robotics ... to provide its new Tyco Security Robot for patrols in the buildings it manages.",
+    "source_url": "https://roboticsandautomationnews.com/2021/12/30/ava-robotics-to-provide-its-tyco-robot-for-security-patrols-at-buildings-managed-by-johnson-controls-chooses/47972"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "CORK, Ireland, Oct. 27, 2026 /PRNewswire/ -- Johnson Controls International plc (NYSE: JCI) (group parent itself)",
+    "source_url": "https://s21.q4cdn.com/502874060/files/doc_news/Johnson-Controls-Reports-Q4-and-FY26-Results-Initiates-FY27-Guidance-2026.pdf"
+   },
+   "regional_bodies": [
+    {
+     "name": "Americas",
+     "place": "segment; FY2026 net sales $17,398M",
+     "source_url": "https://s21.q4cdn.com/502874060/files/doc_news/Johnson-Controls-Reports-Q4-and-FY26-Results-Initiates-FY27-Guidance-2026.pdf"
+    },
+    {
+     "name": "EMEA",
+     "place": "segment; FY2026 net sales $5,119M",
+     "source_url": "https://s21.q4cdn.com/502874060/files/doc_news/Johnson-Controls-Reports-Q4-and-FY26-Results-Initiates-FY27-Guidance-2026.pdf"
+    },
+    {
+     "name": "APAC",
+     "place": "segment; FY2026 net sales $3,149M",
+     "source_url": "https://s21.q4cdn.com/502874060/files/doc_news/Johnson-Controls-Reports-Q4-and-FY26-Results-Initiates-FY27-Guidance-2026.pdf"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "Johnson Controls drone security partnership OR \"drone-in-a-box\" OR dock",
+   "Johnson Controls fiscal 2026 fourth quarter results full year sales billion"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.johnsoncontrols.com",
+    "result": "ok"
+   },
+   {
+    "url": "https://s21.q4cdn.com/502874060/files/doc_news/Johnson-Controls-Reports-Q4-and-FY26-Results-Initiates-FY27-Guidance-2026.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://dedrone.com/press/dedrone-and-johnson-controls-collaborate-to-deliver-ai-ml-powered-airspace-security-worldwide",
+    "result": "ok"
+   },
+   {
+    "url": "https://roboticsandautomationnews.com/2021/12/30/ava-robotics-to-provide-its-tyco-robot-for-security-patrols-at-buildings-managed-by-johnson-controls-chooses/47972",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. No dock, DJI Dock, drone operation or dock software found for Johnson Controls; the Dedrone integration (2022) is counter-drone only and its current status is not stated. Country companies (e.g. Oktopus NV in Belgium, ADT Fire and Security plc in the UK) are separate accounts in other batches.",
+  "summary": "Johnson Controls (Cork; $25.7 billion FY2026 sales) integrated Dedrone counter-drone detection into its security portfolio in 2022 and used Ava Robotics' Tyco security robot for building patrols. No drone operations, dock or DJI Dock found. Dedrone is on our partner list."
+ },
+ {
+  "account_id": "de350ca9-09bd-45b2-8bb1-ee40989a10d5",
+  "name": "Sicuritalia",
+  "country": "IT",
+  "website": {
+   "url": "https://www.sicuritalia.it",
+   "status": "blocked",
+   "note": "Cloudflare 'Attention Required' (403) to Firecrawl and curl; read through Wayback copies."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/sicuritalia-spa-/",
+   "found_via": "website footer",
+   "found_on": "https://web.archive.org/web/20250117104750/https://www.sicuritalia.it/aziende/videosorveglianza-con-droni-terra-e-aria/"
+  },
+  "revenue": [
+   {
+    "amount": 486897683,
+    "currency": "EUR",
+    "fiscal_year": 2024,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://registroaziende.it/azienda/sicuritalia-ivri-spa-como",
+    "quote": "| 2024 | € 486.897.683 | € -1.949.905 |",
+    "note": "Sicuritalia S.p.A. (Como, P.IVA 07897711003) filed accounts as shown by registroaziende.it; 2023 €498,491,232. Group figure not confirmed: search snippets cite '800 milioni di ricavi' in 2026 corporate presentations on sicuritalia.it (blocked)."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Sicuritalia's service page says it provides video surveillance with ground and aerial drones and is operating light 'harmless' drones in non-critical operations; no maker, site or dock named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Sicuritalia, attenta osservatrice e utilizzatrice delle innovazioni tecnologiche, sta operando con la categoria di droni definiti “inoffensivi” e operazioni qualificate “non critiche” per le attività svolte con questo tipo di mezzi, utilizzando droni “leggeri” che potrebbe presto essere utilizzati anche al volo notturno, una volta normato.",
+    "quote_en": "Sicuritalia, a keen observer and user of technological innovation, is operating with the category of drones defined as 'harmless' and operations classed as 'non-critical', using 'light' drones that could soon also be used for night flights once regulated.",
+    "source_url": "https://web.archive.org/web/20250117104750/https://www.sicuritalia.it/aziende/videosorveglianza-con-droni-terra-e-aria/",
+    "page_date": "no date on page (Wayback copy 2025-01-17; text refers to the 2018 EU rules as future)"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "sells",
+    "summary": "Same page title and intro offer video surveillance with ground and air drones ('droni terra e aria').",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Sicuritalia fornisce soluzioni di videosorveglianza innovative con droni terra e aria.",
+    "quote_en": "Sicuritalia provides innovative video-surveillance solutions with ground and air drones.",
+    "source_url": "https://web.archive.org/web/20250117104750/https://www.sicuritalia.it/aziende/videosorveglianza-con-droni-terra-e-aria/",
+    "page_date": "no date on page (Wayback copy 2025-01-17)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "SICURITALIA SPA è un'azienda con sede a Como, in Via Belvedere 2/a, operante nel settore Servizi Di Vigilanza E Investigazione.",
+    "source_url": "https://topaziende.quotidiano.net/lombardia/como/fatturato-sicuritalia-spa"
+   },
+   "regional_bodies": [
+    {
+     "name": "Sicuritalia S.p.A. head office",
+     "place": "Via Belvedere 2/a, Como",
+     "source_url": "https://topaziende.quotidiano.net/lombardia/como/fatturato-sicuritalia-spa"
+    },
+    {
+     "name": "Italian branch network (chi-siamo/<city> pages: Andria, Arezzo, Avezzano, Bari, Belluno, Bologna, Bolzano, Brescia-Gussago, Brindisi, Calenzano, Caltagirone, Campobasso, ... Lecco, Legnano, Lodi, Marcignago ...)",
+     "place": "Italy",
+     "source_url": "https://web.archive.org/cdx/search/cdx?url=sicuritalia.it*"
+    },
+    {
+     "name": "ESS (Engineering Security Systems) division",
+     "place": "Italy, national installer network",
+     "source_url": "https://web.archive.org/web/20250117104750/https://www.sicuritalia.it/aziende/videosorveglianza-con-droni-terra-e-aria/"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.sicuritalia.it/",
+    "why": "blocked",
+    "looking_for": "Current drone/robot services, group structure (Maat Security BE, MAATbeveiliging NL), LinkedIn."
+   },
+   {
+    "url": "https://www.sicuritalia.it/sicuritalia-group_corporate_v-eng_042026/",
+    "why": "blocked",
+    "looking_for": "2026 corporate presentation: group revenue (snippet says €800M), countries, drone programme."
+   },
+   {
+    "url": "https://www.sicuritalia.it/aziende/videosorveglianza-con-droni-terra-e-aria/",
+    "why": "blocked",
+    "looking_for": "Current version of the drone service page (Wayback copy is Jan 2025 with older text)."
+   }
+  ],
+  "searches": [
+   "Sicuritalia drone vigilanza \"drone\" stazione OR dock OR autonomo",
+   "Sicuritalia Group fatturato 2025 milioni",
+   "Wayback CDX: sicuritalia.it* from 2025"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.sicuritalia.it",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.sicuritalia.it/sicuritalia-group_corporate_v-eng_042026/",
+    "result": "blocked"
+   },
+   {
+    "url": "https://web.archive.org/web/20250117104750/https://www.sicuritalia.it/aziende/videosorveglianza-con-droni-terra-e-aria/",
+    "result": "ok"
+   },
+   {
+    "url": "https://web.archive.org/web/20260726030021/https://www.sicuritalia.it/chi-siamo/",
+    "result": "empty"
+   },
+   {
+    "url": "https://registroaziende.it/azienda/sicuritalia-ivri-spa-como",
+    "result": "ok"
+   },
+   {
+    "url": "https://topaziende.quotidiano.net/lombardia/como/fatturato-sicuritalia-spa",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. sicuritalia.it is behind Cloudflare; the drone page was read only from a Jan 2025 Wayback copy whose text is old (pre-2018 rules). No dock, DJI Dock, drone maker or software named. Group revenue (≈€800M per presentation snippets) not verified. Search results returned nothing about Sicuritalia drones in news.",
+  "summary": "Sicuritalia (Como) advertises video surveillance with ground and air drones and says it operates light drones in non-critical operations, but names no maker, dock or site. No DJI Dock, dock software or partner link found. Sicuritalia S.p.A. revenue €486.9M in 2024 (filed accounts)."
+ },
+ {
+  "account_id": "9c2556dd-a187-4b1e-a2ae-d48cec4c0855",
+  "name": "SECOM Co., Ltd.",
+  "country": "JP",
+  "website": {
+   "url": "https://www.secom.co.jp",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/secomglobal",
+   "found_via": "existing LinkedIn pass (out/linkedin.json, lead's browser check, 'likely'); no LinkedIn link in secom.co.jp homepage HTML",
+   "found_on": "out/linkedin.json"
+  },
+  "revenue": [
+   {
+    "amount": 1257000000000,
+    "currency": "JPY",
+    "fiscal_year": 2026,
+    "scope": "group",
+    "basis": "press",
+    "source_url": "https://www.rttnews.com/3650468/secom-co-ltd-profit-climbs-in-full-year.aspx",
+    "quote": "The company's revenue for the period rose 4.8% to JPY1.257 trillion from JPY1.200 trillion last year.",
+    "note": "Fiscal year ended 31 Mar 2026; RTTNews, 12 May 2026. Envalith (from filings) gives security contract revenue ¥555,133 million and record operating profit ¥160,333 million for FY2026."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "autonomous_drones",
+    "role": "sells",
+    "summary": "SECOM developed its own second-generation security drone 'SECOM Drone XX' with image AI patrols, announced 12 Oct 2023, planned for rental from spring 2024 (20-30 installations targeted in year one).",
+    "maker": "SECOM (own development)",
+    "model": "SECOM Drone XX",
+    "client_or_site": "",
+    "quote": "セコムは2023年10月12日、浦安ヘリポート（千葉県浦安市）において、2代目となるセキュリティドローン「セコムドローンXX（ダブルエックス）」を発表した。... 2024年春の発売予定で、初年度で20～30件の導入を目標としている。販売形式はレンタルを想定しており",
+    "quote_en": "On 12 October 2023 at Urayasu Heliport, SECOM announced its second-generation security drone 'SECOM Drone XX' ... planned for release in spring 2024, targeting 20-30 installations in the first year; it is to be offered as a rental.",
+    "source_url": "https://monoist.itmedia.co.jp/mn/articles/2310/16/news051.html",
+    "page_date": "2023-10-16"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "sells",
+    "summary": "First SECOM Drone (2015) launched automatically from a dedicated launch pad with recharging when other sensors detected intruders.",
+    "maker": "SECOM (own development)",
+    "model": "SECOM Drone (1st generation)",
+    "client_or_site": "",
+    "quote": "The drone takes off from a dedicated launch pad that includes a recharging system. The launch pad will cost ¥800,000 (US$6,575) and the drone carries a monthly rental fee of ¥5,000.",
+    "quote_en": "",
+    "source_url": "https://www.computerworld.com/article/1641251/and-now-a-security-drone-that-chases-intruders.html",
+    "page_date": "2015-12-10"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "SECOM",
+    "model": "SECOM Drone XX hangar (格納庫)",
+    "role": "sells",
+    "client_or_site": "",
+    "status_words": "2024年春の発売予定 (planned for spring 2024 release); no later launch confirmation found",
+    "quote": "「セコムドローンXX」が格納庫から発信する様子",
+    "quote_en": "'SECOM Drone XX' launching from its hangar (video caption)",
+    "source_url": "https://monoist.itmedia.co.jp/mn/articles/2310/16/news051.html",
+    "page_date": "2023-10-16"
+   },
+   {
+    "maker": "SECOM",
+    "model": "SECOM Drone launch pad with recharging (1st gen)",
+    "role": "sells",
+    "client_or_site": "",
+    "status_words": "the drone goes on sale Friday (Dec 2015); MONOist 2023 says the first model ran fully automatically from take-off to landing and charging",
+    "quote": "The drone takes off from a dedicated launch pad that includes a recharging system.",
+    "quote_en": "",
+    "source_url": "https://www.computerworld.com/article/1641251/and-now-a-security-drone-that-chases-intruders.html",
+    "page_date": "2015-12-10"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Secom Co., Ltd. originated as Japan's first security services company, established in 1962, and now forms a large-scale group comprising 148 consolidated subsidiaries and 17 equity-method affiliates.",
+    "source_url": "https://envalith.com/en/companies/9735/overview"
+   },
+   "regional_bodies": [
+    {
+     "name": "Security Services segment (~52.6% of net sales)",
+     "place": "Japan and overseas",
+     "source_url": "https://envalith.com/en/companies/9735/overview"
+    },
+    {
+     "name": "Other segments: Fire Prevention, Medical Services, Insurance, Geospatial Information, BPO and ICT, Real Estate",
+     "place": "group segments",
+     "source_url": "https://envalith.com/en/companies/9735/overview"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.drone.jp/news/2023101212012674394.html",
+    "why": "blocked",
+    "looking_for": "SECOM Drone XX launch details incl. hangar/dock (browser check page)."
+   },
+   {
+    "url": "https://www.secom.co.jp/corporate/release/",
+    "why": "javascript",
+    "looking_for": "SECOM's own news release confirming SECOM Drone XX sale start (2024) and any dock/hangar spec; not located."
+   }
+  ],
+  "searches": [
+   "セコム ドローン 自律型 巡回 ドローンポート 2025",
+   "SECOM drone security service autonomous \"SECOM Drone\" dock",
+   "セコムドローンXX 提供開始 格納庫 site:secom.co.jp",
+   "\"SECOM Drone XX\" OR \"セコムドローンXX\" 2024 発売 開始 ニュースリリース",
+   "SECOM Co Ltd fiscal year ended March 31 2026 revenue billion yen consolidated results"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.secom.co.jp/",
+    "result": "ok"
+   },
+   {
+    "url": "https://monoist.itmedia.co.jp/mn/articles/2310/16/news051.html",
+    "result": "ok"
+   },
+   {
+    "url": "https://monoist.itmedia.co.jp/mn/spv/2310/16/news051_2.html",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.computerworld.com/article/1641251/and-now-a-security-drone-that-chases-intruders.html",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.drone.jp/news/2023101212012674394.html",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.rttnews.com/3650468/secom-co-ltd-profit-climbs-in-full-year.aspx",
+    "result": "ok"
+   },
+   {
+    "url": "https://envalith.com/en/companies/9735/overview",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. SECOM builds its own drones and hangar; no DJI Dock, other dock maker, third-party software or partner link found. Whether SECOM Drone XX actually went on sale in 2024 and how many are deployed was not confirmed. Secom plc (UK) is a separate account.",
+  "summary": "SECOM develops its own autonomous security drones: the 2015 SECOM Drone with an automatic launch-and-recharge pad, and SECOM Drone XX (announced Oct 2023, rental from spring 2024 planned) that launches from its own hangar. No DJI Dock or third-party software found. Group revenue ¥1.257 trillion for the year to March 2026."
+ },
+ {
+  "account_id": "b11c2287-d2ea-467f-ad94-562fe147afd1",
+  "name": "Securitas AB",
+  "country": "SE",
+  "website": {
+   "url": "https://www.securitas.com",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/securitas-group/",
+   "found_via": "website footer",
+   "found_on": "https://www.securitas.com/en/"
+  },
+  "revenue": [
+   {
+    "amount": 155113000000,
+    "currency": "SEK",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://www.securitas.com/globalassets/com/files/annual-reports/eng/securitas_annual_report_2025_en.pdf",
+    "quote": "Sales January – December MSEK 2025 2024 % Total sales 155 113 161 921 -4",
+    "note": "Securitas AB Annual Report 2025. 2024: MSEK 161,921."
+   }
+  ],
+  "employees": {
+   "value": "322,000",
+   "source_url": "https://www.securitas.com/globalassets/com/files/annual-reports/eng/securitas_annual_report_2025_en.pdf",
+   "quote": "our 322 000 employees"
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Securitas GmbH (Germany) received national approval for fully automated BVLOS drone operations ('Securitas Air Control') for critical infrastructure, with drones taking off and landing from drone hangars and remote operators; U-ROB provided technical support.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "critical infrastructure in Germany (example: flight over Hamburg monitored from Munich)",
+    "quote": "The uncrewed systems take off and land autonomously from drone hangars, which also serve as maintenance and charging stations. Flight operations are monitored by an operator regardless of location.",
+    "quote_en": "",
+    "source_url": "https://www.unmannedairspace.info/uncategorized/germany-grants-bvlos-approval-to-securitas-for-critical-infrastructure-protection-by-drone/",
+    "page_date": "2024-07-08"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "sells",
+    "summary": "Securitas Ireland sells autonomous drone-in-a-box patrol services housed in docking stations, launched by alarms or on schedule; no maker named.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "Ireland",
+    "quote": "Securitas offers drone-in-a-box systems that automatically deploy in response to security triggers. Housed in secure docking stations, these autonomous drones use high-resolution cameras, sensors, and AI to detect and track threats.",
+    "quote_en": "",
+    "source_url": "https://www.securitas.ie/products-and-services/electronic-security/drone-solutions/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "trial",
+    "summary": "Securitas Seguridad España flew a DJI M30T mobile drone unit at TMB's Horta bus depot, Barcelona (see Securitas Spain record).",
+    "maker": "DJI",
+    "model": "M30T",
+    "client_or_site": "TMB Horta bus depot, Barcelona",
+    "quote": "El servicio se realiza con un dron de control remoto, la nave es tipo DJI M30T",
+    "quote_en": "The service uses a remote-controlled drone, a DJI M30T-type aircraft",
+    "source_url": "https://casadomo.com/2024/09/02/cochera-autobuses-horta-barcelona-forma-parte-piloto-drones-videovigilancia",
+    "page_date": "2024-09-02"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Group blog says Securitas uses drone detection at data centres.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "data centres",
+    "quote": "As data centers power more of the digital economy, Securitas is using drone detection to improve visibility, strengthen protection, and reduce risk.",
+    "quote_en": "",
+    "source_url": "https://www.securitas.com/en/newsroom/blog/how-drone-detection-is-changing-data-center-security/",
+    "page_date": "2026-07-14"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "drone hangars (Securitas Air Control)",
+    "role": "operates",
+    "client_or_site": "Germany, critical infrastructure",
+    "status_words": "has received approval ... for fully automated drone operations and beyond visual line of sight (BVLOS) flights",
+    "quote": "The uncrewed systems take off and land autonomously from drone hangars, which also serve as maintenance and charging stations.",
+    "quote_en": "",
+    "source_url": "https://www.unmannedairspace.info/uncategorized/germany-grants-bvlos-approval-to-securitas-for-critical-infrastructure-protection-by-drone/",
+    "page_date": "2024-07-08"
+   },
+   {
+    "maker": "Unknown",
+    "model": "drone-in-a-box docking stations",
+    "role": "sells",
+    "client_or_site": "Ireland",
+    "status_words": "Securitas offers drone-in-a-box systems",
+    "quote": "Drones are housed in secure docking stations that handle take-off, landing, and recharging.",
+    "quote_en": "",
+    "source_url": "https://www.securitas.ie/products-and-services/electronic-security/drone-solutions/",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Securitas Spain",
+    "relation": "group's Spanish country company (on our partner list)",
+    "quote": "Securitas: un socio de soluciones de seguridad con alcance global y presencia local - Grupo Securitas - Securitas en España",
+    "source_url": "https://www.securitas.es/globalassets/spain/2025_web/sobre-nosotros/esg/memoria-sostenibilidad-2025_af_media.pdf",
+    "page_date": "2025 report"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "U-ROB GmbH",
+    "relation": "technical support for Securitas Air Control (Germany)",
+    "quote": "U-ROB GmbH has provided technical support to Securitas for the project.",
+    "source_url": "https://www.unmannedairspace.info/uncategorized/germany-grants-bvlos-approval-to-securitas-for-critical-infrastructure-protection-by-drone/"
+   }
+  ],
+  "crm_known": [
+   "flytforce: prospect (inbound) as \"Securitas\"",
+   "flytforce: prospect (open_deal) as \"Securitas\"",
+   "flytforce: prospect (open_deal) as \"Securitas\"",
+   "flytforce: prospect (open_deal) as \"Securitas\"",
+   "flytforce: prospect (open_deal) as \"Securitas\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Securitas AB (group parent itself, Stockholm)",
+    "source_url": "https://www.securitas.com/globalassets/com/files/annual-reports/eng/securitas_annual_report_2025_en.pdf"
+   },
+   "regional_bodies": [
+    {
+     "name": "Securitas North America",
+     "place": "business segment",
+     "source_url": "https://www.securitas.com/globalassets/com/files/annual-reports/eng/securitas_annual_report_2025_en.pdf"
+    },
+    {
+     "name": "Securitas Europe",
+     "place": "business segment",
+     "source_url": "https://www.securitas.com/globalassets/com/files/annual-reports/eng/securitas_annual_report_2025_en.pdf"
+    },
+    {
+     "name": "Securitas Ibero-America",
+     "place": "business segment (~10% of sales)",
+     "source_url": "https://www.securitas.com/globalassets/com/files/annual-reports/eng/securitas_annual_report_2025_en.pdf"
+    },
+    {
+     "name": "Securitas Critical Infrastructure Services (SCIS)",
+     "place": "North America (reported under Other)",
+     "source_url": "https://www.securitas.com/globalassets/com/files/annual-reports/eng/securitas_annual_report_2025_en.pdf"
+    },
+    {
+     "name": "Securitas GmbH (Germany) - Securitas Air Control drone programme",
+     "place": "Germany",
+     "source_url": "https://www.unmannedairspace.info/uncategorized/germany-grants-bvlos-approval-to-securitas-for-critical-infrastructure-protection-by-drone/"
+    },
+    {
+     "name": "Securitas Ireland - drone-in-a-box services",
+     "place": "Ireland",
+     "source_url": "https://www.securitas.ie/products-and-services/electronic-security/drone-solutions/"
+    },
+    {
+     "name": "Securitas Seguridad España - drone surveillance",
+     "place": "Spain",
+     "source_url": "https://www.securitas.es/servicios/vigilancia-presencial/vigilancia-drones-empresas/"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.securityworldmarket.com/se/Nyheter/Foretagsnyheter/securitas-technology-ai-molnet-robotar-och-dronare-pa-frammarsch",
+    "why": "blocked",
+    "looking_for": "Securitas Technology Sweden's Validrone counter-drone service and drone/robot plans (not opened; snippets only)."
+   },
+   {
+    "url": "https://nltimes.nl/2025/01/13/security-companies-using-drones-protect-vital-infrastructure",
+    "why": "blocked",
+    "looking_for": "Whether Securitas Netherlands runs drones for vital infrastructure (Cloudflare 'Just a moment')."
+   },
+   {
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7214985224651190273/",
+    "why": "blocked",
+    "looking_for": "Securitas GmbH LinkedIn post on the Air Control approval; may name the hangar/dock maker (lead to check in Chrome; not opened by us)."
+   }
+  ],
+  "searches": [
+   "Securitas drone-in-a-box DJI Dock remote drone services country",
+   "Securitas drönare drönardocka Sverige bevakning",
+   "Securitas AB annual report 2025 total sales MSEK",
+   "\"Securitas Air Control\" Drohne Hangar DJI Dock Securitas Deutschland",
+   "Securitas drone services Netherlands OR UK OR Norway OR Finland \"Securitas\" drone dock security 2025 2026",
+   "\"Securitas\" FlytBase OR \"DJI Dock\" drone security partnership Securitas Technology",
+   "Annual report 2025 text search: drone|dock|UAV|robot"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.securitas.com/en/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.com/globalassets/com/files/annual-reports/eng/securitas_annual_report_2025_en.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.unmannedairspace.info/uncategorized/germany-grants-bvlos-approval-to-securitas-for-critical-infrastructure-protection-by-drone/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.ie/products-and-services/electronic-security/drone-solutions/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.com/en/newsroom/blog/how-drone-detection-is-changing-data-center-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nltimes.nl/2025/01/13/security-companies-using-drones-protect-vital-infrastructure",
+    "result": "blocked"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. No page names the hangar/dock maker for Securitas Air Control (Germany) or the Irish drone-in-a-box; no DJI Dock, dock software or FlytBase link found on public pages, although our CRM shows several open Securitas deals. The annual report mentions drones only as a market trend ('use of drones and anti-drones'). Securiton (on our partner list) belongs to the Swiss Securitas Group (Securitas AG), which is not part of Securitas AB. Securitas UK, Belgium Technology, US Technology and Spain are separate accounts.",
+  "summary": "Securitas AB (SEK 155 billion sales 2025, 322,000 staff) runs docked drones through country companies: Securitas GmbH's 'Air Control' fully automated BVLOS flights from drone hangars in Germany (2024) and Securitas Ireland's drone-in-a-box patrol service, plus drone surveillance in Spain and drone detection at data centres. No dock maker, DJI Dock or dock software is named."
+ },
+ {
+  "account_id": "cc398866-2f7c-4864-bb07-e3cf34b0ba07",
+  "name": "Verisure Group Topholding AB",
+  "country": "SE",
+  "website": {
+   "url": "https://www.verisure.com",
+   "status": "ok",
+   "note": "Group corporate site. The listed group parent is now Verisure plc (listed on Nasdaq Stockholm on 8 Oct 2025); the name 'Verisure Group Topholding AB' does not appear in the Q4 2025 release."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/verisure",
+   "found_via": "website footer",
+   "found_on": "https://www.verisure.com/"
+  },
+  "revenue": [
+   {
+    "amount": 3745400000,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://www.verisure.com/sites/gv/files/news_files/verisure-plc-earnings-release-q4-2025.pdf",
+    "quote": "Total Revenue €3,745m, +10.3% y/y. ... Revenue 964.7 870.2 10.9% 10.7% 3,745.4 3,408.0 9.9% 10.3%",
+    "note": "Verisure plc Q4 and full-year 2025 earnings release (€ million). 2024: €3,408.0m."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Verisure plc",
+    "quote": "of shares prior to the listing on Nasdaq Stockholm on 8 October 2025 is based on the total number of Verisure plc shares (800,000,000)",
+    "source_url": "https://www.verisure.com/sites/gv/files/news_files/verisure-plc-earnings-release-q4-2025.pdf"
+   },
+   "regional_bodies": [
+    {
+     "name": "Iberia & Nordics (largest market Spain)",
+     "place": "geographic segment",
+     "source_url": "https://www.verisure.com/sites/gv/files/news_files/verisure-plc-earnings-release-q4-2025.pdf"
+    },
+    {
+     "name": "Other Europe (incl. Europe's four largest economies)",
+     "place": "geographic segment",
+     "source_url": "https://www.verisure.com/sites/gv/files/news_files/verisure-plc-earnings-release-q4-2025.pdf"
+    },
+    {
+     "name": "Latin America (incl. Mexico acquisition; 9% of 2025 revenue)",
+     "place": "geographic segment",
+     "source_url": "https://www.verisure.com/sites/gv/files/news_files/verisure-plc-earnings-release-q4-2025.pdf"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "Verisure full year 2025 results total revenue EUR million",
+   "Verisure drone OR drones alarm security pilot",
+   "verisure.com homepage HTML and Q4 2025 release: drone (0 hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.verisure.com",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.verisure.com/sites/gv/files/news_files/verisure-plc-earnings-release-q4-2025.pdf",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; used WebSearch. Verisure is a residential and small-business monitored-alarm provider (18 countries); no drone, dock or counter-drone activity found on its site, results release or in search. Annual report itself not opened (Q4 release used). Verisure NV (BE) and Verisure B.V. (NL) are separate accounts.",
+  "summary": "Verisure provides professionally monitored home and small-business alarms in 18 countries in Europe and Latin America (€3.75 billion revenue 2025, now listed as Verisure plc). No drone, dock, DJI Dock or partner link found."
+ }
+]

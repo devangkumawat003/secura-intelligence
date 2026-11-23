@@ -1,0 +1,1800 @@
+[
+ {
+  "account_id": "b60de355-0557-4edf-8e34-e09eb1067660",
+  "name": "PROFI-SEC Group B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://profi-sec.nl",
+   "status": "changed",
+   "note": "Input had no website. profi-sec.nl is run by the group: its cookie banner reads 'PROFI-SEC Group B.V. bewaart uw cookiekeuze.' Same site as PROFI-SEC Security B.V."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/profi-sec-security-bv",
+   "found_via": "linkedin pass",
+   "found_on": "out/linkedin.json (main brand page 'PROFI-SEC Security & Crowdmanagement', match 'likely' for the group; no separate group page). No LinkedIn link on profi-sec.nl (home, contact, over-ons, news pages) and no company page in web search results."
+  },
+  "revenue": [
+   {
+    "amount": 22700000,
+    "currency": "EUR",
+    "fiscal_year": 2019,
+    "scope": "group",
+    "basis": "ranking",
+    "source_url": "https://www.securitymanagement.nl/wp-content/uploads/2021/05/wp_omzetonderzoek_particuliere_beveiligingsorganisaties_2019.pdf",
+    "quote": "Ook nummer 6 Profi-Sec Security groeide in 2019 en realiseerde een totaalomzet van 22,7 miljoen euro (2018: 20,1 miljoen euro).",
+    "note": "Security Management omzetonderzoek PBO's 2019 (company-supplied figures), published as a free whitepaper. Named 'Profi-Sec Security'; the 2014 edition said the PROFI-SEC figure was the consolidated revenue of the four operating companies, so it is recorded here as the group figure too (same figure as on PROFI-SEC Security B.V.; do not add them). Newest edition found; no 2020+ edition with figures found. 2018: 20.1M EUR (same source)."
+   }
+  ],
+  "employees": {
+   "value": "600+ professionals",
+   "source_url": "https://profi-sec.nl/over-ons",
+   "quote": "600+Professionals"
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "The About page lists drones among technologies the company invests in; no drone service is described anywhere on the site.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Om onze dienstverlening efficiënter en effectiever te maken, investeren wij continu in innovatieve ontwikkelingen. Technologie ondersteunt onze professionals, nooit andersom. Denk aan toepassingen van robotica, AI, drones en slimme camerasystemen die bijdragen aan betere inzichten, snellere opvolging en preventieve veiligheid.",
+    "quote_en": "To make our services more efficient and effective we continuously invest in innovative developments. Technology supports our professionals, never the other way round. Think of applications of robotics, AI, drones and smart camera systems that contribute to better insight, faster follow-up and preventive security.",
+    "source_url": "https://profi-sec.nl/over-ons",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "At the Festivak 2024 trade fair PROFI-SEC shared a stand with partners including Nimo Drone Security; the page shows no PROFI-SEC drone service.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Festivak trade fair, 13-14 November 2024",
+    "quote": "Op 13 en 14 november presenteerde PROFI-SEC, samen met onze partners Flash Private Mobile Networks, Mobiele Units, PE Hospitality, SafeShop.nl & Nimo Drone Security, op Festivak de nieuwste innovaties op het gebied van eventveiligheid en beveiliging.",
+    "quote_en": "On 13 and 14 November PROFI-SEC, together with our partners Flash Private Mobile Networks, Mobiele Units, PE Hospitality, SafeShop.nl & Nimo Drone Security, presented the latest innovations in event safety and security at Festivak.",
+    "source_url": "https://profi-sec.nl/festivak-beurs-een-groot-succes",
+    "page_date": "16 november 2024"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "trial",
+    "summary": "Strategic partnership with robot supplier Smartrobot Solutions; in a first phase they work on client use cases from autonomous surveillance to perimeter control (no deployment named).",
+    "maker": "Smartrobot Solutions (supplier)",
+    "model": "",
+    "client_or_site": "",
+    "quote": "In de eerste fase werken wij samen aan concrete klant gedreven use cases en businesscases, waarbij marktkennis en operationele expertise worden gecombineerd met geavanceerde robotica. De focus ligt op aantoonbare impact in de praktijk. Van autonome surveillance en perimetercontrole tot ondersteuning binnen Hospitality-omgevingen en events.",
+    "quote_en": "In the first phase we work together on concrete client-driven use cases and business cases, combining market knowledge and operational expertise with advanced robotics. The focus is on demonstrable impact in practice. From autonomous surveillance and perimeter control to support in hospitality settings and events.",
+    "source_url": "https://profi-sec.nl/strategische-samenwerking-tussen-profi-sec-en-smartrobot-solutions",
+    "page_date": "3 april 2026"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "writes_about",
+    "summary": "2023 inspiration session with WELBO on hospitality robots (robot Temi); clients were to explore a 'colleague robot'.",
+    "maker": "",
+    "model": "Temi",
+    "client_or_site": "UvA/HvA (host)",
+    "quote": "De opdrachtgevers van PROFI-SEC onderzoeken de komende tijd welke toegevoegde waarde een collega-robot kan bieden op het gebied van gastvrije veiligheid binnen hun logistieke, bancaire en educatieve omgevingen.",
+    "quote_en": "PROFI-SEC's clients will be examining what added value a colleague robot can offer for hospitable security in their logistics, banking and educational settings.",
+    "source_url": "https://profi-sec.nl/inspiratiesessie-robotica-een-nieuwe-dimensie-voor-gastvrije-veiligheid",
+    "page_date": "31 mei 2023"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Nimo Drone Security",
+    "relation": "Named as a PROFI-SEC partner on the shared Festivak 2024 stand",
+    "quote": "samen met onze partners Flash Private Mobile Networks, Mobiele Units, PE Hospitality, SafeShop.nl & Nimo Drone Security",
+    "source_url": "https://profi-sec.nl/festivak-beurs-een-groot-succes"
+   },
+   {
+    "name": "Smartrobot Solutions",
+    "relation": "Strategic partnership for security robots (ground robots, not drones)",
+    "quote": "Vanuit die overtuiging is PROFI-SEC een strategische samenwerking aangegaan met Smartrobot Solutions, een toonaangevende leverancier van robottechnologie",
+    "source_url": "https://profi-sec.nl/strategische-samenwerking-tussen-profi-sec-en-smartrobot-solutions"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Oprichting van een groepsstructuur waarbij de holding en verschillende specialismen worden ondergebracht in afzonderlijke werkmaatschappijen voor meer differentiatie en focus.",
+    "source_url": "https://profi-sec.nl/over-ons"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "SearXNG: \"PROFI-SEC\" drone (0 results: brave and google cse suspended, duckduckgo timeout)",
+   "WebSearch: \"PROFI-SEC\" drone beveiliging",
+   "WebSearch: \"PROFI-SEC\" omzet beveiligingsbedrijf miljoen",
+   "WebSearch: \"PROFI-SEC\" linkedin company 's-Hertogenbosch",
+   "WebSearch: securitymanagement.nl omzetonderzoek particuliere beveiligingsorganisaties 2024 2025 omzet",
+   "WebSearch: Security Management omzetonderzoek PBO 2020 OR 2021 OR 2022 \"Profi-Sec\" OR \"Seris\" totaalomzet",
+   "WebSearch: \"Nimo\" drone security \"PROFI-SEC\" OR \"Profi-Sec\"",
+   "WebSearch: \"PROFI-SEC\" \"drone-in-a-box\" OR dronebox OR \"DJI Dock\" OR dronedock",
+   "profi-sec.nl/sitemap.xml scanned for drone/robot/technology pages"
+  ],
+  "pages_read": [
+   {
+    "url": "https://profi-sec.nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/nieuws",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/dienstverlening/security",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/over-ons",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/contact",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/strategische-samenwerking-tussen-profi-sec-en-smartrobot-solutions",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/festivak-beurs-een-groot-succes",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/inspiratiesessie-robotica-een-nieuwe-dimensie-voor-gastvrije-veiligheid",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/profi-sec-lanceert-nieuwe-propositie-profi-sec-technology",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/het-nieuwe-beveiligen",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/profi-sec-5e-grootste-beveiligingsbedrijf-van-nederland",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/profi-sec-is-het-2e-beste-beveiligingsbedrijf-van-nederland-in-2024",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzet-particuliere-beveiligingsorganisaties-stabiel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/g4s-blijft-grootste-particuliere-beveiligingsorganisatie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-groei-pbos/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzetonderzoek-pbos-2019-g4s-blijft-de-nummer-1/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzetgroei-beveiligingsbranche-zet-door/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/wp-content/uploads/2021/05/wp_omzetonderzoek_particuliere_beveiligingsorganisaties_2019.pdf",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG was rate-limited (brave and google cse suspended, duckduckgo timeout); WebSearch, the site's sitemap and its pages were used instead. The site has no search box. Newest public revenue is the Security Management 2019 survey; no 2020+ survey with company figures found, and KvK-filed jaarrekeningen are not publicly readable without purchase. The operating companies (werkmaatschappijen) are not listed by name on the site, so regional_bodies is empty. The group has no parent named on the site.",
+  "summary": "PROFI-SEC (Den Bosch, 600+ staff, event and object security) shows no drone or dock service. Its site mentions drones only as a technology it invests in, a 2024 trade-fair stand shared with Nimo Drone Security, and a 2026 ground-robot partnership with Smartrobot Solutions. No DJI Dock, no dock software and no link to our partners."
+ },
+ {
+  "account_id": "c4e2c09a-cb13-4e6b-8a61-ec7dc236c4f8",
+  "name": "PROFI-SEC Security B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://profi-sec.nl",
+   "status": "ok",
+   "note": "Shared brand site of the PROFI-SEC group."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/profi-sec-security-bv",
+   "found_via": "linkedin pass",
+   "found_on": "out/linkedin.json (page 'PROFI-SEC Security & Crowdmanagement', match 'exact'; a small legal-entity page linkedin.com/company/profi-sec-security-b.v. also exists). No LinkedIn link on profi-sec.nl and no company page in web search results."
+  },
+  "revenue": [
+   {
+    "amount": 22700000,
+    "currency": "EUR",
+    "fiscal_year": 2019,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.securitymanagement.nl/wp-content/uploads/2021/05/wp_omzetonderzoek_particuliere_beveiligingsorganisaties_2019.pdf",
+    "quote": "Ook nummer 6 Profi-Sec Security groeide in 2019 en realiseerde een totaalomzet van 22,7 miljoen euro (2018: 20,1 miljoen euro).",
+    "note": "Security Management omzetonderzoek PBO's 2019, company-supplied. Newer than the known 2014 figure (13.2M EUR, consolidated four operating companies). The survey names 'Profi-Sec Security'; it may again be the consolidated figure of all operating companies (same figure recorded on PROFI-SEC Group B.V.; do not add them). No 2020+ edition with figures found."
+   },
+   {
+    "amount": 20100000,
+    "currency": "EUR",
+    "fiscal_year": 2018,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.securitymanagement.nl/wp-content/uploads/2021/05/wp_omzetonderzoek_particuliere_beveiligingsorganisaties_2019.pdf",
+    "quote": "realiseerde een totaalomzet van 22,7 miljoen euro (2018: 20,1 miljoen euro).",
+    "note": "Prior-year figure from the same survey."
+   },
+   {
+    "amount": 13200000,
+    "currency": "EUR",
+    "fiscal_year": 2014,
+    "scope": "group",
+    "basis": "ranking",
+    "source_url": "https://www.securitymanagement.nl/omzetonderzoek-pbos-minder-mensen-meer-techniek/",
+    "quote": "Met een totaalomzet van 13,2 miljoen euro – het betreft hier de geconsolideerde omzet van de vier werkmaatschappijen",
+    "note": "Known revenue from input, kept; not re-read."
+   }
+  ],
+  "employees": {
+   "value": "600+ professionals",
+   "source_url": "https://profi-sec.nl/over-ons",
+   "quote": "600+Professionals"
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "The About page lists drones among technologies the company invests in; no drone service is described anywhere on the site.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Om onze dienstverlening efficiënter en effectiever te maken, investeren wij continu in innovatieve ontwikkelingen. Technologie ondersteunt onze professionals, nooit andersom. Denk aan toepassingen van robotica, AI, drones en slimme camerasystemen die bijdragen aan betere inzichten, snellere opvolging en preventieve veiligheid.",
+    "quote_en": "To make our services more efficient and effective we continuously invest in innovative developments. Technology supports our professionals, never the other way round. Think of applications of robotics, AI, drones and smart camera systems that contribute to better insight, faster follow-up and preventive security.",
+    "source_url": "https://profi-sec.nl/over-ons",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "At the Festivak 2024 trade fair PROFI-SEC shared a stand with partners including Nimo Drone Security; the page shows no PROFI-SEC drone service.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Festivak trade fair, 13-14 November 2024",
+    "quote": "Op 13 en 14 november presenteerde PROFI-SEC, samen met onze partners Flash Private Mobile Networks, Mobiele Units, PE Hospitality, SafeShop.nl & Nimo Drone Security, op Festivak de nieuwste innovaties op het gebied van eventveiligheid en beveiliging.",
+    "quote_en": "On 13 and 14 November PROFI-SEC, together with our partners Flash Private Mobile Networks, Mobiele Units, PE Hospitality, SafeShop.nl & Nimo Drone Security, presented the latest innovations in event safety and security at Festivak.",
+    "source_url": "https://profi-sec.nl/festivak-beurs-een-groot-succes",
+    "page_date": "16 november 2024"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "trial",
+    "summary": "Strategic partnership with robot supplier Smartrobot Solutions; in a first phase they work on client use cases from autonomous surveillance to perimeter control (no deployment named).",
+    "maker": "Smartrobot Solutions (supplier)",
+    "model": "",
+    "client_or_site": "",
+    "quote": "In de eerste fase werken wij samen aan concrete klant gedreven use cases en businesscases, waarbij marktkennis en operationele expertise worden gecombineerd met geavanceerde robotica. De focus ligt op aantoonbare impact in de praktijk. Van autonome surveillance en perimetercontrole tot ondersteuning binnen Hospitality-omgevingen en events.",
+    "quote_en": "In the first phase we work together on concrete client-driven use cases and business cases, combining market knowledge and operational expertise with advanced robotics. The focus is on demonstrable impact in practice. From autonomous surveillance and perimeter control to support in hospitality settings and events.",
+    "source_url": "https://profi-sec.nl/strategische-samenwerking-tussen-profi-sec-en-smartrobot-solutions",
+    "page_date": "3 april 2026"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "writes_about",
+    "summary": "2023 inspiration session with WELBO on hospitality robots (robot Temi); clients were to explore a 'colleague robot'.",
+    "maker": "",
+    "model": "Temi",
+    "client_or_site": "UvA/HvA (host)",
+    "quote": "De opdrachtgevers van PROFI-SEC onderzoeken de komende tijd welke toegevoegde waarde een collega-robot kan bieden op het gebied van gastvrije veiligheid binnen hun logistieke, bancaire en educatieve omgevingen.",
+    "quote_en": "PROFI-SEC's clients will be examining what added value a colleague robot can offer for hospitable security in their logistics, banking and educational settings.",
+    "source_url": "https://profi-sec.nl/inspiratiesessie-robotica-een-nieuwe-dimensie-voor-gastvrije-veiligheid",
+    "page_date": "31 mei 2023"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Nimo Drone Security",
+    "relation": "Named as a PROFI-SEC partner on the shared Festivak 2024 stand",
+    "quote": "samen met onze partners Flash Private Mobile Networks, Mobiele Units, PE Hospitality, SafeShop.nl & Nimo Drone Security",
+    "source_url": "https://profi-sec.nl/festivak-beurs-een-groot-succes"
+   },
+   {
+    "name": "Smartrobot Solutions",
+    "relation": "Strategic partnership for security robots (ground robots, not drones)",
+    "quote": "Vanuit die overtuiging is PROFI-SEC een strategische samenwerking aangegaan met Smartrobot Solutions, een toonaangevende leverancier van robottechnologie",
+    "source_url": "https://profi-sec.nl/strategische-samenwerking-tussen-profi-sec-en-smartrobot-solutions"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "PROFI-SEC Group B.V.",
+    "quote": "PROFI-SEC Group B.V. bewaart uw cookiekeuze.",
+    "source_url": "https://profi-sec.nl"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "SearXNG: \"PROFI-SEC\" drone (0 results: brave and google cse suspended, duckduckgo timeout)",
+   "WebSearch: \"PROFI-SEC\" drone beveiliging",
+   "WebSearch: \"PROFI-SEC\" omzet beveiligingsbedrijf miljoen",
+   "WebSearch: \"PROFI-SEC\" linkedin company 's-Hertogenbosch",
+   "WebSearch: securitymanagement.nl omzetonderzoek particuliere beveiligingsorganisaties 2024 2025 omzet",
+   "WebSearch: Security Management omzetonderzoek PBO 2020 OR 2021 OR 2022 \"Profi-Sec\" OR \"Seris\" totaalomzet",
+   "WebSearch: \"Nimo\" drone security \"PROFI-SEC\" OR \"Profi-Sec\"",
+   "WebSearch: \"PROFI-SEC\" \"drone-in-a-box\" OR dronebox OR \"DJI Dock\" OR dronedock",
+   "profi-sec.nl/sitemap.xml scanned for drone/robot/technology pages"
+  ],
+  "pages_read": [
+   {
+    "url": "https://profi-sec.nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/nieuws",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/dienstverlening/security",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/over-ons",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/contact",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/strategische-samenwerking-tussen-profi-sec-en-smartrobot-solutions",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/festivak-beurs-een-groot-succes",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/inspiratiesessie-robotica-een-nieuwe-dimensie-voor-gastvrije-veiligheid",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/profi-sec-lanceert-nieuwe-propositie-profi-sec-technology",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/het-nieuwe-beveiligen",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/profi-sec-5e-grootste-beveiligingsbedrijf-van-nederland",
+    "result": "ok"
+   },
+   {
+    "url": "https://profi-sec.nl/profi-sec-is-het-2e-beste-beveiligingsbedrijf-van-nederland-in-2024",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzet-particuliere-beveiligingsorganisaties-stabiel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/g4s-blijft-grootste-particuliere-beveiligingsorganisatie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-groei-pbos/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzetonderzoek-pbos-2019-g4s-blijft-de-nummer-1/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzetgroei-beveiligingsbranche-zet-door/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/wp-content/uploads/2021/05/wp_omzetonderzoek_particuliere_beveiligingsorganisaties_2019.pdf",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG was rate-limited (brave and google cse suspended, duckduckgo timeout); WebSearch, the site's sitemap and its pages were used instead. The site has no search box. Newest public revenue is the Security Management 2019 survey; no 2020+ survey with company figures found, and KvK-filed jaarrekeningen are not publicly readable without purchase. The operating companies (werkmaatschappijen) are not listed by name on the site, so regional_bodies is empty. The site names PROFI-SEC Group B.V. (cookie banner) and a holding with separate operating companies (over-ons), but does not say in words that PROFI-SEC Security B.V. sits under the group; parent taken from the input and the banner. The known ground-robot finding (Smartrobot Solutions) was re-read and confirmed.",
+  "summary": "PROFI-SEC (Den Bosch, 600+ staff, event and object security) shows no drone or dock service. Its site mentions drones only as a technology it invests in, a 2024 trade-fair stand shared with Nimo Drone Security, and a 2026 ground-robot partnership with Smartrobot Solutions. No DJI Dock, no dock software and no link to our partners."
+ },
+ {
+  "account_id": "6ff7916c-554f-4b8b-a933-3afde645eca6",
+  "name": "Schipper Security B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://schippersecurity.nl",
+   "status": "changed",
+   "note": "Input had no website; schippersecurity.nl is the company site (title 'Schipper Security | Nederlandse beveiligingsspecialist met 50 jaar ervaring'), head office Vendelier 71, 3905 PD Veenendaal."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/schipper-security-b.v./",
+   "found_via": "website footer",
+   "found_on": "https://schippersecurity.nl (link on the homepage); matches out/linkedin.json"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Schipper sells a drone security service in which drones take off automatically from droneboxes on an alarm and stream live video to its own EN 50518 alarm centre (PAC) in Veenendaal.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Bij een alarmmelding stijgt de dichtstbijzijnde drone automatisch op vanuit een beveiligde dronebox en zendt realtime video naar onze PAC (50518 kiwa gecertificeerde alarmcentrale). Hier analyseren professionals direct de situatie.",
+    "quote_en": "On an alarm the nearest drone takes off automatically from a secured dronebox and sends real-time video to our PAC (EN 50518 Kiwa-certified alarm centre). Professionals there analyse the situation immediately.",
+    "source_url": "https://schippersecurity.nl/veilig-werken/technische-beveiligingsmaatregelen/drone-beveiliging/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Its drones are described as fully autonomous with AI object recognition and automatic flight patterns, flying scheduled inspection rounds.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Onze drones opereren volledig autonoom, met ondersteuning van AI-gebaseerde objectherkenning en automatische vliegpatronen.",
+    "quote_en": "Our drones operate fully autonomously, supported by AI-based object recognition and automatic flight patterns.",
+    "source_url": "https://schippersecurity.nl/veilig-werken/technische-beveiligingsmaatregelen/drone-beveiliging/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Schipper says drones are already flown daily on several Veenendaal business parks as a fixed part of the security.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Business parks in Veenendaal",
+    "quote": "Op verschillende bedrijventerreinen in Veenendaal worden drones dagelijks ingezet als vast onderdeel van de beveiliging.",
+    "quote_en": "On several business parks in Veenendaal drones are deployed daily as a fixed part of the security.",
+    "source_url": "https://schippersecurity.nl/nieuws/slimme-veiligheid-in-de-lucht-drones-bewaken-veenendaalse-bedrijventerreinen/",
+    "page_date": "no date on page (og:updated_time 2026-09-24)"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Drone service page: full package from permits and pilot training to live alarm-centre support, with its own certified drone pilots; holds an Operational Authorisation (OA) from ILT for the SPECIFIC category.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Onze drone beveiligingsdienst biedt een volledige meldkamerdienst van A tot Z. Dit betekent dat wij alles verzorgen, van vergunningsaanvragen en opleidingen tot live meldkamerondersteuning en real-time toezicht. Met ons team van gecertificeerde dronepiloten en geavanceerde technologie bent u verzekerd van een efficiënte en betrouwbare beveiligingsoplossing voor elk type terrein.",
+    "quote_en": "Our drone security service offers a complete control-room service from A to Z. We take care of everything, from permit applications and training to live control-room support and real-time monitoring. With our team of certified drone pilots and advanced technology you are assured of an efficient and reliable security solution for every type of site.",
+    "source_url": "https://schippersecurity.nl/veilig-werken/professionele-beveiligingsdienstverlening/drone-beveiligingsdiensten/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "At J. Heebink Logistic Services in Veenendaal, Dronebotics supplied a drone-in-a-box system (hardware and BVLOS permit); Schipper Security handles the follow-up of alerts from the live drone video.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "J. Heebink Logistic Services, Veenendaal (approx. 7.5 ha logistics site)",
+    "quote": "Voor de opvolging van meldingen op dit terrein werkt Dronebotics samen met beveiligingsbedrijf Schipper Security. Bij incidenten kunnen surveillanten direct worden aangestuurd op basis van live videobeelden.",
+    "quote_en": "For the follow-up of alerts on this site Dronebotics works with security company Schipper Security. In incidents, patrol officers can be directed straight away based on live video.",
+    "source_url": "https://nl.dronebotics.nl/heebink-veenendaal-slim-luchttoezicht/",
+    "page_date": "28 mei 2026"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "trial",
+    "summary": "Dronebotics runs a BVLOS trial from a DJI Dock 3 on a company roof over the Veenendaal business parks Het Ambacht and Nijverkamp, with BOV and Schipper Security as partners; Schipper receives urgent AI detections and acts on them.",
+    "maker": "DJI",
+    "model": "Dock 3",
+    "client_or_site": "Bedrijventerreinen Het Ambacht and Nijverkamp, Veenendaal (Bedrijvenkring Ondernemend Veenendaal)",
+    "quote": "De proef is een initiatief van Dronebotics, in samenwerking met de Bedrijvenkring Ondernemend Veenendaal (BOV) en Schipper Security.",
+    "quote_en": "The trial is an initiative of Dronebotics, in cooperation with the Bedrijvenkring Ondernemend Veenendaal (BOV) and Schipper Security.",
+    "source_url": "https://www.dronewatch.nl/2025/11/24/automatische-drone-speurt-naar-graffiti-foutparkeerders-en-troep-op-veenendaalse-bedrijventerreinen/",
+    "page_date": "24 november 2025"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "DJI",
+    "model": "Dock 3",
+    "role": "trial",
+    "client_or_site": "Rooftop dock over business parks Het Ambacht and Nijverkamp, Veenendaal; operated from Dronebotics' pilot centre, Schipper Security is partner and gets urgent alerts",
+    "status_words": "loopt sinds kort een primeur ... De proef is een initiatief van Dronebotics, in samenwerking met ... Schipper Security",
+    "quote": "De drone opereert vanuit een docking station op het dak van een bedrijf. [...] De dronebox die gebruikt wordt betreft de DJI Dock 3.",
+    "quote_en": "The drone operates from a docking station on the roof of a company. [...] The dronebox used is the DJI Dock 3.",
+    "source_url": "https://www.dronewatch.nl/2025/11/24/automatische-drone-speurt-naar-graffiti-foutparkeerders-en-troep-op-veenendaalse-bedrijventerreinen/",
+    "page_date": "24 november 2025"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "Own drone service (private high-risk sites and collective business-park surveillance)",
+    "status_words": "onze drones staan 24/7 paraat in beveiligde droneboxen",
+    "quote": "Ja, onze drones staan 24/7 paraat in beveiligde droneboxen. Bij een alarmmelding stijgen ze automatisch op en leveren ze direct livebeelden aan onze PAC-gecertificeerde meldkamer.",
+    "quote_en": "Yes, our drones stand ready 24/7 in secured droneboxes. On an alarm they take off automatically and deliver live images straight to our PAC-certified control room.",
+    "source_url": "https://schippersecurity.nl/veilig-werken/technische-beveiligingsmaatregelen/drone-beveiliging/",
+    "page_date": "no date on page"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "Collective business-park surveillance: one central dronebox serving several companies",
+    "status_words": "biedt collectieve dronesurveillance",
+    "quote": "Schipper Security biedt collectieve dronesurveillance waarbij één centraal geplaatste dronebox meerdere bedrijven bedient. Op vaste tijdstippen voeren drones automatische inspectieronden uit.",
+    "quote_en": "Schipper Security offers collective drone surveillance in which one centrally placed dronebox serves several companies. At set times drones fly automatic inspection rounds.",
+    "source_url": "https://schippersecurity.nl/veilig-werken/technische-beveiligingsmaatregelen/drone-beveiliging/",
+    "page_date": "no date on page"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "J. Heebink Logistic Services, Veenendaal (system supplied by Dronebotics; Schipper does the alarm follow-up)",
+    "status_words": "maakt sinds enkele weken gebruik van een geautomatiseerd dronebeveiligingssysteem van Dronebotics",
+    "quote": "De inzet van een drone-in-a-box-oplossing moet bijdragen aan een betere beveiliging van het terrein, met name tijdens avond- en nachturen. Vanuit een docking station kan de drone volledig op afstand worden ingezet voor geplande surveillancerondes of gerichte observatie bij verdachte situaties.",
+    "quote_en": "The drone-in-a-box solution should improve the site's security, especially in the evening and at night. From a docking station the drone can be deployed fully remotely for planned patrol rounds or targeted observation of suspicious situations.",
+    "source_url": "https://nl.dronebotics.nl/heebink-veenendaal-slim-luchttoezicht/",
+    "page_date": "28 mei 2026"
+   }
+  ],
+  "dji_dock": "yes",
+  "software": [
+   {
+    "name": "Dronebotics Commando Centrum (DCC) (Dronebotics' platform, Heebink system)",
+    "quote": "Ons dronebeveiligingssysteem combineert een dronebox, softwareplatform, pilotencentrale en vergunningstechnische ondersteuning tot één geïntegreerde oplossing.",
+    "source_url": "https://nl.dronebotics.nl/heebink-veenendaal-slim-luchttoezicht/"
+   },
+   {
+    "name": "Dronebotics Commando Centrum (DCC) (Dronebotics' platform, Veenendaal DJI Dock 3 trial)",
+    "quote": "Piloten maken daarbij gebruik van het zelfontwikkelde Dronebotics Commando Centrum (DCC), een platform waarin vluchtvoorbereiding, routeplanning, realtime monitoring en administratie samenkomen.",
+    "source_url": "https://www.dronewatch.nl/2025/11/24/automatische-drone-speurt-naar-graffiti-foutparkeerders-en-troep-op-veenendaalse-bedrijventerreinen/"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Dronebotics B.V.",
+    "relation": "Supplier of the drone-in-a-box system at J. Heebink (hardware, BVLOS permit, software, pilot centre); Schipper is its security partner for alarm follow-up there. Dronebotics' own security page says it works with DJI Docks linked to its DCC software, but the Heebink page does not name the dock, so the dock maker stays Unknown.",
+    "quote": "Voor drone beveiliging werkt Dronebotics met DJI Docks. Deze zijn gekoppeld aan de drone software Dronebotics Commando Centrum",
+    "source_url": "https://nl.dronebotics.nl/drone-beveiliging/"
+   },
+   {
+    "name": "Dronebotics B.V. (Veenendaal trial)",
+    "relation": "Runs the DJI Dock 3 trial over Het Ambacht and Nijverkamp with Schipper Security as partner for follow-up of urgent detections",
+    "quote": "Als we bijvoorbeeld lachgascilinders aantreffen, markeren we dat als urgent. Schipper Security krijgt die melding direct, zodat zij onmiddellijk actie kunnen ondernemen.",
+    "source_url": "https://www.dronewatch.nl/2025/11/24/automatische-drone-speurt-naar-graffiti-foutparkeerders-en-troep-op-veenendaalse-bedrijventerreinen/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "Hoofdkantoor Veenendaal",
+     "place": "Vendelier 71, Veenendaal",
+     "source_url": "https://schippersecurity.nl/contact-hoofdkantoor-steunpunten/"
+    },
+    {
+     "name": "Kantoor Amsterdam",
+     "place": "Amsterdam",
+     "source_url": "https://schippersecurity.nl/contact-hoofdkantoor-steunpunten/"
+    },
+    {
+     "name": "Steunpunt Almere",
+     "place": "Almere",
+     "source_url": "https://schippersecurity.nl/contact-hoofdkantoor-steunpunten/"
+    },
+    {
+     "name": "Steunpunt Culemborg",
+     "place": "Culemborg",
+     "source_url": "https://schippersecurity.nl/contact-hoofdkantoor-steunpunten/"
+    },
+    {
+     "name": "Steunpunt Wageningen",
+     "place": "Wageningen",
+     "source_url": "https://schippersecurity.nl/contact-hoofdkantoor-steunpunten/"
+    },
+    {
+     "name": "Steunpunt Elst",
+     "place": "Elst",
+     "source_url": "https://schippersecurity.nl/nieuws/schipper-security-opent-nieuw-steunpunt-in-elst/"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.liza.nl/en/30226388/schipper-security",
+    "why": "blocked",
+    "looking_for": "FTE count and filed-accounts details (search snippet said the newest jaarrekening was filed for 31-12-2023 with no turnover shown)"
+   }
+  ],
+  "searches": [
+   "WebSearch: Dronebotics Heebink Veenendaal drone in a box Schipper Security",
+   "WebSearch: \"Schipper Security\" drone Veenendaal dronebox",
+   "WebSearch: \"Schipper Security\" omzet OR medewerkers OR overname",
+   "WebSearch: dronewatch Veenendaal bedrijventerreinen drone Dronebotics graffiti foutparkeerders",
+   "schippersecurity.nl sitemaps (post, ss_news, em_case_study, page, video) scanned for drone/dock/box/robot pages",
+   "nl.dronebotics.nl blog scanned for Schipper/Heebink",
+   "Dronewatch article found via link in dronewatch.nl Zwijndrecht article (lead from out/linkedin.json Dronewatch post)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://schippersecurity.nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://schippersecurity.nl/sitemap_index.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://schippersecurity.nl/veilig-werken/technische-beveiligingsmaatregelen/drone-beveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://schippersecurity.nl/veilig-werken/professionele-beveiligingsdienstverlening/drone-beveiligingsdiensten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://schippersecurity.nl/nieuws/slimme-veiligheid-in-de-lucht-drones-bewaken-veenendaalse-bedrijventerreinen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://schippersecurity.nl/nieuws/drones-als-vaste-schakel-in-objectbeveiliging-hoe-werkt-dat/",
+    "result": "ok"
+   },
+   {
+    "url": "https://schippersecurity.nl/nieuws/dronebeveiliging-bij-schipper-security-ook-op-bedrijventerreinen-vliegen-wij-mee/",
+    "result": "ok"
+   },
+   {
+    "url": "https://schippersecurity.nl/nieuws/drone-incidenten-nemen-toe-zo-beschermt-u-uw-terrein/",
+    "result": "ok"
+   },
+   {
+    "url": "https://schippersecurity.nl/nieuws/ns-bestrijdt-graffiti-met-drones-wat-dit-voor-uw-terrein-betekent/",
+    "result": "ok"
+   },
+   {
+    "url": "https://schippersecurity.nl/geschiedenis-en-innovatie-van-schipper-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://schippersecurity.nl/contact-hoofdkantoor-steunpunten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://dronebotics.nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/blog/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/heebink-veenendaal-slim-luchttoezicht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/drone-software-dronebotics-commando-centrum-dcc/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/drone-waarde-incidenten-gesignaleerd/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/drone-beveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.liza.nl/en/30226388/schipper-security",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.dronewatch.nl/2025/11/24/automatische-drone-speurt-naar-graffiti-foutparkeerders-en-troep-op-veenendaalse-bedrijventerreinen/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; WebSearch and the site's sitemaps used instead. No revenue found: no ranking lists Schipper Security, and a search snippet (liza.nl, blocked to us) said the filed accounts show no turnover. Schipper's own drone pages name no dock or drone maker and no software, and none shows a date in the text. The Veenendaal business-park pilot of the Meldkamer Midden-Nederland with Dronebotics (suasnews, June 2026) does not name Schipper in the snippet, so it is not recorded. History page says VNV took over Schipper Security in 1999 and Alex Schipper restarted under the name 'Schipper Bureau voor Beveiliging BV'; no current parent is named on the site. The DJI Dock 3 is named only for the Veenendaal Het Ambacht/Nijverkamp trial (Dronewatch); the Heebink dock and Schipper's own pages name no maker, so those stay Unknown. In both Dronebotics cases Dronebotics flies the drone from its pilot centre and Schipper does the follow-up; Schipper's own pages present the service as its own.",
+  "summary": "Schipper Security (Veenendaal) sells a drone security service: drones in droneboxes take off automatically on an alarm and stream to its own EN 50518 alarm centre, including collective business-park surveillance. It is the security partner in Dronebotics' DJI Dock 3 trial over the Veenendaal business parks Het Ambacht and Nijverkamp (Dronewatch, Nov 2025) and the alarm follow-up partner for Dronebotics' drone-in-a-box at J. Heebink Logistic Services (May 2026). Dronebotics flies these docks with its own DCC software; no FlytBase use and no link to our partners."
+ },
+ {
+  "account_id": "205c630c-5d1f-431b-9cdd-19bf5930d887",
+  "name": "Security Monitoring Centre B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://smc-monitoring.com/nl-nl/",
+   "status": "changed",
+   "note": "Input had no website. SMC Alarmcentrale, Hoog Kellenseweg 2, 4004 JB Tiel (address from the SMC SafeZone leaflet on the same site); its ISO 9001 and EN 50518 certificates on the About page are issued to 'Security-Monitoring-Centre-B.V.'."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/security-monitoring-centre-b-v-",
+   "found_via": "linkedin pass",
+   "found_on": "out/linkedin.json (page 'Security Monitoring Centre Nederland', Tiel, match 'exact'). No LinkedIn link on smc-monitoring.com/nl-nl (home, over-ons, nieuws) and none in web search results."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Chubb Nederland B.V. (APi Group)",
+    "quote": "Sinds januari 2022 is Chubb onderdeel van American APi Group Corporation, New Brighton, Minnesota V.S. De organisatie bestaat hiermee hiërarchisch uit de APi Group Inc, APi Dutch holdco en dan Chubb International, Chubb Nederland B.V. en Chubb F&S en SMC daar gezamenlijk onder.",
+    "source_url": "https://chubbfs.com/nl-nl/wp-content/uploads/sites/4/2025/11/CO2-emissie-inventaris-2025-Chubb-versie-A-27-10-2025-voortgang_H1_2025-.pdf"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://smc-monitoring.com/nl-nl/nieuws/",
+    "why": "javascript",
+    "looking_for": "News/press list (rendered almost empty: only tag links); check for any drone or video-verification-by-drone news"
+   }
+  ],
+  "searches": [
+   "WebSearch: \"Security Monitoring Centre\" Tiel meldkamer",
+   "WebSearch: \"SMC\" alarmcentrale Tiel drone OR dronebox OR \"drone-in-a-box\"",
+   "WebSearch: \"Security Monitoring Centre B.V.\" omzet OR Chubb OR \"APi Group\"",
+   "Site search: https://smc-monitoring.com/nl-nl/?s=drone (0 resultaten gevonden)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://smc-monitoring.com/nl-nl/",
+    "result": "ok"
+   },
+   {
+    "url": "https://smc-monitoring.com/nl-nl/over-ons/",
+    "result": "ok"
+   },
+   {
+    "url": "https://smc-monitoring.com/nl-nl/nieuws/",
+    "result": "empty"
+   },
+   {
+    "url": "https://smc-monitoring.com/nl-nl/videodiensten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://smc-monitoring.com/nl-nl/alarmopvolging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://smc-monitoring.com/nl-nl/?s=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://smc-monitoring.com/nl-nl/sitemap_index.xml",
+    "result": "empty"
+   },
+   {
+    "url": "https://chubbfs.com/nl-nl/wp-content/uploads/sites/4/2025/11/CO2-emissie-inventaris-2025-Chubb-versie-A-27-10-2025-voortgang_H1_2025-.pdf",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; WebSearch used. The site has no sitemap at the usual paths and its news list renders by JavaScript. The site search for 'drone' returned 0 results. No separate revenue for SMC found: it is reported inside Chubb Nederland (the Chubb CO2 report gives 843 FTE for Chubb Nederland in H1 2025, not SMC alone), and APi Group's filings give only group figures. KvK filings not publicly readable.",
+  "summary": "SMC (Security Monitoring Centre B.V., Tiel) is Chubb Nederland's alarm receiving centre, part of APi Group. Its site offers alarm, video and alarm-response services and shows no drone, dock or robot work (site search for 'drone': 0 results). No revenue of its own was found, and no link to our partners."
+ },
+ {
+  "account_id": "58a7a97c-fd15-4acb-bf18-c0ae39dc32f4",
+  "name": "SERIS Security B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://seris.nl",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/seris-nederland",
+   "found_via": "website footer",
+   "found_on": "https://seris.nl (homepage link); matches out/linkedin.json ('SERIS Nederland')"
+  },
+  "revenue": [
+   {
+    "amount": 12800000,
+    "currency": "EUR",
+    "fiscal_year": 2019,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.securitymanagement.nl/wp-content/uploads/2021/05/wp_omzetonderzoek_particuliere_beveiligingsorganisaties_2019.pdf",
+    "quote": "Seris Security sluit ook dit jaar de top 10. Het bedrijf herstelt zich van de terugval in omzet in 2018 en komt over 2019 uit op een totaalomzet van 12,8 miljoen euro (+ 0,9).",
+    "note": "Security Management omzetonderzoek PBO's 2019 (company-supplied). Newer than the known FY2018 figure. No 2020+ edition with figures found."
+   },
+   {
+    "amount": 12400000,
+    "currency": "EUR",
+    "fiscal_year": 2018,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-omzet-groei-pbos/",
+    "quote": "de omzet dit keer dalen naar 12,4 miljoen euro (2017: 13,3 miljoen euro)",
+    "note": "Known revenue from input; re-read on the page (Firecrawl copy of /krappe-arbeidsmarkt-bedreigt-groei-pbos/)."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "SERIS Nederland's director names security drones as an example of combining people and technology, in a business-magazine interview; no SERIS NL drone service, site or client is named, and seris.nl has no drone page.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "‘Een goed voorbeeld hiervan is de inzet van security drones. Drones zijn aan een opmars bezig, ook zeker in de beveiligingssector. Drones zorgen voor een efficiënte en effectieve beveiliging op basis van waarneming, beoordeling en opvolging.’",
+    "quote_en": "'A good example of this is the use of security drones. Drones are on the rise, certainly also in the security sector. Drones provide efficient and effective security based on observation, assessment and follow-up.'",
+    "source_url": "https://friendsinbusiness.nl/ondernemerschap/aad-de-vries-seris-nederland-drones-zijn-aan-een-opmars-bezig-ook-zeker-in-de-beveiligingssector/",
+    "page_date": "26-01-23"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "SERIS Group (Groupe SERIS)",
+    "quote": "Als onderdeel van de SERIS Group is SERIS Nederland voortdurend aangesloten op de meest actuele ontwikkelingen",
+    "source_url": "https://friendsinbusiness.nl/ondernemerschap/aad-de-vries-seris-nederland-drones-zijn-aan-een-opmars-bezig-ook-zeker-in-de-beveiligingssector/"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318",
+    "why": "blocked",
+    "looking_for": "Group-level counter-drone contract (Drone XTR with SERIS Security / SERIS TLS, French airports, DSNA) seen only in a search snippet; returned 502 to us. French entity, not SERIS NL."
+   }
+  ],
+  "searches": [
+   "WebSearch: \"SERIS\" Nederland drone beveiliging Dordrecht",
+   "WebSearch: Groupe SERIS drone station d'accueil OR \"drone-in-a-box\" OR \"DJI Dock\" sécurité",
+   "WebSearch: Security Management omzetonderzoek PBO 2020 OR 2021 OR 2022 \"Profi-Sec\" OR \"Seris\" totaalomzet",
+   "Site search: https://seris.nl/?s=drone (no results)",
+   "seris.nl post and page sitemaps (149 URLs) scanned for drone/dock/robot/technology"
+  ],
+  "pages_read": [
+   {
+    "url": "https://seris.nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://seris.nl/sitemap_index.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://seris.nl/technology/",
+    "result": "ok"
+   },
+   {
+    "url": "https://seris.nl/over-ons/",
+    "result": "ok"
+   },
+   {
+    "url": "https://seris.nl/?s=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://friendsinbusiness.nl/ondernemerschap/aad-de-vries-seris-nederland-drones-zijn-aan-een-opmars-bezig-ook-zeker-in-de-beveiligingssector/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-groei-pbos/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/wp-content/uploads/2021/05/wp_omzetonderzoek_particuliere_beveiligingsorganisaties_2019.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318",
+    "result": "blocked"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; WebSearch used. seris.nl site search for 'drone' returned nothing and no sitemap URL mentions drones; the technology page lists intrusion, camera, perimeter and fire security only. Group drone work: a search snippet says the Drone XTR / SERIS Security grouping won a DSNA counter-drone contract for eight French airports (SERIS TLS remote monitoring), but the article returned 502, and it concerns SERIS France, not SERIS NL; the earlier LinkedIn pass also found SERIS Belgium tagged in a DroneDivision post (not read here). Revenue newest is FY2019 (Security Management); no newer public figure. Employees not stated on seris.nl.",
+  "summary": "SERIS Security B.V. (SERIS Nederland, Dordrecht, part of Groupe SERIS) shows no drone or dock service on seris.nl. The only drone item is a 2023 interview in which its director names security drones as an example of people plus technology. No DJI Dock, no dock software and no partner link. Newest revenue is 12.8M EUR (FY2019, Security Management survey)."
+ },
+ {
+  "account_id": "6f6a4c56-5e01-48fe-91e6-c67a9d420fd9",
+  "name": "TSC Crowd Management",
+  "country": "NL",
+  "website": {
+   "url": "https://www.tsc.nl",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/the-security-company-bv/",
+   "found_via": "website footer",
+   "found_on": "https://www.tsc.nl (header/footer social links); matches out/linkedin.json"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "International Crowd Management Company (ICMC)",
+    "quote": "Showsec is part of the International Crowd Management Company (ICMC), headquartered in the Netherlands. The group brings together Showsec’s operations in the UK and Asia, alongside TSC Crowd Management in the Netherlands",
+    "source_url": "https://showsec.co.uk/group-companies/"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "WebSearch: \"TSC Crowd Management\" drone OR drones",
+   "WebSearch: \"TSC Crowd Management\" OR \"The Security Company\" Utrecht omzet OR medewerkers OR overname",
+   "WebSearch: \"International Crowd Management Company\" ICMC Showsec TSC revenue OR turnover OR omzet",
+   "tsc.nl/posts (all 25 posts listed) scanned for drone/robot/technology"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.tsc.nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.tsc.nl/posts",
+    "result": "ok"
+   },
+   {
+    "url": "https://tsc.nl/sitemap_index.xml",
+    "result": "empty"
+   },
+   {
+    "url": "https://showsec.co.uk/tsc/",
+    "result": "404"
+   },
+   {
+    "url": "https://showsec.co.uk/group-companies/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; WebSearch used. tsc.nl has no sitemap or site search; all 25 news posts are event and staff stories with no drone word. No public revenue for TSC or ICMC found (only the UK sister company Showsec International Ltd has Companies House figures, not this account). Employees not stated on tsc.nl (the homepage says it receives 6 million visitors a year for clients).",
+  "summary": "TSC Crowd Management (Utrecht, crowd management and event security, part of ICMC with Showsec) shows no drone, dock, counter-drone or robot activity on its site or in web searches. No revenue figure found and no partner link."
+ },
+ {
+  "account_id": "f65a4562-6723-4e8e-9772-c162ce7dfabe",
+  "name": "Unica",
+  "country": "NL",
+  "website": {
+   "url": "https://www.unica.nl",
+   "status": "ok",
+   "note": "Technical services group (legal name in the annual report: Unica Groep BV), Hoevelaken. Its security company Bavak runs its own site https://www.bavak.com."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/unicanl",
+   "found_via": "linkedin pass",
+   "found_on": "out/linkedin.json ('Unica', Hoevelaken, match 'exact'; it notes Bavak's drone posts are on the separate 'Bavak Security Group' page). No company LinkedIn link on unica.nl (home, over-ons, security pages: only LinkedIn's privacy policy and a personal profile)."
+  },
+  "revenue": [
+   {
+    "amount": 1017000000,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://www.unica.nl/over-ons",
+    "quote": "Omzet in 2025: ca. € 1,017 miljard",
+    "note": "Company's own 'Unica in cijfers' on its About page (approximate). Trade press (dutchitchannel.nl, 23 April 2026, title 'Unica doorbreekt grens van 1 miljard euro omzet') reports the same, seen in search only."
+   },
+   {
+    "amount": 936756000,
+    "currency": "EUR",
+    "fiscal_year": 2024,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://jaarverslag.unica.nl/Assets/public/pdf/Unica_Jaarverslag_2024-2025.pdf",
+    "quote": "Over 2024 bedroeg de omzet van Unica € 937 miljoen, een toename van € 94 miljoen ten opzichte van 2023 (€ 843 miljoen).",
+    "note": "Unica Jaarverslag 2024-2025; the multi-year table gives Netto omzet 936.756 (EUR thousands)."
+   }
+  ],
+  "employees": {
+   "value": "ca. 4,750",
+   "source_url": "https://www.unica.nl/over-ons",
+   "quote": "Aantal medewerkers: ca. 4.750"
+  },
+  "drone_operations": [
+   {
+    "kind": "autonomous_drones",
+    "role": "resells",
+    "summary": "Unica company Bavak (acquired May 2024) is the official distributor of Azur Drones' Skeyetech autonomous surveillance drone and has run live demonstration flights.",
+    "maker": "Azur Drones",
+    "model": "Skeyetech",
+    "client_or_site": "",
+    "quote": "Bavak is the official distributor of the Skeyetech drone solution of Azur Drones. This ASD-system is specifically built for the safety and security of sites.",
+    "quote_en": "",
+    "source_url": "https://www.bavak.com/news/eyes-in-the-sky-with-skeyetech-drones-bavak",
+    "page_date": "April 6, 2021"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "sells",
+    "summary": "Bavak offers the Autonomous Surveillance Drone (ASD) for area monitoring and inspections, including radiation checks and a gas-detection option.",
+    "maker": "",
+    "model": "Autonomous Surveillance Drone (ASD)",
+    "client_or_site": "",
+    "quote": "Bavak supplies an Autonomous Surveillance Drone applicable useful in various surveillance situations. These drones have the unique ability to navigate and fly autonomously, without human guidance. They are deployed for area monitoring and conducting inspections, including thorough checks for radiation.",
+    "quote_en": "",
+    "source_url": "https://www.bavak.com/news/bavak-autonomous-surveillance-drone",
+    "page_date": "January 4, 2024"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "trial",
+    "summary": "Bavak flew near-daily live demonstrations of Azur's Autonomous Surveillance Drone at its own site from July 2021.",
+    "maker": "Azur Drones",
+    "model": "",
+    "client_or_site": "Bavak premises (demonstrations)",
+    "quote": "Since the beginning of July, Bavak has been doing demonstrations on almost a daily base with Azur's Autonomous Surveillance Drone.",
+    "quote_en": "",
+    "source_url": "https://www.bavak.com/news/live-demo-automatic-surveillance-drone",
+    "page_date": "August 31, 2021"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Bavak sells (and rents) a modular drone detection system that fuses RF, radar, acoustic and camera data in DedroneTracker.AI.",
+    "maker": "Dedrone (software)",
+    "model": "DedroneTracker.AI",
+    "client_or_site": "",
+    "quote": "DedroneTracker.AI combines the data from these sensors into one up-to-date view of drone activity within the monitored airspace.",
+    "quote_en": "",
+    "source_url": "https://www.bavak.com/products/drone-detection/drone-detection-system",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Azur Drones",
+    "model": "Skeyetech E2",
+    "role": "resells",
+    "client_or_site": "",
+    "status_words": "Bavak delivers the autonomous drone complete including permit application (in the Netherlands), including installation",
+    "quote": "This drone is the most widely used ‘drone -in-a-box’ solution worldwide. Developed in France and trusted by demanding industrial and government institutions around the world.",
+    "quote_en": "",
+    "source_url": "https://www.bavakusa.com/news/bavak-delivers-the-autonomous-drone-as-a-turn-key-solution",
+    "page_date": "July 12, 2023"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [
+   {
+    "name": "DedroneTracker.AI (drone detection, not dock software)",
+    "quote": "DedroneTracker.AI analyses behaviour, imagery and flight data and prioritises potential threats according to risk.",
+    "source_url": "https://www.bavak.com/products/drone-detection/drone-detection-system"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Dedrone",
+    "relation": "Unica company Bavak sells a drone detection system built on DedroneTracker.AI (the page shows the product in Bavak's offer; it does not use the word partner)",
+    "quote": "DedroneTracker.AI combines the data from these sensors into one up-to-date view of drone activity within the monitored airspace.",
+    "source_url": "https://www.bavak.com/products/drone-detection/drone-detection-system",
+    "page_date": "no date on page"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "Azur Drones",
+    "relation": "Bavak is official distributor of the Skeyetech drone-in-a-box",
+    "quote": "Bavak is the official distributor of the Skeyetech drone solution of Azur Drones.",
+    "source_url": "https://www.bavak.com/news/eyes-in-the-sky-with-skeyetech-drones-bavak"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "Bavak Beveiligingsgroep B.V. (Bavak Security Group), cluster Unica Access & Security",
+     "place": "Noordwijk",
+     "source_url": "https://www.bavak.com/news/press-release-unica-acquires-bavak-security-group"
+    },
+    {
+     "name": "Bavak Security Group Inc.",
+     "place": "USA",
+     "source_url": "https://jaarverslag.unica.nl/Assets/public/pdf/Unica_Jaarverslag_2024-2025.pdf"
+    },
+    {
+     "name": "EAL, Nsecure, Unica Smart Security, Unica Special Security Projects (Access & Security cluster)",
+     "place": "Netherlands",
+     "source_url": "https://www.bavak.com/news/press-release-unica-acquires-bavak-security-group"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://bavakassetsprodeuw.blob.core.windows.net/bavak-corporate-website-prod/assets/Azur_EN_f22ea92282.pdf",
+    "why": "blocked",
+    "looking_for": "Bavak's Azur/Skeyetech brochure: dock (station) model, deployments in NL (curl got no response)"
+   }
+  ],
+  "searches": [
+   "WebSearch: Unica drone beveiliging OR dronebox OR \"drone-in-a-box\" Unica Security",
+   "WebSearch: Unica omzet 2025 miljard technisch dienstverlener jaarcijfers",
+   "WebSearch: Bavak Skeyetech Azur Drones distributor Netherlands drone station",
+   "bavak.com sitemap (576 URLs) scanned: 58 URLs with drone/skeye/azur/autonom",
+   "Unica Jaarverslag 2024-2025 PDF searched for drone/robot/Bavak (no drone mention)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.unica.nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.unica.nl/over-ons",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.unica.nl/expertises/security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.unica.nl/sitemap.xml",
+    "result": "empty"
+   },
+   {
+    "url": "https://jaarverslag.unica.nl/Assets/public/pdf/Unica_Jaarverslag_2024-2025.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/use-of-the-azur-drone-when-and-why",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/eyes-in-the-sky-with-skeyetech-drones-bavak",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/the-autonomous-surveillance-drone-from-bavak",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/live-demo-automatic-surveillance-drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/why-use-an-autonomous-drone-for-site-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/gas-detection-with-an-autonomous-self-flying-drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/press-release-unica-acquires-bavak-security-group",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/products/drone-detection/drone-detection-system",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/solutions/integrated-security/autonomous-surveillance-drone/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavakusa.com/news/bavak-delivers-the-autonomous-drone-as-a-turn-key-solution",
+    "result": "ok"
+   },
+   {
+    "url": "https://bavakassetsprodeuw.blob.core.windows.net/bavak-corporate-website-prod/assets/Azur_EN_f22ea92282.pdf",
+    "result": "blocked"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; WebSearch used. unica.nl has no sitemap or working site search for us; no drone page found on unica.nl itself and the 2024-2025 annual report never mentions drones. All drone work found is at Bavak (Unica Access & Security cluster since May 2024; Bavak had over 80 staff and 20M EUR revenue the year before). Bavak's pages name no client or site where a Skeyetech station runs; they show distribution, demos and a turnkey offer. 'Autonomous Surveillance Drone' product page now redirects to a January 2024 news post. Bavak has about 25 further drone-detection news posts not read one by one (titles only). The Azur brochure PDF did not download.",
+  "summary": "Unica (technical services group, about EUR 1.017bn revenue in 2025, 4,750 staff) does its drone work through Bavak, bought in 2024. Bavak is the official distributor of Azur Drones' Skeyetech drone-in-a-box (Skeyetech E2, turnkey with Dutch permit) and sells drone detection built on DedroneTracker.AI (Dedrone is on our partner list). No DJI Dock, no FlytBase, and no named Skeyetech deployment was found."
+ },
+ {
+  "account_id": "983faea2-279e-47cf-8cb0-c6fedeb483db",
+  "name": "Verisure B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://www.verisure.nl",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "",
+   "found_on": "No LinkedIn link on verisure.nl homepage; out/linkedin.json found no Verisure Nederland page (group page linkedin.com/company/verisure only); none in web search results."
+  },
+  "revenue": [
+   {
+    "amount": 3745400000,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://news.cision.com/verisure/r/verisure-reports-q4-and-full-year-2025-results,c4306422",
+    "quote": "Total Revenue €3,745m, +10.3% y/y.",
+    "note": "Verisure plc group full-year 2025 results release (the table gives 3,745.4 vs 3,408.0 in 2024). Group figure; no Netherlands-only revenue found (Dutch filings not publicly readable)."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Verisure plc (Verisure Group)",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "WebSearch: Verisure Nederland drone OR drones beveiliging",
+   "WebSearch: Verisure plc annual report 2025 total revenue euro",
+   "verisure.nl/sitemap.xml (294 URLs) scanned for drone/robot",
+   "Site search tried at https://www.verisure.nl/zoeken?q=drone (404, no search page)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.verisure.nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.verisure.nl/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.verisure.nl/zoeken?q=drone",
+    "result": "404"
+   },
+   {
+    "url": "https://news.cision.com/verisure/r/verisure-reports-q4-and-full-year-2025-results,c4306422",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; WebSearch used. verisure.nl has no site search; none of the 294 sitemap URLs mentions drones or robots. Parent taken from the input (Verisure Group Topholding AB) and the group's listed company Verisure plc; no Dutch page states the ownership in words, so no quote. Only group revenue found.",
+  "summary": "Verisure B.V. sells monitored home and small-business alarms in the Netherlands; its site and web searches show no drones, docks or counter-drone work. Only the group's revenue is available (Verisure plc, EUR 3.745bn in 2025). No partner link."
+ },
+ {
+  "account_id": "845d7df5-4d7c-4103-a144-a283db4ab3b1",
+  "name": "Viewcontrol B.V. h.o.d.n. Alert (Alert Security B.V.)",
+  "country": "NL",
+  "website": {
+   "url": "https://www.alert-group.nl",
+   "status": "changed",
+   "note": "Input had no website. Alert Group, Parabool 150, 3364 DH Sliedrecht; the site calls ViewControl 'de alarmcentrale van Alert'."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/alertgroup/",
+   "found_via": "website footer",
+   "found_on": "https://www.alert-group.nl (footer link). Note: out/linkedin.json had only the small legal-entity page linkedin.com/company/viewcontrol-b.v.; the site's own link is the Alert Group page."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "sells",
+    "summary": "Alert offers drone security: a drone in a dronebox on the client's site takes off automatically on an alarm (or flies planned rounds), with live images followed by Alert; demos at Alert's own site.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Een drone in een dronebox op uw terrein staat klaar om automatisch op te stijgen zodra dat nodig is. Bij een alarm vliegt de drone direct naar de locatie en geeft live beeld van de situatie, zowel overdag als in het donker.",
+    "quote_en": "A drone in a dronebox on your site is ready to take off automatically when needed. On an alarm the drone flies straight to the location and gives live images of the situation, by day and in the dark.",
+    "source_url": "https://www.alert-group.nl/nl/oplossingen/beveiliging/dronebeveiliging",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "For park manager Parktrust, Alert and Dronebotics jointly secure the Zwijndrecht business parks De Geer and De Groote Lindt: an Alert patrol officer drives rounds while a remotely controlled drone from a Dronebotics dronebox gives live aerial video; it led to stopping a suspected burglar.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Parktrust; bedrijventerreinen De Geer and De Groote Lindt, Zwijndrecht",
+    "quote": "In opdracht van beheerder Parktrust werken Alert en Dronebotics sinds kort samen bij de beveiliging van de bedrijventerreinen De Groote Lindt en De Geer in Zwijndrecht. Daarbij rijdt een surveillant rondes over het terrein, terwijl een drone vanuit de meldkamer wordt bestuurd voor extra toezicht vanuit de lucht.",
+    "quote_en": "Commissioned by park manager Parktrust, Alert and Dronebotics have recently been working together to secure the business parks De Groote Lindt and De Geer in Zwijndrecht. A patrol officer drives rounds over the site while a drone is controlled from the control room for extra supervision from the air.",
+    "source_url": "https://www.dronewatch.nl/2026/05/09/drone-inzet-leidt-tot-staandehouding-verdachte-op-bedrijventerrein-zwijndrecht/",
+    "page_date": "2026-05-09 (URL date)"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Case study: park management client in Veghel asked Alert for advice on deploying drones (no deployment).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Parkmanagement Vitaal Bedrijvig Veghel",
+    "quote": "Zo vroeg de opdrachtgever Alert om advies over de mogelijkheden om drones in te zetten.",
+    "quote_en": "The client thus asked Alert for advice on the possibilities of deploying drones.",
+    "source_url": "https://www.alert-group.nl/nl/case-studies/parkmanagement-vitaal-bedrijvig-veghel",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "Parktrust, bedrijventerreinen De Geer and De Groote Lindt, Zwijndrecht (system from Dronebotics; Dronebotics' pilot centre flies, Alert's patrol follows up)",
+    "status_words": "zet beheerder Parktrust daarom sinds kort samen met beveiligingsbedrijf Alert een dronebox-systeem van Dronebotics in",
+    "quote": "Om sneller te kunnen ingrijpen, zet beheerder Parktrust daarom sinds kort samen met beveiligingsbedrijf Alert een dronebox-systeem van Dronebotics in op de bedrijventerreinen De Geer en het aangrenzende De Groote Lindt.",
+    "quote_en": "To be able to intervene faster, park manager Parktrust has recently been deploying, together with security company Alert, a dronebox system from Dronebotics on the business parks De Geer and the adjacent De Groote Lindt.",
+    "source_url": "https://www.dronewatch.nl/2026/05/10/drone-signaleert-binnen-een-dag-opnieuw-incident-op-bedrijventerrein-zwijndrecht/",
+    "page_date": "2026-05-10 (URL date)"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "sells",
+    "client_or_site": "Alert's drone security offer (and demos at Alert)",
+    "status_words": "staat klaar om automatisch op te stijgen",
+    "quote": "Een drone in een dronebox op uw terrein staat klaar om automatisch op te stijgen zodra dat nodig is.",
+    "quote_en": "A drone in a dronebox on your site is ready to take off automatically when needed.",
+    "source_url": "https://www.alert-group.nl/nl/oplossingen/beveiliging/dronebeveiliging",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "unclear",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Dronebotics B.V.",
+    "relation": "Supplies and flies (from its Pilotencentrale) the dronebox system Alert uses in Zwijndrecht. Dronebotics' security page says it works with DJI Docks linked to its DCC software, but no Zwijndrecht page names the dock model, so maker stays Unknown.",
+    "quote": "In Zwijndrecht werken wij sinds enkele weken met beheerder Parktrust en beveiligingsbedrijf Alert samen op de bedrijventerreinen De Geer en Groote Lindt. Daar rijdt een surveillant rondes over het terrein, terwijl een droneoperator vanuit onze Pilotencentrale ondersteuning biedt met live luchtbeelden.",
+    "source_url": "https://nl.dronebotics.nl/drone-waarde-incidenten-gesignaleerd/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Algemene voorwaarden van: Alert Security B.V., Alert Security II B.V., Alert Security III B.V., Alert Security IV B.V., Alert Facility B.V. en Viewcontrol B.V. gevestigd te Sliedrecht",
+    "source_url": "https://www.alert-group.nl/nl/algemene-voorwaarden"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "WebSearch: Parktrust Alert Dronebotics Zwijndrecht dronebox De Geer drone",
+   "WebSearch: \"Alert\" Sliedrecht beveiliging \"Viewcontrol\" omzet OR medewerkers OR overname",
+   "alert-group.nl: no sitemap; news (actueel) and case-study pages checked one by one for 'drone'"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.alert-group.nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/oplossingen/beveiliging/dronebeveiliging",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/over-ons",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/over-ons/over-alert",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/over-ons/partners",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/over-ons/partners/technologiepartners",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/over-ons/partners/integratiepartners",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/contact",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/algemene-voorwaarden",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/actueel",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/case-studies/parkmanagement-vitaal-bedrijvig-veghel",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/case-studies/bts-logistics",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.alert-group.nl/nl/oplossingen/beveiliging/terreinbeveiliging",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.dronewatch.nl/2026/05/09/drone-inzet-leidt-tot-staandehouding-verdachte-op-bedrijventerrein-zwijndrecht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.dronewatch.nl/2026/05/10/drone-signaleert-binnen-een-dag-opnieuw-incident-op-bedrijventerrein-zwijndrecht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/drone-waarde-incidenten-gesignaleerd/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/drone-beveiliging/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; WebSearch used. No revenue or employee figure found (search snippets from liza.nl say no turnover is available; Indeed self-reports 51-200 staff, not used). No group parent is named on the site; the terms page lists the Sliedrecht entities (Alert Security B.V. I-IV, Alert Facility B.V., Viewcontrol B.V.), and search snippets mention an 'Alert Security Holding' not confirmed on the site. Dock maker not named on any Alert or Zwijndrecht page; Dronebotics (supplier) says it uses DJI Docks for security, hence 'unclear'. The Alert drone page and partner pages name no drone supplier; technology partners are camera/access/VMS firms (Eagle Eye, Brivo, Advancis, etc.).",
+  "summary": "Alert (Sliedrecht; Viewcontrol B.V. is its alarm centre) sells dronebox-based drone security with alarm-triggered and scheduled flights. Since spring 2026 it secures Parktrust's Zwijndrecht business parks De Geer and De Groote Lindt with a Dronebotics dronebox system, and the drone helped stop a suspected burglar in May 2026. The dock maker is not named (Dronebotics says it uses DJI Docks), so DJI Dock is unclear. No FlytBase and no link to our partners."
+ },
+ {
+  "account_id": "f8864f16-3d0b-469b-a1ea-420cfb6ebc2d",
+  "name": "Westvlietbewaking B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://www.westvlietbewaking.nl",
+   "status": "changed",
+   "note": "Input had no website; westvlietbewaking.nl (and .com, which redirects) is the company site, Delftweg 72, Rijswijk; Wpbr licence 'ND 224' shown on the homepage."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/westvlietbewaking-b.v.",
+   "found_via": "linkedin pass",
+   "found_on": "out/linkedin.json (page 'Westvlietbewaking B.V.', Rijswijk, match 'exact'; a group page 'Westvlietbewaking Groep B.V.' also exists). No LinkedIn link on westvlietbewaking.nl and none in web search results."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.liza.nl/en/27186970/westvlietbewaking",
+    "why": "blocked",
+    "looking_for": "Filed-accounts summary (search snippet: 67 FTE in 2025, no turnover shown); liza.nl returns a Cloudflare check to us"
+   }
+  ],
+  "searches": [
+   "WebSearch: Westvlietbewaking Rijswijk beveiliging website",
+   "WebSearch: \"Westvlietbewaking\" drone OR omzet OR medewerkers",
+   "Site search: https://www.westvlietbewaking.nl/?s=drone (Geen resultaten)",
+   "westvlietbewaking.nl post and page sitemaps (155 URLs) scanned for drone/robot/technology"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.westvlietbewaking.nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.westvlietbewaking.nl/sitemap_index.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.westvlietbewaking.nl/?s=drone",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; WebSearch used. Site search for 'drone' gives 'Geen resultaten' and no sitemap URL mentions drones or robots; services are guarding, alarm response, mobile and collective surveillance, dog handlers, fire watch and facility. No public revenue (a liza.nl snippet says turnover is not available in the filed accounts). The site does not name a parent; the LinkedIn pass saw a 'Westvlietbewaking Groep B.V.' page, not confirmed here.",
+  "summary": "Westvlietbewaking (Rijswijk, Haaglanden region) offers guarding, alarm response and surveillance with its own control room. Its site and web searches show no drone, dock or robot work. No revenue found and no partner link."
+ },
+ {
+  "account_id": "25b562fa-8532-40cc-881d-5a70c3db0e2f",
+  "name": "Workrate Security",
+  "country": "NL",
+  "website": {
+   "url": "https://workrate.eu",
+   "status": "ok",
+   "note": "Mission-critical security (data centres, pharma, logistics); offices Schiphol-Rijk (Tupolevlaan 103), Woking, Versailles, Bad Homburg."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/workrate",
+   "found_via": "linkedin pass",
+   "found_on": "out/linkedin.json (page 'Workrate', Schiphol-Rijk, match 'exact'; also 'Workrate France'). No LinkedIn link found in the workrate.eu pages read and none in web search results."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Workrate Security Holding",
+    "quote": "Jop Wolff, CEO of Workrate Security Holding: \"Workrate and Randstad are a great match because customers and employees are central within both companies.",
+    "source_url": "https://workrate.eu/insights/workrate-strengthens-position-through-acquisition"
+   },
+   "regional_bodies": [
+    {
+     "name": "Workrate Amsterdam (head office)",
+     "place": "Tupolevlaan 103, 1119 PA Schiphol-Rijk",
+     "source_url": "https://www.workrate.eu"
+    },
+    {
+     "name": "Workrate London",
+     "place": "High Street, GU21 6BG Woking, UK",
+     "source_url": "https://www.workrate.eu"
+    },
+    {
+     "name": "Workrate France (formerly Uniprotect)",
+     "place": "143 Rue Yves le Coz, 78000 Versailles",
+     "source_url": "https://workrate.eu/insights/workrate-announces-rebranding"
+    },
+    {
+     "name": "Workrate Frankfurt",
+     "place": "Rathausplatz 3, 61348 Bad Homburg, Germany",
+     "source_url": "https://www.workrate.eu"
+    },
+    {
+     "name": "Randstad Bewaking (part of Workrate from October 2022)",
+     "place": "Netherlands",
+     "source_url": "https://workrate.eu/insights/workrate-strengthens-position-through-acquisition"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.liza.nl/en/08117067/workrate-security",
+    "why": "blocked",
+    "looking_for": "Filed-accounts summary (search snippets: no turnover shown; 136 employees for Workrate Security, 187 and a 2023 gross margin of 4.0M EUR for the 'Workrate' entity)"
+   }
+  ],
+  "searches": [
+   "WebSearch: \"Workrate\" beveiliging drone OR omzet OR \"miljoen\" Schiphol-Rijk",
+   "workrate.eu/sitemap.xml (75 URLs) scanned for drone/robot/UAV/aerial/technology"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.workrate.eu",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/insights",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/insights/workrate-announces-rebranding",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/insights/workrate-strengthens-position-through-acquisition",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/what-we-do/transition-to-workrate",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/what-we-do/our-solutions",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-groei-pbos/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; WebSearch used. KNOWN REVENUE REMOVED AS WRONG COMPANY: the input's FY2018 figure (18.7M EUR, quote 'dat dit jaar de omzet fors zag groeien naar 18,7 miljoen euro (2017: 13,4 miljoen euro)') belongs to Randstad Bewaking on the Security Management page ('Op plaats 8 staat Randstad Bewaking, dat dit jaar de omzet fors zag groeien naar 18,7 miljoen euro'); Workrate is not in that survey. Randstad Bewaking only became part of Workrate in October 2022 ('From October 2022 Randstad Bewaking will be a part of Workrate'), so the figure is not Workrate's revenue. No Workrate revenue found (liza.nl snippets say no turnover is filed). No drone, dock or robot word on any of the 75 sitemap pages.",
+  "summary": "Workrate (Schiphol-Rijk; mission-critical security for data centres, pharma and logistics in NL, UK, FR, DE; took over Randstad Bewaking in 2022) shows no drone, dock or counter-drone work. The known 18.7M EUR revenue was Randstad Bewaking's 2018 figure, not Workrate's, so it was removed; no other revenue was found. No partner link."
+ },
+ {
+  "account_id": "4b44777c-d660-49ce-b9cf-9410935de336",
+  "name": "Workrate Security Holding",
+  "country": "NL",
+  "website": {
+   "url": "https://workrate.eu",
+   "status": "changed",
+   "note": "Input had no website; the holding's operating companies use workrate.eu (the site names 'Workrate Security Holding' via its CEO)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/workrate-security",
+   "found_via": "linkedin pass",
+   "found_on": "out/linkedin.json (page 'Workrate Security', Amsterdam, 24 followers, match 'likely', holding-type page). No LinkedIn link found on workrate.eu pages read."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "Workrate Amsterdam (head office)",
+     "place": "Tupolevlaan 103, 1119 PA Schiphol-Rijk",
+     "source_url": "https://www.workrate.eu"
+    },
+    {
+     "name": "Workrate London",
+     "place": "High Street, GU21 6BG Woking, UK",
+     "source_url": "https://www.workrate.eu"
+    },
+    {
+     "name": "Workrate France (formerly Uniprotect)",
+     "place": "143 Rue Yves le Coz, 78000 Versailles",
+     "source_url": "https://workrate.eu/insights/workrate-announces-rebranding"
+    },
+    {
+     "name": "Workrate Frankfurt",
+     "place": "Rathausplatz 3, 61348 Bad Homburg, Germany",
+     "source_url": "https://www.workrate.eu"
+    },
+    {
+     "name": "Randstad Bewaking (part of Workrate from October 2022)",
+     "place": "Netherlands",
+     "source_url": "https://workrate.eu/insights/workrate-strengthens-position-through-acquisition"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.liza.nl/en/08117067/workrate-security",
+    "why": "blocked",
+    "looking_for": "Filed-accounts summary (search snippets: no turnover shown; 136 employees for Workrate Security, 187 and a 2023 gross margin of 4.0M EUR for the 'Workrate' entity)"
+   }
+  ],
+  "searches": [
+   "WebSearch: \"Workrate\" beveiliging drone OR omzet OR \"miljoen\" Schiphol-Rijk",
+   "workrate.eu/sitemap.xml (75 URLs) scanned for drone/robot/UAV/aerial/technology"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.workrate.eu",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/insights",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/insights/workrate-announces-rebranding",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/insights/workrate-strengthens-position-through-acquisition",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/what-we-do/transition-to-workrate",
+    "result": "ok"
+   },
+   {
+    "url": "https://workrate.eu/what-we-do/our-solutions",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-groei-pbos/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG rate-limited; WebSearch used. Same site and research as Workrate Security (one brand site). No holding-level revenue found and no parent named on the site. The input's 18.7M EUR FY2018 figure on Workrate Security is Randstad Bewaking's (acquired by Workrate in October 2022), not Workrate's. No drone, dock or robot word on any of the 75 sitemap pages.",
+  "summary": "Workrate Security Holding owns the Workrate companies (NL, UK, France ex-Uniprotect, Germany) and, since October 2022, Randstad Bewaking. No drone, dock or counter-drone work found, no revenue and no partner link."
+ }
+]

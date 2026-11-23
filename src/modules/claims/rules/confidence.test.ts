@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { computeConfidence, effectiveConfidence, type EvidenceInput } from "./confidence";
 
+/** Rule 9.1 v1–v4: two Strong origins to confirm (the origin-counting cases below). */
+const TWO_STRONG = { strongOriginsToConfirm: 2 };
+
 let n = 0;
 /** Evidence row helper: `origin` null means the item is its own origin. */
 function ev(
@@ -21,7 +24,7 @@ function ev(
 describe("9.1 source tiers: is a tier alone enough to confirm?", () => {
   it.each([
     ["Primary alone → Confirmed", [ev("primary")], "verified"],
-    ["Strong alone → Likely (needs one more independent origin)", [ev("strong")], "likely"],
+    ["Strong alone → Verified (9.1 v5, owner 23 Nov 2026: any one source is enough)", [ev("strong")], "verified"],
     ["Weak alone → Unverified (never confirms)", [ev("weak")], "single_weak_source"],
     ["Many Weak origins → still Unverified", [ev("weak"), ev("weak"), ev("weak")], "single_weak_source"],
   ] as const)("%s", (_c, rows, expected) => {
@@ -29,15 +32,15 @@ describe("9.1 source tiers: is a tier alone enough to confirm?", () => {
   });
 });
 
-describe("9.1 rule: Strong sources from two different origins confirm", () => {
+describe("9.1 v1–v4 (strongOriginsToConfirm 2): Strong sources from two different origins confirm", () => {
   it("two Strong items with different origins → Confirmed", () => {
-    expect(computeConfidence([ev("strong"), ev("strong")]).label).toBe("verified");
+    expect(computeConfidence([ev("strong"), ev("strong")], TWO_STRONG).label).toBe("verified");
   });
 
   it("two Strong items with the SAME origin → Likely, not Confirmed (copies count once)", () => {
     const original = ev("strong", { sourceItemId: "itm-101" });
     const translation = ev("strong", { sourceItemId: "itm-103", originItemId: "itm-101" });
-    const result = computeConfidence([original, translation]);
+    const result = computeConfidence([original, translation], TWO_STRONG);
     expect(result.label).toBe("likely");
     expect(result.supportingOrigins.strong).toBe(1);
   });
@@ -46,23 +49,23 @@ describe("9.1 rule: Strong sources from two different origins confirm", () => {
     const rows = Array.from({ length: 10 }, (_, i) =>
       ev("strong", { sourceItemId: `copy-${i}`, originItemId: "press-release" }),
     );
-    expect(computeConfidence(rows).supportingOrigins.strong).toBe(1);
-    expect(computeConfidence(rows).label).toBe("likely");
+    expect(computeConfidence(rows, TWO_STRONG).supportingOrigins.strong).toBe(1);
+    expect(computeConfidence(rows, TWO_STRONG).label).toBe("likely");
   });
 
   it("an origin counts at the tier of its best item", () => {
     // Weak original, Strong copy of it, plus one other Strong origin → 2 Strong origins.
     const weakOriginal = ev("weak", { sourceItemId: "orig" });
     const strongCopy = ev("strong", { originItemId: "orig" });
-    expect(computeConfidence([weakOriginal, strongCopy, ev("strong")]).label).toBe("verified");
+    expect(computeConfidence([weakOriginal, strongCopy, ev("strong")], TWO_STRONG).label).toBe("verified");
   });
 
   it("worked trace 10.5: two quotes from one origin → Likely; add the agency press release → Confirmed", () => {
     const itm101 = ev("strong", { sourceItemId: "itm-101" });
     const itm103 = ev("strong", { sourceItemId: "itm-103", originItemId: "itm-101" });
-    expect(computeConfidence([itm101, itm103]).label).toBe("likely");
+    expect(computeConfidence([itm101, itm103], TWO_STRONG).label).toBe("likely");
     const pressRelease = ev("primary", { sourceItemId: "itm-104" });
-    expect(computeConfidence([itm101, itm103, pressRelease]).label).toBe("verified");
+    expect(computeConfidence([itm101, itm103, pressRelease], TWO_STRONG).label).toBe("verified");
   });
 
   it("strongOriginsToConfirm comes from rule_version params", () => {
@@ -88,7 +91,7 @@ describe("9.2 Contradicted: equal or higher tier contradiction wins; lower tier 
     ["Strong support vs Strong contradiction → Contradicted", "strong", "strong", "sources_disagree", false],
     ["Primary support vs Weak blog contradiction → stays Confirmed, disputed", "primary", "weak", "verified", true],
     ["Primary support vs Strong contradiction → stays Confirmed, disputed", "primary", "strong", "verified", true],
-    ["Strong support vs Weak contradiction → stays Likely, disputed", "strong", "weak", "likely", true],
+    ["Strong support vs Weak contradiction → stays Verified, disputed (9.1 v5: one Strong origin is enough)", "strong", "weak", "verified", true],
     ["Weak support vs Weak contradiction → Contradicted", "weak", "weak", "sources_disagree", false],
   ] as const)("%s", (_c, supportTier, contraTier, label, disputed) => {
     const result = computeConfidence([ev(supportTier), ev(contraTier, { stance: "contradicts" })]);

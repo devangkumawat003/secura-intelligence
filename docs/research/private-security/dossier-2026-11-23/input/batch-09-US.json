@@ -1,0 +1,293 @@
+[
+ {
+  "account_id": "83918087-3c41-409b-9e9f-14f1684bde7e",
+  "name": "ADT Inc.",
+  "native_name": null,
+  "country": "US",
+  "website": "adt.com",
+  "kind": "company",
+  "company_type": "security_monitoring",
+  "parent": null,
+  "known_revenue": [
+   {
+    "basis": "filing",
+    "scope": "company",
+    "amount": 5128607000,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1703056/000170305626000022/adt-20251231.htm",
+    "quote": "Total revenue | 5,128,607"
+   }
+  ],
+  "known_drone_services": [],
+  "crm": [
+   "flytforce: prospect (none) as \"ADT\""
+  ]
+ },
+ {
+  "account_id": "d70e44a2-f81c-4287-b699-fd27e9e7512f",
+  "name": "Advance Pro Security",
+  "native_name": null,
+  "country": "US",
+  "website": "advanceprosecurity.com",
+  "kind": "company",
+  "company_type": "drone_security_operator",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [
+   {
+    "service": "drones",
+    "source_url": "https://advanceprosecurity.com/drone-security/",
+    "quote": "Working seamlessly with your existing security set-ups or alone, Advance Pro Security self-flying security drones multiply the reach and speed of your security monitoring."
+   },
+   {
+    "service": "docked_drones",
+    "source_url": "https://advanceprosecurity.com/drone-security/",
+    "quote": "Every self-flying drone comes with a self-charging dock, so recharging drones is an automated “hands-off” task."
+   },
+   {
+    "service": "autonomous_drones",
+    "source_url": "https://advanceprosecurity.com/drone-security/",
+    "quote": "Our smart drones stay ready 24 hours a day every day."
+   }
+  ],
+  "crm": []
+ },
+ {
+  "account_id": "11c8347b-8035-4ffa-9478-e9f369fbef5b",
+  "name": "Aerial Fences",
+  "native_name": null,
+  "country": "US",
+  "website": null,
+  "kind": "company",
+  "company_type": "drone_security_operator",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [
+   {
+    "service": "docked_drones",
+    "source_url": "https://aerialfence.com/about-us/",
+    "quote": "At Aerial Fence, we are committed to revolutionizing asset management through cutting-edge drone-in-a-box solutions."
+   },
+   {
+    "service": "drones",
+    "source_url": "https://flytbase.com/case-studies/aerial-fences-automating-ranch-security-oversight-drones-flytbase",
+    "quote": "Aerial Fences specializes in building turnkey drone-in-a-box systems for perimeter security, agricultural oversight, and large-estate monitoring."
+   },
+   {
+    "service": "autonomous_drones",
+    "source_url": "https://aerialfence.com/about-us/",
+    "quote": "We aim to enhance operational efficiency and security for our clients by leveraging autonomous drone technology."
+   }
+  ],
+  "crm": []
+ },
+ {
+  "account_id": "d4adf901-ade2-46c2-9e61-f5c42985d06a",
+  "name": "Alert 360",
+  "native_name": null,
+  "country": "US",
+  "website": "alert360.com",
+  "kind": "company",
+  "company_type": "drone_security_operator",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [
+   {
+    "service": "drones",
+    "source_url": "https://alert360.com/drone-patrol/",
+    "quote": "Monitor your perimeter and detect intruders with Alert 360 Autonomous Drone Patrol."
+   },
+   {
+    "service": "autonomous_drones",
+    "source_url": "https://alert360.com/drone-patrol/",
+    "quote": "Fixed cameras remain essential, but an autonomous drone adds reach and flexibility when a site needs a wider view or a quicker visual sweep after an alert."
+   }
+  ],
+  "crm": []
+ },
+ {
+  "account_id": "e59434ec-612f-4b34-9da7-a45f3027b396",
+  "name": "Allied Universal",
+  "native_name": null,
+  "country": "US",
+  "website": "aus.com",
+  "kind": "group",
+  "company_type": null,
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [
+   {
+    "service": "drones",
+    "source_url": "https://www.aus.com/security-services/integrated-technology-services/robotics-and-autonomous-technology",
+    "quote": "Drones and robotics leverage artificial intelligence to enable quick threat identification and informed decision-making, boosting the efficiency and effectiveness of security programs."
+   },
+   {
+    "service": "ground_robots",
+    "source_url": "https://www.aus.com/security-services/integrated-technology-services/robotics-and-autonomous-technology",
+    "quote": "Strategically deployed robotic devices expand traditional security capabilities through automated patrols, surveillance, deterrence, forensics, and communication."
+   }
+  ],
+  "crm": [
+   "flytforce: prospect (none) as \"Allied Universal\""
+  ]
+ },
+ {
+  "account_id": "7097907d-02f1-41f4-950e-ee8a2dec68d0",
+  "name": "Allstate Security Industries, Inc.",
+  "native_name": null,
+  "country": "US",
+  "website": "allstatesecurity.com",
+  "kind": "company",
+  "company_type": "drone_security_operator",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [],
+  "crm": []
+ },
+ {
+  "account_id": "1b977d68-828f-4cbd-9888-c3530070ec36",
+  "name": "Andy Frain Services",
+  "native_name": null,
+  "country": "US",
+  "website": "andyfrain.com",
+  "kind": "company",
+  "company_type": "security_guarding",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [],
+  "crm": []
+ },
+ {
+  "account_id": "5b368227-c871-4e7a-b6cc-99e80156a411",
+  "name": "APi Group Corporation",
+  "native_name": null,
+  "country": "US",
+  "website": "apigroupcorp.com",
+  "kind": "group",
+  "company_type": null,
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [],
+  "crm": []
+ },
+ {
+  "account_id": "ea8ff1ae-0b3e-40fc-8504-f32e6e793a48",
+  "name": "Arrow Security",
+  "native_name": null,
+  "country": "US",
+  "website": "arrowsecurity.com",
+  "kind": "company",
+  "company_type": "security_guarding",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [
+   {
+    "service": "drones",
+    "source_url": "https://arrowsecurity.com/protective-services/",
+    "quote": "Arrow’s Strategic Alliance Network offers clients access to vetted electronic and cyber security integrators, canines, drones, and much more."
+   }
+  ],
+  "crm": []
+ },
+ {
+  "account_id": "1eecf625-3855-48b6-8aae-d98fdf162000",
+  "name": "Asylon",
+  "native_name": null,
+  "country": "US",
+  "website": "asylonrobotics.com",
+  "kind": "company",
+  "company_type": "drone_security_operator",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [
+   {
+    "service": "docked_drones",
+    "source_url": "https://asylonrobotics.com/government/",
+    "quote": "Its ruggedized dock and support enclosure help protect the system between missions, enabling reliable launch, recovery, charging, and readiness in demanding operational environments."
+   },
+   {
+    "service": "autonomous_drones",
+    "source_url": "https://asylonrobotics.com/solutions/guardiandrone/",
+    "quote": "Unlike manual drone operations, Guardian launches autonomously—ensuring no delays, no blind spots, and no dependency on local staffing."
+   },
+   {
+    "service": "ground_robots",
+    "source_url": "https://asylonrobotics.com/solutions/",
+    "quote": "DroneDogTM is designed to navigate dynamic environments, detect anomalies, adapt on the move, and keep your perimeter secure."
+   },
+   {
+    "service": "drones",
+    "source_url": "https://asylonrobotics.com/solutions/",
+    "quote": "Guardian delivers real-time intelligence from above—offering automated patrols, rapid event verification, and force-multiplication when it matters most."
+   }
+  ],
+  "crm": [
+   "flytforce: prospect (none) as \"Asylonrobotics\""
+  ]
+ },
+ {
+  "account_id": "e52b74ef-5e0b-4322-aa8f-5ee1f36bde22",
+  "name": "BarnardHQ",
+  "native_name": null,
+  "country": "US",
+  "website": "barnardhq.com",
+  "kind": "company",
+  "company_type": "drone_security_operator",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [
+   {
+    "service": "drones",
+    "source_url": "https://www.barnardhq.com/services/security-patrol",
+    "quote": "Discreet thermal and long-zoom work for industrial yards, after-hours sites, attorneys, and private investigators."
+   }
+  ],
+  "crm": []
+ },
+ {
+  "account_id": "d83e816a-377a-4356-908f-ddb7d02f4b34",
+  "name": "Bay Alarm Company",
+  "native_name": null,
+  "country": "US",
+  "website": "bayalarm.com",
+  "kind": "company",
+  "company_type": "security_monitoring",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [],
+  "crm": []
+ },
+ {
+  "account_id": "e32a8f17-3eea-4d75-bdba-ddcbb78d870a",
+  "name": "Brinks Home",
+  "native_name": null,
+  "country": "US",
+  "website": "brinkshome.com",
+  "kind": "company",
+  "company_type": "security_monitoring",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [],
+  "crm": []
+ },
+ {
+  "account_id": "4269aebc-c784-451e-8e97-d54380b26aa3",
+  "name": "Campus Guardian Angel",
+  "native_name": null,
+  "country": "US",
+  "website": "campusguardianangel.com",
+  "kind": "company",
+  "company_type": "drone_security_operator",
+  "parent": null,
+  "known_revenue": [],
+  "known_drone_services": [
+   {
+    "service": "drones",
+    "source_url": "https://www.campusguardianangel.com/",
+    "quote": "Our advanced less-lethal drone system is the new standard in public safety, developed in conjunction with leading experts in crisis response, security, and law enforcement."
+   }
+  ],
+  "crm": []
+ }
+]

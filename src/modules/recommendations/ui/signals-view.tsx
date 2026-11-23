@@ -33,7 +33,8 @@ import {
 } from "@/shared/kit";
 import { countryName, getScopeCountry } from "@/shared/shell/scope";
 import { createClient } from "@/shared/supabase/server";
-import { BID_WORDS, V7_SIGNAL_WORDS as W } from "@/shared/ui/words";
+import { BID_WORDS, V7_ACCOUNT_WORDS as ACCOUNT_WORDS, V7_SIGNAL_WORDS as W } from "@/shared/ui/words";
+import { DockAtAccountCell, getDockSummaries } from "@/modules/accounts/server";
 import { SIGNAL_TYPES } from "../rules/signal-priority";
 import { getSignal, getSignalsPage, type SignalDetail, type SignalFilters, type SignalListItem } from "../server/signals";
 import { BidDecision } from "./bid-decision";
@@ -59,15 +60,17 @@ export async function SignalsView({ searchParams }: { searchParams: SP }) {
   const filtered = Boolean(f.type || f.country || f.agencyType || f.review || f.account || f.q);
   const exportHref = `/signals/export${lp.href({}).replace(/^\/signals/, "")}`;
 
+  // Decision 30 (23 Nov 2026): the account first and frozen, then date, type, description and the account's dock.
+  const docks = await getDockSummaries(page.rows.map((r) => r.accountId).filter((id): id is string => Boolean(id)));
   const columns: Column<SignalListItem>[] = [
-    { key: "date", header: W.columns.date, width: "120px", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{r.occurredAt ? formatDay(r.occurredAt) : "—"}</span> },
-    { key: "type", header: W.columns.type, help: W.typeHelp, cell: (r) => <Tag tone="signals">{r.typeLabel}</Tag> },
     {
       key: "account",
       header: W.columns.account,
+      frozen: true,
+      width: "280px",
       cell: (r) => (
         <Stack gap={1}>
-          <Link href={lp.href({ signal: r.key, page: lp.page > 1 ? lp.page : null })} scroll={false} style={{ fontWeight: 600 }}>
+          <Link href={lp.href({ signal: r.key, page: lp.page > 1 ? lp.page : null })} scroll={false} style={{ fontWeight: 500 }}>
             {r.accountLabel}
           </Link>
           {/* Owner, 18 Nov 2026: the country under every account name. */}
@@ -81,7 +84,10 @@ export async function SignalsView({ searchParams }: { searchParams: SP }) {
         </Stack>
       ),
     },
+    { key: "date", header: W.columns.date, width: "120px", cell: (r) => <span style={{ fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{r.occurredAt ? formatDay(r.occurredAt) : "—"}</span> },
+    { key: "type", header: W.columns.type, help: W.typeHelp, cell: (r) => <Tag tone="signals">{r.typeLabel}</Tag> },
     { key: "what", header: W.columns.what, cell: (r) => r.what },
+    { key: "dock", header: ACCOUNT_WORDS.columns.dock, cell: (r) => <DockAtAccountCell dock={r.accountId ? docks.get(r.accountId) : undefined} /> },
     {
       key: "evidence",
       header: W.columns.evidence,

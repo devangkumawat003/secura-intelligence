@@ -150,7 +150,10 @@ async function eventByChoice(e: Ev, pageId: string, text: string): Promise<{ ok:
   return { ok: true, editionId, editionLabel: `${e.joinSeries ?? seriesName} ${year ?? ""}`.trim(), created: true };
 }
 
+// FlytBase / NestGen is us, never a research row (owner, 23 Nov 2026: "remove nestgen from our events list that is our own event").
+const OURS = /nestgen|flytbase/i;
 for (const e of data.events) {
+  if (OURS.test(`${e.name ?? ""} ${e.joinSeries ?? ""}`)) { say(`SKIP event ${e.key}: our own event (FlytBase / NestGen)`); tally.skipped++; continue; }
   if (e.status === "skip" || e.status === "rejected") { say(`SKIP event ${e.key}: status ${e.status}`); tally.skipped++; continue; }
   const roles = researchEventRoles(e.role, e.partnerPresents === true);
   const people = (e.people ?? []).map((p) => ({ p, appearance: researchAppearanceRole(p.role) }));

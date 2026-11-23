@@ -27,6 +27,7 @@ export {
   type StageScope,
 } from "./rules/stage";
 export { stageScopeFromWords, dockWordsIn, STAGE_SCOPE_WORDS } from "./rules/stage-scope";
+export { dockModelOf, dockSummary, docksText, isNamedSite, type DockFactInput, type DockSite, type DockSummary } from "./rules/dock-summary";
 export { claimKey, isStaleStage, staleAfter, DEFAULT_FRESHNESS_PARAMS } from "./rules/claim-key";
 export {
   CLAIM_TYPE_SPECS,

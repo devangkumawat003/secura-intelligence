@@ -6,8 +6,10 @@ import { tierRank, type Confidence, type SourceTier, type Stance } from "./vocab
  * - Origin of an item = coalesce(origin_item_id, id). Items sharing an origin
  *   count once, at the tier of the best item among them.
  * - Confirmed: one Primary supporting origin, or Strong supporting origins
- *   from `strongOriginsToConfirm` (2) different origins. Every counted row has a quote.
- * - Likely: one Strong origin. Unverified: Weak only, or no support.
+ *   from `strongOriginsToConfirm` different origins. Every counted row has a quote.
+ *   Owner, 23 Nov 2026 (rule 9.1 v5, `rule_version 'confidence'` v2): "any one source is also good from now on",
+ *   so the live value is 1 and one Strong origin is Verified (it was 2).
+ * - Likely: Strong origins below `strongOriginsToConfirm` (none while it is 1). Unverified: Weak only, or no support.
  * - Contradicted: a contradicting origin of equal or higher tier than the best
  *   supporting origin. It takes precedence over every other label.
  * - A lower-tier contradiction does not change the label; it sets `disputed`.
@@ -31,7 +33,7 @@ export type ConfidenceParams = {
   strongOriginsToConfirm: number;
 };
 
-export const DEFAULT_CONFIDENCE_PARAMS: ConfidenceParams = { strongOriginsToConfirm: 2 };
+export const DEFAULT_CONFIDENCE_PARAMS: ConfidenceParams = { strongOriginsToConfirm: 1 };
 
 export type ConfidenceResult = {
   label: Confidence;

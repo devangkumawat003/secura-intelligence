@@ -1,0 +1,1865 @@
+[
+ {
+  "account_id": "2a342d0f-b72b-411c-85a6-d01508ae3d4b",
+  "name": "Openview Security Solutions Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://openviewgroup.com/",
+   "status": "ok",
+   "note": "Plain curl reads the WordPress site. Footer: 'OpenView Security Solutions Ltd Registered in England and Wales'. Services are CCTV, access control, door entry, intruder, fire, passive fire, electrical, traffic enforcement, smart cities. The site's news pages are old (newest dated items 2019)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/delaware-openview-group-/",
+   "found_via": "website footer",
+   "found_on": "https://openviewgroup.com/ (raw HTML, footer 'Linkedin' link)"
+  },
+  "revenue": [
+   {
+    "amount": 59160804,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/69b430bdd58165b276db29122b250bf0ed675d7140ccffd167bfda2337d5d080",
+    "quote": "Turnover: £59,160,804",
+    "note": "Kept from input. Companies House 03376202 filing history checked 23 Nov 2026: newest is 'Full accounts made up to 31 March 2025'; next accounts (to 31 March 2026) due by 31 December 2026, so no newer year yet. The same figure appears on https://www.nationalframeworkpartnership.co.uk/supplier/openview-security-solutions-limited/ ('Supplier Turnover. £59,160,804.00')."
+   }
+  ],
+  "employees": {
+   "value": "over 550 (2019/2020 statement)",
+   "source_url": "https://openviewgroup.com/history/",
+   "quote": "with a turnover of £60M plus forecast for 2020 & employing over 550 staff."
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Milestone Systems",
+    "relation": "Gold accredited partner in Milestone's Channel Partner Programme (video management, XProtect); not drone-related",
+    "quote": "OpenView Security Solutions has achieved Gold accreditation status in Milestone’s Channel Partner Programme.",
+    "source_url": "https://openviewgroup.com/milestone-2/",
+    "page_date": "2018-07-27 (WordPress post date in page HTML)"
+   },
+   {
+    "partner": "Avigilon",
+    "relation": "Avigilon logo shown among 'CCTV product partners' (logo image only, no text)",
+    "quote": "CCTV product partners",
+    "source_url": "https://openviewgroup.com/our-partners/ (image https://openviewgroup.com/wp-content/uploads/CCTVpartners.png shows the Avigilon logo)",
+    "page_date": "2017-06-14 (WordPress date on page)"
+   }
+  ],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Openview Group Limited",
+    "quote": "Openview Group Limited Active ... Registration number 05114513",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/03376202/persons-with-significant-control"
+   },
+   "regional_bodies": [
+    {
+     "name": "OpenView Romford (head office, OpenView House, RM7 7PJ)",
+     "place": "Romford, Essex",
+     "source_url": "https://openviewgroup.com/contact/contact-romford/"
+    },
+    {
+     "name": "OpenView Birmingham (Rounds Green Road, B69 2BU)",
+     "place": "Birmingham / Oldbury",
+     "source_url": "https://openviewgroup.com/contact/contact-birmingham/"
+    },
+    {
+     "name": "OpenView Newport (OpenView House, Church Street, NP20 2BY)",
+     "place": "Newport, Wales",
+     "source_url": "https://openviewgroup.com/contact/contact-newport/"
+    },
+    {
+     "name": "OpenView Huddersfield (OpenView House, Armytage Road, Brighouse)",
+     "place": "Brighouse / Huddersfield",
+     "source_url": "https://openviewgroup.com/contact/contact-huddersfield/"
+    },
+    {
+     "name": "OpenView Newcastle (19a Shibdon Road, NE21 5AE)",
+     "place": "Blaydon, Newcastle",
+     "source_url": "https://openviewgroup.com/contact/contact-newcastle/"
+    },
+    {
+     "name": "OpenView Camden (161a Grafton Road, NW5 4BH)",
+     "place": "London",
+     "source_url": "https://openviewgroup.com/contact/contact-camden/"
+    }
+   ],
+   "note": "The history page says former companies (Cartel Security Systems, Delaware Communications, Camrasonic, Garndene Communication Systems) 'are now regional offices, creating a national network under one brand and business.'"
+  },
+  "needs_browser": [],
+  "searches": [
+   "site search https://openviewgroup.com/?s=drone (no results: 'Couldn't find what you're looking for!')",
+   "SearXNG: \"Openview Security Solutions\" drone",
+   "SearXNG: \"Openview\" security \"drone\" UK CCTV",
+   "SearXNG: \"Openview Security Solutions\" \"DJI Dock\" (0 results)",
+   "SearXNG: \"Openview Security Solutions\" turnover",
+   "raw HTML grep of homepage, external protection, smart cities, news, older news, case studies pages for drone|dock|uav|unmanned|robot|aerial (no hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://openviewgroup.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/?s=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/systems/external-protection/",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/smart-cities/",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/older_news/",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/news/",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/case-studies/",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/group-structure/",
+    "result": "ok (image only, no text)"
+   },
+   {
+    "url": "https://openviewgroup.com/our-partners/",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/wp-content/uploads/CCTVpartners.png",
+    "result": "ok (read visually)"
+   },
+   {
+    "url": "https://openviewgroup.com/milestone-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/history/",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/contact/contact-romford/ (+ birmingham, newport, huddersfield, newcastle, camden)",
+    "result": "ok"
+   },
+   {
+    "url": "https://openviewgroup.com/sitemap.xml",
+    "result": "404"
+   },
+   {
+    "url": "https://www.360visiontechnology.com/360-vision-technology-and-openview-strengthen-public-space-safety-in-london-borough-of-enfield/",
+    "result": "ok (no drone words about OpenView in body text; 'drone detection' in search snippet is 360 Vision's own product menu)"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/03376202",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/03376202/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/03376202/persons-with-significant-control",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG partly rate-limited (DuckDuckGo CAPTCHA, Google CSE suspended) but other engines answered. Site has no sitemap and its news stops in 2019, so recent activity is not on the website. Group Structure page is an image with no text. No drone, dock or counter-drone evidence anywhere on the site or in search results.",
+  "summary": "OpenView is a Romford-based security and fire systems integrator (CCTV, access control, control rooms, fire, electrical) with six UK offices. We found no evidence that it operates, sells or trials drones or docks; it is a Milestone Gold channel partner and shows Avigilon among its CCTV product partners. Turnover £59.2M for the year to 31 March 2025 is the newest filed figure."
+ },
+ {
+  "account_id": "612cc535-a6e3-42a7-8d0c-bd83e42448d9",
+  "name": "Orbis Protect Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://www.orbisprotect.com/",
+   "status": "ok",
+   "note": "orbisprotect.com redirects to www. Footer: 'Orbis Protect Limited. Registered in England. Reg Number: 02476859' (matches the Companies House entity). Site offers vacant property services, site security, CCTV towers (RapidCam, Orbis AI), alarms, people protection (RedAlert), guarding. Site also has Deutschland and France language versions."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/orbisprotect-limited/",
+   "found_via": "website footer",
+   "found_on": "https://www.orbisprotect.com/ (raw HTML)"
+  },
+  "revenue": [
+   {
+    "amount": 84412000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/c5045a06e50b2a06f9344ca24c73fbb3876a1ca561263a49da25e2d76ce0de26",
+    "quote": "Turnover | 4 | 84,412 | 92,328",
+    "note": "Kept from input (figures in £000; prior year £92,328k). Companies House 02476859 filing history checked 23 Nov 2026: newest is 'Full accounts made up to 31 March 2025', so no newer year."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Orbis AI's published roadmap says the platform was prepared for deployment across the Orbis ecosystem including drones; no drone service, maker or site is named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "May 2025 – Expansion & Roadmap : Integrated Sentry Protect and prepared for full deployment across the Orbis ecosystem, including CCTV towers, RapidFlex, Ajax, Videofied, and drones",
+    "quote_en": "",
+    "source_url": "https://www.orbisprotect.com/2026/01/28/orbis-ai-redefining-security-through-contextual-intelligence/",
+    "page_date": "2026-01-28 (date in URL)"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "The Orbis AI product page lists integration with drone flights as a feature of its monitoring platform; it does not say Orbis flies drones.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Third-party integration – Seamless integration with camera patrols, drone flights, and the arming or disarming of existing security systems.",
+    "quote_en": "",
+    "source_url": "https://www.orbisprotect.com/products-services/cctv/orbis-ai/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "writes_about",
+    "summary": "A blog post describes drones used by 'auditors' to scout sites as an emerging threat; no counter-drone product is offered.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "A newer and increasingly common challenge comes from self-styled “auditors” using drones to film sites and assess security measures from outside the perimeter.",
+    "quote_en": "",
+    "source_url": "https://www.orbisprotect.com/2026/07/03/from-illegal-raves-to-urban-explorers-how-site-risks-have-changed-over-the-last-five-years/",
+    "page_date": "2026-07-03 (date in URL)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Project Cube Bidco Limited (company 11439640)",
+    "quote": "Project Cube Bidco Limited Active ... Notified on 28 August 2018 ... Registration number 11439640 ... Ownership of shares – 75% or more",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/02476859/persons-with-significant-control"
+   },
+   "regional_bodies": [
+    {
+     "name": "Orbis Belfast (Loughside Ind. Estate)",
+     "place": "Belfast, Northern Ireland",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis Birmingham (Garretts Green)",
+     "place": "Birmingham",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis Wakefield (Horbury)",
+     "place": "Wakefield",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis Seaham (Dawdon Enterprise Park)",
+     "place": "County Durham",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis Liverpool (Bromborough, Wirral)",
+     "place": "Wirral",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis St Helens",
+     "place": "St Helens",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Optosafe South (Ollerton)",
+     "place": "New Ollerton, Notts",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis Glasgow (two sites: London Road Ind. Estate and CityLink Ind. Estate)",
+     "place": "Glasgow",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis Aberdeen (Banchory)",
+     "place": "Aberdeenshire",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis Edinburgh (Livingston)",
+     "place": "Livingston",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis Dartford",
+     "place": "Dartford, Kent",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis London HQ (Beaufort House, Uxbridge)",
+     "place": "Uxbridge",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Vigilance (London Bridge; 'an Orbis group company', also Wrexham)",
+     "place": "London / Wrexham",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Secure Site UK (Worthing)",
+     "place": "Worthing",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Orbis Cardiff (Aberbargoed)",
+     "place": "Wales",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Veritas (Malmesbury, Wiltshire)",
+     "place": "Wiltshire",
+     "source_url": "https://www.orbisprotect.com/about-us/contact/"
+    },
+    {
+     "name": "Optosafe Ireland (acquired 2024)",
+     "place": "Republic of Ireland",
+     "source_url": "https://www.orbisprotect.com/about-us/orbis-group/"
+    },
+    {
+     "name": "Panthera Group Limited (acquired 2025)",
+     "place": "UK",
+     "source_url": "https://www.orbisprotect.com/about-us/orbis-group/"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.securityinformed.com/news/orbis-protect-defendec-merge-provide-military-security-equipment-co-10981-ga-co-1549615975-ga.1583234245.html",
+    "why": "empty",
+    "looking_for": "Old Orbis/Defendec tie-up article (found in search); check if any drone or perimeter-sensor product is involved."
+   }
+  ],
+  "searches": [
+   "WordPress site search (wp-json/wp/v2/search) on orbisprotect.com: drone, dock, UAV, aerial, robot, autonomous, unmanned",
+   "SearXNG: \"Orbis Protect\" drone (0 results: engines rate-limited)",
+   "SearXNG: \"Orbis\" vacant property drone survey (0 results)",
+   "SearXNG: \"Orbis Protect\" turnover 2025 (0 results)",
+   "WebSearch: \"Orbis Protect\" drone",
+   "WebSearch: \"Orbis\" \"vacant property\" drone security UK Orbis Protect drones Sentry"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.orbisprotect.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.orbisprotect.com/2026/07/03/from-illegal-raves-to-urban-explorers-how-site-risks-have-changed-over-the-last-five-years/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.orbisprotect.com/2026/01/28/orbis-ai-redefining-security-through-contextual-intelligence/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.orbisprotect.com/products-services/cctv/orbis-ai/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.orbisprotect.com/case-studies/temporary-works-permanent-standards-a-smarter-way-to-secure-sites/",
+    "result": "ok ('Docks' = London's Royal Docks area, not a drone dock)"
+   },
+   {
+    "url": "https://www.orbisprotect.com/2026/05/08/fuel-theft-on-uk-construction-and-cni-sites-is-surging-heres-how-to-protect-your-site/",
+    "result": "ok (no drone content)"
+   },
+   {
+    "url": "https://www.orbisprotect.com/about-us/orbis-group/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.orbisprotect.com/about-us/contact/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.vigilanceprotects.com/",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://pantheragroup.com/",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://www.optosafe-ireland.com/",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02476859/persons-with-significant-control",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02476859/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securityinformed.com/news/orbis-protect-defendec-merge-provide-military-security-equipment-co-10981-ga-co-1549615975-ga.1583234245.html",
+    "result": "empty"
+   }
+  ],
+  "gaps": "SearXNG returned 0 results (engines rate-limited) so WebSearch was used. Orbis's site search, homepage and group company homepages checked; no drone service, dock or drone supplier found. The ultimate owner above Project Cube Bidco was not traced.",
+  "summary": "Orbis Protect is a UK vacant-property and site-security firm (CCTV towers, alarms, guarding, lone-worker devices) with about 17 UK and Irish depots and several acquired brands. It does not operate or sell drones or docks; it only writes that its Orbis AI monitoring platform can integrate 'drone flights' and was 'prepared' for drones. Turnover £84.4M for the year to 31 March 2025 is the newest filed figure."
+ },
+ {
+  "account_id": "b249e35f-801e-4fac-9cb0-b510b4cf515b",
+  "name": "Secom plc",
+  "country": "GB",
+  "website": {
+   "url": "https://secom.plc.uk/",
+   "status": "ok",
+   "note": "Input 'secom.plc.uk' is correct. Plain curl gets a Cloudflare 'Just a moment...' challenge (403); the local Firecrawl reads the site. Services: intruder alarms, access control, CCTV, video analytics, fire and life safety, cloud security, physical security, SoloGuard. Company number 02585807 matches the Companies House entity read (filed accounts cover page shows 'Registered number 02585807')."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/secom-plc",
+   "found_via": "website footer",
+   "found_on": "https://secom.plc.uk/?s=drone (raw HTML via Firecrawl)"
+  },
+  "revenue": [
+   {
+    "amount": 51449000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/02585807/filing-history/MzUyNzM4MDM2NWFkaXF6a2N4/document?format=pdf&download=0",
+    "quote": "Turnover 4 51,449 49,308",
+    "note": "Consolidated statement of comprehensive income for the year ended 31 December 2025, figures in £000 (2024: £49,308k). Group of companies' accounts filed 29 Jun 2026 (scanned PDF, read visually). Secom plc is the parent of this UK/Ireland group, so the consolidated figure is used."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "autonomous_drones",
+    "role": "writes_about",
+    "summary": "Not the UK company: the Japanese parent SECOM Co., Ltd. developed the AI security drone 'SECOM Drone XX' with an automatic hangar, announced 12 Oct 2023 for sale in Japan from spring 2024. No page links it to Secom plc in the UK.",
+    "maker": "SECOM Co., Ltd. (Japan)",
+    "model": "SECOM Drone XX",
+    "client_or_site": "Japan (parent company product)",
+    "quote": "2023年10月12日、セコム株式会社は、日本初となるAIを活用したセキュリティドローン「セコムドローンXX」を開発しました。",
+    "quote_en": "On 12 October 2023, SECOM Co., Ltd. developed the 'SECOM Drone XX', Japan's first security drone using AI.",
+    "source_url": "https://aismiley.co.jp/ai_news/secom-drone-xx-security-ai/",
+    "page_date": "2023-10-17 (最終更新日)"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "SECOM Co., Ltd. (Japan)",
+    "model": "hangar for SECOM Drone XX",
+    "role": "writes_about",
+    "client_or_site": "Japan; parent company product, not offered by Secom plc on its UK site",
+    "status_words": "2024年春に発売を予定 (sale planned for spring 2024)",
+    "quote": "新開発の格納庫を使用して、ドローンの格納・離着陸・バッテリー交換・充電を全自動で行い、迅速な再飛行を実現",
+    "quote_en": "Using a newly developed hangar, storage, take-off and landing, battery exchange and charging of the drone are fully automatic, enabling rapid re-flight.",
+    "source_url": "https://aismiley.co.jp/ai_news/secom-drone-xx-security-ai/",
+    "page_date": "2023-10-17 (最終更新日)"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "SECOM Co., Ltd. (Tokyo, Japan)",
+    "quote": "Secom Co Limited Active Correspondence address 1-5-1, Jingumae Shibuya-Ku, Tokyo, Japan Notified on 1 December 2022 ... Ownership of shares – 75% or more",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/02585807/persons-with-significant-control"
+   },
+   "regional_bodies": [],
+   "note": "The 2025 strategic report says the group works 'across the UK and Republic of Ireland' and has a 'development centre in Hull'; the website pages read do not list branches."
+  },
+  "needs_browser": [
+   {
+    "url": "https://secom.plc.uk/",
+    "why": "blocked",
+    "looking_for": "Cloudflare challenge for plain fetches (Firecrawl worked). Optional: a browser check of news/case-study pages for drones and of branch locations."
+   }
+  ],
+  "searches": [
+   "site search https://secom.plc.uk/?s=drone (via Firecrawl: 'Nothing Found Sorry, but nothing matched your search terms.')",
+   "Companies House search: secom plc",
+   "WebSearch: \"Secom plc\" drone",
+   "WebSearch: SECOM Co Ltd \"Drone XX\" security drone charging port autonomous"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.secom.plc.uk/",
+    "result": "blocked (Cloudflare 403 on plain curl)"
+   },
+   {
+    "url": "https://www.secom.plc.uk/ (Firecrawl)",
+    "result": "ok"
+   },
+   {
+    "url": "https://secom.plc.uk/?s=drone (Firecrawl)",
+    "result": "ok (no results)"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02585807",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02585807/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02585807/persons-with-significant-control",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02585807/filing-history/MzUyNzM4MDM2NWFkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok (scanned PDF, pages 2-5 and 17-18 read visually)"
+   },
+   {
+    "url": "https://aismiley.co.jp/ai_news/secom-drone-xx-security-ai/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "SearXNG engines rate-limited, WebSearch used. Only the site search for 'drone' was run on secom.plc.uk (Cloudflare blocks plain fetches); no UK drone content found. Whether the Japanese parent's drone or hangar is offered in the UK was not found anywhere. Employee count not read from the notes.",
+  "summary": "Secom plc is the UK and Ireland fire and security systems arm (alarms, CCTV, access control, monitoring) of Japan's SECOM Co., Ltd. We found no UK drone or dock activity; the Japanese parent makes its own security drones, including the 'SECOM Drone XX' with an automatic hangar (Japan, 2023-24). Group turnover was £51.4M for 2025 (filed accounts)."
+ },
+ {
+  "account_id": "f6266f11-b5ec-446b-a082-3371a376d82b",
+  "name": "SecuriGroup Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://www.securigroup.co.uk/",
+   "status": "ok",
+   "note": "Plain curl reads the site. Footer: 'All Rights Reserved 2025 | SecuriGroup® Ltd | Companies House SC346167', which matches the Companies House entity. Services: security officers, mobile patrols, keyholding, door supervision, events, systems (SecuriGroup Systems), ISOC (Security Operations Intelligence Centre), intelligence services, close protection; brands SGL, SecuriGroup Intelligence, Mayfair."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/securigroup/",
+   "found_via": "website footer",
+   "found_on": "https://www.securigroup.co.uk/ (raw HTML)"
+  },
+  "revenue": [
+   {
+    "amount": 101758529,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/9048b971ee0e3af5632b27bbd42e10f6734830932f8eeac62f09188bad935f95",
+    "quote": "Turnover | 4 101,758,529 | 88,881,735",
+    "note": "Kept from input. Companies House SC346167 filing history checked 23 Nov 2026: newest filing is 'Group of companies' accounts made up to 30 September 2025' (next due 30 June 2027), so no newer year. The filing is group accounts; the input labels the figure 'company' and we did not re-open the PDF to check whether it is the consolidated or the company line."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "At SecuriGroup's 2026 Innovation Day in Glasgow, partners (not named) showed technologies including drone capability and robotics; the page does not say SecuriGroup operates drones.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Glasgow Science Centre (event)",
+    "quote": "Our partners showcased a range of technologies, from access control and CCTV to drone capability, robotics and fire detection systems - demonstrating how integrated solutions can enhance safety, efficiency and resilience.",
+    "quote_en": "",
+    "source_url": "https://www.securigroup.co.uk/innovation-day-bringing-the-future-of-security-together",
+    "page_date": "June 19, 2026"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "None found: SecuriGroup Limited is itself the group parent (files group accounts); persons with significant control are individuals (Mr Alan William Morton, more than 50%)",
+    "quote": "Persons with significant control: 2 active persons with significant control ... Mr Alan William Morton Active",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/SC346167/persons-with-significant-control"
+   },
+   "regional_bodies": [
+    {
+     "name": "SecuriGroup London office",
+     "place": "London",
+     "source_url": "https://www.securigroup.co.uk/innovation-day-bringing-the-future-of-security-together (footer 'Our Offices')"
+    },
+    {
+     "name": "SecuriGroup Manchester office",
+     "place": "Manchester",
+     "source_url": "https://www.securigroup.co.uk/innovation-day-bringing-the-future-of-security-together (footer)"
+    },
+    {
+     "name": "SecuriGroup Glasgow office (registered office 300 Bath Street)",
+     "place": "Glasgow",
+     "source_url": "https://www.securigroup.co.uk/innovation-day-bringing-the-future-of-security-together (footer)"
+    },
+    {
+     "name": "SecuriGroup Edinburgh office",
+     "place": "Edinburgh",
+     "source_url": "https://www.securigroup.co.uk/innovation-day-bringing-the-future-of-security-together (footer)"
+    },
+    {
+     "name": "SecuriGroup Aberdeen office",
+     "place": "Aberdeen",
+     "source_url": "https://www.securigroup.co.uk/innovation-day-bringing-the-future-of-security-together (footer)"
+    },
+    {
+     "name": "SecuriGroup Belfast office",
+     "place": "Belfast",
+     "source_url": "https://www.securigroup.co.uk/innovation-day-bringing-the-future-of-security-together (footer)"
+    },
+    {
+     "name": "SecuriGroup Dublin office",
+     "place": "Dublin, Ireland",
+     "source_url": "https://www.securigroup.co.uk/innovation-day-bringing-the-future-of-security-together (footer)"
+    }
+   ],
+   "note": "Footer brand logos: SecuriGroup Systems, SGL, SecuriGroup Intelligence, Mayfair."
+  },
+  "needs_browser": [],
+  "searches": [
+   "sitemap https://www.securigroup.co.uk/sitemap.xml (all URLs listed; titles scanned)",
+   "RSS feed https://www.securigroup.co.uk/feed/rss2 grep drone|UAV|unmanned|robot",
+   "WebSearch: SecuriGroup drone security Scotland",
+   "SearXNG not retried (rate-limited earlier in this batch)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.securigroup.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/systems-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/specialist-services",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/isoc",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/ports",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/intelligence-services",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/data-centre-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/news",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/insights",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/blog",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/about-us",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/feed/rss2",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/innovation-day-bringing-the-future-of-security-together",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/glasgow-2026-intelligence-report",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/data-centre-security-a-smarter-approach-to-protecting-critical-infrastructure",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securigroup.co.uk/alex-bell-promoted-to-head-of-technology",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/SC346167",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/SC346167/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/SC346167/persons-with-significant-control",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The Innovation Day page does not name the partners that showed drone capability. No other drone or dock evidence on the site or in search. SearXNG rate-limited; WebSearch used.",
+  "summary": "SecuriGroup is a Glasgow-headquartered guarding, systems and intelligence security group with seven UK and Irish offices. It does not operate or sell drones; its only drone mention is that unnamed partners showed 'drone capability' at its June 2026 Innovation Day. Turnover £101.8M for the year to 30 September 2025 (filed)."
+ },
+ {
+  "account_id": "b1741f7c-76ff-4d0e-bcae-d4be1c494ae5",
+  "name": "Securitas Security Services (UK) Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://www.securitas.uk.com/",
+   "status": "ok",
+   "note": "Plain curl reads the site. Services: guarding, mobile services, remote services (alarm/CCTV monitoring), electronic security, fire safety, corporate risk management. No drone or drone-in-a-box service page on the UK site (unlike securitas.ie)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/securitasuk",
+   "found_via": "website footer",
+   "found_on": "https://www.securitas.uk.com/ (raw HTML, link 'linkedin.com/company/securitasuk?utm_source=UK COM website…')"
+  },
+  "revenue": [
+   {
+    "amount": 344655442,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/e535f5c6f04fc10398239e188c5080bfa369dabf8f321bb6523ba8bd12cb83b4",
+    "quote": "Turnover | 4 | 344,655,442 | 330,548,117",
+    "note": "Kept from input. Companies House 01146486 filing history checked 23 Nov 2026: newest is 'Full accounts made up to 31 December 2025', so no newer year."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "counter_drone",
+    "role": "operates",
+    "summary": "A Securitas case story on the UK site says Securitas implemented a dedicated drone detection service for a Nordic data centre client, linked to guards and the Securitas Operations Centre; the client is in the Nordics, not the UK, so this is group work republished by Securitas UK.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "large Nordic data centre operator (not named; not UK)",
+    "quote": "Based on this understanding, Securitas implemented a dedicated drone detection service that could: Help detect and track drones in real time to provide immediate visibility over the airspace Connect drone alerts directly with guards and the Securitas Operations Centre (SOC)",
+    "quote_en": "",
+    "source_url": "https://www.securitas.uk.com/news-insights/blogs/drone-detection-is-transforming-data-centre-security/",
+    "page_date": "July 29, 2026"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "operates",
+    "summary": "A case story on the UK site describes an autonomous patrol robot connected to the Securitas SOC at an outlet centre in Germany (group work, not UK).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "large outlet centre in Germany (not named)",
+    "quote": "At night, an autonomous patrol robot takes over perimeter patrols. It follows predefined routes, continuously monitors the site and detects irregularities based on predefined criteria. The robot is connected directly to the Securitas Security Operations Centre (SOC).",
+    "quote_en": "",
+    "source_url": "https://www.securitas.uk.com/news-insights/blogs/robot-patrol/",
+    "page_date": "August 14, 2026"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "sells",
+    "summary": "Sister company Securitas Ireland (not the UK company) offers drone-in-a-box systems in docking stations; no maker is named. Recorded as group context only.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Ireland (securitas.ie, sister company)",
+    "quote": "Securitas offers drone-in-a-box systems that automatically deploy in response to security triggers. Housed in secure docking stations, these autonomous drones use high-resolution cameras, sensors, and AI to detect and track threats.",
+    "quote_en": "",
+    "source_url": "https://www.securitas.ie/products-and-services/electronic-security/drone-solutions/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "sells",
+    "client_or_site": "Ireland: Securitas Ireland (sister company in the Securitas AB group), not the UK company",
+    "status_words": "Securitas offers drone-in-a-box systems",
+    "quote": "Drone-in-a-box systems provide a fully autonomous security solution. Drones are housed in secure docking stations that handle take-off, landing, and recharging.",
+    "quote_en": "",
+    "source_url": "https://www.securitas.ie/products-and-services/electronic-security/drone-solutions/",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [
+   "flytforce: prospect (none) as \"UK\"",
+   "flytforce: prospect (inbound) as \"Securitas\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "Securitas Services Holding UK Limited (05759961), within the Securitas AB group",
+    "quote": "Securitas Services Holding Uk Limited Active Correspondence address Cobra House, Ortensia Drive, Wavendon Business Park, Milton Keynes ... Registration number 05759961",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/01146486/persons-with-significant-control"
+   },
+   "regional_bodies": [
+    {
+     "name": "Securitas UK offices listed on the site: Aberdeen, Belfast, Birmingham, Bristol, Cambridge, Cardiff, Chelmsford, Chester, Crawley, Cumbria, East London, Edinburgh, Gateshead, Glasgow, Liverpool, Luton, Maidstone, Manchester, Milton Keynes (HQ, Cobra House), Norwich, Portsmouth, Preston, Reading, Swansea, Swindon, Wakefield, Walsall, Warrington, West London",
+     "place": "UK-wide (29 office pages)",
+     "source_url": "https://www.securitas.uk.com/contact-and-support/office-listings/"
+    }
+   ],
+   "note": "Securitas Spain (in our partner list) is a sister company in the same Securitas AB group; no direct project link between Securitas UK and Securitas Spain was found."
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.securitas.uk.com/news-insights/blogs/closing-the-aerospace-gap/",
+    "why": "empty",
+    "looking_for": "WebSearch listed this Securitas UK post as a drone detection case for an aerospace client; the URL now redirects to the homepage (plain curl and Firecrawl) and Wayback has no copy. Check if it exists and whether the site is in the UK."
+   }
+  ],
+  "searches": [
+   "site search https://www.securitas.uk.com/search-page/?q=drone (7 results), drones, dock (6 results, all office pages), UAV (nothing found), robot (2 results)",
+   "sitemap https://www.securitas.uk.com/sitemap.xml grep drone|robot|remote|technolog|innovat|aerial",
+   "WebSearch: \"Securitas UK\" drone",
+   "WebSearch: Securitas UK \"drone-in-a-box\" OR \"DJI Dock\" OR \"drone dock\" Securitas United Kingdom"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.securitas.uk.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.uk.com/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.uk.com/search-page/?q=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.uk.com/search-page/?q=robot",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.uk.com/news-insights/blogs/drone-detection-is-transforming-data-centre-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.uk.com/news-insights/blogs/robot-patrol/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.uk.com/news-insights/blogs/three-reasons-why-were-putting-new-and-emerging-security-technologies-to-the-test/",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://www.securitas.uk.com/news-insights/blogs/the-future-of-mobile-guarding-in-the-uk-is-technology/",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://www.securitas.uk.com/news-insights/blogs/closing-the-aerospace-gap/",
+    "result": "empty (redirects to homepage)"
+   },
+   {
+    "url": "https://www.securitas.uk.com/contact-and-support/office-listings/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.ie/products-and-services/electronic-security/drone-solutions/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/01146486",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/01146486/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/01146486/persons-with-significant-control",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No UK-specific drone, dock or counter-drone deployment found on the UK site; the drone items on it are group case stories from the Nordics and Germany. The 'closing the aerospace gap' post could not be read. Securitas group drone programmes in other countries (Ireland drone-in-a-box page; WebSearch also surfaced a German BVLOS approval and a Norwegian drone supplier tie-up) were not researched in depth because this account is the UK company. SearXNG rate-limited; WebSearch used.",
+  "summary": "Securitas UK is the UK guarding, mobile, remote monitoring, electronic security and fire business of Securitas AB, with about 29 office locations. Its own site offers no drone or dock service; it republishes group case stories on drone detection (Nordic data centre) and a patrol robot (Germany), while sister company Securitas Ireland sells drone-in-a-box with an unnamed maker. Turnover £344.7M in 2025 (filed); our CRM already has it as a prospect."
+ },
+ {
+  "account_id": "72a94cba-7101-4b22-a5c5-71f46c69036e",
+  "name": "Security Drone Group",
+  "country": "GB",
+  "website": {
+   "url": "https://www.securitydronegroup.com/",
+   "status": "changed",
+   "note": "Input had no website; found it from the input's drone evidence. Framer site with Home, About, Services, Contact; no company number, no address, no LinkedIn link in the HTML. Footer 'Copyright 2025'. About page says 'We play to our Yorkshire roots', consistent with SECURITY DRONE GROUP LTD (16199001), registered office in Wakefield, SIC 80100/80200, director Jordan Arthur Morris (the MD named in Corps Security's press release). Name match only; the site gives no number to confirm."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "",
+   "found_on": "not on securitydronegroup.com (raw HTML of home, about, services, contact checked) and not in search results"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Security Drone Group sells drone security patrol services; its site says its autonomous drones run programmed patrols, e.g. for country estates.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "country estates (no client named)",
+    "quote": "Our autonomous drones conduct programmed patrols, offering 24/7 monitoring and rapid response to detect intruders, monitor boundaries, and safeguard valuable assets, livestock, and secluded properties with high-definition thermal and visual cameras.",
+    "quote_en": "",
+    "source_url": "https://www.securitydronegroup.com/",
+    "page_date": "no date on page (footer 'Copyright 2025')"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Services page lists perimeter security with automated patrol routes, event security, site inspections and emergency response by drone.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Continuous monitoring of property boundaries with automated patrol routes, breach detection, and instant alert capabilities. Our drones can cover large perimeters faster and more thoroughly than ground-based security.",
+    "quote_en": "",
+    "source_url": "https://www.securitydronegroup.com/services",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "trial",
+    "summary": "With Corps Security, SDG ran a week-long proof-of-concept trial in November 2024 of a DJI Dock 2 with M3TD at a ~300-acre East Midlands estate of a major high-street retailer.",
+    "maker": "DJI",
+    "model": "Dock 2 with Matrice 3TD",
+    "client_or_site": "major high street retailer's estate, East Midlands (not named)",
+    "quote": "a proof of concept trial was conducted utilising the M3TD drone system deployed with the DJI Dock 2 drone hanger, a tool designed for autonomous operations.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Drone-Security-Case-Study-Enhancing-a-major-high-street-retailers-surveillance-3.pdf",
+    "page_date": "no date on page (uploaded 2025/06 per URL; trial dated 'In November 2024' in text)"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "DJI",
+    "model": "Dock 2 (with M3TD)",
+    "role": "trial",
+    "client_or_site": "major high street retailer, ~300-acre estate in the East Midlands (with Corps Security)",
+    "status_words": "In November 2024, Corps Security partnered with Security Drone Group (SDG) to conduct a comprehensive week-long trial",
+    "quote": "The trial utilised the DJI Dock 2 with the M3TD drone, and key performance metrics included:",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Drone-Security-Case-Study-Enhancing-a-major-high-street-retailers-surveillance-3.pdf",
+    "page_date": "no date on page (URL path 2025/06)"
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock 2 (with M3TD; M4TD also evaluated; Dock 3 + M4TD recommended)",
+    "role": "trial",
+    "client_or_site": "global retail sports brand distribution centre, dock placed on the facility roof (with Corps Security)",
+    "status_words": "comprehensive 24-hour trial ... Corps Security has recommended implementing the advanced Dock 3 and M4TD system",
+    "quote": "The trial utilised the DJI Dock 2 with M3TD drone while also evaluating the superior capabilities of the M4TD system.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Drone-Security-Case-Study-Elevating-security-for-a-global-retail-sports-brand-3.pdf",
+    "page_date": "no date on page (URL path 2025/06)"
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock 3 (with M4TD)",
+    "role": "trial",
+    "client_or_site": "steelworks, critical national infrastructure site (not named; with Corps Security)",
+    "status_words": "In March 2025, Corps Security partnered with Security Drone Group (SDG) to conduct a comprehensive 24-hour trial",
+    "quote": "Corps Security deployed the advanced DJI Dock 3 and M4TD drone system featuring sophisticated AI capabilities.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Drone-Security-Case-Study-Eyes-in-the-sky-Optimising-a-steelworks-security-perimeter-3.pdf",
+    "page_date": "no date on page (URL path 2025/06)"
+   }
+  ],
+  "dji_dock": "yes",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Corps Security (not in our partner list)",
+    "relation": "UK guarding company that launched its drone security service in partnership with SDG (June 2025); SDG runs the drone side",
+    "quote": "Corps Security, the social enterprise security specialist, has launched drone security in partnership with the Security Drone Group, experts in advanced aerial surveillance and AI-powered security solutions.",
+    "source_url": "https://www.corpssecurity.co.uk/corps-security-press-releases/corps-security-launches-drone-security-service-in-partnership-with-security-drone-group/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "None found; SECURITY DRONE GROUP LTD (16199001) is owned 75%+ by its director Jordan Arthur Morris (Companies House PSC)",
+    "quote": "Mr Jordan Arthur Morris Active ... Ownership of shares – 75% or more",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/16199001/persons-with-significant-control"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "Companies House company search: security drone group",
+   "Companies House officer search: jordan morris",
+   "WebSearch: \"Security Drone Group\" Jordan Morris drone",
+   "WebSearch: \"Security Drone Group\" \"DJI Dock\" OR \"Dock 3\" OR \"drone in a box\" UK",
+   "WebSearch: \"Security Drone Group\" linkedin Wakefield drone security",
+   "WebSearch (earlier, SecuriGroup): SecuriGroup drone security Scotland (surfaced Corps/SDG pages)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.securitydronegroup.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitydronegroup.com/about",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitydronegroup.com/services",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitydronegroup.com/contact",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/corps-security-press-releases/corps-security-launches-drone-security-service-in-partnership-with-security-drone-group/",
+    "result": "ok (June 12, 2025)"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Drone-Security-Case-Study-Enhancing-a-major-high-street-retailers-surveillance-3.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Drone-Security-Case-Study-Elevating-security-for-a-global-retail-sports-brand-3.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Drone-Security-Case-Study-Eyes-in-the-sky-Optimising-a-steelworks-security-perimeter-3.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Corps-Security-Drone-Security-Fact-Sheet-3.pdf",
+    "result": "ok (mentions 'drone dock locations', no maker)"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/16199001",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/16199001/officers",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/16199001/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/16199001/persons-with-significant-control",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No revenue: SECURITY DRONE GROUP LTD (incorporated 21 January 2025) filed 'Accounts for a dormant company made up to 31 January 2026' (filed 22 Sep 2026), so no turnover is stated; the trading may sit in another entity we did not find. The DJI Dock trials are described in Corps Security's documents; SDG's own site names no maker, dock or software. No LinkedIn company page found. Dock software (FlightHub 2 or other) not stated anywhere. SearXNG rate-limited; WebSearch used.",
+  "summary": "Security Drone Group is a young Yorkshire drone security operator offering autonomous drone patrols, perimeter, event and inspection flights, and is Corps Security's drone partner. With Corps it trialled DJI Dock 2 (M3TD) at a retailer's estate (Nov 2024) and a sports brand's distribution centre, and DJI Dock 3 (M4TD) at a steelworks (Mar 2025). No revenue: its company filed dormant accounts to January 2026."
+ },
+ {
+  "account_id": "8aae745c-7ed7-4895-b8f1-ff5315c09b13",
+  "name": "Showsec International Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://showsec.co.uk/",
+   "status": "ok",
+   "note": "www.showsec.co.uk redirects to showsec.co.uk. Footer: 'Showsec International Ltd registered ( 2187286 ) in England and Wales', matching Companies House 02187286. Services: venue, event, sports, local government and public events security, consultancy, VIP close protection."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/showsecuk",
+   "found_via": "website footer",
+   "found_on": "https://showsec.co.uk/ (raw HTML)"
+  },
+  "revenue": [
+   {
+    "amount": 48070601,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/99a039098077e27304240a6738da8c0eb328d2a7cab71fa7edf4ee92e9fd33ea",
+    "quote": "Turnover increased to £48,070,601 (2024: £39,501,262) due to major one-off events, continued growth in",
+    "note": "Kept from input. Companies House 02187286 filing history checked 23 Nov 2026: newest is 'Full accounts made up to 31 December 2025', so no newer year."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "International Crowd Management Company (ICMC), Netherlands",
+    "quote": "Showsec is part of the International Crowd Management Company (ICMC), headquartered in the Netherlands.",
+    "source_url": "https://showsec.co.uk/group-companies/"
+   },
+   "regional_bodies": [
+    {
+     "name": "Showsec Head Office (Regent House, 16 West Walk)",
+     "place": "Leicester",
+     "source_url": "https://showsec.co.uk/contact-us/"
+    },
+    {
+     "name": "Showsec area offices: Scotland Highlands, Scotland Central, Newcastle, Leeds, Sheffield, Liverpool, Manchester, East Midlands, West Midlands, Wales and South West, South Central, London and South East",
+     "place": "UK",
+     "source_url": "https://showsec.co.uk/contact-us/"
+    },
+    {
+     "name": "Showsec (Asia), regional office",
+     "place": "Bangkok, Thailand",
+     "source_url": "https://showsec.co.uk/group-companies/"
+    },
+    {
+     "name": "TSC Crowd Management (sister company)",
+     "place": "Netherlands",
+     "source_url": "https://showsec.co.uk/group-companies/"
+    }
+   ],
+   "note": "Companies House PSC lists Mr Diederik Van Berkum (more than 25% but not more than 50%, notified 20 May 2026); Live Nation Entertainment, Inc. is listed as a ceased PSC."
+  },
+  "needs_browser": [],
+  "searches": [
+   "WordPress site search (wp-json/wp/v2/search) on showsec.co.uk: drone, drones, UAV, counter-drone, aerial (all 0 results)",
+   "WebSearch: Showsec drone event security crowd management drone"
+  ],
+  "pages_read": [
+   {
+    "url": "https://showsec.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://showsec.co.uk/group-companies/",
+    "result": "ok"
+   },
+   {
+    "url": "https://showsec.co.uk/contact-us/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02187286/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02187286/persons-with-significant-control",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No drone, counter-drone or dock content on the site (site search returns nothing) or in web search. SearXNG rate-limited; WebSearch used.",
+  "summary": "Showsec is a Leicester-based crowd management and event security company with 12 UK area offices, part of the Dutch ICMC group with TSC Crowd Management and Showsec Asia. We found no drone or dock activity. Turnover £48.1M in 2025 (filed)."
+ },
+ {
+  "account_id": "3c651e85-be78-4ecf-8587-7cc93296129e",
+  "name": "Sodexo Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://uk.sodexo.com/",
+   "status": "changed",
+   "note": "Input 'sodexo.co.uk' returns an empty 200 page to curl (no content, no redirect); the UK & Ireland site is uk.sodexo.com (read via the local Firecrawl). Sodexo Limited is a food and facilities management company; security is one of its soft FM services ('From reassuring presence to discreet protection...'), and it runs prisons (Justice) and defence support services."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/showcase/sodexouk-ire/",
+   "found_via": "website footer",
+   "found_on": "https://uk.sodexo.com/ (raw HTML via Firecrawl). Note: this is a LinkedIn showcase page for Sodexo UK & Ireland, not a /company/ page."
+  },
+  "revenue": [
+   {
+    "amount": 1437000000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/00842846/filing-history/MzUyNDM1MzE3NGFkaXF6a2N4/document?format=pdf&download=0",
+    "quote": "Turnover decreased from £1,521m in 2024 to £1,437m in 2025, primarily due to the transfer of trade and assets of the Live! segment from Sodexo Limited to Sodexo Live! UK Limited",
+    "note": "Whole-company turnover (all services, mostly food and FM) for the year ended 31 August 2025; strategic report page 1 of the full accounts filed 29 May 2026 (scanned PDF, read visually). Not a security-only figure."
+   },
+   {
+    "amount": 60500000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.infologue.com/exclusive/top-best-security-companies-uk-2025/",
+    "quote": "Sodexo £60,500,000",
+    "note": "Kept from input: a security-companies ranking figure (company-supplied/ranking basis), presumably Sodexo's UK security revenue; not re-checked."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Sodexo Holdings Limited (2987170); ultimate parent Sodexo S.A. (France)",
+    "quote": "Sodexo Limited (the \"Company\") is a wholly owned subsidiary of Sodexo Holdings Limited and forms an integral part of the Sodexo Group's operations within the United Kingdom and Ireland. The Company's ultimate parent undertaking is Sodexo S.A., a French corporation listed on the Paris Euronext.",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/00842846/filing-history/MzUyNDM1MzE3NGFkaXF6a2N4/document?format=pdf&download=0"
+   },
+   "regional_bodies": [],
+   "note": "Sister UK entities seen in the accounts and Companies House search: Sodexo Live! UK Limited (took over the Live! segment), Sodexo FM Ltd. The site does not list regional branches."
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.sodexo.co.uk/",
+    "why": "empty",
+    "looking_for": "Input domain returns an empty page to curl; confirm it redirects to uk.sodexo.com in a browser."
+   }
+  ],
+  "searches": [
+   "https://uk.sodexo.com/search?q=drone (404: no site search at that address)",
+   "Companies House company search: sodexo limited",
+   "WebSearch: Sodexo UK drone prison OR security OR \"drone\" Sodexo Justice Services drones"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.sodexo.co.uk/",
+    "result": "empty"
+   },
+   {
+    "url": "https://uk.sodexo.com/ (Firecrawl)",
+    "result": "ok"
+   },
+   {
+    "url": "https://uk.sodexo.com/industries/justice",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://uk.sodexo.com/industries/defence",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://uk.sodexo.com/brands-services/facilities-management",
+    "result": "ok (security listed; no drone words)"
+   },
+   {
+    "url": "https://uk.sodexo.com/newsroom/2026/jean-renton-fiscal-2026-results",
+    "result": "ok (no figures)"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/00842846/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/00842846/persons-with-significant-control",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/00842846/filing-history/MzUyNDM1MzE3NGFkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok (scanned PDF, pages 2-4 read visually)"
+   }
+  ],
+  "gaps": "No site search on uk.sodexo.com; drone check relied on the justice, defence and FM pages and web search. No drone, counter-drone or dock evidence found, including at its prisons. Security-only revenue is only the ranking figure from the input. SearXNG rate-limited; WebSearch used.",
+  "summary": "Sodexo Limited is the UK food and facilities management arm of Sodexo S.A.; security is one soft-FM service, alongside prison and defence support contracts. We found no drone, counter-drone or dock activity. Whole-company turnover was £1,437M for the year to 31 August 2025 (filed); the input's ranking puts its security revenue at £60.5M."
+ },
+ {
+  "account_id": "30624656-75e9-446b-a7ff-f0b58ab00eba",
+  "name": "Triton Group Holdings Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://tritongroup.co.uk/",
+   "status": "changed",
+   "note": "Input had no website. The group site tritongroup.co.uk presents Triton Group and its brands; its footer names the operating company Triton Security and Facilities Management Limited (04628386). Triton Group Holdings Ltd is company 08501041 (previously Triton Security Group Ltd), a holding company (SIC 64209) at the same Wetherby address."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/tritongroup/",
+   "found_via": "website footer",
+   "found_on": "https://tritongroup.co.uk/ (raw HTML)"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Group-level blog line (2019): Triton Group says it deploys drones when necessary; no service, maker or site named. Same evidence as the operating company Triton Security & Facilities Management.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "At Triton Group, we deploy drones whenever necessary to help us in protecting people and property.",
+    "quote_en": "",
+    "source_url": "https://triton-security.com/news/security-in-sight/drones-how-do-they-fly-with-you/",
+    "page_date": "2019-08-12 (datePublished)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Triton Group of Companies Ltd (13047707), owned by Triton Consortium Ltd (15734046)",
+    "quote": "Triton Group Of Companies Ltd Active ... Notified on 26 February 2021 ... Registration number 13047707 ... Ownership of shares – 75% or more",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/08501041/persons-with-significant-control"
+   },
+   "regional_bodies": [
+    {
+     "name": "Triton Security & Facilities Management Ltd (04628386), core trading company",
+     "place": "Wetherby, West Yorkshire",
+     "source_url": "https://find-and-update.company-information.service.gov.uk/company/08501041/filing-history/MzU0NTY4NjY2OWFkaXF6a2N4/document?format=pdf&download=0"
+    },
+    {
+     "name": "Triton Risk Management Ltd",
+     "place": "UK",
+     "source_url": "https://find-and-update.company-information.service.gov.uk/company/08501041/filing-history/MzU0NTY4NjY2OWFkaXF6a2N4/document?format=pdf&download=0"
+    }
+   ],
+   "note": "Strategic report 2025: 'Triton Group Holdings Ltd incorporates Triton Security & Facilities Management Ltd, and Triton Risk Management Ltd.' Group site brands: Triton Trak, Triton Systems, Triton Projects, Triton Risk, Triton Recruitment, Triton Waking Watch. The CEO led a management buyout of the group in 2024 (tritongroup.co.uk/triton-group/triton-security/)."
+  },
+  "needs_browser": [],
+  "searches": [
+   "Companies House company search: triton group holdings limited",
+   "same site and web searches as Triton Security & Facilities Management (WordPress search on tritongroup.co.uk; triton-security.com ?s=drone/UAV/aerial; WebSearch \"Triton Security\" OR \"Triton Group\" Wetherby drone security)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://tritongroup.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://tritongroup.co.uk/triton-group/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/08501041",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/08501041/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/08501041/persons-with-significant-control",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/08501041/filing-history/MzU0NTY4NjY2OWFkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok (scanned PDF, pages 2-5, 11-12 read visually)"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/13047707/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/13047707/filing-history/MzU0NTY4OTQzNGFkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok (pages 4-5 read visually)"
+   }
+  ],
+  "gaps": "No group revenue: Triton Group Holdings Ltd's full accounts to 31 December 2025 are single-entity holding-company accounts with no turnover line (income only from investments: 'Income from fixed assets investments 394,253'); its parent Triton Group of Companies Ltd also files holding-company accounts ('This is due to the entity's nature as a holding company'). The main trading figure is the subsidiary's £40.8M (see Triton Security & Facilities Management). No dock evidence.",
+  "summary": "Triton Group Holdings is the Wetherby holding company over Triton Security & Facilities Management and Triton Risk Management, under Triton Group of Companies Ltd and Triton Consortium Ltd after a 2024 management buyout. Its only drone evidence is a 2019 blog line that the group deploys drones when necessary; no docks found. It files holding-company accounts with no turnover."
+ },
+ {
+  "account_id": "b49de373-e8c5-4398-97dd-af6413f8c3b5",
+  "name": "Triton Security & Facilities Management Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://tritongroup.co.uk/",
+   "status": "ok",
+   "note": "Input tritongroup.co.uk is the group site; footer: 'Company Registration Number 04628386 ... Triton Security and Facilities Management Limited. Registered in England. Registered Office: Templar House, Sandbeck Court, Sandbeck Way, Wetherby', matching Companies House 04628386. The operating company also has its own site https://triton-security.com/ (guarding, mobile patrols, CCTV, alarms, waking watch, facilities management)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/tritongroup/",
+   "found_via": "website footer",
+   "found_on": "https://tritongroup.co.uk/ (raw HTML). This is the group page; no separate page for the operating company was seen on triton-security.com."
+  },
+  "revenue": [
+   {
+    "amount": 40808734,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/f74303457556f5604a1b20a83ece1ef00d335e8b78b847b7281b304b6c252539",
+    "quote": "Turnover | 40,808,734 | 40,451,724",
+    "note": "Kept from input. Companies House 04628386 filing history checked 23 Nov 2026: newest is 'Full accounts made up to 31 December 2025', so no newer year. The group's holding companies (Triton Group Holdings Ltd, Triton Group of Companies Ltd) file single-entity accounts with no turnover."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "A 2019 Triton blog post says the group deploys drones when necessary to protect people and property; no service page, maker, client or site is given.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "At Triton Group, we deploy drones whenever necessary to help us in protecting people and property.",
+    "quote_en": "",
+    "source_url": "https://triton-security.com/news/security-in-sight/drones-how-do-they-fly-with-you/",
+    "page_date": "2019-08-12 (datePublished; page shows '12 Aug')"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Triton Group Holdings Ltd (08501041), itself owned by Triton Group of Companies Ltd (13047707), owned by Triton Consortium Ltd (15734046) after the 2024 management buyout",
+    "quote": "Triton Group Holdings Limited Active ... Registration number 08501041 ... Ownership of shares – 75% or more",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/04628386/persons-with-significant-control"
+   },
+   "regional_bodies": [
+    {
+     "name": "Triton Security location pages: London, Manchester, Leeds, Newcastle, Hull, Scotland, Sheffield, Birmingham",
+     "place": "UK",
+     "source_url": "https://triton-security.com/?s=drone (site menu 'Locations')"
+    },
+    {
+     "name": "Triton Security head office (North Wing, Thorp Arch Grange, Wetherby)",
+     "place": "Wetherby, West Yorkshire",
+     "source_url": "https://triton-security.com/"
+    }
+   ],
+   "note": "Sister group brands on tritongroup.co.uk: Triton Trak, Triton Systems, Triton Projects, Triton Risk, Triton Recruitment, Triton Waking Watch."
+  },
+  "needs_browser": [],
+  "searches": [
+   "WordPress site search (wp-json/wp/v2/search) on tritongroup.co.uk: drone, drones, UAV, aerial, dock, robot (all 0 results)",
+   "site search https://triton-security.com/?s=drone (1 drone post, 1 solar farm post)",
+   "site search https://triton-security.com/?s=UAV, ?s=aerial",
+   "WebSearch: \"Triton Security\" OR \"Triton Group\" Wetherby drone security",
+   "Companies House company search: triton group holdings limited"
+  ],
+  "pages_read": [
+   {
+    "url": "https://tritongroup.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://tritongroup.co.uk/triton-group/",
+    "result": "ok"
+   },
+   {
+    "url": "https://tritongroup.co.uk/triton-group/triton-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://tritongroup.co.uk/triton-group/triton-systems/",
+    "result": "ok"
+   },
+   {
+    "url": "https://tritongroup.co.uk/triton-group/triton-risk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://triton-security.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://triton-security.com/?s=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://triton-security.com/news/security-in-sight/drones-how-do-they-fly-with-you/",
+    "result": "ok"
+   },
+   {
+    "url": "https://triton-riskmanagement.com/",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://www.tritontrak.com/",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/04628386/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/04628386/persons-with-significant-control",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The only drone evidence is one sentence in a 2019 blog post; no current drone service page, maker, or client. No dock evidence. SearXNG rate-limited; WebSearch used (no results about Triton and drones).",
+  "summary": "Triton Security & Facilities Management is the Wetherby-based core trading company of the Triton Group (guarding, mobile patrols, CCTV, alarms, waking watch, FM) with eight UK location pages. Its only drone mention is a 2019 blog line that 'we deploy drones whenever necessary'; no docks or drone suppliers found. Turnover £40.8M in 2025 (filed)."
+ },
+ {
+  "account_id": "2650b676-76bc-467a-b5ec-bd5a16bb71c2",
+  "name": "Ward Security Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://ward-security.co.uk/",
+   "status": "ok",
+   "note": "Plain curl gets 403 Forbidden; the local Firecrawl reads the site. Services: security personnel, mobile services, remote monitoring, video verification, void property, fencing, patrol and search dogs, counter-surveillance, cyber security, risk advisory. Company 05607258 (Ward Security Limited, head office Chatham Historic Dockyard) per Companies House; no company number was seen in the page text read."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/ward-security",
+   "found_via": "website footer",
+   "found_on": "https://ward-security.co.uk/ (raw HTML via Firecrawl)"
+  },
+  "revenue": [
+   {
+    "amount": 80975527,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/a4e5eca130fc814d9b666fbf6d4945bc09480975c8713e56f5b0434d7325ed37",
+    "quote": "Turnover | 5 | 80,975,527 | 74,689,607",
+    "note": "Kept from input. Companies House 05607258 filing history checked 23 Nov 2026: newest is 'Full accounts made up to 31 December 2025', so no newer year."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "sells",
+    "summary": "A Ward post says Ward has prioritised providing low-carbon security solutions to clients, including solar-powered CCTV towers and drones; no maker, client or site named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Ward has also prioritised the provision of low-carbon security solutions for clients, such as solar-powered mobile CCTV towers, drones and sustainable hoarding.",
+    "quote_en": "",
+    "source_url": "https://ward-security.co.uk/news/case_study/the-united-nations-international-day-of-clean-energy/",
+    "page_date": "January 2025 (page shows 26 and 31 January 2025)"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Ward's Technical Solutions Operations Manager wrote a thought-leadership post on drones for evidence gathering, perimeter monitoring with autonomous flights and event surveillance; it does not describe a Ward deployment.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Routine patrols are enhanced with autonomous drone flights that can detect unauthorised access or suspicious activity in real time.",
+    "quote_en": "",
+    "source_url": "https://ward-security.co.uk/news/case_study/drones-in-the-security-sector-the-new-frontier-of-evidence-gathering/",
+    "page_date": "28 May 2025"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "writes_about",
+    "summary": "A 2022 blog post discusses autonomous security robots (e.g. Knightscope); no Ward deployment.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Increasingly, we are witnessing the emergence of security robot prototypes that can patrol and monitor sites, especially in the US where autonomous ground drones (Robots) are gaining increasing exposure in the media.",
+    "quote_en": "",
+    "source_url": "https://ward-security.co.uk/news/the-robots-are-coming/",
+    "page_date": "2 August 2022"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Dart Bidco Limited (16525998), from 31 December 2025 (its own PSC register says no registrable person)",
+    "quote": "Dart Bidco Limited Active Correspondence address One Eleven, Edmund Street, Birmingham ... Notified on 31 December 2025 ... Ownership of shares – 75% or more",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/05607258/persons-with-significant-control"
+   },
+   "regional_bodies": [],
+   "note": "Companies House also lists WARD SECURITY GROUP HOLDINGS LIMITED (06276217) at the same Chatham head office. The contact page read via Firecrawl did not list branch offices; a Birmingham team is mentioned in news."
+  },
+  "needs_browser": [
+   {
+    "url": "https://ward-security.co.uk/",
+    "why": "blocked",
+    "looking_for": "Plain fetch returns 403 (Firecrawl works). Optional: check the contact/locations page for branch offices and the footer company number."
+   }
+  ],
+  "searches": [
+   "site search https://ward-security.co.uk/?s=drone (via Firecrawl: 3 posts)",
+   "site search https://ward-security.co.uk/?s=robot (via Firecrawl)",
+   "wp-json search attempted (blocked)",
+   "WebSearch: \"Ward Security\" drone",
+   "Companies House company search: ward security limited"
+  ],
+  "pages_read": [
+   {
+    "url": "https://ward-security.co.uk/",
+    "result": "blocked (403 plain curl); ok via Firecrawl"
+   },
+   {
+    "url": "https://ward-security.co.uk/news/case_study/drones-in-the-security-sector-the-new-frontier-of-evidence-gathering/",
+    "result": "ok"
+   },
+   {
+    "url": "https://ward-security.co.uk/news/case_study/the-united-nations-international-day-of-clean-energy/",
+    "result": "ok"
+   },
+   {
+    "url": "https://ward-security.co.uk/news/the-robots-are-coming/",
+    "result": "ok"
+   },
+   {
+    "url": "https://ward-security.co.uk/news/case_study/ward-keeps-an-empty-vulnerable-site-safe-with-our-tech-solutions/",
+    "result": "ok (no drone use)"
+   },
+   {
+    "url": "https://ward-security.co.uk/services/remote-monitoring/",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://ward-security.co.uk/services/mobile-services/",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://ward-security.co.uk/contact-us/",
+    "result": "ok (short, no offices)"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/05607258/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/05607258/persons-with-significant-control",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/16525998/persons-with-significant-control",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Ward says it provides drones to clients but names no maker, client or site and has no drone service page; no dock evidence. Who stands behind Dart Bidco (the December 2025 buyer) is not stated on Companies House. SearXNG rate-limited; WebSearch found nothing on Ward and drones.",
+  "summary": "Ward Security is a Chatham-headquartered guarding, mobile, remote monitoring and dog security company, bought by Dart Bidco Limited on 31 December 2025. It says it provides 'solar-powered mobile CCTV towers, drones' to clients and its technical solutions manager writes about autonomous drone patrols, but we found no named drone deployment, maker or dock. Turnover £81.0M in 2025 (filed)."
+ },
+ {
+  "account_id": "6ad731d5-bfd0-4cac-81ec-54bf32912e87",
+  "name": "Wilson James Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://wilsonjames.co.uk/",
+   "status": "ok",
+   "note": "www.wilsonjames.co.uk gives a Cloudflare 403 to plain curl; the local Firecrawl reads it. Three service lines: security (guarding, CCTV/access control, control room and remote monitoring, intelligence), aviation services at UK airports, and construction logistics."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/wilson-james/",
+   "found_via": "website footer",
+   "found_on": "https://www.wilsonjames.co.uk/ (raw HTML via Firecrawl)"
+  },
+  "revenue": [
+   {
+    "amount": 355125000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/02269560/filing-history/MzQ5ODYyMTY1OWFkaXF6a2N4/document?format=pdf&download=0",
+    "quote": "Turnover 355,125 300,525 18.2%",
+    "note": "Strategic report KPI table 'Performance vs prior year' (£'000) in the full accounts for the year ended 31 July 2025, filed 12 Jan 2026 (scanned PDF, page 5 read visually). Whole company, all three service lines (security, aviation, construction logistics)."
+   },
+   {
+    "amount": 142000000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.infologue.com/exclusive/top-best-security-companies-uk-2025/",
+    "quote": "Wilson James £142,000,000",
+    "note": "Kept from input: ranking figure, presumably security revenue only; not re-checked."
+   }
+  ],
+  "employees": {
+   "value": "6,173 (2025; 2024: 5,606)",
+   "source_url": "https://find-and-update.company-information.service.gov.uk/company/02269560/filing-history/MzQ5ODYyMTY1OWFkaXF6a2N4/document?format=pdf&download=0",
+   "quote": "Employee Numbers 6,173 5,606"
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "A Wilson James thought-leadership article says drones, robots and sensors add value for remote perimeters (rail, energy, solar farms) but people must lead; it describes no Wilson James deployment.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Drones, robotics, and smart sensors are at their best in conditions that are remote, repeatable, and expensive to resource with people alone.",
+    "quote_en": "",
+    "source_url": "https://wilsonjames.co.uk/insights/drones-robotics-and-the-future-of-security",
+    "page_date": "2026-03-04 (datePublished in page metadata)"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "writes_about",
+    "summary": "The Justice sector page cites the rise in prison drone incidents as a driver for countermeasures; no Wilson James counter-drone service is described.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "prisons in England and Wales (sector context)",
+    "quote": "MoJ data reported 1,712 drone incidents across prisons in England and Wales between April 2024 and March 2025, a 43% increase year-on-year; driving investment in countermeasures and broader prison security improvements.",
+    "quote_en": "",
+    "source_url": "https://wilsonjames.co.uk/industries/justice",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Wilson James Group Limited (06527539)",
+    "quote": "Wilson James Group Limited Active ... Registration number 6527539 ... Ownership of shares – 75% or more",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/02269560/persons-with-significant-control"
+   },
+   "regional_bodies": [],
+   "note": "Accounts say the aviation line serves '6 international airports'. Sister companies at the same Westcliff-on-Sea office include Wilson James Capital Limited and Wilson James Logistics Limited (Companies House search). The site lists no regional offices in the pages read."
+  },
+  "needs_browser": [
+   {
+    "url": "https://wilsonjames.co.uk/wp-content/uploads/2022/12/20221219_AS_MonthlyFocus12_Drones.pdf",
+    "why": "empty",
+    "looking_for": "2022 'Monthly Focus' on drones listed by WebSearch; now 404. Probably an aviation-security threat briefing, not a service."
+   },
+   {
+    "url": "https://www.wilsonjames.co.uk/",
+    "why": "blocked",
+    "looking_for": "Cloudflare 403 for plain fetches (Firecrawl works). Optional browser check of news pages for any drone pilot."
+   }
+  ],
+  "searches": [
+   "site search https://wilsonjames.co.uk/?s=drone (via Firecrawl: 1 article + Justice page)",
+   "sitemap index https://wilsonjames.co.uk/sitemap.xml (6 sub-sitemaps; not expanded)",
+   "WebSearch: \"Wilson James\" drone security OR \"drone\" Wilson James UK",
+   "Companies House company search: wilson james limited"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.wilsonjames.co.uk/",
+    "result": "blocked (Cloudflare 403 plain curl); ok via Firecrawl"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/?s=drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/insights/drones-robotics-and-the-future-of-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/industries/justice",
+    "result": "ok"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/capabilities/site-security",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/capabilities/surveillance-access-control",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/capabilities/cctv-access-control-security-technology",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/capabilities/control-room-remote-monitoring",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/capabilities/fulcrum-guardian",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/capabilities/proact",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/capabilities/wilson-james-control-tower",
+    "result": "ok (no drone words)"
+   },
+   {
+    "url": "https://wilsonjames.co.uk/wp-content/uploads/2022/12/20221219_AS_MonthlyFocus12_Drones.pdf",
+    "result": "404"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02269560/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02269560/persons-with-significant-control",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02269560/filing-history/MzQ5ODYyMTY1OWFkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok (scanned PDF, pages 3-5 read visually)"
+   }
+  ],
+  "gaps": "No drone, counter-drone or dock service found; only a 2026 thought-leadership article and sector context on prison drones. The 2022 drones briefing PDF is gone. SearXNG rate-limited; WebSearch used.",
+  "summary": "Wilson James is a large UK security, aviation services and construction logistics company (6,173 staff) owned by Wilson James Group Limited. It writes about drones and robotics and about prison drone incidents, but we found no drone or dock service, supplier or deployment. Turnover £355.1M for the year to 31 July 2025 (filed, all service lines); the input's ranking gives £142M for security."
+ }
+]

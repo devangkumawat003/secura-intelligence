@@ -18,7 +18,8 @@ import { createClient } from "@supabase/supabase-js";
 
 type Speaker = { fullName: string; title?: string | null; organisation?: string | null; role: string; account?: string | null; words: string; item?: string | null };
 type Session = { edition?: string | null; event?: { series: string; year: number } | null; title: string; track?: string | null; date?: string | null; topics: string[]; item: string; words: string; speakers?: Speaker[] };
-const TOPICS = new Set(["drones", "dfr", "docked_drones", "drone_autonomy", "public_safety_drones", "security_drones", "counter_drone"]);
+// S-local-110 (23 Nov 2026): plus remote_monitoring, ai_video_analytics, perimeter_critical_infrastructure.
+const TOPICS = new Set(["drones", "dfr", "docked_drones", "drone_autonomy", "public_safety_drones", "security_drones", "counter_drone", "remote_monitoring", "ai_video_analytics", "perimeter_critical_infrastructure"]);
 const ROLES = new Set(["speaker", "panellist", "moderator", "chair"]);
 const args = process.argv.slice(2);
 const WRITE = args.includes("--write");

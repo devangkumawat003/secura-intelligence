@@ -76,7 +76,10 @@ const report: string[] = [];
 const editions = new Map<string, string>();
 const persons = new Map<string, string>();
 
+// FlytBase / NestGen is us, never a research row (owner, 23 Nov 2026: "remove nestgen from our events list that is our own event").
+const OURS = /nestgen|flytbase/i;
 for (const e of data.events) {
+  if (OURS.test(e.name ?? "")) { report.push(`SKIP event ${e.key}: our own event (FlytBase / NestGen)`); continue; }
   const id = await itemId(e.item);
   const t = await textOf(id);
   if (!checkQuote({ pageText: t, quote: e.name }).found) { report.push(`SKIP event ${e.key}: "${e.name}" not on page ${e.item}`); continue; }

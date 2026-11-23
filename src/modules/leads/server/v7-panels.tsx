@@ -2,13 +2,15 @@ import "server-only";
 import { parseSegment } from "@/shared/segment";
 import Link from "next/link";
 import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
-import { AutoQualifiedLine, getPendingAutoQualified, type PendingAutoQualified } from "@/modules/accounts/server";
+import { AutoQualifiedLine, DockAtAccountCell, getApproachableContacts, getDockSummaries, getPendingAutoQualified, type PendingAutoQualified } from "@/modules/accounts/server";
+import { contactStatusWord, isContactStatus } from "@/modules/champions";
+import type { DockSummary } from "@/modules/claims";
 import { CRM_STATUS_WORDS } from "@/modules/crm";
 import {
+  CellSub,
   ClearFiltersButton,
   DataTable,
   EmptyState,
-  EvidenceLine,
   FilterBar,
   formatDay,
   KanbanBoard,
@@ -29,7 +31,7 @@ import {
   type Column,
 } from "@/shared/kit";
 import { countryName, getScopeCountry, listScopeCountries } from "@/shared/shell/scope";
-import { LEAD_WORDS, PRIORITY_WORDS, V7_LEAD_WORDS as W } from "@/shared/ui/words";
+import { LEAD_WORDS, PRIORITY_WORDS, V7_ACCOUNT_WORDS as ACCOUNT_WORDS, V7_LEAD_WORDS as W } from "@/shared/ui/words";
 import { LEAD_STATES, type BoardColumnKey, type LeadState } from "../rules/board-column";
 import type { LeadMissingPart } from "../rules/qualification";
 import { DisqualifyButton, QualifyButton, UndoDisqualifyButton, type QualifyChoice } from "../ui/v7-lead-actions";
@@ -103,22 +105,32 @@ function AutoLine({ r, a, canQualify }: { r: LeadListRow; a: PendingAutoQualifie
   );
 }
 
-function columns(canQualify: boolean, auto: Map<string, PendingAutoQualified>): Column<LeadListRow>[] {
+function columns(
+  canQualify: boolean,
+  auto: Map<string, PendingAutoQualified>,
+  docks: Map<string, DockSummary>,
+  contacts: Awaited<ReturnType<typeof getApproachableContacts>>,
+  showMissing: boolean,
+): Column<LeadListRow>[] {
+  // Decision 30 (23 Nov 2026): a lead reads like its Accounts row (Docks, Dock, Tier), with the contact that
+  // qualifies it named; Evidence leaves (every MQL already has a Verified DJI dock).
   return [
     {
       key: "account",
       header: W.columns.account,
+      frozen: true,
+      width: "300px",
       cell: (r) => (
-        <Stack gap={1}>
-          <Link href={`/accounts/${r.accountId}`} style={{ fontWeight: 600, textDecoration: "none" }}>
+        <>
+          <Link href={`/accounts/${r.accountId}`} style={{ fontWeight: 500, textDecoration: "none" }}>
             {r.name}
           </Link>
-          <Small>{accountLine(r)}</Small>
-          {r.leadState === "mql" && r.qualifiedAt ? <Small>{W.mqlSince(formatDay(r.qualifiedAt))}</Small> : null}
+          <CellSub>{accountLine(r)}</CellSub>
           <AutoLine r={r} a={r.leadState === "mql" && r.leadId ? auto.get(r.leadId) : undefined} canQualify={canQualify} />
-        </Stack>
+        </>
       ),
     },
+    { key: "dock", header: ACCOUNT_WORDS.columns.dock, sortable: false, cell: (r) => <DockAtAccountCell dock={docks.get(r.accountId)} /> },
     {
       key: "tier",
       header: W.columns.tier,
@@ -127,9 +139,32 @@ function columns(canQualify: boolean, auto: Map<string, PendingAutoQualified>): 
         <span style={{ whiteSpace: "nowrap" }}>{W.tierShort(r.tier)}</span>
       ),
     },
-    { key: "evidence", header: W.columns.evidence, sortable: false, cell: (r) => <EvidenceLine value={r.evidence} /> },
-    { key: "missing", header: W.columns.missing, help: W.help.missing, sortable: false, cell: (r) => (r.leadState === "mql" ? W.missing.nothing : missingWord(r.missing)) },
+    {
+      key: "contact",
+      header: W.columns.contact,
+      sortable: false,
+      cell: (r) => {
+        const c = contacts.get(r.accountId);
+        if (!c) return <Muted>{ACCOUNT_WORDS.notFoundYet}</Muted>;
+        return (
+          <>
+            <Link href={`/contacts/${c.personId}`}>{c.name}</Link>{" "}
+            {c.status && isContactStatus(c.status) ? <Tag tone="contacts">{contactStatusWord(c.status)}</Tag> : null}
+            {c.title ? <CellSub>{c.title}</CellSub> : null}
+          </>
+        );
+      },
+    },
+    ...(showMissing
+      ? [{ key: "missing", header: W.columns.missing, help: W.help.missing, sortable: false, cell: (r: LeadListRow) => (r.leadState === "mql" ? W.missing.nothing : missingWord(r.missing)) }]
+      : []),
     { key: "next", header: W.columns.next, help: W.help.next, sortable: false, cell: (r) => <NextStep r={r} canQualify={canQualify} /> },
+    {
+      key: "since",
+      header: W.columns.mqlSince,
+      sortable: false,
+      cell: (r) => (r.leadState === "mql" && r.qualifiedAt ? <span style={{ whiteSpace: "nowrap" }}>{formatDay(r.qualifiedAt)}</span> : <Muted>—</Muted>),
+    },
     // Owner column removed (owner, 18 Nov 2026: "we will add it later if needed").
   ];
 }
@@ -164,10 +199,13 @@ export async function LeadsV7Panel({ searchParams }: { searchParams: SP }) {
   ]);
   // Candidates of the whole scope (every one, not only this page or the first 200) can be qualified.
   const candidateIds = new Set(canQualify && list.counts.candidate > 0 ? await listLeadIds(scope, "candidate") : []);
-  const [choices, auto] = await Promise.all([
+  const pageIds = list.rows.map((r) => r.accountId);
+  const [choices, auto, docks, contacts] = await Promise.all([
     canQualify ? qualifyChoices(candidateIds) : Promise.resolve([]),
     // MQLs the Auto-accept job qualified and nobody kept or undid yet (owner decision 23, board V8_Leads).
     getPendingAutoQualified(list.rows.flatMap((r) => (r.leadState === "mql" && r.leadId ? [r.leadId] : []))),
+    getDockSummaries(pageIds),
+    getApproachableContacts(pageIds),
   ]);
   const filtered = Boolean(lp.get("country") || lp.get("owner") || lp.get("tier") || lp.get("q"));
   return (
@@ -199,7 +237,8 @@ export async function LeadsV7Panel({ searchParams }: { searchParams: SP }) {
         caption={W.title}
         rows={list.rows}
         rowKey={(r) => r.accountId}
-        columns={columns(canQualify, auto)}
+        columns={columns(canQualify, auto, docks, contacts, view !== "mql")}
+        minWidth={1200}
         sort={tableSort(lp, sort)}
         empty={filtered ? <EmptyState title={W.empty} action={<ClearFiltersButton keep={["view", "show", "seg"]} />} /> : <EmptyState title={W.emptyAll} />}
         foot={

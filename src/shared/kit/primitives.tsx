@@ -499,7 +499,15 @@ export type Column<T> = {
   sortFirst?: SortDir;
   /** Set false to keep a column out of sorting. */
   sortable?: boolean;
+  /**
+   * Frozen while the table scrolls sideways (decision 30, Dock Radar's name column). Only leading columns. A number
+   * is the column's fixed width in px (needed when another frozen column follows it); `true` for the last one.
+   */
+  frozen?: number | true;
 };
+
+/** Child rows under a row (sites under an account, items under a review row). Cells by column key; missing = empty. */
+export type SubRow = { key: string; cells: Partial<Record<string, ReactNode>> };
 
 /** Small up/down mark on a sortable header: both faint when off, one dark arrow when on. */
 function SortMark({ dir }: { dir: SortDir | null }) {
@@ -534,6 +542,8 @@ export function DataTable<T>({
   icon,
   action,
   sort,
+  subRows,
+  minWidth,
 }: {
   columns: Column<T>[];
   rows: T[];
@@ -548,11 +558,35 @@ export function DataTable<T>({
   action?: ReactNode;
   /** URL-driven sorting (`parseSort` + `tableSort`): every column with `sortable !== false` gets a sort button. */
   sort?: TableSort;
+  /** Rows shown under a row when it is open (the page decides, usually from a URL param). */
+  subRows?: (row: T) => SubRow[] | null | undefined;
+  /** Wide tables: the least width before the table scrolls sideways (px). */
+  minWidth?: number;
 }) {
+  // Frozen leading columns: each sticks at the sum of the widths before it.
+  const frozenAt = new Map<string, { left: number; last: boolean }>();
+  {
+    let left = 0;
+    const frozen = columns.filter((c) => c.frozen !== undefined);
+    frozen.forEach((c, i) => {
+      frozenAt.set(c.key, { left, last: i === frozen.length - 1 });
+      left += typeof c.frozen === "number" ? c.frozen : 0;
+    });
+  }
+  const cellClass = (c: Column<T>) => {
+    const f = frozenAt.get(c.key);
+    return cx(c.align === "right" && s.right, f && s.frozen, f?.last && s.frozenLast) || undefined;
+  };
+  const cellStyle = (c: Column<T>, head: boolean) => {
+    const f = frozenAt.get(c.key);
+    const width = typeof c.frozen === "number" ? `${c.frozen}px` : head ? c.width : undefined;
+    if (!f && !width) return undefined;
+    return { ...(f ? { left: f.left } : {}), ...(width ? { width, minWidth: typeof c.frozen === "number" ? width : undefined } : {}) };
+  };
   return (
     <TableCard title={title} icon={icon} action={action}>
       <div className={s.tableWrap}>
-        <table className={s.table}>
+        <table className={s.table} style={minWidth ? { minWidth } : undefined}>
           {caption ? <caption className={s.visuallyHidden}>{caption}</caption> : null}
           <thead>
             <tr>
@@ -564,8 +598,8 @@ export function DataTable<T>({
                 return (
                   <th
                     key={c.key}
-                    className={c.align === "right" ? s.right : undefined}
-                    style={c.width ? { width: c.width } : undefined}
+                    className={cellClass(c)}
+                    style={cellStyle(c, true)}
                     scope="col"
                     aria-sort={on === "asc" ? "ascending" : on === "desc" ? "descending" : undefined}
                   >
@@ -595,15 +629,24 @@ export function DataTable<T>({
                 <td colSpan={columns.length}>{empty ?? <EmptyState title="No rows match these filters." />}</td>
               </tr>
             ) : (
-              rows.map((r) => (
+              rows.flatMap((r) => [
                 <tr key={rowKey(r)}>
                   {columns.map((c) => (
-                    <td key={c.key} className={c.align === "right" ? s.right : undefined}>
+                    <td key={c.key} className={cellClass(c)} style={cellStyle(c, false)}>
                       {c.cell(r)}
                     </td>
                   ))}
-                </tr>
-              ))
+                </tr>,
+                ...(subRows?.(r) ?? []).map((sr) => (
+                  <tr key={`${rowKey(r)}:${sr.key}`} className={s.subRow}>
+                    {columns.map((c) => (
+                      <td key={c.key} className={cellClass(c)} style={cellStyle(c, false)}>
+                        {sr.cells[c.key] ?? null}
+                      </td>
+                    ))}
+                  </tr>
+                )),
+              ])
             )}
           </tbody>
         </table>
@@ -640,6 +683,39 @@ export function TableCard({ title, icon, action, children, label }: { title?: Re
       ) : null}
       {children}
     </section>
+  );
+}
+
+/** The grey line under a cell's value (decision 30: one value per cell, detail on a second line). */
+export function CellSub({ children }: { children: ReactNode }) {
+  return <span className={s.cellSub}>{children}</span>;
+}
+
+/** "4+": at least this many; the dashed underline explains itself on hover. */
+export function AtLeast({ children, title = "At least this many: some sources give no count" }: { children: ReactNode; title?: string }) {
+  return (
+    <span className={s.atLeast} title={title}>
+      {children}
+    </span>
+  );
+}
+
+/** A name cell with its child-rows button on the right ("British Transport Police   3 sites ▾"). */
+export function NameCell({ children, expand }: { children: ReactNode; expand?: ReactNode }) {
+  return (
+    <div className={s.nameCell}>
+      <div>{children}</div>
+      {expand}
+    </div>
+  );
+}
+
+/** "3 sites ▾": a link that opens or closes a row's child rows (the page reads the URL). */
+export function ExpandLink({ href, open, children }: { href: string; open: boolean; children: ReactNode }) {
+  return (
+    <Link href={href} scroll={false} className={s.expand} data-open={open ? "yes" : undefined} aria-expanded={open}>
+      {children}
+    </Link>
   );
 }
 

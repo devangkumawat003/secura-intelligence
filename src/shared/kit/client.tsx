@@ -110,7 +110,7 @@ function FilterBarInner({
   return (
     <div className={s.filterBar} aria-busy={pending}>
       {selects.map((f) => (
-        <label key={f.name} className={s.field}>
+        <label key={f.name} className={s.field} data-set={params.get(f.name) ? "yes" : undefined}>
           <span className={s.small}>{f.label}</span>
           <select className={s.control} value={params.get(f.name) ?? ""} onChange={(e) => setParam(f.name, e.target.value)}>
             <option value="">{f.allLabel ?? "All"}</option>
@@ -123,9 +123,9 @@ function FilterBarInner({
         </label>
       ))}
       {search ? (
-        <label className={s.field}>
+        <label className={`${s.field} ${s.search}`}>
           <span className={s.small}>{search.label ?? "Search"}</span>
-          <input className={s.control} type="search" value={q} placeholder={search.placeholder} onChange={(e) => setQ(e.target.value)} />
+          <input className={s.control} type="search" value={q} placeholder={search.placeholder ?? search.label ?? "Search"} onChange={(e) => setQ(e.target.value)} />
         </label>
       ) : null}
       <button type="button" className={s.textBtn} onClick={clear} disabled={!active}>

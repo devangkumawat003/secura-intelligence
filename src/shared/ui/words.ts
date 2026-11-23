@@ -1466,7 +1466,25 @@ export const V7_ACCOUNT_WORDS = {
     topContact: "Top contact",
     kundli: "Kundli",
     nextStep: "Next step",
+    // Decision 30 (23 Nov 2026): Dock Radar 2.0's Organizations columns.
+    agencyType: "Agency type",
+    country: "Country",
+    docks: "Docks",
+    dock: "Dock",
+    primaryContact: "Primary contact",
+    latestSource: "Latest source",
   },
+  // Decision 30: the Docks / Dock cells and the sites under an account.
+  docksHelp: "Docks at the account's sites. “4+” means at least 4: some sources name a site without a count, and a site with no count counts as 1.",
+  dockHelp: "The dock models the sources name. Unknown: a source shows a dock but not who makes it.",
+  verifiedDjiDock: "Verified DJI dock",
+  sitesButton: (n: number) => `${n} ${n === 1 ? "site" : "sites"}`,
+  siteNotNamed: "Site not named",
+  makerUnknown: "Unknown",
+  runBy: (names: string) => `Run by ${names}`,
+  sourcesDisagree: "Sources disagree",
+  docksFoot: (docks: string) => `${docks} docks in these rows`,
+  listSortNote: "sorted by tier, then score",
   evidenceHelp: "Verified: an official record or 2 independent sources. Likely: one good source. Single weak source: not enough yet.",
   freshnessHelp: "Age of the newest fact: Fresh under 6 months, Ageing 6 to 12, Stale over 12.",
   notScored: "Not scored",
@@ -1722,7 +1740,7 @@ export const V7_LEAD_WORDS = {
   undo: "Undo",
   breadcrumbBoard: "Board",
   quickViews: { mql: "MQL", one_step_away: "1 criterion missing", candidate: "Would qualify", disqualified: "Disqualified" }, // § 2b Qualification
-  columns: { account: "Account", tier: "Tier", evidence: "Evidence", missing: "Missing", next: "Next step", owner: "Owner" },
+  columns: { account: "Account", tier: "Tier", evidence: "Evidence", missing: "Missing", next: "Next step", owner: "Owner", contact: "Champion or Decision maker", mqlSince: "MQL since" },
   help: {
     missing: "Which part of an MQL is still missing: a Verified DJI dock of its own, an approachable champion, or Tier 1 or 2.",
     next: "One suggested next step from what is missing. Nothing runs until you click it.",
@@ -1999,6 +2017,12 @@ export const COUNTRY_PRIORITY_WORDS = {
  */
 export const AUTO_ACCEPT_WORDS = {
   title: "Added automatically",
+  // Decision 30 (23 Nov 2026): the same fact from several pages is one row.
+  factsLine: (facts: number, items: number) =>
+    `${facts} ${facts === 1 ? "fact" : "facts"} added automatically${items > facts ? `, grouped from ${items} items` : ""}`,
+  sourcesLine: (n: number, hosts: string[]) =>
+    n <= 1 ? (hosts[0] ?? "") : `${n} sources: ${hosts.slice(0, 3).join(", ")}${hosts.length > 3 ? ` and ${hosts.length - 3} more` : ""}`,
+  review: "Review",
   keep: "Keep",
   undo: "Undo",
   keepAll: "Keep all",

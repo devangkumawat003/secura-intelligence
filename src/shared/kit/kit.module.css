@@ -538,9 +538,62 @@ a.textBtn:hover::after {
 .filterBar {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--s3);
+  align-items: center;
+  gap: var(--s2);
   margin-bottom: var(--s4);
+}
+/* Decision 30: one row of compact filters, the label inside the box ("Country  All ▾"), search first. */
+.filterBar .field {
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--line-control);
+  background: var(--surface);
+  min-height: 40px;
+}
+.filterBar .field:hover,
+.filterBar .field:focus-within {
+  border-color: var(--ink);
+}
+.filterBar .field > .small {
+  padding-left: var(--s3);
+  white-space: nowrap;
+}
+.filterBar .field {
+  flex: 0 0 auto;
+}
+.filterBar .field .control {
+  min-height: 38px;
+  width: auto;
+  min-width: 0;
+  max-width: 220px;
+  border: 0;
+  font-size: var(--fs-small);
+}
+.filterBar .field .control:focus-visible {
+  box-shadow: none;
+}
+.filterBar .field[data-set="yes"] {
+  border-color: var(--ink);
+}
+.filterBar .field[data-set="yes"] .control {
+  font-weight: 500;
+}
+.filterBar .search {
+  order: -1;
+  flex: 0 1 300px;
+}
+.filterBar .search > .small {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.filterBar .search .control {
+  width: 100%;
+  padding-left: var(--s3);
 }
 .field {
   display: flex;
@@ -610,32 +663,106 @@ textarea.control {
   font-size: var(--fs-body);
 }
 .table th {
-  padding: 12px var(--cell-x);
+  /* Owner, 23 Nov 2026 (decision 30, Dock Radar 2.0's table): plain sentence-case headers, not mono capitals. */
+  padding: 14px var(--cell-x);
   border-bottom: 1px solid var(--hairline);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  line-height: var(--lh-small);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 400;
-  letter-spacing: var(--tracking-mono);
-  text-transform: uppercase;
   color: var(--muted);
   text-align: left;
-  /* Headers may wrap (owner, 18 Nov 2026): long headers no longer force wide number columns and squeeze text ones. */
-  white-space: normal;
+  /* Decision 30: short sentence-case headers stay on one line (they wrapped letter by letter in narrow columns). */
+  white-space: nowrap;
   vertical-align: bottom;
 }
 .table td {
   overflow-wrap: break-word;
-  padding: 14px var(--cell-x);
+  padding: 16px var(--cell-x);
   border-bottom: 1px solid var(--hairline);
   vertical-align: top;
   font-variant-numeric: tabular-nums;
 }
-/* Column dividers on every table (owner, 18 Nov 2026), header included. Cells keep 16px either side of the line;
-   the outer columns get their edge padding from the container rules below. */
-.table th + th,
-.table td + td {
-  border-left: 1px solid var(--hairline);
+/* Decision 30 (23 Nov 2026): no line between columns (Dock Radar's table). The only vertical line is after the
+   frozen name column, so the name stays readable while the other columns scroll under it. */
+.table {
+  --cell-x: 16px;
+}
+.table th.frozen,
+.table td.frozen {
+  position: sticky;
+  z-index: 1;
+  background: var(--surface);
+}
+.table th.frozen {
+  z-index: 2;
+}
+.table th.frozenLast,
+.table td.frozenLast {
+  border-right: 1px solid var(--hairline);
+  box-shadow: 1px 0 0 var(--hairline);
+}
+/* Child rows under a record (sites under an account, items under a review row, editions under a series). */
+.table tr.subRow td {
+  background: var(--paper-250);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.table tr.subRow td.frozenLast {
+  padding-left: calc(var(--cell-x) + var(--s4));
+}
+/* "4+": at least this many (Dock Radar's minimum mark). */
+.atLeast {
+  border-bottom: 1px dashed var(--muted);
+  cursor: help;
+}
+/* The grey line under a cell's value. */
+.cellSub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--muted);
+  font-weight: 400;
+}
+/* "3 sites ▾": opens the child rows. */
+.expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.expand:hover,
+.expand[data-open="yes"] {
+  border-color: var(--ink);
+}
+.expand::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--muted);
+}
+.expand[data-open="yes"]::after {
+  border-top: 0;
+  border-bottom: 5px solid var(--muted);
+}
+.nameCell {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s3);
 }
 .table th:first-child,
 .table td:first-child {
@@ -1275,6 +1402,11 @@ details.disclose summary {
   .table {
     min-width: 680px;
   }
+  /* A frozen column would cover the screen on a phone: it scrolls with the rest there. */
+  .table th.frozen,
+  .table td.frozen {
+    position: static;
+  }
 }
 
 /* ---------- card UI (12 Nov 2026) ---------- */
@@ -1317,7 +1449,7 @@ details.disclose summary {
   padding-right: var(--s5);
 }
 .cardFlush .table th {
-  background: var(--paper-250);
+  background: var(--surface);
   border-top: 1px solid var(--hairline);
 }
 .cardFlush .table tr:last-child td {
@@ -1350,7 +1482,7 @@ details.disclose summary {
   padding-right: var(--s5);
 }
 .tableCard .table th {
-  background: var(--paper-250);
+  background: var(--surface);
 }
 .tableCard > .cardHead + .tableWrap .table th {
   border-top: 1px solid var(--hairline);

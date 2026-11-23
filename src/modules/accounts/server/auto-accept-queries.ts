@@ -1,4 +1,5 @@
 import "server-only";
+import { autoAcceptGroupKey } from "../rules/auto-accept-groups";
 import { z } from "zod";
 import { factSentence, type ClaimType } from "@/modules/claims";
 import { requireUser } from "@/shared/auth/session";
@@ -28,6 +29,8 @@ export type AutoAcceptItem = {
   source: { itemId: string; url: string; host: string | null; date: string | null } | null;
   acceptedAt: string | null;
   reviewState: AutoAcceptReviewState;
+  /** Same key = the same fact from another page (decision 30, `rules/auto-accept-groups.ts`). */
+  groupKey: string;
 };
 
 export type AutoAcceptBatch = {
@@ -150,9 +153,12 @@ async function describe(db: Db, rows: ItemRow[]): Promise<AutoAcceptItem[]> {
     const firstAnswer = (r.answer_ids ?? []).map((id) => answerById.get(id)).find((a) => a?.source_item);
     let description: string = AUTO_ACCEPT_WORDS.kinds[r.kind];
     let source = toSource(firstAnswer?.source_item ?? undefined);
+    const own = `${r.kind}:${r.ref_id}`;
+    let groupKey = own;
     if (r.kind === "fact") {
       const c = claims.find((x) => x.id === r.ref_id);
       if (c) {
+        groupKey = autoAcceptGroupKey({ kind: "fact", claimType: c.claim_type, personId: c.subject_person_id, stage: c.stage, value: c.value }, own);
         description = factSentence({
           claimType: c.claim_type as ClaimType,
           accountName: c.account?.canonical_name ?? null,
@@ -167,23 +173,28 @@ async function describe(db: Db, rows: ItemRow[]): Promise<AutoAcceptItem[]> {
       const ch = champions.find((x) => x.id === r.ref_id);
       const proposed = firstAnswer && typeof firstAnswer.value === "string" ? firstAnswer.value : (ch?.contact_status ?? null);
       description = AUTO_ACCEPT_WORDS.contactStatus(nameOf(ch?.person_id ?? null), statusWord(proposed));
+      groupKey = autoAcceptGroupKey({ kind: "contact_status", personId: ch?.person_id ?? null }, own);
     } else if (r.kind === "email") {
       const e = emails.find((x) => x.id === r.ref_id);
       if (e) description = AUTO_ACCEPT_WORDS.email(e.email, AUTO_ACCEPT_WORDS.emailStatus[e.status] ?? e.status);
+      groupKey = autoAcceptGroupKey({ kind: "email", email: e?.email ?? null }, own);
     } else if (r.kind === "employment") {
       const j = jobs.find((x) => x.id === r.ref_id);
       if (j) {
         description = AUTO_ACCEPT_WORDS.employment(nameOf(j.person_id), j.title);
+        groupKey = autoAcceptGroupKey({ kind: "employment", personId: j.person_id }, own);
         source = toSource(proofPages.find((p) => p.claim_id === j.verified_by_claim_id)?.source_item ?? undefined);
       }
     } else if (r.kind === "name") {
       const m = mentions.find((x) => x.id === r.ref_id);
       if (m) {
         description = AUTO_ACCEPT_WORDS.name(m.raw_text);
+        groupKey = autoAcceptGroupKey({ kind: "name", raw: m.raw_text }, own);
         source = toSource(m.source_item ?? undefined);
       }
     } else {
       description = AUTO_ACCEPT_WORDS.lead;
+      groupKey = autoAcceptGroupKey({ kind: "lead" }, own);
     }
     return {
       batchId: r.batch_id,
@@ -194,6 +205,7 @@ async function describe(db: Db, rows: ItemRow[]): Promise<AutoAcceptItem[]> {
       source,
       acceptedAt: r.accepted_at,
       reviewState: r.review_state,
+      groupKey,
     };
   });
 }

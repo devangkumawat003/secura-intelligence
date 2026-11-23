@@ -80,3 +80,79 @@ Sources we could not save as evidence (LinkedIn, Facebook, Instagram, pages behi
 | Hexagon | EENA 2025, APCO Canada 2025, IACP 2025 | "visit our team at stand 5" (EENA), "Visit booth 312" (APCO Canada), "We're at booth 553" (IACP) | LinkedIn posts (hexagon-sig) | LinkedIn. IACP 2025 is loaded from the exhibitor list (`1e5fd520`). |
 | DJI | Security Exhibition + Conference 2026 (Sydney), Intersec Dubai 2026 | "Visit us at Booth H46"; DJI Enterprise at Intersec Dubai 2026 | LinkedIn posts (dji) | LinkedIn. DJI's events page (`83c664ee`) lists both without a booth. |
 | DJI | Adria Security Summit 2026 (Zagreb) | "DJI Enterprise joins Adria Security Summit 2026 as a Gold Sponsor" | LinkedIn profile post | LinkedIn; not on the organiser's sponsor pages we found. |
+
+## Priority partners pass of 22 Nov 2026 (Europe)
+
+| Partner | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| Groupe Protec | Own news pages (2024 to 2026) | The live site answers a Cloudflare check to every fetch | https://www.groupeprotec.fr/actualites/ | We do not solve bot checks, and Firecrawl had no credits left. The newest Wayback copy (Feb 2025 capture) ends at 9 Jan 2024. A screenshot or pasted text of the current news page would settle it. |
+| Groupe Protec | Démonstrations mensuelles de la solution SARA © (from Jan 2024) | "Chaque dernier mercredi du mois" demos of its SARA station | Wayback copy of https://www.groupeprotec.fr/actualites/ | Not saved: the company's own product demos at an unstated place, not an event for Secura to attend. |
+| Groupe Protec | FlytBase Xperience Day, 24 Apr 2026, Paris | "Xperience Day - Groupe Protec" | saved, `6ac2c539` | As before: the page does not state Groupe Protec's role. |
+| LUGN Security | Any event 2024 to 2026 | Monthly newsletter and the company LinkedIn page only | https://lugnsecurity.com/ | LinkedIn; the site has no news or events page. The LIOF article about LUGN answers HTTP 403. |
+| Eurocash1 | DBOX trial flights | A post "DBOX Security Missions with EUROCASH1" | LinkedIn post by a DBOX person | LinkedIn, and no event is named. |
+| Adesco | FlytBase webinar "EP 03: Drone-in-a-Box Solutions for Round the Clock Security", 29 Jul 2022 | "George Xomeritakis, Co-Founder, ADESCO" | https://www.flytbase.com/webinars/drone-autonomy-ep3 | Online and from 2022, before this pass's range (2024 to 2027). Not saved. |
+
+## Priority partners pass of 22 Nov 2026 (Americas)
+
+| Partner | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| ExoDrone | Commercial UAV Expo 2025 (Las Vegas) | Its own news says it is there "pour la 4e année consécutive" but gives no booth | Exhibitor directory on expouav.com and the 2025 map-your-show list | The directory answers HTTP 403 and the 2025 and 2026 exhibitor galleries answer HTTP 410. Loaded as delegation from Exo Drone's own page (`63fe88d9`); a booth number from the floor plan or a photo would make it an exhibitor row. The earlier editions (2022 to 2024) are only implied by "4e année consécutive". |
+| ExoDrone | XPRIZE Wildfire final, Alaska, summer 2026 | "Exo Drone, membre de l'équipe FireSwarm se rend en Alaska pour la finale du XPRIZE Wildfire" | saved, `b8d7679b`; the video is a LinkedIn link (lnkd.in) | A competition team member, not a presence role. Note only. |
+| Walross Tech | Any event 2024 to 2027 | Site walross.mx has no news or events page, only Facebook, LinkedIn, Instagram and YouTube links | https://walross.mx | Social only. If the owner sees an expo stand or talk on those channels, add it as pasted text with the post address. |
+| Martin Fablet | Any event 2024 to 2027 | Site martinfablet.com has a "Novedades" list (Furukawa 2022, FlytBase 2026), no events | https://www.martinfablet.com/ | Nothing to save. Its Facebook page is linked from the site; social only. |
+| Titan Protection | Titan Protection Show recorded at ISC West (year not stated) | "In this conversation with Titan Security, live from ISC West" with Skydio's Dylan Brown | saved, `67afa8dd` (skydio.com) | A podcast episode recorded at a competitor's (Skydio's) slot; no year, no Titan booth or role at ISC West. Note only. |
+
+## Priority partners pass of 22 Nov 2026 (Middle East, Africa, Australia)
+
+| Partner | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| AISC | Any event 2024 to 2027 | The company is Atheeb Integrated Solutions Company for Technologies (aisct.sa, part of Atheeb Group). Its News and Gallery pages load their items by script; our fetch gets only the menu | https://aisct.sa/news, https://aisct.sa/gallary | Loaded by script; not saved. A screenshot or pasted text of the news page would show any expo or conference it took part in. |
+| FS Systems | Mining Indaba (Cape Town), year not shown | "FS Systems International Ltd · Stand: 1S11 · Equipment Supplier", website www.fsi-systems.com | Wayback copy of miningindaba.com/exhibitors/fs-systems-international-ltd, saved as `0f17a03b` | The live page answers 404; the Wayback copy (14 May 2026) has no year or event name in its text, so the edition cannot be stated. The organiser's own 2026 exhibitor list, or FS Systems saying "visit us at Mining Indaba 2026", would settle it. |
+| Fusion Integrated Solutions | DIMDEX 2026 (Doha) | "Fusion Group Holding is proud to be participating in the 2026 edition of the DIMDEX" under the title "FUSION TECHNOLOGY AT DIMDEX 2026." | saved, `430f92d3` | "Participating" only, and the title names Fusion Technology, a sister company. Note only. DIMDEX 2026 is in the app. |
+| MSS Security | Any LinkedIn sightings | Not searched (no LinkedIn collection) | LinkedIn company page | If the owner sees a stand or talk at ASIAL, ASIS Australia or Safeguarding Australia, add it as pasted text with the post address. |
+| Walross Tech | Expo Seguridad México 2024 | "Expo Seguridad México 2024 Walross Tech & Innovation una vez más presente" (pass 2) | LinkedIn post by Rodrigo Mendoza (#exposeguridadmexico2024) | LinkedIn. The 2023 official directory has "WALROSS Stand: 1541" (before this range); no 2024 to 2026 directory names it. |
+| Walross Tech | Intersolar Mexico (year not shown) | "Stand 722 Intersolar Mexico será un gusto verlos" (pass 2) | LinkedIn company page and post (walross-tech-innovation) | LinkedIn. |
+| Walross Tech | Expo Seguridad Industrial (edition not shown) | Exhibitor profile "WALROSS - Perfil de Expositor" in search results (pass 2) | exposeguridadindustrial.com exhibitor-details page | The page now answers HTTP 404 and has no Wayback copy. |
+| Titan Protection | ISC West 2026 and an earlier ISC West | Company posts tagged #iscwest2026 and #iscwest (pass 2) | LinkedIn posts (titan-protection-and-consulting-inc-) | LinkedIn; the role is not known. |
+| Fusion Integrated Solutions | Milipol Qatar 2026 (Doha) | "Proud to be a Diamond Sponsor of Milipol Qatar 2026!"; day highlights "Representing Fusion Group Holding, Fusion Technology and Fusion Integrated Solutions"; Muhannad Abdeljawwad, Managing Director of Fusion Integrated Solutions, interviewed by QBC's Business Hall | Instagram and Facebook posts (fusiongroupholding), LinkedIn (fusion-group-holding) | Social only. The sponsor and the stand (H042) are loaded from saved pages. The interview could add Muhannad Abdeljawwad as a contact if the owner pastes it with the post address. |
+| FS Systems | Seagate Skyhawk partner app launch, Johannesburg, 19 Nov 2026 | A speaker from FS Systems named in the post text | Facebook post (SCW.Centurion) | Social only; the search snippet does not show the role in full. |
+| FS Systems | Mining Indaba (year not shown) | "Gallagher Security Africa will be exhibiting alongside FS Systems International Ltd" | LinkedIn company page (gallagher-security-africa) | LinkedIn. The year is not in the snippet. |
+| FS Systems | HEFMA Conference 2026 (Gaborone) | FS-Systems named among business partners involved | Facebook posts (University of Botswana, SACPCMP) | Social only; HEFMA 2026 is loaded from FS Systems' own page. |
+| FS Systems | CAMPROSA 2026 (Rustenburg, 4 to 7 October) | Programme PDF on camprosa.co.za | camprosa.co.za/wp-content/uploads/2026/09/CAMPROSA-2026-Annual-Conference-Programme.pdf | The PDF is scanned images (no text layer), so names cannot be quoted. Not saved. |
+| AISC | World Defense Show 2026 exhibitor entry | "Atheeb Group (Pannesma and Atheeb Integrated Solutions Co for Technologies)" in the search snippet | worlddefenseshow.com/en/exhibitors/AC-009259, saved as `d03122a1` | The saved page holds only the footer (the entry loads by script). The exhibitor row is loaded from Atheeb's own news page instead. |
+
+### Pass 2 (local Firecrawl), 22 Nov 2026
+
+| Partner | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| LUGN Security | Siemens ONE Security Summit 2026, Zug, 14 Oct 2026 | LinkedIn: "On behalf of LUGN Security I was invited as speaker with a partner-stand in Zug for the ONE Security Summit 2026"; LUGN's own recap of the keynote "Hostile Skies, Durable Growth" | LinkedIn post by Dirk Bekke; saved `a411d0d4` | The saved page text has no event name (it is in the page title only) and gives the speaker only as "Dirk". A Siemens programme page or a screenshot would settle it. |
+| LUGN Security | NestGen Retreat 2026 | "At the NestGen Retreat, Alex Hermans from LUGN Security shared perspectives on how Remote Operations Centers (ROC) ..." | LinkedIn post by Patrick Wisker | LinkedIn. |
+| DroneDivision | Drone-in-a-box demo for MVH Security, R4 site, Ghent | "DroneDivision showcased its Drone‑in‑a‑Box solution to the MVH Security team ... Kurt Pappaert and Stefaan Degryse demonstrated" | LinkedIn post by Bruno Stevens | LinkedIn, and a private demo rather than an event. |
+| DroneDivision | Demo session with BauWatch | "Onlangs organiseerden we samen met DroneDivision een demo-sessie" | LinkedIn post by Judith Debecq | LinkedIn, no date. |
+| Eurocash1 | Baltic Security Conference, Riga, 2024 | DBOX: "DBOX teams up with EUROCASH1 Latvija colleagues at the Baltic Security Conference in Riga! We showcased cutting-edge security drone solutions"; exhibitor sitemap address `/izstaditajs/eurocash1/` (Wayback, 25 May 2024) | LinkedIn post by DBOX; https://web.archive.org/web/2024/https://balticsecurityconference.lv/exhibitor-sitemap.xml | LinkedIn, and the exhibitor page is a 404 with no Wayback copy. An exhibitor list or photo from the 2024 edition would settle it. |
+| Groupe Protec | AIR LEGEND 2026 | "PSS - Protec Security Systems a déployé pendant les deux jours de l'événement une solution" (drone surveillance) | LinkedIn post by Groupe Protec | LinkedIn, and a service supplied to the event, not a presence. |
+
+### ISC pass of 23 Nov 2026
+
+| Partner | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| Milestone Systems | ISC East 2025 | Company post tagged #isceast2025 (search snippet) | LinkedIn post (milestone-systems) | LinkedIn. The exhibitor row for ISC East 2025 is loaded from the organiser's invitation page (`67b3cdc7`, booth #645). |
+| Dedrone | ISC West 2024 | "Receive complimentary exhibit hall registration" posts | LinkedIn posts (dedrone) | LinkedIn. The exhibitor row is loaded from the organiser's 2024 show map (`1d15a42f`, 26098). |
+| Genetec | ISC West 2026 | "come find us at booth #13062" | Facebook post (Genetec) | Social only. The row is loaded from the organiser's invitation page (`80135107`). |
+| Hexagon | ISC West 2026 | Post tagged #iscwest (hxgn-physical-security) | LinkedIn post | LinkedIn; the 2026 show map is an image with no text layer, so the booth cannot be quoted. |
+| Titan Protection | ISC West 2026 | Already listed in pass 2 (#iscwest2026) | LinkedIn | Not on any ISC exhibitor list or invitation page found in this pass. |
+| (programme) | ISC East 2026 agenda | SIA posts "Five Sessions on Security Operations and Detection" (drone security), "Five Sessions on Critical Infrastructure Security" and "The Top Courses and Education Sessions Coming to ISC East 2026" | securityindustry.org/2026/09/30/…, /2026/10/07/…, /2026/09/23/… | The site shows a bot check page ("Just a moment...", saved by mistake as `75e5eaa7`, `a1f1ceb9`, `fa019882`, not evidence) and there is no Wayback copy. The ISC education schedule itself is a script widget. Pasted text of the three posts would let the sessions load. |
+
+### Major events batch 1 of 23 Nov 2026 (GSX, ASIS regional, IFSEC, International Security Expo, The Security Event)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| Allied Universal, Johnson Controls, Sunstates Security, Asylon, Milestone Systems | GSX 2025 (New Orleans) | Wayback copies of their gsx25.mapyourshow.com exhibitor pages exist, but the saved text is the page frame only | web.archive.org copies of gsx25.mapyourshow.com/8_0/exhibitor/exhibitor-details.cfm (saved `05836927`, `1e3e1b78`, `9c5f4a43`, `727b5332`, `4abd1fdd`) | Empty shells; the details load by script. The 2026 pages prove the same companies at GSX 2026. |
+| (all) | GSX 2024 and GSX 2025 full exhibitor lists | gsx24 and gsx25 Map Your Show directories are retired; only single exhibitor pages survive in Wayback | gsx24/gsx25.mapyourshow.com | Accounts with no surviving page are not proven for those years (not "absent"). |
+| (programme) | GSX 2024, GSX 2025 sessions; GSX 2026 beyond the first ~100 sessions | Session catalogues load by script | gsx2x.mapyourshow.com session lists | Only part of the 2026 list could be read. |
+| (programme) | ASIS Europe 2024 and 2026 programmes | 2024: only a speaker page (`82b6f8b7`, Dirk Bekke of Nimo Drone Security in the Innovation Track, no session title); 2026: "What's On 2026" grid loads by script (`ad9c7733`) | asiseurope.org | No session title to quote. |
+| (exhibitors) | ASIS Europe 2024 and 2026 exhibitor lists | Not found in Wayback; the March 2024 capture of the exhibition page is the 2023 list (`3e6e78ae`) | asiseurope.org | Not loaded. |
+| G4S | ASIS Europe 2025 | "G4S is part of Allied Universal®" on the 2025 exhibitor list (`36a8ddb2`) | asiseurope.org/exhibitors-2025 | The page names the G4S group; we hold only G4S country companies (BE, GB), so no row was guessed. |
+| Corps Security (UK) Limited | The Security Event 2026 | "Corps Monitoring" stand 5/E114 on the exhibitor list (`d7c893c8`) | thesecurityevent.co.uk/exhibitor-list | The list does not link Corps Monitoring to Corps Security; left out. |
+| (programme) | The Security Event 2024 to 2026 agendas; International Security Expo 2025 programme | TSE agendas sit on a separate "View agenda" page; the ISE 2025 summit pages failed to render from Wayback | thesecurityevent.co.uk, internationalsecurityexpo.com | Not read. |
+| (exhibitors) | Anticipate London 2024 (the event that replaced IFSEC International) | No exhibitor list captured | anticipate-event.com | Not loaded. |

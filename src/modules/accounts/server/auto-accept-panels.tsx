@@ -6,6 +6,7 @@ import { countryName } from "@/shared/shell/scope";
 import { AUTO_ACCEPT_WORDS as W } from "@/shared/ui/words";
 import { REVIEW_COUNT_WORDS as RW } from "@/shared/ui/words-review-counts";
 import { KeepAllButton, KeepItemButton, UndoAllButton, UndoItemButton } from "../ui/auto-accept";
+import { groupAutoAcceptItems } from "../rules/auto-accept-groups";
 import { getPendingAutoAccept, listAutoAcceptAccounts, type AutoAcceptItem, type AutoAcceptItemKind, type PendingReviewRow } from "./auto-accept-queries";
 
 /**
@@ -52,50 +53,71 @@ const rowStyle = {
   borderTop: "1px solid var(--hairline)",
 } as const;
 
-/** "Added automatically" on the account record, between the key fields and the tabs. Hidden when nothing is pending. */
-export async function AddedAutomaticallyCard({ accountId, accountName }: { accountId: string; accountName: string }) {
+/**
+ * "Added automatically" (owner decision 23), grouped by fact (decision 30): one row per fact with its sources, and
+ * one Keep or Undo for all its items. `compact` (the account record): one line with Review, Keep all and Undo all;
+ * the rows are on the account's review page (`?view=auto`). Hidden when nothing is pending.
+ */
+export async function AddedAutomaticallyCard({ accountId, accountName, compact = false }: { accountId: string; accountName: string; compact?: boolean }) {
   const batches = await getPendingAutoAccept(accountId);
   const items = batches.flatMap((b) => b.items.filter((i) => i.reviewState === "pending"));
   if (items.length === 0) return null;
+  const groups = groupAutoAcceptItems(items);
   const days = [...new Set(batches.filter((b) => b.items.some((i) => i.reviewState === "pending")).map((b) => b.createdAt))]
     .sort()
     .map((d) => formatDay(d))
     .filter((d, i, all) => all.indexOf(d) === i);
+  const allButtons = (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s3)", flexWrap: "wrap" }}>
+      {compact ? <LinkButton href={`/accounts/${accountId}/review?view=auto`}>{W.review}</LinkButton> : null}
+      <UndoAllButton accountId={accountId} />
+      <KeepAllButton accountId={accountId} accountName={accountName} />
+    </span>
+  );
+  if (compact)
+    return (
+      <section aria-label={W.title} style={{ ...rowStyle, borderTop: 0, background: "var(--surface)", border: "1px solid var(--hairline)", borderRadius: "var(--radius-card)", padding: "var(--s3) var(--s5)" }}>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s2)", flexWrap: "wrap" }}>
+          <AiMark />
+          <span style={{ fontWeight: 500 }}>{W.factsLine(groups.length, items.length)}</span>
+          <Small>{W.fromRuns(days)}</Small>
+        </span>
+        {allButtons}
+      </section>
+    );
   return (
     <div>
-      <Card
-        title={W.title}
-        icon={<Icon name="ask" size={16} />}
-        label={W.title}
-        action={
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s3)", flexWrap: "wrap" }}>
-            <UndoAllButton accountId={accountId} />
-            <KeepAllButton accountId={accountId} accountName={accountName} />
-          </span>
-        }
-      >
+      <Card title={W.title} icon={<Icon name="ask" size={16} />} label={W.title} action={allButtons}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s2)" }}>
-          <CountBadge value={items.length} />
+          <CountBadge value={groups.length} />
           <Small>
-            {W.pendingReview}, {W.fromRuns(days)}
+            {W.factsLine(groups.length, items.length)}, {W.fromRuns(days)}
           </Small>
         </span>
         <div>
-          {items.map((i) => {
-            const ref = { accountId, batchId: i.batchId, kind: i.kind, refId: i.refId };
-            const label = `${W.kinds[i.kind]}: ${i.description}`;
+          {groups.map((g) => {
+            const refs = g.items.map((i) => ({ accountId, batchId: i.batchId, kind: i.kind, refId: i.refId }));
+            const label = `${W.kinds[g.kind]}: ${g.description}`;
+            const only = g.items.length === 1 ? g.items[0] : undefined;
             return (
-              <div key={`${i.batchId}:${i.kind}:${i.refId}`} style={rowStyle}>
+              <div key={g.key} style={rowStyle}>
                 <Stack gap={1}>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s2)", flexWrap: "wrap", minWidth: 0 }}>
-                    <KindTag kind={i.kind} />
-                    <span style={{ fontWeight: 500, overflowWrap: "anywhere" }}>{i.description}</span>
+                    <KindTag kind={g.kind} />
+                    <span style={{ fontWeight: 500, overflowWrap: "anywhere" }}>{g.description}</span>
                   </span>
-                  <SourceLine item={i} />
+                  {only ? (
+                    <SourceLine item={only} />
+                  ) : (
+                    <Small>
+                      <AiMark /> {W.sourcesLine(g.items.length, g.hosts)}
+                      {g.newestDate ? `, newest ${formatDay(g.newestDate)}` : ""}
+                    </Small>
+                  )}
                 </Stack>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--s3)" }}>
-                  <KeepItemButton item={ref} label={label} />
-                  <UndoItemButton item={ref} label={label} />
+                  <KeepItemButton items={refs} label={label} />
+                  <UndoItemButton items={refs} label={label} />
                 </span>
               </div>
             );

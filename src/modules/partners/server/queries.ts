@@ -233,3 +233,45 @@ export async function getEditionPartners(editionId: string): Promise<EditionPart
   return (await getPartnersByEdition([editionId])).get(editionId) ?? [];
 }
 
+
+export type PriorityPartnerSummary = { id: string; name: string; events: number; last: PartnerEdition | null; /** Every series it is recorded at, any edition. */ seriesIds: string[] };
+
+/**
+ * Events › By partner: every partner on the priority list (merged accounts left out), with how many editions it is
+ * recorded at and the latest one that has started. The board itself only holds the next 12 months, so a priority partner
+ * whose events are all past still shows (owner, 23 Nov 2026: "i dont even see anything for these priority partners").
+ */
+export async function listPriorityPartners(): Promise<PriorityPartnerSummary[]> {
+  await requireUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("partner")
+    .select("id, account_id, account:account!partner_account_id_fkey(canonical_name, merged_into_id)")
+    .eq("is_priority", true)
+    .limit(MAX);
+  if (error) throw new Error(`priority partners: ${error.message}`);
+  const rows = z
+    .array(z.object({ id: z.uuid(), account_id: z.uuid(), account: z.object({ canonical_name: z.string(), merged_into_id: z.uuid().nullable() }).nullable() }))
+    .parse(data ?? [])
+    .filter((p) => p.account && !p.account.merged_into_id);
+  const events = await eventsFor(supabase, rows.map((p) => p.account_id));
+  const seriesRows = await inChunks(rows.map((p) => p.account_id), async (part) => {
+    const { data: sd, error: se } = await supabase.from("v_event_partners").select("account_id, series_id").in("account_id", part).limit(MAX);
+    if (se) throw new Error(`priority partner series: ${se.message}`);
+    return z.array(z.object({ account_id: z.uuid(), series_id: z.uuid() })).parse(sd ?? []);
+  });
+  const series = new Map<string, Set<string>>();
+  for (const r of seriesRows) {
+    const set = series.get(r.account_id) ?? new Set<string>();
+    set.add(r.series_id);
+    series.set(r.account_id, set);
+  }
+  const now = today();
+  return rows
+    .map((p) => {
+      const eds = groupByEdition(events.filter((e) => e.accountId === p.account_id));
+      const last = eds.find((e) => (e.startDate ?? (e.year ? `${e.year}-01-01` : "9999")) <= now) ?? null;
+      return { id: p.id, name: p.account?.canonical_name ?? "", events: eds.length, last, seriesIds: [...(series.get(p.account_id) ?? [])] };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+}

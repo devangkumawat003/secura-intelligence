@@ -1,0 +1,2146 @@
+[
+ {
+  "account_id": "948192b6-1a20-47dd-a712-75394dd2421e",
+  "name": "ADT Fire and Security plc",
+  "country": "GB",
+  "website": {
+   "url": "https://www.adt.co.uk/",
+   "status": "ok",
+   "note": "Site is mainly residential home security with a 'Business' enquiry path; plain curl is blocked by Incapsula, Firecrawl reads the homepage and /about-adt; /business returned an Incapsula block page. Privacy links go to johnsoncontrols.com."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/adt-fire-&-security-plc-uk-&-ireland-/",
+   "found_via": "website footer",
+   "found_on": "https://www.adt.co.uk/ (raw HTML; link written as adt-fire-&amp;-security-plc-uk-&amp;-ireland-)"
+  },
+  "revenue": [
+   {
+    "amount": 401826000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/7298158ae853b52b69473a254662f2a38491d39569d2aff40e1ea99193d76cea",
+    "quote": "Turnover | 5 | 401,826 | 395,00ł",
+    "note": "Kept from input. Companies House filing history (company 01161045) checked 23 Nov 2026: newest accounts are 'Full accounts made up to 30 September 2025' filed 12 Apr 2026, so no newer year exists."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Johnson Controls International plc",
+    "quote": "",
+    "source_url": "https://www.adt.co.uk/about-adt",
+    "note": "Parent from input; the site's privacy links point to https://www.johnsoncontrols.com/privacy; no page sentence naming the parent was read. Companies House shows registered office moved on 10 Nov 2026 to 'Tyco Park Grimshaw Lane, Newton Heath Manchester M40 2WL'."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.adt.co.uk/business",
+    "why": "blocked",
+    "looking_for": "Commercial services list (any drone, robot or remote patrol offer) and LinkedIn footer link"
+   }
+  ],
+  "searches": [
+   "site:adt.co.uk drone (SearXNG: no results, engines rate-limited)",
+   "\"ADT Fire and Security\" drone (SearXNG: no results)",
+   "\"ADT Fire and Security plc\" linkedin (SearXNG: no results)",
+   "ADT UK drone security (SearXNG: no results)",
+   "\"ADT Fire and Security plc\" turnover 2025 (SearXNG: no results)",
+   "WebSearch: \"ADT Fire and Security\" drone UK",
+   "WebSearch: ADT Fire and Security plc linkedin company UK",
+   "WebSearch: \"ADT UK\" OR \"ADT Fire & Security\" drone-in-a-box OR \"drone dock\" OR \"drone patrol\""
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.adt.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.adt.co.uk/about-adt",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.adt.co.uk/business",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.adt.co.uk/sitemap.xml",
+    "result": "blocked"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/01161045/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://sourcesecurity.com/insights/future-adt-innovation-lab-evaluating-robots-co-1646060542-ga-sb.1655447868.html",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The ADT drone/robot material found (sourcesecurity.com Innovation Lab article on indoor drones and humanoid robots) is about ADT Commercial in the US ('heavily regulated by the U.S. Federal Aviation Administration (FAA)'), a separate company, so it is not recorded for the UK firm. ADT South Africa drone posts are also a separate company. /business page blocked.",
+  "summary": "ADT Fire and Security plc (Johnson Controls) runs residential and business alarm and CCTV security in the UK. Its website and web searches show no drone, dock or robot activity by the UK company; drone items found belong to ADT Commercial (US) and ADT South Africa. Revenue stays at the filed FY Sept 2025 turnover of £401.8M, the newest accounts on Companies House."
+ },
+ {
+  "account_id": "46c1423c-28f2-44da-8f69-079f8699c562",
+  "name": "Airvis Ltd",
+  "country": "GB",
+  "website": {
+   "url": "https://airvis.co.uk/",
+   "status": "ok",
+   "note": "Firecrawl gets a 'Checking your browser' 403; plain curl reads every page."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "not seen",
+   "found_on": "Site links only to the founder's personal profile (https://www.linkedin.com/in/keith-robinson-78860246/ on https://airvis.co.uk/drone-in-a-box/), which is not a company page"
+  },
+  "revenue": [
+   {
+    "amount": null,
+    "currency": "GBP",
+    "fiscal_year": 2026,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/09475054/filing-history",
+    "quote": "Micro company accounts made up to 31 March 2026",
+    "note": "Airvis Ltd, company 09475054, files micro-company accounts, which do not have to show turnover; no turnover figure is published. Not opened as PDF."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Airvis runs drone-in-a-box security patrols and alarm response across UK sites, flown under CAA BVLOS permissions from its own operations room.",
+    "maker": "Unknown",
+    "model": "Drone Dock 3 (maker not named)",
+    "client_or_site": "construction sites, infrastructure and industrial facilities (no named client)",
+    "quote": "Our drone security services deliver advanced aerial site protection using autonomous Drone Dock 3 systems operating under CAA-approved BVLOS permissions.",
+    "quote_en": "",
+    "source_url": "https://airvis.co.uk/",
+    "page_date": "no date on page (page metadata: published 2024-10-09, modified 2026-07-23)"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Docked drones launch automatically on alarm or schedule and are watched by a remote pilot in the Airvis operations room.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "When a launch occurs, an alert is sent to the Airvis operations room where the remote pilot observes the drone’s take-off and monitors the mission as it begins.",
+    "quote_en": "",
+    "source_url": "https://airvis.co.uk/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Security drone operator since 2015; past client work includes Farnborough International Airshow with NATS coordination (client quote on site).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Airvis was formed in 2015 and has, from inception, been pioneering the use of uncrewed aerial systems (UAS) within security, public safety, and facilities management.",
+    "quote_en": "",
+    "source_url": "https://airvis.co.uk/about-airvis/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "operates",
+    "summary": "Sells and monitors drone detection (RF, radar, optical) from its Drone Operations Centre.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Airvis provides advanced drone detection services across the UK, combining RF monitoring, radar detection, AI-powered tracking, and 24/7 monitoring from our dedicated Drone Operations Centre.",
+    "quote_en": "",
+    "source_url": "https://airvis.co.uk/drone-detection/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "Drone Dock 3 (page does not name the maker)",
+    "role": "operates",
+    "client_or_site": "UK sites, no client named",
+    "status_words": "deliver advanced aerial site protection using autonomous Drone Dock 3 systems",
+    "quote": "Our drone security services deliver advanced aerial site protection using autonomous Drone Dock 3 systems operating under CAA-approved BVLOS permissions.",
+    "quote_en": "",
+    "source_url": "https://airvis.co.uk/",
+    "page_date": "no date on page"
+   },
+   {
+    "maker": "Unknown",
+    "model": "mobile, vehicle-mountable dock",
+    "role": "operates",
+    "client_or_site": "",
+    "status_words": "Our dock is a mobile, ruggedised drone docking station",
+    "quote": "Our dock is a mobile, ruggedised drone docking station designed for 24/7 automated drone operations, particularly suited for vehicle-mounted deployments and remote, dynamic environments.",
+    "quote_en": "",
+    "source_url": "https://airvis.co.uk/drone-in-a-box/",
+    "page_date": "no date on page (metadata modified 2026-03-12)"
+   }
+  ],
+  "dji_dock": "unclear",
+  "software": [
+   {
+    "name": "Unnamed cloud drone operations platform",
+    "quote": "Cloud-based platforms that manage mission planning, data analysis, and real-time monitoring. All-in-one drone operations management software designed to enhance the efficiency and safety of drone operations across various industries.",
+    "source_url": "https://airvis.co.uk/drone-in-a-box/"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Unnamed makers of Autonomous Drone Stations",
+    "relation": "Airvis says it has partnerships with dock makers but names none",
+    "quote": "partnerships with top manufacturers of Autonomous Drone Stations (ADS)",
+    "source_url": "https://airvis.co.uk/drone-in-a-box/"
+   },
+   {
+    "name": "SkyFence",
+    "relation": "image on the drone detection page labelled as a counter-drone measure; no text about the supplier",
+    "quote": "alt=\"Drone Counter Measure SkyFence\" (image alt text, not body text)",
+    "source_url": "https://airvis.co.uk/drone-detection/"
+   }
+  ],
+  "crm_known": [
+   "flytforce: prospect (none) as \"Airvis\"",
+   "flytforce: prospect (none) as \"Airvis\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Hi, I’m Keith Robinson. The founder and owner of Airvis Ltd.",
+    "source_url": "https://airvis.co.uk/"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://dronemajor.net/profiles/airvis-ltd",
+    "why": "blocked",
+    "looking_for": "Company LinkedIn link, products and partner names"
+   }
+  ],
+  "searches": [
+   "WebSearch: \"Airvis\" drone security UK dock",
+   "site:airvis.co.uk (read page-sitemap.xml instead: 11 pages)",
+   "Companies House search: airvis"
+  ],
+  "pages_read": [
+   {
+    "url": "https://airvis.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://airvis.co.uk/drone-in-a-box/",
+    "result": "ok"
+   },
+   {
+    "url": "https://airvis.co.uk/autonomous-drone-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://airvis.co.uk/autonomous-drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://airvis.co.uk/about-airvis/",
+    "result": "ok"
+   },
+   {
+    "url": "https://airvis.co.uk/contact/",
+    "result": "ok"
+   },
+   {
+    "url": "https://airvis.co.uk/drone-detection/",
+    "result": "ok"
+   },
+   {
+    "url": "https://airvis.co.uk/drone-training/",
+    "result": "ok"
+   },
+   {
+    "url": "https://airvis.co.uk/page-sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://dronemajor.net/profiles/airvis-ltd",
+    "result": "blocked"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/09475054/filing-history",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The site says 'Drone Dock 3' but never names DJI; the mobile vehicle-mountable dock description fits DJI Dock 3 but that is not stated, so maker stays Unknown and dji_dock 'unclear'. Software is described but not named. No company LinkedIn page seen. Revenue not published (micro-company accounts). SearXNG was rate-limited.",
+  "summary": "Airvis is a small Manchester drone security operator (founded 2015, owner Keith Robinson) that runs drone-in-a-box patrols and alarm response under CAA BVLOS permissions, plus drone detection, training and consultancy. Its homepage names 'Drone Dock 3' systems and a mobile vehicle-mountable dock but no maker and no software name. Already a FlytForce prospect; no partner from our list named."
+ },
+ {
+  "account_id": "c672bb27-f832-46b3-a105-3f50379d2c70",
+  "name": "Amulet (Churchill Security Solutions) Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://www.amulet.co.uk/",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/amulet-security/",
+   "found_via": "website footer",
+   "found_on": "https://www.amulet.co.uk/"
+  },
+  "revenue": [
+   {
+    "amount": 77972682,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/ad3bce97d1f9f60a8029d4be8a61664c33b328f4046de58333456f76c0cfdf62",
+    "quote": "Turnover | 4 | 77,972,682 67,485,358",
+    "note": "Kept from input. Companies House (company 07317266) checked 23 Nov 2026: newest is 'Full accounts made up to 30 June 2025' filed 19 Dec 2025; no newer year."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Amulet's mobile command centre at events takes in feeds from drones among other cameras; the page does not say who flies the drones.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "big events, concerts and shows",
+    "quote": "Our mobile command centre is often used at big events, concerts, and shows. It takes CCTV feeds from fixed cameras, temporary setups, or drones.",
+    "quote_en": "",
+    "source_url": "https://www.amulet.co.uk/services/remote-monitoring-and-response/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Amulet says it watches new technologies including drone surveillance.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "We always look at new technologies like AI, drone surveillance, sound detection, and crisis communication tools.",
+    "quote_en": "",
+    "source_url": "https://www.amulet.co.uk/services/security-systems-and-technology/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "writes_about",
+    "summary": "At Amulet's 2025 Innovation Day a supply chain partner, Sky Revolutions, showed lightweight drone and dock systems; Amulet is the host, not the operator.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "Amulet Innovation Day 2025, ZSL London Zoo",
+    "quote": "Sky Revolutions’ lightweight drone and dock systems provide fast-flying visual deterrents for sites like quarries and are now operational remotely due to Civil Aviation Authority regulatory updates.",
+    "quote_en": "",
+    "source_url": "https://www.amulet.co.uk/news/amulet-innovation-day-2025-protecting-the-people-and-places-we-love/",
+    "page_date": "no date on page (says 'last month'; metadata published 2025-11-19)"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "writes_about",
+    "summary": "Robotic dogs from Birmingham City University were demonstrated at Amulet's Innovation Day.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Amulet Innovation Day, ZSL London Zoo",
+    "quote": "Robotic dogs – Birmingham City University demonstrated robotic dogs equipped with sensors and cameras for tasks ranging from public surveillance to environmental research.",
+    "quote_en": "",
+    "source_url": "https://www.amulet.co.uk/news/amulet-innovation-day/",
+    "page_date": "no date on page (metadata published 2025-02-18)"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "writes_about",
+    "client_or_site": "shown by supplier Sky Revolutions at Amulet Innovation Day 2025",
+    "status_words": "now operational remotely due to Civil Aviation Authority regulatory updates (about Sky Revolutions' systems)",
+    "quote": "Sky Revolutions’ lightweight drone and dock systems provide fast-flying visual deterrents for sites like quarries and are now operational remotely due to Civil Aviation Authority regulatory updates.",
+    "quote_en": "",
+    "source_url": "https://www.amulet.co.uk/news/amulet-innovation-day-2025-protecting-the-people-and-places-we-love/",
+    "page_date": "no date on page (metadata 2025-11-19)"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Sky Revolutions",
+    "relation": "Amulet supply chain partner that demonstrated drone and dock systems at Amulet's Innovation Day",
+    "quote": "our supply chain partners demonstrated the latest security technology innovating site protections, from lightweight drones and metal detectors to smoke screens and robots.",
+    "source_url": "https://www.amulet.co.uk/news/amulet-innovation-day-2025-protecting-the-people-and-places-we-love/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Churchill Group (employee-owned)",
+    "quote": "Amulet (Churchill Security Solutions) Ltd is a company registered in England and Wales with company number 07317266",
+    "source_url": "https://www.amulet.co.uk/",
+    "note": "Footer links to 'Churchill reports & policy docs' on churchillservices.com; Churchill Group homepage says 'Our sibling brands deliver facilities services in the cleaning, security, water hygiene and guest services sectors'. About page: 'As an employee owned company, Amulet’s future is shaped by our people.'"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "WordPress site search amulet.co.uk: drone, dock, robot, UAV, aerial",
+   "WebSearch: \"Amulet\" security UK drone OR \"drone-in-a-box\" OR \"Sky Revolutions\"",
+   "WordPress site search skyrevolutions.co.uk: amulet"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.amulet.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.amulet.co.uk/about-us",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.amulet.co.uk/services/security-systems-and-technology/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.amulet.co.uk/services/remote-monitoring-and-response/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.amulet.co.uk/news/amulet-innovation-day-2025-protecting-the-people-and-places-we-love/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.amulet.co.uk/news/amulet-innovation-day/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.amulet.co.uk/news/key-considerations-for-event-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://skyrevolutions.co.uk/drone-in-a-box/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.churchillservices.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/07317266/filing-history",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No page says Amulet itself flies drones or runs a dock; the dock content is a supplier demo at Amulet's event. Sky Revolutions' own site does not mention Amulet. Employees not checked in the accounts PDF.",
+  "summary": "Amulet is the security arm of the employee-owned Churchill Group. It takes drone feeds into its mobile command centre at events and hosted a 2025 Innovation Day where supplier Sky Revolutions showed drone and dock systems (maker not named), but there is no evidence Amulet operates drones or docks itself. Revenue stays at the filed FY June 2025 turnover of £78.0M."
+ },
+ {
+  "account_id": "d9e5a13b-75b9-4ec1-8bac-75fcce694ce6",
+  "name": "Argenbright Security Europe Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://asel.co.uk/",
+   "status": "ok",
+   "note": "Plain curl times out; Firecrawl reads all pages."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/argenbright-security-europe-limited/",
+   "found_via": "website footer",
+   "found_on": "https://asel.co.uk/ (raw HTML)"
+  },
+  "revenue": [
+   {
+    "amount": 156945000,
+    "currency": "GBP",
+    "fiscal_year": 2024,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/2209c267f39352bb023a40fedc4cdd017a6a401c452f2e6002b7f7ce1c1f8719",
+    "quote": "Turnover | 156,945 | 107,128",
+    "note": "Kept from input. Companies House (company 13249975) checked 23 Nov 2026: newest is 'Group of companies' accounts made up to 31 December 2024' filed 7 Jan 2026, so this is the newest year and it is a group-accounts filing."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "ASEL's Team Valley Watch team in Newcastle launches a DJI Dock 2 drone through Sorair's Soranet system to respond to incidents, installed November 2024.",
+    "maker": "DJI",
+    "model": "Dock 2",
+    "client_or_site": "Team Valley retail/trading estate, Newcastle (Valley Watch)",
+    "quote": "The ASEL team deployed a DJI Dock 2 drone-in-a-box system using Sorair’s autonomous surveillance system – the Soranet™",
+    "quote_en": "",
+    "source_url": "https://asel.co.uk/quiet-morning-on-team-valley/",
+    "page_date": "no date on page (metadata 2026-06-03; text: 'In November 2024, Sorair Technologies installed its autonomous surveillance system on a retail estate in Newcastle')"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "ASEL's drone control room has flown over 200 hours at Team Valley, sending autonomous drones to possible incidents.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Team Valley",
+    "quote": "With over 200 flight hours across Team Valley, the ASEL drone control room have deterred several incidents to date by deploying autonomous drones to identified potential security incidents",
+    "quote_en": "",
+    "source_url": "https://asel.co.uk/what-we-do/enhance-your-security-with-asel-drone-services/",
+    "page_date": "no date on page (metadata 2026-06-04)"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "24/7 Drone Security Operations Centre with in-house CAA-certified pilots; aerial survey work for Siemens and Morgan Sindall.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Siemens and Morgan Sindall (energy and rail sites, North East and Scotland)",
+    "quote": "The ASEL Drone Security Operations Centre has over 500 hours of flight time manned 24/7/365 by our in-house drone pilots who are all certified by the Civil Aviation Authority (CAA) and qualified for remote pilot operations.",
+    "quote_en": "",
+    "source_url": "https://asel.co.uk/what-we-do/enhance-your-security-with-asel-drone-services/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "resells",
+    "summary": "ASEL is an authorised DJI Enterprise reseller and sells the DJI Dock 3 with Matrice 4TD.",
+    "maker": "DJI",
+    "model": "Dock 3 + Matrice 4TD",
+    "client_or_site": "",
+    "quote": "As authorised DJI Enterprise resellers, we’re proud to offer a market-leading range of drones designed to meet the demands of professional users across industries such as security, inspection, public safety, construction, and surveying.",
+    "quote_en": "",
+    "source_url": "https://asel.co.uk/what-we-do/enhance-your-security-with-asel-drone-services/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "A thermal drone supported police at Team Valley in a serious organised crime arrest.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Team Valley Trading Estate",
+    "quote": "To further support the police response, a drone was launched to provide aerial visibility across the estate.",
+    "quote_en": "",
+    "source_url": "https://asel.co.uk/asel-soc-supports-police-in-disrupting-serious-organised-crime-at-team-valley/",
+    "page_date": "no date on page (metadata 2025-12-17)"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "trial",
+    "summary": "Drone launched automatically by a WASP sensor tower at a 50-person demo at King Power Stadium; BVLoS method signed off, rollout to Retail Risk Leicester.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "King Power Stadium demo; Retail Risk Leicester",
+    "quote": "The WASP triggered, the drone launched, and within seconds we had a full thermal and standard video feed covering the incident zone.",
+    "quote_en": "",
+    "source_url": "https://asel.co.uk/thought-leadership/mission-accomplished/",
+    "page_date": "no date on page (metadata 2025-09-19)"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "sells",
+    "summary": "ASEL offers security robot solutions.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "ASEL provide security robot solutions, featuring autonomous systems designed to increase security measures across diverse settings.",
+    "quote_en": "",
+    "source_url": "https://asel.co.uk/what-we-do/security-technology/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "DJI",
+    "model": "Dock 2",
+    "role": "operates",
+    "client_or_site": "Team Valley retail estate, Newcastle",
+    "status_words": "deployed; 'In November 2024, Sorair Technologies installed its autonomous surveillance system on a retail estate in Newcastle, and ASEL started utilising this new technology'",
+    "quote": "The ASEL team deployed a DJI Dock 2 drone-in-a-box system using Sorair’s autonomous surveillance system – the Soranet™",
+    "quote_en": "",
+    "source_url": "https://asel.co.uk/quiet-morning-on-team-valley/",
+    "page_date": "no date on page (metadata 2026-06-03)"
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock (model not stated) with Soranet Pilot",
+    "role": "operates",
+    "client_or_site": "GOLDBECK SOLAR site near Northamptonshire",
+    "status_words": "installation ... as part of an ongoing commercial contract",
+    "quote": "The introduction of DJI Dock systems represents a true step-change in how these sites are managed.",
+    "quote_en": "",
+    "source_url": "https://asel.co.uk/sorair-and-asel/",
+    "page_date": "no date on page (metadata 2026-06-03)"
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock 3 (with Matrice 4TD)",
+    "role": "resells",
+    "client_or_site": "",
+    "status_words": "offered for sale as authorised DJI Enterprise reseller",
+    "quote": "DJI’s drone-in-a-box solution combine the DJI Dock 3 and Matrice 4TD aircraft to conduct automatic repeatable drone patrols and inspections.",
+    "quote_en": "",
+    "source_url": "https://asel.co.uk/what-we-do/enhance-your-security-with-asel-drone-services/",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "yes",
+  "software": [
+   {
+    "name": "Soranet / Soranet Pilot (Sorair Technologies)",
+    "quote": "ASEL and Sorair Technologies announce the installation of the Soranet Pilot drone automation software at a Goldbeck Solar site near Northamptonshire as part of an ongoing commercial contract.",
+    "source_url": "https://asel.co.uk/sorair-and-asel/"
+   },
+   {
+    "name": "SiteMark (AI analytics for solar panel images)",
+    "quote": "SiteMark – The developers of the SiteMark AI analytics software used to identify which solar panels are defective, faulty or broken",
+    "source_url": "https://asel.co.uk/sorair-and-asel/"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "DJI",
+    "relation": "A-Level Partner with DJI Enterprise; authorised DJI Enterprise reseller and certified DJI distributor and installer including Dock systems",
+    "quote": "As an A-Level Partner with DJI Enterprise, we bring advanced drone technology to our customers for security, inspection, and operational efficiency.",
+    "source_url": "https://asel.co.uk/who-we-work-with/technology-partnerships/",
+    "page_date": "no date on page (metadata 2026-01-16)"
+   },
+   {
+    "partner": "Genetec",
+    "relation": "Genetec Elite Partner (VMS/unified security)",
+    "quote": "Being an Elite Partner with Genetec positions us at the forefront of unified security platforms.",
+    "source_url": "https://asel.co.uk/who-we-work-with/technology-partnerships/",
+    "page_date": "no date on page"
+   },
+   {
+    "partner": "Avigilon",
+    "relation": "listed among 'Other Technology Partners we are Proud to Work With'",
+    "quote": "Avigilon, part of Motorola Solutions, delivers AI-powered video surveillance and analytics.",
+    "source_url": "https://asel.co.uk/who-we-work-with/technology-partnerships/",
+    "page_date": "no date on page"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "Sorair Technologies",
+    "relation": "drone automation software (Soranet) and BVLOS partner since 2023; listed technology partner",
+    "quote": "From 2023, Sorair and ASEL have been working together to deliver collaborative security solutions to industrial companies across the UK and Europe.",
+    "source_url": "https://asel.co.uk/quiet-morning-on-team-valley/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Argenbright Group (Ah Uk Pvt. Ltd holds 75% or more; Frank Argenbright Jr has significant control)",
+    "quote": "Ah Uk Pvt. Ltd ... Nature of control Ownership of shares – 75% or more",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/13249975/persons-with-significant-control"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "WordPress site search asel.co.uk: drone, dock, flighthub, flytbase, BVLOS, heliguy, coptrz, robot",
+   "WebSearch: ASEL Argenbright Security Europe \"DJI Dock\" drone",
+   "WebSearch: \"Argenbright Security Europe\" OR \"ASEL\" security linkedin.com/company",
+   "Companies House search: Argenbright Security Europe"
+  ],
+  "pages_read": [
+   {
+    "url": "https://asel.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asel.co.uk/what-we-do/enhance-your-security-with-asel-drone-services/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asel.co.uk/sorair-and-asel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asel.co.uk/quiet-morning-on-team-valley/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asel.co.uk/who-we-work-with/technology-partnerships/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asel.co.uk/thought-leadership/mission-accomplished/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asel.co.uk/thought-leadership/still-standing-just-about/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asel.co.uk/what-we-do/security-technology/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asel.co.uk/asel-soc-supports-police-in-disrupting-serious-organised-crime-at-team-valley/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asel.co.uk/contact-us/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/13249975/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/13249975/persons-with-significant-control",
+    "result": "ok"
+   }
+  ],
+  "gaps": "ASEL pages show no visible publish date (metadata only). Sorair's own site posts not opened. Regional/subsidiary companies (e.g. ASEL Temporary Security Solutions Ltd seen in search results) not checked. No DJI FlightHub 2 or FlytBase mention found.",
+  "summary": "ASEL is a strong DJI Dock account: an A-Level DJI Enterprise partner and authorised reseller that runs a DJI Dock 2 at Team Valley, Newcastle (via Sorair's Soranet software, since November 2024), installed DJI Dock systems at a Goldbeck Solar site and sells DJI Dock 3 with Matrice 4TD. It runs a 24/7 drone operations centre with in-house pilots and has a signed-off BVLoS method. Partners from our list: DJI, Genetec, Avigilon; revenue £156.9M (group accounts, FY Dec 2024)."
+ },
+ {
+  "account_id": "e9c578d5-aa2f-4877-ad48-e9671e5c3e5b",
+  "name": "Bidvest Noonan (UK) Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://bidvestnoonan.com/",
+   "status": "ok",
+   "note": "UK-specific site also exists: https://bidvestnoonan.co.uk/"
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/bidvest-noonan/",
+   "found_via": "website footer",
+   "found_on": "https://bidvestnoonan.co.uk/ (also in raw HTML of https://bidvestnoonan.com/); this is the group page for UK and Ireland, no UK-only page seen"
+  },
+  "revenue": [
+   {
+    "amount": 509700000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/05049403/filing-history/MzUzNDA4MjA1OWFkaXF6a2N4/document?format=pdf&download=0",
+    "quote": "The Company delivered a resilient and strategically aligned performance for the year ended 30 June 2025, with total revenue increasing by 1.9% year-on-year to £509.7m (2024: £500.0m).",
+    "note": "Amended full accounts for year ended 30 June 2025 (filed 26 Jul 2026), Strategic report p.1, company 05049403. Scanned PDF read visually. Revenue covers all services (cleaning, security, front of house, technical), not security alone."
+   },
+   {
+    "amount": 302000000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.infologue.com/exclusive/top-best-security-companies-uk-2025/",
+    "quote": "Bidvest Noonan £302,000,000",
+    "note": "Kept from input; ranking figure, company-supplied, probably security-only."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "ground_robots",
+    "role": "operates",
+    "summary": "Bidvest Noonan invested in a Boston Dynamics Spot robot for security patrols and showed it at its counter-terrorism conference in Dublin (Ireland, 2023).",
+    "maker": "Boston Dynamics",
+    "model": "Spot",
+    "client_or_site": "Counter-terrorism conference, Croke Park Stadium, Dublin",
+    "quote": "We recently announced our investment in Spot, a highly advanced quadroped robot developed by Boston Dynamics.",
+    "quote_en": "",
+    "source_url": "https://bidvestnoonan.com/revolutionising-security-operations-with-our-investment-in-spot-robot-technology/",
+    "page_date": "no date on page (metadata 2023-05-10; text says 'at Croke Park Stadium in Dublin in 2023')"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "writes_about",
+    "summary": "Bidvest Noonan article advising clients on counter-drone protocols and drone detection; no own detection product named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Here at Bidvest Noonan, we’ve also researched the subject in depth on behalf of our clients. We conclude that to meet the rising drone threat head-on, security teams must think beyond the perimeter fence.",
+    "quote_en": "",
+    "source_url": "https://citysecuritymagazine.com/editors-choice/drone-threat-is-uk-security-ready/",
+    "page_date": "no date on page (metadata 2025-10-29)"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "A 2021 interview names drones for perimeter protection as a trend; no own drone service.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "These include video analytics software for alarm detection, drones for perimeter protection and quicker response, as well as mobile monitoring solutions.",
+    "quote_en": "",
+    "source_url": "https://bidvestnoonan.com/darren-martin-on-leadership-training-and-technology-trends-in-the-security-sector/",
+    "page_date": "no date on page (metadata 2021-05-24)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Bidvest Group (Bidvest Services Group (UK) Limited / The Bidvest Group (UK) plc at the same London address on Companies House)",
+    "quote": "",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/search/companies?q=Bidvest+Noonan+(UK)+Limited",
+    "note": "Parent not quoted from a page; Companies House search shows sister Bidvest UK companies at 5th Floor (South) Dashwood House, 69 Old Broad Street. Accounts p.1 mention acquired 'Nexgen Group (including Just Ask Estate Services), acquired in July 2024'."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "WordPress site search bidvestnoonan.com: drone (1 hit), robot (26 hits, mostly cleaning robotics)",
+   "Sitemap scan bidvestnoonan.com (363 URLs) for drone/robot/innovation/technology words",
+   "WebSearch: \"Bidvest Noonan\" drone security UK",
+   "Companies House search: Bidvest Noonan (UK) Limited"
+  ],
+  "pages_read": [
+   {
+    "url": "https://bidvestnoonan.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://bidvestnoonan.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://bidvestnoonan.com/revolutionising-security-operations-with-our-investment-in-spot-robot-technology/",
+    "result": "ok"
+   },
+   {
+    "url": "https://bidvestnoonan.com/innovation/",
+    "result": "ok"
+   },
+   {
+    "url": "https://bidvestnoonan.com/innovation-watch/",
+    "result": "ok"
+   },
+   {
+    "url": "https://bidvestnoonan.com/weve-launched-our-innovation-programme/",
+    "result": "ok"
+   },
+   {
+    "url": "https://bidvestnoonan.com/cctv-alarm-monitoring/",
+    "result": "ok"
+   },
+   {
+    "url": "https://bidvestnoonan.com/darren-martin-on-leadership-training-and-technology-trends-in-the-security-sector/",
+    "result": "ok"
+   },
+   {
+    "url": "https://bidvestnoonan.com/going-the-extra-mile-for-innovation-eddie-ingram-jon-moore-peter-smyth/",
+    "result": "ok"
+   },
+   {
+    "url": "https://bidvestnoonan.com/edge-innovation-awards/",
+    "result": "ok"
+   },
+   {
+    "url": "https://citysecuritymagazine.com/editors-choice/drone-threat-is-uk-security-ready/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/05049403/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/05049403/filing-history/MzUzNDA4MjA1OWFkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The Spot robot announcement is about an Irish event; the page does not say Spot is used in the UK. No drone or dock service found on either site. bidvestnoonan.co.uk WordPress search API not available, so only its homepage was read.",
+  "summary": "Bidvest Noonan (UK) is a large FM and security company (filed revenue £509.7M for FY June 2025, all services). It owns a Boston Dynamics Spot robot (shown in Dublin, 2023) and writes about counter-drone planning, but runs no drones or docks that we could find."
+ },
+ {
+  "account_id": "59df6459-869e-4c91-96b7-0b1d7c912251",
+  "name": "Carlisle Security Services Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://www.carlislesupportservices.com/security/",
+   "status": "ok",
+   "note": "The security company trades under the group site carlislesupportservices.com (security section)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/9462825",
+   "found_via": "website footer",
+   "found_on": "https://www.carlislesupportservices.com/ (raw HTML); group-level page (Carlisle Support Services), no security-only page seen"
+  },
+  "revenue": [
+   {
+    "amount": 120202000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/3dd8aadb7f0af0d2746628eb2da19ec498f210f5c31c7302ed1afa6599dc37a0",
+    "quote": "Turnover | 120,202 | 110,651 | 8.63%",
+    "note": "Kept from input. Companies House (company 02654100) checked 23 Nov 2026: newest is 'Full accounts made up to 31 December 2025' filed 11 Jul 2026, so FY2025 is the newest."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "ground_robots",
+    "role": "writes_about",
+    "summary": "Carlisle hosted its Innovation Lab event (Manchester Central, 23 Feb 2023) where Marlowe Fire & Security demonstrated a Boston Dynamics Spot robot; Carlisle was the host, not the operator.",
+    "maker": "Boston Dynamics",
+    "model": "Spot",
+    "client_or_site": "Carlisle Innovation Lab, Manchester Central",
+    "quote": "Marlowe Fire & Security will be showcasing their latest, state-of-the-art security solutions at Carlisle Support Services’ Innovation Lab on Thursday 23 February, where attendees will get the opportunity to meet Spot, the four-legged dog-like robot originally developed by Boston Dynamics.",
+    "quote_en": "",
+    "source_url": "https://www.twinfm.com/article/marlowe-fire-and-security-shows-off-spot",
+    "page_date": "08 February 2023"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Carlisle says it is exploring drones for surveying hard-to-reach areas in its rail Hard FM work (not yet in use).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "UK rail network (Hard FM)",
+    "quote": "Carlisle is already exploring Heat-mapping technology to detect hidden leaks and heat loss across stations, Drones for surveying difficult areas, rope-access solutions for high-level maintenance, and advanced IoT sensors capable of enabling predictive maintenance strategies.",
+    "quote_en": "",
+    "source_url": "https://www.carlislesupportservices.com/re-shaping-hard-fm-standards-across-the-uk-rail-network/",
+    "page_date": "no date on page (metadata 2025-12-08)"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Staff pitches in Carlisle's Challenge Innovation 2025 included drones for FM and rapid-response surveillance; the page does not say a drone idea won or was deployed.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Some ideas looked to the skies, like using drones for facility management and rapid-response surveillance.",
+    "quote_en": "",
+    "source_url": "https://www.carlislesupportservices.com/ideas-that-move-trains-people-and-purpose-the-story-of-carlisles-challenge-innovation-2025/",
+    "page_date": "no date on page (metadata 2025-07-16)"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Exhibitors at Carlisle's Innovation Lab 2026 were to show drones among other technologies.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Innovation Lab 2026, ACC Liverpool",
+    "quote": "Across the Lab, exhibitors will showcase high-impact technologies shaping the sector, including mobile radios and accessories, body-worn cameras, situational awareness tools, drones, parking solutions, advanced fleet management solutions, workwear and more.",
+    "quote_en": "",
+    "source_url": "https://www.carlislesupportservices.com/rethinking-innovation-why-carlisles-innovation-lab-begins-on-the-frontline/",
+    "page_date": "no date on page (metadata 2026-02-04)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Carlisle Support Services Group Limited",
+    "quote": "",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/07880629",
+    "note": "Parent from input; group accounts (07880629) are filed at the same Luton address. Not quoted from a page."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://in-security.eu/index.php/editorial/event-news/meet-spot-the-robot-dog-at-carlisle-support-services-innovation-lab-event-at-manchester-central",
+    "why": "empty",
+    "looking_for": "404 now; second source for the 2023 Spot demo (low value)"
+   }
+  ],
+  "searches": [
+   "WebSearch: \"Carlisle Support Services\" OR \"Carlisle Security\" drone OR robot security UK",
+   "Firecrawl raw HTML of carlislesupportservices.com homepage for drone/robot/security/innovation links",
+   "Companies House search: Carlisle Security Services Limited",
+   "WordPress site search carlislesupportservices.com: drone (4 hits), robot (5 hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.carlislesupportservices.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://carlislesupportservices.com/security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://carlislesupportservices.com/innovationlab/",
+    "result": "ok"
+   },
+   {
+    "url": "https://carlislesupportservices.com/news-insights/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.twinfm.com/article/marlowe-fire-and-security-shows-off-spot",
+    "result": "ok"
+   },
+   {
+    "url": "https://in-security.eu/index.php/editorial/event-news/meet-spot-the-robot-dog-at-carlisle-support-services-innovation-lab-event-at-manchester-central",
+    "result": "404"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02654100/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/rethinking-innovation-why-carlisles-innovation-lab-begins-on-the-frontline/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/re-shaping-hard-fm-standards-across-the-uk-rail-network/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/ideas-that-move-trains-people-and-purpose-the-story-of-carlisles-challenge-innovation-2025/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/innovation-lab-2026-highlights-the-power-of-innovation-in-modern-fm-and-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/carlisles-largest-event-yet-innovation-lab/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/registrations-open-for-innovation-lab-2026-driving-the-future-of-sustainable-innovation-in-security-and-facilities-management/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/from-payroll-desk-to-podcast-mic-how-sam-williams-gives-carlisle-a-voice/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Drone mentions are plans, staff ideas and event exhibitors only; no page says Carlisle flies drones or runs docks today. ",
+  "summary": "Carlisle Security Services is the guarding arm of Carlisle Support Services Group (FY2025 turnover £120.2M). The group writes about exploring drones (rail surveying, staff innovation pitches, Innovation Lab exhibitors) and hosted a 2023 Spot robot demo by Marlowe Fire & Security, but no drone or dock service was found."
+ },
+ {
+  "account_id": "5aea77d5-5d5e-42b5-b175-d66c5fbe3c26",
+  "name": "Carlisle Support Services Group Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://www.carlislesupportservices.com/",
+   "status": "changed",
+   "note": "Input had no website; the group's site is carlislesupportservices.com."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/9462825",
+   "found_via": "website footer",
+   "found_on": "https://www.carlislesupportservices.com/ (raw HTML)"
+  },
+  "revenue": [
+   {
+    "amount": 168657000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/07880629/filing-history/MzUzMDYwNTI1N2FkaXF6a2N4/document?format=pdf&download=0",
+    "quote": "Turnover 4 168,657 144,477",
+    "note": "Consolidated income statement for the year ended 31 December 2025 (page 24), £000; 2024: £144,477k. Group of companies' accounts filed 11 Jul 2026. Scanned PDF read visually."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "ground_robots",
+    "role": "writes_about",
+    "summary": "The group's 2023 Innovation Lab event hosted a Spot robot demo by Marlowe Fire & Security.",
+    "maker": "Boston Dynamics",
+    "model": "Spot",
+    "client_or_site": "Carlisle Innovation Lab, Manchester Central",
+    "quote": "Spot will be on patrol at the event at the iconic Manchester Central Convention Complex with live demonstrations where visitors can find out more about how robot dogs can assist with surveillance and security operations while improving safety and efficiencies.",
+    "quote_en": "",
+    "source_url": "https://www.twinfm.com/article/marlowe-fire-and-security-shows-off-spot",
+    "page_date": "08 February 2023"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Carlisle says it is exploring drones for surveying hard-to-reach areas in its rail Hard FM work (not yet in use).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "UK rail network (Hard FM)",
+    "quote": "Carlisle is already exploring Heat-mapping technology to detect hidden leaks and heat loss across stations, Drones for surveying difficult areas, rope-access solutions for high-level maintenance, and advanced IoT sensors capable of enabling predictive maintenance strategies.",
+    "quote_en": "",
+    "source_url": "https://www.carlislesupportservices.com/re-shaping-hard-fm-standards-across-the-uk-rail-network/",
+    "page_date": "no date on page (metadata 2025-12-08)"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Staff pitches in Carlisle's Challenge Innovation 2025 included drones for FM and rapid-response surveillance; the page does not say a drone idea won or was deployed.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Some ideas looked to the skies, like using drones for facility management and rapid-response surveillance.",
+    "quote_en": "",
+    "source_url": "https://www.carlislesupportservices.com/ideas-that-move-trains-people-and-purpose-the-story-of-carlisles-challenge-innovation-2025/",
+    "page_date": "no date on page (metadata 2025-07-16)"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Exhibitors at Carlisle's Innovation Lab 2026 were to show drones among other technologies.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Innovation Lab 2026, ACC Liverpool",
+    "quote": "Across the Lab, exhibitors will showcase high-impact technologies shaping the sector, including mobile radios and accessories, body-worn cameras, situational awareness tools, drones, parking solutions, advanced fleet management solutions, workwear and more.",
+    "quote_en": "",
+    "source_url": "https://www.carlislesupportservices.com/rethinking-innovation-why-carlisles-innovation-lab-begins-on-the-frontline/",
+    "page_date": "no date on page (metadata 2026-02-04)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Profit for the year attributable to: Non-controlling - equity ... Owners of the parent",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/07880629/filing-history/MzUzMDYwNTI1N2FkaXF6a2N4/document?format=pdf&download=0",
+    "note": "Top company of the group; ultimate owner not checked. Strategic report: 'During the course of last year, the Group acquired three subsidiaries'."
+   },
+   "regional_bodies": [
+    {
+     "name": "Carlisle Security Services Limited (02654100)",
+     "place": "Luton (registered office)",
+     "source_url": "https://find-and-update.company-information.service.gov.uk/company/02654100"
+    },
+    {
+     "name": "Carlisle Cleaning Services Limited (02388687)",
+     "place": "Luton (registered office)",
+     "source_url": "https://find-and-update.company-information.service.gov.uk/company/02388687"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "WebSearch: \"Carlisle Support Services\" OR \"Carlisle Security\" drone OR robot security UK",
+   "Companies House search: Carlisle Support Services Group Limited",
+   "WordPress site search carlislesupportservices.com: drone (4 hits), robot (5 hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.carlislesupportservices.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://carlislesupportservices.com/innovationlab/",
+    "result": "ok"
+   },
+   {
+    "url": "https://carlislesupportservices.com/security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/07880629/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/07880629/filing-history/MzUzMDYwNTI1N2FkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/rethinking-innovation-why-carlisles-innovation-lab-begins-on-the-frontline/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/re-shaping-hard-fm-standards-across-the-uk-rail-network/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/ideas-that-move-trains-people-and-purpose-the-story-of-carlisles-challenge-innovation-2025/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/innovation-lab-2026-highlights-the-power-of-innovation-in-modern-fm-and-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/carlisles-largest-event-yet-innovation-lab/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/registrations-open-for-innovation-lab-2026-driving-the-future-of-sustainable-innovation-in-security-and-facilities-management/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.carlislesupportservices.com/from-payroll-desk-to-podcast-mic-how-sam-williams-gives-carlisle-a-voice/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Drone mentions are plans, staff ideas and event exhibitors only; no page says Carlisle flies drones or runs docks today. Subsidiaries listed are from Companies House search results, not from the firm's own site.",
+  "summary": "Carlisle Support Services Group is a UK FM and support services group (consolidated turnover £168.7M for 2025) whose security arm is Carlisle Security Services. It says it is exploring drones for rail surveying and hosts an Innovation Lab where drones and robots are shown, but runs no drones or docks that we found."
+ },
+ {
+  "account_id": "3e07e2bc-4c89-4b00-8f56-8202b5ebb558",
+  "name": "Chubb Fire & Security Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://www.chubb.co.uk/",
+   "status": "ok",
+   "note": "chubb.co.uk homepage reads through Firecrawl; its content links point to the UK sub-site https://chubbfs.com/uk-en/. chubb.co.uk/sitemap.xml is behind Cloudflare."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/chubb-fire-&-security/",
+   "found_via": "website footer",
+   "found_on": "https://www.chubb.co.uk/ (raw HTML; written as chubb-fire-&amp;-security)"
+  },
+  "revenue": [
+   {
+    "amount": 302090000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/5c292ff254290beae5c06ad3dec84102d0ef321dc8fd7c254bb212f5c7330608",
+    "quote": "Turnover shows an overall year on year increase of 3.4% from £292,039,000 in 2024 to £302,090,000 in",
+    "note": "Kept from input. Companies House (company 00524469) checked 23 Nov 2026: newest is 'Full accounts made up to 31 December 2025' filed 1 Oct 2026, matching FY2025."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [
+   "flytforce: prospect (none) as \"Chubb Fire & Security\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "APi Group Corporation",
+    "quote": "",
+    "source_url": "",
+    "note": "Parent from input; not re-checked on a page."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.chubb.co.uk/sitemap.xml",
+    "why": "blocked",
+    "looking_for": "Full page list to look for drone, robot or remote patrol pages"
+   }
+  ],
+  "searches": [
+   "WordPress site search chubbfs.com and chubbfs.com/uk-en: drone, robot, dock, UAV, aerial (only image attachments and unrelated posts)",
+   "WebSearch: \"Chubb Fire & Security\" UK drone OR \"drone detection\" OR \"counter-drone\"",
+   "Companies House search: Chubb Fire & Security Limited"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.chubb.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.chubb.co.uk/sitemap.xml",
+    "result": "blocked"
+   },
+   {
+    "url": "https://chubbfs.com/uk-en/products-solutions/security/remote-video-guarding/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/00524469/filing-history",
+    "result": "ok"
+   }
+  ],
+  "gaps": "UK site search for 'drone' returned only an untitled image attachment (id 19193) whose metadata could not be read; no drone, dock or robot service text found. The FY2025 accounts PDF was not read for drone mentions.",
+  "summary": "Chubb Fire & Security is a UK fire and security systems company owned by APi Group (FY2025 turnover £302.1M). Its UK site offers remote video guarding and monitoring but nothing on drones, docks or robots, and web searches found no drone activity. Already a FlytForce prospect."
+ },
+ {
+  "account_id": "3effa2b6-a431-4b0f-9851-e195423e11ab",
+  "name": "Churches Fire Security Ltd.",
+  "country": "GB",
+  "website": {
+   "url": "https://www.churchesfire.com/",
+   "status": "ok",
+   "note": "No public sitemap or WordPress search API; homepage read with curl and Firecrawl."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/churches-fire",
+   "found_via": "website footer",
+   "found_on": "https://www.churchesfire.com/ (footer link is a guest/challenge URL: https://www.linkedin.com/organization-guest/company/churches-fire?challengeId=…; company slug 'churches-fire')"
+  },
+  "revenue": [
+   {
+    "amount": 59094412,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/02703471/filing-history/MzQ4NDE5OTMyM2FkaXF6a2N4/document?format=pdf&download=0",
+    "quote": "Turnover 4 59,094,412 - 59,094,412 59,544,550 - 59,544,550",
+    "note": "Statement of comprehensive income for the year ended 30 April 2025 (page 15), £; 2024: £59,544,550. Full accounts filed 9 Oct 2025, the newest on Companies House (company 02703471). Scanned PDF read visually."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Ignis Bidco Limited",
+    "quote": "Ignis Bidco Limited ... Nature of control Ownership of shares – 75% or more",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/02703471/persons-with-significant-control"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "WebSearch: \"Churches Fire\" security drone OR robot",
+   "Homepage scan for drone/robot words (curl + Firecrawl); WordPress search API and sitemap not available",
+   "Companies House search: Churches Fire Security",
+   "WordPress site search churchesfire.com: drone (0), robot (0)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.churchesfire.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.churchesfire.com/sitemap_index.xml",
+    "result": "empty"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02703471/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02703471/filing-history/MzQ4NDE5OTMyM2FkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/02703471/persons-with-significant-control",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.churchesfire.com/about-churches-fire/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.churchesfire.com/about-churches-fire/how-we-work/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.churchesfire.com/latest-news/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.churchesfire.com/security-solutions/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.churchesfire.com/security-solutions/access-control/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.churchesfire.com/security-solutions/cctv-systems/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.churchesfire.com/security-solutions/intruder-alarm-monitoring/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.churchesfire.com/security-solutions/intruder-alarm/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Homepage plus 10 inner pages (about, news, security solutions) scanned for drone/robot/UAV words: none (the only 'robot' hit is the page's robots meta tag). No sitemap or search API, so not every page was read. Web search for drones returned nothing about this company. The homepage shows a 'Churches Group' logo; group structure beyond Ignis Bidco not checked.",
+  "summary": "Churches Fire Security is a fire safety and security systems firm (FY April 2025 turnover £59.1M, owned by Ignis Bidco Limited). No drone, dock or robot activity was found on its site or in web searches."
+ },
+ {
+  "account_id": "c084884d-1199-4be0-8391-466b4bcf4bbb",
+  "name": "CIS Security Ltd",
+  "country": "GB",
+  "website": {
+   "url": "https://cis-security.co.uk/",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/cis-security",
+   "found_via": "website footer",
+   "found_on": "https://cis-security.co.uk/"
+  },
+  "revenue": [
+   {
+    "amount": 163700000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/01555444/filing-history/MzUwNjUzNTQ0NmFkaXF6a2N4/document?format=pdf&download=0",
+    "quote": "Turnover for the year reached £163.7 million, representing an increase of 22% compared to 2023/24.",
+    "note": "Strategic report for the year ended 31 July 2025 (page 1), full accounts filed 24 Feb 2026, company 01555444. Scanned PDF read visually. Covers UK and ROI operations of this company."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "ground_robots",
+    "role": "resells",
+    "summary": "CIS launched the Watchbot autonomous security robot from Star Robotics (Madrid) in the UK with partner Robots Of London.",
+    "maker": "Star Robotics",
+    "model": "Watchbot",
+    "client_or_site": "launch event at Paddington Square, London",
+    "quote": "Today CIS Security Limited held our launch event at the iconic Paddington Square, we invited our customers and supply partners to witness history being made, the UK’s first autonomous security robot, The Watchbot.",
+    "quote_en": "",
+    "source_url": "https://cis-security.co.uk/watchbot-uks-first-automated-security-robot/",
+    "page_date": "18 September 2025"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Drone company iRed (a Volatus Aerospace company) exhibited as a supply partner at CIS Innovations Day 2026; no page says CIS flies drones.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "CIS Innovations Day 2026",
+    "quote": "Our supply partners exhibiting are an extension of the CIS family, we have achieved many great results working together over the past ten years and we are excited to showcase the latest technology ready to implement across our client portfolios.",
+    "quote_en": "",
+    "source_url": "https://cis-security.co.uk/cis-innovations-day-2026/",
+    "page_date": "11 May 2026"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Volatus Aerospace",
+    "relation": "Its UK company iRed was an exhibitor/supply partner at CIS Innovations Day 2026 (exhibitor list on the post); no drone contract stated",
+    "quote": "iRed ® – A Volatus Aerospace Company",
+    "source_url": "https://cis-security.co.uk/cis-innovations-day-2026/",
+    "page_date": "11 May 2026"
+   },
+   {
+    "partner": "Genetec",
+    "relation": "exhibitor/supply partner at CIS Innovations Day 2026",
+    "quote": "Genetec",
+    "source_url": "https://cis-security.co.uk/cis-innovations-day-2026/",
+    "page_date": "11 May 2026"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "iRed",
+    "relation": "drone and remote sensing company that exhibited at CIS Innovations Day 2026 (listed after 'A huge thank you to all of our incredible exhibitors and supply partners')",
+    "quote": "A huge thank you to all of our incredible exhibitors and supply partners whose expertise and continued collaboration made the event such a success.",
+    "source_url": "https://cis-security.co.uk/cis-innovations-day-2026/"
+   },
+   {
+    "name": "Star Robotics / Robots Of London",
+    "relation": "robot maker and UK robot partner for the Watchbot launch",
+    "quote": "STAR ROBOTICS flew in from Madrid to present at the event, alongside our UK partners Robots Of London",
+    "source_url": "https://cis-security.co.uk/watchbot-uks-first-automated-security-robot/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Cis Holdings Ltd",
+    "quote": "Cis Holdings Ltd Active ... Registration number 05430887",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/01555444/persons-with-significant-control"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "WordPress site search cis-security.co.uk: drone (1 hit), robot (1), dock (1, unrelated), UAV (0), watchbot (1)",
+   "WebSearch: \"CIS Security\" UK drone OR \"drone-in-a-box\" OR iRed",
+   "Companies House search: CIS Security Ltd"
+  ],
+  "pages_read": [
+   {
+    "url": "https://cis-security.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://cis-security.co.uk/cis-innovations-day-2026/",
+    "result": "ok"
+   },
+   {
+    "url": "https://cis-security.co.uk/watchbot-uks-first-automated-security-robot/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/01555444/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/01555444/filing-history/MzUwNjUzNTQ0NmFkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The 'drone' site-search hit on the Innovations Day post comes from the exhibitor list (iRed), not from text about CIS drone use. No evidence CIS operates drones or docks. iRed's own site not checked for a CIS mention.",
+  "summary": "CIS Security is a London-based guarding company (FY July 2025 turnover £163.7M) that launched the Star Robotics Watchbot security robot in the UK in September 2025. Drone company iRed (Volatus Aerospace) and Genetec exhibited at its 2026 Innovations Day, but no drone or dock operations by CIS were found."
+ },
+ {
+  "account_id": "803aa6a1-15f6-4082-97f8-8eaf128c07bf",
+  "name": "Corps of Commissionaires Management Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://www.corpssecurity.co.uk/",
+   "status": "changed",
+   "note": "Input had no website; the group trades as Corps Security (corpssecurity.co.uk), whose LinkedIn footer link names Corps of Commissionaires Management Ltd."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/corps-of-commissionaires-management-ltd/",
+   "found_via": "website footer",
+   "found_on": "https://www.corpssecurity.co.uk/"
+  },
+  "revenue": [
+   {
+    "amount": 132696000,
+    "currency": "GBP",
+    "fiscal_year": 2026,
+    "scope": "group",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/01107779/filing-history/MzUzNjA3OTU5NmFkaXF6a2N4/document?format=pdf&download=0",
+    "quote": "Revenue increased to £132,696,000 (2025: £122,848,000) and profit before taxation to £1,216,000 (2025: £810,000)",
+    "note": "Group of companies' accounts for the year ended 31 March 2026 (Strategic report p.2), filed 31 Jul 2026, company 01107779. Scanned PDF read visually."
+   }
+  ],
+  "employees": {
+   "value": "3,173 (group headcount, FY March 2026)",
+   "source_url": "https://find-and-update.company-information.service.gov.uk/company/01107779/filing-history/MzUzNjA3OTU5NmFkaXF6a2N4/document?format=pdf&download=0",
+   "quote": "Headcount 3,173 3,057 3.8%"
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "trial",
+    "summary": "Through subsidiary Corps Security, the group trialled DJI Dock 2 and DJI Dock 3 systems with Security Drone Group (2024-2025) and launched a drone security service in June 2025.",
+    "maker": "DJI",
+    "model": "Dock 3 + M4TD; Dock 2 + M3TD",
+    "client_or_site": "steelworks, retail estate, sports brand distribution centre (unnamed)",
+    "quote": "Following a detailed site assessment, Corps Security deployed the advanced DJI Dock 3 and M4TD drone system featuring sophisticated AI capabilities.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/case-study/drone-security/eyes-in-the-sky-optimising-a-steelworks-security-perimeter/",
+    "page_date": "no date on page (text: 'In March 2025')"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "trial",
+    "summary": "Group accounts say it is evaluating robotics and automation.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "This included ongoing development of bespoke software to analyse media data in real time, the launch of AI initiatives across key business functions and evaluation of opportunities in robotics and automation.",
+    "quote_en": "",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/01107779/filing-history/MzUzNjA3OTU5NmFkaXF6a2N4/document?format=pdf&download=0",
+    "page_date": "year ended 31 March 2026"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "DJI",
+    "model": "Dock 3 / Dock 2 (via Corps Security)",
+    "role": "trial",
+    "client_or_site": "see Corps Security (UK) Limited record",
+    "status_words": "trials Nov 2024 and Mar 2025; service launched June 2025",
+    "quote": "a proof of concept trial was conducted utilising the M3TD drone system deployed with the DJI Dock 2 drone hanger",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/case-study/drone-security/enhancing-a-major-high-street-retailers-surveillance/",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "yes",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Security Drone Group (SDG)",
+    "relation": "drone partner of subsidiary Corps Security",
+    "quote": "Corps Security, the social enterprise security specialist, has launched drone security in partnership with the Security Drone Group",
+    "source_url": "https://www.corpssecurity.co.uk/corps-security-press-releases/corps-security-launches-drone-security-service-in-partnership-with-security-drone-group/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Corps Of Commissionaires Trustees Ltd",
+    "quote": "Corps Of Commissionaires Trustees Ltd Active ... Registration number 04637968",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/01107779/persons-with-significant-control"
+   },
+   "regional_bodies": [
+    {
+     "name": "Corps Security (UK) Limited (03473589)",
+     "place": "London (Market House, 85 Cowcross Street)",
+     "source_url": "https://find-and-update.company-information.service.gov.uk/company/03473589"
+    },
+    {
+     "name": "Corps Monitoring (named on site; managing director Andrea Strong)",
+     "place": "",
+     "source_url": "https://www.corpssecurity.co.uk/corps-security-press-releases/corps-security-launches-drone-security-service-in-partnership-with-security-drone-group/"
+    },
+    {
+     "name": "Corps Intel (named on site)",
+     "place": "",
+     "source_url": "https://www.corpssecurity.co.uk/corps-security-blog/corps-innovation-day-2026-value-isnt-what-you-know-its-what-you-share/"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "Companies House search: Corps of Commissionaires Management Limited",
+   "(drone research shared with Corps Security (UK) Limited: WordPress site search corpssecurity.co.uk and WebSearch \"Corps Security\" \"Security Drone Group\" drone dock)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/01107779/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/01107779/filing-history/MzUzNjA3OTU5NmFkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/01107779/persons-with-significant-control",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Drone and dock evidence belongs to the subsidiary Corps Security (UK) Limited; see that record for all quotes. Corps Monitoring/Corps Intel legal entity names not checked on Companies House.",
+  "summary": "Corps of Commissionaires Management is the parent of Corps Security (group revenue £132.7M, FY March 2026, 3,173 staff), owned by Corps Of Commissionaires Trustees. Its security arm trialled DJI Dock 2 and Dock 3 systems with Security Drone Group and launched a drone security service in June 2025; the group is also evaluating robotics."
+ },
+ {
+  "account_id": "e89203a9-492f-4740-a7ed-d939bec2915a",
+  "name": "Corps Security (UK) Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://www.corpssecurity.co.uk/",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/corps-of-commissionaires-management-ltd/",
+   "found_via": "website footer",
+   "found_on": "https://www.corpssecurity.co.uk/ (the footer link is the Corps of Commissionaires Management Ltd page, used for Corps Security)"
+  },
+  "revenue": [
+   {
+    "amount": 129655000,
+    "currency": "GBP",
+    "fiscal_year": 2026,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "secura://pasted_text/e285d3254a076476afd776d16ffef10969319f2587cdcc2bbb260386f30bd2cb",
+    "quote": "Turnover | 129,655 | 120,057 | 8.0%",
+    "note": "Kept from input. Companies House (company 03473589) checked 23 Nov 2026: newest is 'Full accounts made up to 31 March 2026' filed 31 Jul 2026, matching FY2026."
+   }
+  ],
+  "employees": {
+   "value": "3,173 (group headcount, FY March 2026)",
+   "source_url": "https://find-and-update.company-information.service.gov.uk/company/01107779/filing-history/MzUzNjA3OTU5NmFkaXF6a2N4/document?format=pdf&download=0",
+   "quote": "Headcount 3,173 3,057 3.8%"
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "trial",
+    "summary": "24-hour trial with Security Drone Group of a DJI Dock 3 and M4TD at a multinational steelworks (critical national infrastructure), March 2025.",
+    "maker": "DJI",
+    "model": "Dock 3 + M4TD",
+    "client_or_site": "multinational steel-making company's site (not named)",
+    "quote": "Following a detailed site assessment, Corps Security deployed the advanced DJI Dock 3 and M4TD drone system featuring sophisticated AI capabilities.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/case-study/drone-security/eyes-in-the-sky-optimising-a-steelworks-security-perimeter/",
+    "page_date": "no date on page (text: 'In March 2025, Corps Security partnered with Security Drone Group (SDG) to conduct a comprehensive 24-hour trial'; metadata 2025-06-10)"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "trial",
+    "summary": "Week-long proof of concept of an M3TD with DJI Dock 2 on a ~300-acre East Midlands retailer/pharmaceutical estate, November 2024.",
+    "maker": "DJI",
+    "model": "Dock 2 + M3TD",
+    "client_or_site": "major high street retailer's estate, East Midlands (not named)",
+    "quote": "After a detailed site assessment, a proof of concept trial was conducted utilising the M3TD drone system deployed with the DJI Dock 2 drone hanger, a tool designed for autonomous operations.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/case-study/drone-security/enhancing-a-major-high-street-retailers-surveillance/",
+    "page_date": "no date on page (text: 'In November 2024, Corps Security partnered with Security Drone Group (SDG) to conduct a comprehensive week-long trial')"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "trial",
+    "summary": "24-hour trial at a global retail sports brand's distribution facility with a rooftop dock (DJI Dock 2 with M3TD), with Dock 3 + M4TD recommended next.",
+    "maker": "DJI",
+    "model": "Dock 2 + M3TD (trial); Dock 3 + M4TD (recommended)",
+    "client_or_site": "global retail sports brand distribution facility (not named)",
+    "quote": "The trial utilised the DJI Dock 2 with M3TD drone while also evaluating the superior capabilities of the M4TD system.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Drone-Security-Case-Study-Elevating-security-for-a-global-retail-sports-brand-3.pdf",
+    "page_date": "no date on page (uploaded 2025/06)"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "sells",
+    "summary": "Corps launched a drone security service with Security Drone Group in June 2025 after three pilot trials; drones launch on alarms and run scheduled patrols.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Corps Security, the social enterprise security specialist, has launched drone security in partnership with the Security Drone Group, experts in advanced aerial surveillance and AI-powered security solutions.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/corps-security-press-releases/corps-security-launches-drone-security-service-in-partnership-with-security-drone-group/",
+    "page_date": "June 12, 2025"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "trial",
+    "summary": "Live demo of a Go2-W quadruped robot (with SecUnit and T-Rex platforms) at a London media client's campus; maker not named on the page.",
+    "maker": "",
+    "model": "Go2-W",
+    "client_or_site": "media client's London campus (not named)",
+    "quote": "Corps delivered an on-site robotics demonstration centred around the Go2-W quadruped, supported by additional robotic platforms including SecUnit and T-Rex.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/case-study/security-monitoring/robotic-patrols-demo-at-diverse-media-client-site/",
+    "page_date": "no date on page (metadata 2026-06-08)"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "DJI",
+    "model": "Dock 3",
+    "role": "trial",
+    "client_or_site": "multinational steelworks (critical national infrastructure)",
+    "status_words": "24-hour trial, March 2025",
+    "quote": "Following a detailed site assessment, Corps Security deployed the advanced DJI Dock 3 and M4TD drone system featuring sophisticated AI capabilities.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/case-study/drone-security/eyes-in-the-sky-optimising-a-steelworks-security-perimeter/",
+    "page_date": "no date on page (metadata 2025-06-10)"
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock 2",
+    "role": "trial",
+    "client_or_site": "high street retailer estate, East Midlands",
+    "status_words": "proof of concept trial, November 2024",
+    "quote": "a proof of concept trial was conducted utilising the M3TD drone system deployed with the DJI Dock 2 drone hanger",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/case-study/drone-security/enhancing-a-major-high-street-retailers-surveillance/",
+    "page_date": "no date on page"
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock 2 (trial), Dock 3 recommended",
+    "role": "trial",
+    "client_or_site": "global retail sports brand distribution facility",
+    "status_words": "Corps Security has recommended implementing the advanced Dock 3 and M4TD system",
+    "quote": "Based on the successful trial, Corps Security has recommended implementing the advanced Dock 3 and M4TD system for the global retail sports brand’s facility.",
+    "quote_en": "",
+    "source_url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Drone-Security-Case-Study-Elevating-security-for-a-global-retail-sports-brand-3.pdf",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "yes",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Security Drone Group (SDG)",
+    "relation": "drone service partner that runs the trials and the Corps drone security service",
+    "quote": "In partnership with Security Drone Group, experts in advanced aerial surveillance and AI-powered security solutions, we now offer pioneering drone services",
+    "source_url": "https://www.corpssecurity.co.uk/specialist-security-services/drone-security/"
+   },
+   {
+    "name": "Autodiscovery",
+    "relation": "robotics company that spoke on Corps Innovation Day 2026 robotics panel",
+    "quote": "Aron Kisdi from Autodiscovery explained how robotics remove people from harm while humans operate remotely with better intel.",
+    "source_url": "https://www.corpssecurity.co.uk/corps-security-blog/corps-innovation-day-2026-value-isnt-what-you-know-its-what-you-share/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Corps of Commissionaires Management Limited",
+    "quote": "",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/01107779",
+    "note": "Parent from input; LinkedIn footer link and same registered office (Market House, 85 Cowcross Street, London) support it. Corps Monitoring and Corps Intel are named group businesses on the site."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "WordPress site search corpssecurity.co.uk: drone (31 hits), dock (6), DJI (5), robot (23), UAV (0), flighthub (0), flytbase (0), beespace (4)",
+   "WebSearch: \"Corps Security\" \"Security Drone Group\" drone dock",
+   "Companies House search: Corps Security (UK) Limited"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.corpssecurity.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/specialist-security-services/drone-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/corps-security-press-releases/corps-security-launches-drone-security-service-in-partnership-with-security-drone-group/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/case-study/drone-security/eyes-in-the-sky-optimising-a-steelworks-security-perimeter/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/case-study/drone-security/elevating-security-for-a-global-retail-sports-brand/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/case-study/drone-security/enhancing-a-major-high-street-retailers-surveillance/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Drone-Security-Case-Study-Elevating-security-for-a-global-retail-sports-brand-3.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/wp-content/uploads/2025/06/Corps-Security-Drone-Security-Fact-Sheet-3.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/corps-security-blog/a-watchful-eye-how-drone-technology-enhances-site-surveillance/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/corps-security-blog/corps-innovation-day-2026-value-isnt-what-you-know-its-what-you-share/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/corps-relay/intelligence-update-september-2026/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/corps-security-blog/5-minutes-with-seetan-varsani/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/security-technology-innovation/robotic-security-patrols/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.corpssecurity.co.uk/case-study/security-monitoring/robotic-patrols-demo-at-diverse-media-client-site/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/03473589/filing-history",
+    "result": "ok"
+   }
+  ],
+  "gaps": "All dock evidence is trials (Nov 2024, Mar 2025) plus a recommendation; no page names a live paying dock site or the dock software. Security Drone Group's own site not checked. Go2-W robot maker not named on the page (not recorded as Unitree).",
+  "summary": "Corps Security ran three DJI Dock trials with Security Drone Group (Dock 2 + M3TD in Nov 2024, Dock 3 + M4TD at a steelworks in March 2025) and launched a drone security service with SDG in June 2025. It also demos quadruped patrol robots. No partner from our list and no dock software named; revenue £129.7M (FY March 2026)."
+ },
+ {
+  "account_id": "e5d714b1-f2cf-4e4c-867e-6adf323b23fa",
+  "name": "Effective Security Holdings Limited",
+  "country": "GB",
+  "website": {
+   "url": "https://fullertongroup.co.uk/",
+   "status": "ok",
+   "note": "Fullerton Group is the group holding brand; operating brands include Professional Security, Bridgegate Security, Armatus, New Concept Security and SRM Security."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/fullerton-group/",
+   "found_via": "website footer",
+   "found_on": "https://fullertongroup.co.uk/ (an SRM Security brand page https://www.linkedin.com/company/srm-security/ is also linked)"
+  },
+  "revenue": [
+   {
+    "amount": 50948535,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/10565277/filing-history/MzQ5MTY1NDY2NWFkaXF6a2N4/document?format=pdf&download=0",
+    "quote": "Turnover 50,948,535 24,060,311 63,415,243 (columns: 12 months 01/03/2024 - 28/02/2025; 6 months 01/09/2023 - 28/02/2024; 18 months 01/03/2022 - 31/08/2023)",
+    "note": "Checked in the Group strategic report (p.2) of the group accounts for the year ended 28 February 2025 (filed 30 Nov 2025, newest on Companies House, company 10565277): £50,948,535 is the 12 months 01/03/2024-28/02/2025; £24,060,311 is a 6-month prior period and £63,415,243 an 18-month period. Scanned PDF read visually."
+   }
+  ],
+  "employees": {
+   "value": "over 7,000 SIA-licenced officers (Professional Security brand)",
+   "source_url": "https://fullertongroup.co.uk/our-brands/",
+   "quote": "With over 7,000 SIA-licenced officers across 2,000+ sites, the business provides security guarding, door supervision, and event security."
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Fullerton Group (holding brand); controlled by Mr David John Fullerton",
+    "quote": "Fullerton Group has been established as the new Group holding brand, uniting its portfolio of operating companies and initiatives under a single, authoritative identity.",
+    "source_url": "https://fullertongroup.co.uk/about-us/"
+   },
+   "regional_bodies": [
+    {
+     "name": "Professional Security",
+     "place": "UK and Northern Ireland (nationwide)",
+     "source_url": "https://fullertongroup.co.uk/our-brands/"
+    },
+    {
+     "name": "Bridgegate Security",
+     "place": "",
+     "source_url": "https://fullertongroup.co.uk/our-brands/"
+    },
+    {
+     "name": "Armatus",
+     "place": "",
+     "source_url": "https://fullertongroup.co.uk/our-brands/"
+    },
+    {
+     "name": "New Concept Security",
+     "place": "",
+     "source_url": "https://fullertongroup.co.uk/our-brands/#new-concept-security"
+    },
+    {
+     "name": "SRM Security",
+     "place": "",
+     "source_url": "https://fullertongroup.co.uk/news/srm-security-unveils-new-brand-identity/"
+    },
+    {
+     "name": "Effective Security Services Limited (05350306)",
+     "place": "Leeds (Mayflower House, 14 Pontefract Road)",
+     "source_url": "https://find-and-update.company-information.service.gov.uk/company/05350306"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "WordPress site search fullertongroup.co.uk: drone (0), robot (0), dock (0), UAV (0)",
+   "WebSearch: \"Fullerton Group\" OR \"Professional Security\" OR \"Effective Security Holdings\" drone security UK",
+   "Companies House search: Effective Security Holdings"
+  ],
+  "pages_read": [
+   {
+    "url": "https://fullertongroup.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://fullertongroup.co.uk/our-brands/",
+    "result": "ok"
+   },
+   {
+    "url": "https://fullertongroup.co.uk/about-us/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.profmgroup.com/news-insights/assessing-the-impact-of-drones-on-the-security-industry",
+    "result": "ok"
+   },
+   {
+    "url": "https://thesecurityevent.co.uk/speakers/david-fullerton",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/10565277/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/10565277/persons-with-significant-control",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/10565277/filing-history/MzQ5MTY1NDY2NWFkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Operating brands' own websites (Professional Security, Bridgegate, Armatus, SRM) were not crawled separately. The ProFM Group drone article found in search is a different company. No drone evidence found.",
+  "summary": "Effective Security Holdings is the holding company behind Fullerton Group (Professional Security, Bridgegate, Armatus, SRM and others), a Leeds-based guarding and door-supervision group controlled by David Fullerton. No drone, dock or robot activity was found. Group turnover £50.9M for the 12 months to 28 February 2025 (filed group accounts)."
+ },
+ {
+  "account_id": "114e7b91-d763-46ca-aa4e-dbc6a7a4651b",
+  "name": "FGH Security",
+  "country": "GB",
+  "website": {
+   "url": "https://fghsecurity.co.uk/",
+   "status": "ok",
+   "note": "Input type is drone_security_operator, but the site shows guarding, events, festivals, retail loss prevention, street patrols and stadia; no drone service."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/fghsecurityltd/",
+   "found_via": "website footer",
+   "found_on": "https://fghsecurity.co.uk/"
+  },
+  "revenue": [
+   {
+    "amount": 29503555,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "filing",
+    "source_url": "https://find-and-update.company-information.service.gov.uk/company/04713843/filing-history/MzQ5NzEyOTM4N2FkaXF6a2N4/document?format=pdf&download=0",
+    "quote": "TURNOVER 4 29,503,555 21,196,063",
+    "note": "FGH Security Ltd (04713843), statement of income for the year ended 31 March 2025 (page 13), £; 2024: £21,196,063. Accounts for a medium company filed 7 Jan 2026, the newest. Scanned PDF read visually."
+   },
+   {
+    "amount": 32000000,
+    "currency": "GBP",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.infologue.com/exclusive/top-best-security-companies-uk-2025/",
+    "quote": "£32,000,000",
+    "note": "Kept from input; ranking figure, company-supplied."
+   }
+  ],
+  "employees": {
+   "value": "1,473 average employee payroll (2024/25)",
+   "source_url": "https://find-and-update.company-information.service.gov.uk/company/04713843/filing-history/MzQ5NzEyOTM4N2FkaXF6a2N4/document?format=pdf&download=0",
+   "quote": "Average Employee Payroll 1473 1309"
+  },
+  "drone_operations": [
+   {
+    "kind": "counter_drone",
+    "role": "writes_about",
+    "summary": "A 2017 Project Griffin counter-terrorism training run by FGH listed 'Drones' as one module; no drone operation.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Albert Hall, Manchester (training venue)",
+    "quote": "It will be broken into the following short modules; Current Threat Firearms & Weapons Attacks Hostile Reconnaissance Document Awareness Methods of Attack Drones",
+    "quote_en": "",
+    "source_url": "https://fghsecurity.co.uk/project-griffin-counter-terrorism-training-for-businesses/",
+    "page_date": "June 5, 2017"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "FGH Security Ltd, controlled by Mr Peter Jacob Harrison",
+    "quote": "UK: FGH Security Limited is a company registered in England and Wales with company number 04713843",
+    "source_url": "https://fghsecurity.co.uk/contact/"
+   },
+   "regional_bodies": [
+    {
+     "name": "FGH Ireland",
+     "place": "Ireland",
+     "source_url": "https://fghsecurity.co.uk/"
+    },
+    {
+     "name": "regional offices across the UK, including London (per accounts)",
+     "place": "Lancashire HQ; London",
+     "source_url": "https://find-and-update.company-information.service.gov.uk/company/04713843/filing-history/MzQ5NzEyOTM4N2FkaXF6a2N4/document?format=pdf&download=0"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "WordPress site search fghsecurity.co.uk: drone (1), dock (9, all 'Albert Dock'/names), DJI (0), robot (3, incl. an April Fool post), UAV (0), BVLOS (0), heliguy (0), coptrz (0), flighthub (0), flytbase (0)",
+   "WebSearch: \"FGH Security\" drone OR drones",
+   "Companies House search: FGH Security"
+  ],
+  "pages_read": [
+   {
+    "url": "https://fghsecurity.co.uk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://fghsecurity.co.uk/contact/",
+    "result": "ok"
+   },
+   {
+    "url": "https://fghsecurity.co.uk/project-griffin-counter-terrorism-training-for-businesses/",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/04713843/filing-history",
+    "result": "ok"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/04713843/filing-history/MzQ5NzEyOTM4N2FkaXF6a2N4/document?format=pdf&download=0",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Nothing supports the 'drone_security_operator' type in the input: no drone, dock or robot service found on the site, in the 2025 accounts' strategic report, or in web search. The robot posts include an April Fool's joke ('Team FGH goes Cyber with Optimus Robots [April Fool's!]'), not recorded.",
+  "summary": "FGH Security is a Lancashire-based event, retail and guarding company (FY March 2025 turnover £29.5M filed, 1,473 average staff). We found no drone, dock or robot operations; the only drone mention is a 2017 counter-terrorism training module. The input's drone-operator type looks wrong."
+ }
+]

@@ -152,7 +152,18 @@ async function main() {
   const accSet = new Set(accounts);
   const childAccounts = (await rows<{ id: string }>("account", "parent_account_id", accounts, "id")).filter((a) => !accSet.has(a.id));
   const mergedAccounts = (await rows<{ id: string }>("account", "merged_into_id", accounts, "id")).filter((a) => !accSet.has(a.id));
-  const problems = { realMentions, realEvidence, childAccounts, mergedAccounts };
+  // Import rows decided onto a test account cannot lose the account (CHECK import_row_decided_outcome), so a test
+  // import batch (every row on a test account or on none; tests/db/p6d-universe-import.test.ts) is removed whole
+  // (23 Nov 2026: test-mtmsndrbfc.csv stopped the run). A decided row on a test account in any other batch is a problem.
+  const decidedOnTest = await rows<{ id: string; batch_id: string }>("import_row", "account_id", accounts, "id, batch_id");
+  const batchRows = await rows<{ id: string; batch_id: string; account_id: string | null }>(
+    "import_row", "batch_id", uniq(decidedOnTest.map((r) => r.batch_id)), "id, batch_id, account_id",
+  );
+  const mixedBatches = uniq(batchRows.filter((r) => r.account_id && !accSet.has(r.account_id)).map((r) => r.batch_id));
+  const importBatches = uniq(decidedOnTest.map((r) => r.batch_id)).filter((b) => !mixedBatches.includes(b));
+  const importRows = batchRows.filter((r) => importBatches.includes(r.batch_id)).map((r) => r.id);
+  const decidedInRealBatches = decidedOnTest.filter((r) => mixedBatches.includes(r.batch_id));
+  const problems = { realMentions, realEvidence, childAccounts, mergedAccounts, decidedInRealBatches };
   const bad = Object.entries(problems).filter(([, v]) => v.length);
   if (bad.length) {
     for (const [k, v] of bad) console.error(`${k}:`, v);
@@ -164,7 +175,7 @@ async function main() {
     mention: allMentions.length, claim: claims.length, claim_evidence: evidence.length, employment: employments.length,
     champion: champions.length, lead: leads.length, brief: briefs.length, ai_run: aiRuns.length,
     register_record: registerRecords.length, bid: bids.length, job_run: jobRuns.length, block_list: blocks.length,
-    event_series: series.length, event_edition: editions.length,
+    event_series: series.length, event_edition: editions.length, import_batch: importBatches.length, import_row: importRows.length,
   });
   if (DRY) return;
 
@@ -180,7 +191,10 @@ async function main() {
   await unset("crm_link", "person_id", persons);
   await unset("crm_link", "mention_id", allMentions);
   await unset("import_row", "match_account_id", accounts);
-  await unset("import_row", "account_id", accounts);
+  await unset("account", "created_from_import_row_id", importRows);
+  await unset("mention", "import_row_id", importRows);
+  await del("import_row", "id", importRows);
+  await del("import_batch", "id", importBatches);
   await del("suppression", "account_id", accounts);
   await del("account_relationship", "from_account_id", accounts);
   await del("account_relationship", "to_account_id", accounts);

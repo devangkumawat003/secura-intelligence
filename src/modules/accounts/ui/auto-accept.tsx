@@ -45,11 +45,25 @@ function useRun() {
   return { pending, run };
 }
 
-/** Keep one item. */
-export function KeepItemButton({ item, label }: { item: ItemRef; label: string }) {
+/**
+ * One call per item, in order; stops at the first refusal (decision 30: the same fact from 9 pages is one row, so one
+ * Keep or Undo decides all its items). The reply is the last item's message, or the refusal.
+ */
+async function eachItem(items: readonly ItemRef[], call: (item: ItemRef) => Promise<AutoAcceptActionResult>): Promise<AutoAcceptActionResult> {
+  let last: AutoAcceptActionResult | null = null;
+  for (const item of items) {
+    last = await call(item);
+    if (!last.ok) return last;
+  }
+  return last ?? { ok: true, message: "" };
+}
+
+/** Keep one item, or every item of one grouped fact. */
+export function KeepItemButton({ item, items, label }: { item?: ItemRef; items?: readonly ItemRef[]; label: string }) {
   const { pending, run } = useRun();
+  const all = items ?? (item ? [item] : []);
   return (
-    <Button onClick={() => run(() => keepAutoAcceptItemAction(item))} disabled={pending} aria-label={`${W.keep}: ${label}`}>
+    <Button onClick={() => run(() => eachItem(all, keepAutoAcceptItemAction))} disabled={pending || all.length === 0} aria-label={`${W.keep}: ${label}`}>
       {W.keep}
     </Button>
   );
@@ -106,11 +120,12 @@ function ReasonForm({ submit, label, close }: { submit: (reason: string) => Prom
   );
 }
 
-/** Undo one item, with a reason (text button opening a modal). */
-export function UndoItemButton({ item, label }: { item: ItemRef; label: string }) {
+/** Undo one item, or every item of one grouped fact, with a reason (text button opening a modal). */
+export function UndoItemButton({ item, items, label }: { item?: ItemRef; items?: readonly ItemRef[]; label: string }) {
+  const all = items ?? (item ? [item] : []);
   return (
     <Modal trigger={W.undo} triggerVariant="text" title={W.undoModal.titleItem} description={<>{label}. {W.undoModal.descriptionItem}</>}>
-      {(close) => <ReasonForm label={W.undo} close={close} submit={(reason) => undoAutoAcceptItemAction({ ...item, reason })} />}
+      {(close) => <ReasonForm label={W.undo} close={close} submit={(reason) => eachItem(all, (i) => undoAutoAcceptItemAction({ ...i, reason }))} />}
     </Modal>
   );
 }

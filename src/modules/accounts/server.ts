@@ -59,6 +59,8 @@ export { getPageFindings, type PageFindings, type PageFactRow } from "./server/p
 export { AccountsListV7Panel, AccountRecordPanel, KundliDocumentPanel, accountsCsv, type AccountTab } from "./server/v7-panels";
 export { accountViewCounts, dockAccountIds } from "./server/queries";
 export { getKundliStatus, type KundliStatus } from "./server/v7-queries";
+export { getApproachableContacts, getDockSummaries } from "./server/v7-queries";
+export { DockAtAccountCell } from "./server/v7-panels";
 // The account History tab's audit rows, read by the Researcher (get_history).
 export { getAccountHistory, type HistoryRow } from "./server/v7-queries";
 // S-local-51 (owner decision 23): the shared accept path, the Auto-accept job's plan, Added automatically.

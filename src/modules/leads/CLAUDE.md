@@ -84,3 +84,6 @@
 ## S-local-95 (19 Nov 2026): page speed
 - Quick-view counts (`stateCounts`, `getLeadSummary`) come from RPC `lead_state_counts(p_country, p_exclude)`; the accounts sales owns are still decided by `withSalesAccountIds` and passed in. The Dashboard reads only the One step away rows.
 - `loadStandings` reads its chunks four at a time (was one after another) and chunks the `person_email` / `employment` reads; `readLeadStandings` (ids) and `leadsWithBrief` use `selectIn` / `inChunks`.
+
+## Decision 30 (23 Nov 2026): one table pattern
+- The Leads list reads like its Accounts row: Account (frozen) · Dock (`DockAtAccountCell`) · Tier · Champion or Decision maker (`getApproachableContacts`) · Missing (not on the MQL view) · Next step · MQL since. Evidence left the list. New import: `@/modules/accounts/server` (`DockAtAccountCell`, `getDockSummaries`, `getApproachableContacts`).

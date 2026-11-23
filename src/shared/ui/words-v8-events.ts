@@ -217,6 +217,10 @@ export const EVENTS_V9_WORDS = {
     noPartnerTitle: "Events with no partner found",
     noPartnerSub: "From saved programme and exhibitor lists",
     findPartners: "Find partners",
+    noUpcoming: "No upcoming event found",
+    earlierEdition: "Attended an earlier edition",
+    noEventFound: "No event found yet",
+    allEvents: (n: number) => `All ${n} events`,
   },
   // All events
   allPage: {
@@ -270,6 +274,7 @@ export const EVENTS_V9_WORDS = {
   },
   page: {
     droneSessions: "Drone sessions",
+    otherSessions: "Other sessions",
     droneSessionsNone: "No drone sessions found on the agenda yet",
     // S-local-108: the programme check, so a checked zero differs from not checked.
     programme: {
@@ -279,7 +284,7 @@ export const EVENTS_V9_WORDS = {
       checkedOn: (day: string) => `Checked ${day}`,
       openPage: "Open the programme",
     },
-    sessionTopics: { drones: "Drones", dfr: "DFR", docked_drones: "Docked drones", drone_autonomy: "Drone autonomy", public_safety_drones: "Public safety", security_drones: "Security", counter_drone: "Counter-drone" },
+    sessionTopics: { drones: "Drones", dfr: "DFR", docked_drones: "Docked drones", drone_autonomy: "Drone autonomy", public_safety_drones: "Public safety", security_drones: "Security", counter_drone: "Counter-drone", remote_monitoring: "Remote monitoring / RSOC", ai_video_analytics: "AI video analytics", perimeter_critical_infrastructure: "Perimeter / critical infrastructure" },
     sessionRoles: { speaker: "Speaker", panellist: "Panellist", moderator: "Moderator", chair: "Chair" },
     tier: (t: number) => `Tier ${t}`,
     tierNone: "No tier yet",

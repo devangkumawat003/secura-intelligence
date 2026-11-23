@@ -1,0 +1,22 @@
+import fs from "node:fs";
+import { jobDb } from "@/modules/collectors/server/db";
+const WRITE = process.argv.includes("--write");
+const db = jobDb();
+const SID = "defd5371-dafc-473f-8e1c-a5afcdd8cf27";
+const { data: series } = await db.from("event_series").select("*").eq("id", SID);
+if (series?.[0]?.name !== "NestGen") throw new Error("unexpected series");
+const { data: eds } = await db.from("event_edition").select("*").eq("series_id", SID);
+const eid = (eds ?? []).map((e) => e.id);
+const backup: Record<string, unknown> = { series, editions: eds };
+for (const t of ["event_presence", "event_appearance", "event_why_go"]) backup[t] = (await db.from(t).select("*").in("edition_id", eid)).data;
+backup.mentions = (await db.from("mention").select("*").in("resolved_edition_id", eid)).data;
+const file = "docs/research/logs/events-2026-11-23/nestgen-removed-owner-approved.json";
+fs.writeFileSync(file, JSON.stringify({ note: "Owner, 23 Nov 2026: \"remove nestgen from our events list that is our own event\". Full rows before removal.", ...backup }, null, 1));
+console.log("backup", file, Object.fromEntries(Object.entries(backup).map(([k, v]) => [k, (v as unknown[] | null)?.length])));
+if (!WRITE) process.exit(0);
+const r1 = await db.from("mention").update({ resolution: "dismissed", resolved_edition_id: null }).in("resolved_edition_id", eid).select("id");
+console.log("mentions dismissed", r1.data?.length, r1.error?.message ?? "");
+for (const t of ["event_why_go", "event_appearance", "event_presence"]) { const r = await db.from(t).delete().in("edition_id", eid).select("edition_id"); console.log(t, "deleted", r.data?.length, r.error?.message ?? ""); }
+const r2 = await db.from("event_edition").delete().in("id", eid).select("id"); console.log("editions deleted", r2.data?.length, r2.error?.message ?? "");
+const r3 = await db.from("event_series").delete().eq("id", SID).select("id"); console.log("series deleted", r3.data?.length, r3.error?.message ?? "");
+process.exit(0);

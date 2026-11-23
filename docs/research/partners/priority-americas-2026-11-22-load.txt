@@ -1,0 +1,35 @@
+=== dry run
+DRY RUN
+partner ExoDrone → account [51e819a7-7f1a-48f6-9841-427634f9c374]
+event cuav25: "Commercial UAV Expo" 2025 Las Vegas, US 2025-09-02→2025-09-04 · page 63fe88d9 · joins "Commercial UAV Expo"
+  presence ExoDrone as delegation · page 63fe88d9: "nous sommes présents au plus grand salon nord-américain dédié aux drones profess"
+event pdac25: "PDAC Convention" 2025 Toronto, CA (no dates) · page 1bbcb9cb · new series "PDAC Convention"
+  presence ExoDrone as exhibitor (booth kiosque d’Abitibi Géophysique) · page 0ab7ff94: "Venez nous rencontrer à la plus grande convention mondiale sur l'exploration min"
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 1, joined an existing series 1: Commercial UAV Expo) · presences delegation 1, exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+=== write
+WRITE
+partner ExoDrone → account [51e819a7-7f1a-48f6-9841-427634f9c374]
+ADDED event cuav25: Commercial UAV Expo 2025 [efa3c402-f87c-4c5f-81b2-cc8b1fb3cb1f] · dates 2025-09-02→2025-09-04 · from "Commercial UAV Expo"
+  ADDED presence ExoDrone as delegation · page 63fe88d9: "nous sommes présents au plus grand salon nord-américain dédié aux drones profess" (pending review)
+ADDED event pdac25: PDAC Convention 2025 [8491b84c-46a0-450a-a3d9-ac12144e33e7] · from "PDAC Convention"
+  ADDED presence ExoDrone as exhibitor (booth kiosque d’Abitibi Géophysique) · page 0ab7ff94: "Venez nous rencontrer à la plus grande convention mondiale sur l'exploration min" (pending review)
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 1, joined an existing series 1: Commercial UAV Expo) · presences delegation 1, exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+=== Pass 2 (local Firecrawl): titan-protection-events-2026-11-22-pass2.json dry run
+DRY RUN
+partner Titan Protection → account [3e1ac94e-b51e-40bb-8fc3-e6dcb1115730]
+event xpo25: "AUVSI XPONENTIAL 2025" 2025 Houston, US 2025-05-19→2025-05-22 · page 39b70940 · joins series "AUVSI Xponential" (named in the file)
+  presence Titan Protection as exhibitor (booth 2605) · page e03ce92d: "2605 Titan Protection & Consulting [New Exhibitor]"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+=== Pass 2 write
+WRITE
+partner Titan Protection → account [3e1ac94e-b51e-40bb-8fc3-e6dcb1115730]
+FOUND event xpo25: AUVSI Xponential 2025 [b9dee2e7-137d-4dea-983c-56b4e526acae] · dates 2025-05-19→2025-05-22 · from "AUVSI XPONENTIAL 2025"
+  ADDED presence Titan Protection as exhibitor (booth 2605) · page e03ce92d: "2605 Titan Protection & Consulting [New Exhibitor]" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: AUVSI Xponential) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0

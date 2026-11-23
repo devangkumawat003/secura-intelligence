@@ -8,7 +8,6 @@ import { plainErrorText } from "@/shared/db-errors";
 import { createClient } from "@/shared/supabase/server";
 import { AI_RUN_STEPS, aiProviderConfig, AiOffError } from "./provider";
 import { readPage } from "./reader";
-import { translatePage, translateText } from "./translate";
 import type { AiActionResult } from "./types";
 import { verifyPage } from "./verifier";
 import { runExtractJob } from "./worker";
@@ -169,36 +168,6 @@ export async function retirePromptVersionAction(input: z.input<typeof idSchema>)
     return { ok: true, message: "Retired." };
   } catch (err) {
     return failed(err, "retire this version");
-  }
-}
-
-/** "Translate to English" on a saved page: one cached translation per page (the original stays the proof). */
-export async function translatePageAction(input: { itemId: string }): Promise<AiActionResult> {
-  try {
-    await requireUser();
-    const itemId = z.uuid().safeParse(input.itemId);
-    if (!itemId.success) return { ok: false, message: "Unknown page." };
-    const supabase = await createClient();
-    const r = await translatePage(supabase, itemId.data, "ui");
-    if (!r.ok) return r;
-    revalidate();
-    return { ok: true, message: r.cached ? "Already translated." : `Translated (${r.chars.toLocaleString("en-GB")} characters).` };
-  } catch (err) {
-    return failed(err, "translate this page");
-  }
-}
-
-/** "Translate" on a quote (Signals drawer, account review): English for reading only, not stored. */
-export async function translateQuoteAction(input: { text: string; sourceItemId?: string | null }): Promise<{ ok: true; text: string } | { ok: false; message: string }> {
-  try {
-    await requireUser();
-    const parsed = z.object({ text: z.string().trim().min(1).max(6000), sourceItemId: z.uuid().nullish() }).safeParse(input);
-    if (!parsed.success) return { ok: false, message: "Nothing to translate." };
-    const supabase = await createClient();
-    return await translateText(supabase, parsed.data.text, parsed.data.sourceItemId ?? null);
-  } catch (err) {
-    const r = failed(err, "translate this quote");
-    return { ok: false, message: r.message };
   }
 }
 

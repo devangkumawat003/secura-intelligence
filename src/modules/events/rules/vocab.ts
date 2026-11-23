@@ -52,3 +52,14 @@ export const SERIES_CADENCES = ["annual", "biennial", "irregular", "one_off"] as
 export type SeriesCadence = (typeof SERIES_CADENCES)[number];
 export const EVENT_TYPES = ["conference", "expo", "webinar", "roundtable", "summit"] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
+
+/** event_session.topics (S-local-105 drone topics; S-local-110 adds three non-drone topics, owner 23 Nov 2026). */
+export const DRONE_SESSION_TOPICS = ["drones", "dfr", "docked_drones", "drone_autonomy", "public_safety_drones", "security_drones", "counter_drone"] as const;
+export const OTHER_SESSION_TOPICS = ["remote_monitoring", "ai_video_analytics", "perimeter_critical_infrastructure"] as const;
+export const SESSION_TOPICS = [...DRONE_SESSION_TOPICS, ...OTHER_SESSION_TOPICS] as const;
+export type SessionTopic = (typeof SESSION_TOPICS)[number];
+
+/** A session counts as a drone session when any of its topics is a drone topic. */
+export function isDroneSession(topics: readonly string[]): boolean {
+  return topics.some((t) => (DRONE_SESSION_TOPICS as readonly string[]).includes(t));
+}

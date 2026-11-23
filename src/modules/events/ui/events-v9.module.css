@@ -65,6 +65,14 @@
 .table th:last-child, .table td:last-child { padding-right: 24px; }
 .table tr:last-child td { border-bottom: 0; }
 .table .right { text-align: right; }
+/* All events (owner, 23 Nov 2026: event names broke letter by letter). The page-wide `overflow-wrap: anywhere` lets
+   automatic table layout shrink a column to one letter; here words wrap whole, the event column keeps a readable
+   width and stays in view while the other columns scroll sideways. */
+.allTable th, .allTable td { overflow-wrap: break-word; }
+.allTable thead th:first-child, .allTable tbody tr:not(.band) td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); min-width: 280px; max-width: 340px; box-shadow: inset -1px 0 0 var(--hairline); }
+.allTable thead th:first-child { z-index: 2; }
+.allTable td:nth-child(2) { width: 168px; }
+.bandLabel { position: sticky; left: 24px; display: inline-flex; align-items: center; }
 .band td { background: var(--paper-250); padding-top: 10px; padding-bottom: 10px; border-top: 2px solid var(--line-control); }
 .band .small { margin-left: 10px; }
 .grp td { background: var(--paper-250); font-weight: 500; }

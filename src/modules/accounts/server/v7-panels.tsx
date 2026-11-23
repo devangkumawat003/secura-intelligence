@@ -15,8 +15,7 @@ import {
   type ContactRow,
 } from "@/modules/champions/server";
 import { contactStatusWord, isContactStatus, type ContactStatus } from "@/modules/champions";
-import { PRIORITY_WORDS as MARKET_PRIORITY_WORDS } from "@/modules/markets";
-import { CountryProcurementPanel, getCountryRow } from "@/modules/markets/server";
+import { CountryProcurementPanel } from "@/modules/markets/server";
 import { getAccountTenders } from "@/modules/tenders/server";
 import { getAccountBriefText, WriteNowButton } from "@/modules/extraction/server";
 import { requireUser } from "@/shared/auth/session";
@@ -44,7 +43,6 @@ import {
   H3,
   LinkButton,
   Muted,
-  Num,
   PageHeader,
   Pager,
   PlainList,
@@ -66,7 +64,12 @@ import {
   Disclosure,
   formatDay,
   listParams,
+  AtLeast,
+  CellSub,
+  ExpandLink,
+  NameCell,
   type Column,
+  type SubRow,
   type KeyField,
   type TimelineEntry,
   type Tone,
@@ -76,6 +79,7 @@ import {
   getScopeCountry,
   listScopeCountries,
 } from "@/shared/shell/scope";
+import { QuoteTranslate } from "@/shared/ui/english";
 import {
   BID_WORDS,
   CONFIDENCE_WORDS,
@@ -90,7 +94,9 @@ import {
   V7_ACCOUNT_WORDS as W,
 } from "@/shared/ui/words";
 import { AGENCY_TYPES } from "../rules/agency-type";
-import { FRESHNESS_WORDS, freshnessBand, newestDate } from "../rules/freshness";
+import { docksText, dockSummary, type DockSummary } from "@/modules/claims";
+import { formatAgo } from "./format";
+import { FRESHNESS_WORDS, newestDate } from "../rules/freshness";
 import { historyFieldWord } from "../rules/history-words";
 import { AGENCY_TYPE_LABELS, relationshipLabel } from "../ui/labels";
 import { KundliMarkdown, splitKundli } from "../ui/kundli-markdown";
@@ -124,7 +130,6 @@ import {
   getKundliDocs,
   getResearchFeeds,
   getTimelineRows,
-  loadFreshnessParams,
   ownerOptions,
   type HistoryRow,
   type SavedPageRow,
@@ -156,34 +161,145 @@ const emailWord = (state: string) =>
  * /accounts (board V7_Accounts)
  * ==================================================================== */
 
+/** Agency type → the object colour its tag takes (decision 30: one coloured tag per row, like Dock Radar's Industry). */
+const TYPE_TONE: Partial<Record<string, Tone>> = {
+  police_local: "accounts",
+  police_national: "accounts",
+  ministry_of_interior: "accounts",
+  military_police: "accounts",
+  fire: "events",
+  emergency_management: "events",
+  search_and_rescue: "contacts",
+  ems: "contacts",
+  border_guard: "markets",
+  coast_guard: "markets",
+  customs: "markets",
+  port_authority: "markets",
+  airport_operator: "markets",
+  municipality: "outreach",
+  regional_government: "outreach",
+  environment_agency: "leads",
+  forestry: "leads",
+};
+
+/** The tick after a name: a Verified DJI dock (Dock Radar puts its "checked" tick here). */
+function VerifiedDjiTick() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" role="img" aria-label={W.verifiedDjiDock} style={{ marginLeft: 6, verticalAlign: "-2px", flex: "none" }}>
+      <title>{W.verifiedDjiDock}</title>
+      <circle cx="12" cy="12" r="11" fill="var(--c-accounts-soft)" />
+      <path d="M7 12.5l3.2 3.2L17 9" stroke="var(--c-accounts)" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function DocksCell({ dock }: { dock: V7RowExtras["dock"] | undefined }) {
+  if (!dock) return <Muted>—</Muted>;
+  const text = docksText(dock);
+  return (
+    <>
+      {text === null ? <Muted>—</Muted> : dock.atLeast ? <AtLeast title={W.docksHelp}>{text}</AtLeast> : text}
+      {dock.disputed ? (
+        <CellSub>
+          <DotWord value="sources_disagree">{W.sourcesDisagree}</DotWord>
+        </CellSub>
+      ) : null}
+    </>
+  );
+}
+
+function DockCell({ dock }: { dock: V7RowExtras["dock"] | undefined }) {
+  if (!dock || dock.docks === null) return <Muted>—</Muted>;
+  return (
+    <>
+      {dock.models.length ? dock.models.join(", ") : <Muted>{W.makerUnknown}</Muted>}
+      {dock.operators.length ? <CellSub>{W.runBy(dock.operators.join(", "))}</CellSub> : null}
+    </>
+  );
+}
+
+/**
+ * "Dock at account" on Leads, Contacts and Signals (decision 30): the dock models, with the count under them
+ * ("DJI Dock 3" / "4+ docks"). No dock fact → a dash.
+ */
+export function DockAtAccountCell({ dock }: { dock: DockSummary | undefined }) {
+  if (!dock || dock.docks === null) return <Muted>—</Muted>;
+  const n = docksText(dock);
+  return (
+    <>
+      {dock.models.length ? dock.models.join(", ") : <Muted>{W.makerUnknown}</Muted>}
+      <CellSub>
+        {dock.atLeast ? <AtLeast title={W.docksHelp}>{n}</AtLeast> : n} {dock.docks === 1 && !dock.atLeast ? "dock" : "docks"}
+        {dock.operators.length ? `. ${W.runBy(dock.operators.join(", "))}` : ""}
+      </CellSub>
+    </>
+  );
+}
+
 function columns(
   ids: string[],
   extras: Map<string, V7RowExtras>,
-  canRun: boolean,
+  openHref: (id: string | null) => string,
+  openId: string | null,
 ): Column<AccountListRow>[] {
   const x = (r: AccountListRow) => extras.get(r.id);
+  const now = new Date();
   return [
     {
       key: "sel",
       header: <SelectAllCheckbox ids={ids} />,
-      width: "28px",
+      frozen: 52,
       cell: (r) => <RowCheckbox id={r.id} />,
     },
     {
       key: "account",
       header: W.columns.account,
-      cell: (r) => (
-        <Stack gap={1}>
-          <Link
-            href={`/accounts/${r.id}`}
-            style={{ fontWeight: 600, textDecoration: "none" }}
+      frozen: true,
+      width: "300px",
+      cell: (r) => {
+        const sites = x(r)?.dock.sites ?? [];
+        const open = openId === r.id;
+        return (
+          <NameCell
+            expand={
+              sites.length > 1 ? (
+                <ExpandLink href={openHref(open ? null : r.id)} open={open}>
+                  {W.sitesButton(sites.length)}
+                </ExpandLink>
+              ) : undefined
+            }
           >
-            {r.name}
-          </Link>
-          <Small>{typeLine(r.agencyType, r.countryCode) || "—"}</Small>
-        </Stack>
+            <Link href={`/accounts/${r.id}`} style={{ fontWeight: 500, textDecoration: "none" }}>
+              {r.name}
+            </Link>
+            {r.djiDockProven ? <VerifiedDjiTick /> : null}
+            {x(r)?.mql ? (
+              <>
+                {" "}
+                <Tag tone="leads">MQL</Tag>
+              </>
+            ) : null}
+          </NameCell>
+        );
+      },
+    },
+    {
+      key: "type",
+      header: W.columns.agencyType,
+      cell: (r) => (r.agencyType ? <Tag tone={TYPE_TONE[r.agencyType] ?? "settings"}>{typeWord(r.agencyType)}</Tag> : <Muted>—</Muted>),
+    },
+    {
+      key: "country",
+      header: W.columns.country,
+      cell: (r) => (
+        <>
+          {r.countryName ?? <Muted>—</Muted>}
+          {r.region ? <CellSub>{r.region}</CellSub> : null}
+        </>
       ),
     },
+    { key: "docks", header: W.columns.docks, help: W.docksHelp, align: "right", cell: (r) => <DocksCell dock={x(r)?.dock} /> },
+    { key: "dock", header: W.columns.dock, help: W.dockHelp, cell: (r) => <DockCell dock={x(r)?.dock} /> },
     {
       key: "stage",
       header: W.columns.dockStage,
@@ -193,81 +309,63 @@ function columns(
         (r.stage ? <Muted>{W.droneStageLine(stageWord(r.stage) ?? "")}</Muted> : <Muted>{W.noDockStage}</Muted>),
     },
     {
-      key: "evidence",
-      header: W.columns.evidence,
-      help: W.evidenceHelp,
-      cell: (r) => (
-        <EvidenceLine
-          value={x(r)?.evidence?.value}
-          setByHand={x(r)?.evidence?.setByHand}
-        />
-      ),
-    },
-    {
       key: "tier",
       header: W.columns.tier,
-      cell: (r) =>
-        // No bare score under the tier: since decision 25 there are two scores (Fit, Intent) on the Score card.
-        r.tier ? (
-          <span style={{ whiteSpace: "nowrap" }}>Tier {r.tier}</span>
-        ) : (
-          <Muted>{W.notScored}</Muted>
-        ),
-    },
-    {
-      key: "fresh",
-      header: W.columns.freshness,
-      help: W.freshnessHelp,
-      cell: (r) =>
-        x(r)?.freshness ? (
-          <DotWord value={x(r)?.freshness ?? "stale"}>{FRESHNESS_WORDS[x(r)?.freshness ?? "stale"]}</DotWord>
-        ) : (
-          <Muted>—</Muted>
-        ),
+      cell: (r) => (r.tier ? <span style={{ whiteSpace: "nowrap" }}>Tier {r.tier}</span> : <Muted>{W.notScored}</Muted>),
     },
     {
       key: "contact",
-      header: W.columns.topContact,
+      header: W.columns.primaryContact,
       cell: (r) => {
         const c = x(r)?.topContact;
-        if (!c) return <Muted>{W.nobodyNamed}</Muted>;
+        if (!c) return <Muted>{W.notFoundYet}</Muted>;
+        const status = c.status && isContactStatus(c.status) && (c.status === "champion" || c.status === "decision_maker") ? contactStatusWord(c.status) : null;
         return (
-          <Stack gap={1}>
+          <>
             <Link href={`/contacts/${c.personId}`}>{c.name}</Link>
-            <Small>{emailWord(c.emailState)}</Small>
-          </Stack>
+            {status ? (
+              <>
+                {" "}
+                <Tag tone="contacts">{status}</Tag>
+              </>
+            ) : null}
+            {c.title ? <CellSub>{c.title}</CellSub> : null}
+          </>
         );
       },
     },
     {
-      key: "kundli",
-      header: W.columns.kundli,
-      cell: (r) =>
-        x(r)?.kundliVersion ? (
-          <Link href={`/accounts/${r.id}/kundli`}>{W.open}</Link>
-        ) : canRun ? (
-          <GenerateKundliButton
-            accountId={r.id}
-            label={W.generate}
-            variant="text"
-          />
-        ) : (
-          <Muted>{W.kundliNotGenerated.split(".")[0]}</Muted>
-        ),
-    },
-    {
-      key: "next",
-      header: W.columns.nextStep,
+      key: "latest",
+      header: W.columns.latestSource,
       cell: (r) => {
-        const n = x(r)?.next;
-        return n ? (
-          <Link href={n.href}>{n.label}</Link>
-        ) : (
-          <Muted>{PRIORITY_WORDS.noNextAction}</Muted>
+        const d = x(r)?.newestFact;
+        if (!d) return <Muted>—</Muted>;
+        return (
+          <>
+            <span style={{ whiteSpace: "nowrap" }}>{formatDay(d)}</span>
+            <CellSub>{formatAgo(d, now)}</CellSub>
+          </>
         );
       },
     },
   ];
+}
+
+/** Sites under an open account row (decision 30: Dock Radar's "N sites ▾"). */
+function siteRows(r: AccountListRow, extras: Map<string, V7RowExtras>, openId: string | null): SubRow[] | null {
+  if (openId !== r.id) return null;
+  const dock = extras.get(r.id)?.dock;
+  if (!dock || dock.sites.length < 2) return null;
+  return dock.sites.map((site) => ({
+    key: site.name,
+    cells: {
+      account: site.name,
+      country: r.countryName ?? undefined,
+      docks: site.atLeast ? <AtLeast title={W.docksHelp}>{`${site.docks}+`}</AtLeast> : String(site.docks),
+      dock: site.models.length ? site.models.join(", ") : <Muted>{W.makerUnknown}</Muted>,
+      latest: site.newestDate ? formatDay(site.newestDate) : undefined,
+    },
+  }));
 }
 
 /** `/accounts` (board V7_Accounts). Render inside <Suspense>. */
@@ -286,7 +384,7 @@ export async function AccountsListV7Panel({
   const listRead = listAccounts(params);
   const loaded = await readOrTimeout(
     Promise.all([
-      Promise.all([listRead, accountViewCounts(scope, params.seg), ownerOptions(), listScopeCountries(), canGenerateKundli(), listSavedViews("accounts")]),
+      Promise.all([listRead, accountViewCounts(scope, params.seg), ownerOptions(), listScopeCountries(), listSavedViews("accounts")]),
       listRead.then((l) => accountRowExtras(l.rows)),
     ] as const),
   );
@@ -297,7 +395,7 @@ export async function AccountsListV7Panel({
         <TimeoutNotice label="accounts" />
       </>
     );
-  const [[list, counts, owners, countries, canRun, views], extras] = loaded;
+  const [[list, counts, owners, countries, views], extras] = loaded;
   const active =
     params.view ?? (lp.get("view") === "all" || !lp.get("view") ? "all" : "");
   const qv = (view: keyof typeof W.quickViews) => ({
@@ -314,6 +412,16 @@ export async function AccountsListV7Panel({
     lp.get("q"),
   );
   const ids = list.rows.map((r) => r.id);
+  const openId = lp.get("open") || null;
+  // Footer total like Dock Radar's "· 129+ docks": the Docks column summed over the rows on this page.
+  const pageSums = list.rows.reduce(
+    (acc, r) => {
+      const d = extras.get(r.id)?.dock;
+      return d && d.docks !== null ? { n: acc.n + d.docks, plus: acc.plus || d.atLeast } : acc;
+    },
+    { n: 0, plus: false },
+  );
+  const pageDocks = `${pageSums.n.toLocaleString("en-GB")}${pageSums.plus ? "+" : ""}`;
   const countryOptions = countries.map((c) => ({
     value: c.code,
     label: c.name,
@@ -399,7 +507,9 @@ export async function AccountsListV7Panel({
           caption={W.title}
           rows={list.rows}
           rowKey={(r) => r.id}
-          columns={columns(ids, extras, canRun)}
+          columns={columns(ids, extras, (id) => lp.href({ open: id ?? "" }), openId)}
+          subRows={(r) => siteRows(r, extras, openId)}
+          minWidth={1500}
           empty={
             <EmptyState
               title={W.empty}
@@ -414,18 +524,19 @@ export async function AccountsListV7Panel({
               pageSize={lp.pageSize}
               total={list.total}
               hrefFor={(p) => lp.href({ page: p })}
-              sortNote={W.sortNote}
+              sortNote={`${W.listSortNote}, ${W.docksFoot(pageDocks)}`}
             />
           }
           howToRead={[
-            { term: W.columns.account, text: "The agency, its type and country; opens the account record. The list is sorted by tier, then score." },
+            { term: W.columns.account, text: "The agency; opens the account record. The tick means a Verified DJI dock; MQL means a marketing qualified lead. “N sites” opens the sites underneath. The list is sorted by tier, then score." },
+            { term: W.columns.agencyType, text: "What kind of agency it is." },
+            { term: W.columns.country, text: "The country, with the region or province underneath when we know it." },
+            { term: W.columns.docks, text: W.docksHelp },
+            { term: W.columns.dock, text: `${W.dockHelp} “Run by” names a company that operates the docks without making them.` },
             { term: W.columns.dockStage, text: "How far the dock or DFR programme has got, from accepted facts about the dock only; it only goes up, and only a newer Ended brings it down. With no dock stage, any drone use shows below as the Drone stage." },
-            { term: W.columns.evidence, text: "The evidence word of the account's best dock fact, else of the fact that sets its stage. Verified: an official record or 2 independent sources. Likely: one good source. Single weak source: not enough yet. A word set by hand says so." },
-            { term: W.columns.tier, text: "Tier 1 when Fit and Intent both reach the cut-off (60), Tier 2 when one of them does, Tier 3 when neither does; computed by code from accepted facts. The number under it is the score, the average of Fit and Intent from 0 to 100." },
-            { term: W.columns.freshness, text: "Age of the newest fact on the account: Fresh under 6 months, Ageing 6 to 12, Stale over 12." },
-            { term: W.columns.topContact, text: "The current contact ranked highest: a Champion, then a Decision maker, then a Drone advocate, then one not checked yet; Not relevant and former contacts are left out. The line under the name says whether we have their email." },
-            { term: W.columns.kundli, text: "Open shows the account's research dossier. When there is none, approvers and admins see Generate, which starts one that saves every page it reads and sends what it finds to review." },
-            { term: W.columns.nextStep, text: "One suggested step worked out by code from what is missing, such as a Verified DJI dock, a Champion or Decision maker, or Tier 1 or 2; a person picks what to do." },
+            { term: W.columns.tier, text: "Tier 1 when Fit and Intent both reach the cut-off (60), Tier 2 when one of them does, Tier 3 when neither does; computed by code from accepted facts." },
+            { term: W.columns.primaryContact, text: "The current contact ranked highest: a Champion, then a Decision maker, then a Drone advocate, then one not checked yet. Not relevant and former contacts are left out." },
+            { term: W.columns.latestSource, text: "The date of the newest fact on the account, and how long ago that was. Facts whose sources disagree are marked under Docks." },
           ]}
         />
       </AccountsSelection>
@@ -738,24 +849,20 @@ export async function AccountRecordPanel({
   const base = `/accounts/${a.id}`;
   const srcLp = listParams(`${base}/sources`, searchParams);
   const srcOffset = tab === "sources" ? srcLp.offset : 0;
-  const [claims, docs, contacts, dock, fresh, canRun, rel, leadLine, sources, countryRow] = await Promise.all([
+  const [claims, docs, contacts, dock, canRun, leadLine, sources] = await Promise.all([
     getAccountClaims(a.id),
     getKundliDocs(a.id),
     listAccountContacts(a.id),
     getDockStanding(a.id),
-    loadFreshnessParams(),
     canGenerateKundli(),
-    getAccountRelations(a.id),
     getAccountLeadLine(a.id),
     getAccountSources(a.id, srcOffset, tab === "sources" ? srcLp.pageSize : 1),
-    a.countryCode ? getCountryRow(a.countryCode) : Promise.resolve(null),
   ]);
   const latestPage =
     srcOffset === 0 ? (sources.rows[0] ?? null) : ((await getAccountSources(a.id, 0, 1)).rows[0] ?? null);
   const latest = docs[0] ?? null;
   const changed = latest ? await factsChangedSince(a.id, latest.createdAt) : 0;
   const newest = newestDate(claims.map((c) => c.knownDateIso));
-  const band = freshnessBand(newest, new Date(), fresh);
   const evClaim = evidenceClaim(claims, a.anchorClaimId);
   const people = contacts.filter((c) => !c.former);
   const hasChampion = people.some((c) => c.status === "champion");
@@ -873,57 +980,46 @@ export async function AccountRecordPanel({
         ) : null}
       </>
     ) : undefined;
-  const champion =
-    people
-      .filter((c) => c.status === "champion")
-      .sort((x, y) => x.name.localeCompare(y.name))[0] ?? null;
-  const statusCounts = new Map<string, number>();
-  for (const c of people) {
-    const k = c.status ?? "";
-    statusCounts.set(k, (statusCounts.get(k) ?? 0) + 1);
-  }
-  const contactsNote = [...statusCounts.entries()]
-    .sort((x, y) => (STATUS_RANK[x[0]] ?? 3) - (STATUS_RANK[y[0]] ?? 3))
-    .map(([k, n]) => `${n} ${contactStatusWord(k ? (k as ContactStatus) : null)}`)
-    .join(" · ");
-  const related = relatedItems(rel);
-  const firstRelated = related.items[0] ?? null;
-  const relatedMore = related.total - (firstRelated ? 1 : 0);
+  // Decision 30 (23 Nov 2026): eight key facts led by the dock, like Dock Radar's Company facts. Evidence and
+  // Freshness are no longer fields: an exception shows under Docks; the age shows under Latest source.
+  const dockSum = dockSummary(
+    claims.filter((c) => c.claimType === "dock_deployment").map((c) => ({ value: c.value, confidence: c.confidence, knownDate: c.knownDateIso })),
+    { agencyNames: [a.name] },
+  );
+  const docksValue = docksText(dockSum);
+  const primary = topContactOf(contacts);
+  const primaryStatus = primary?.status === "champion" || primary?.status === "decision_maker" ? contactStatusWord(primary.status) : null;
+  const latestDay = latestPage ? (latestPage.publishDate ?? latestPage.savedAt) : newest;
   const fields: KeyField[] = [
+    {
+      label: W.columns.docks,
+      value: docksValue === null ? <Muted>{W.notFoundYet}</Muted> : dockSum.atLeast ? <AtLeast title={W.docksHelp}>{docksValue}</AtLeast> : docksValue,
+      note:
+        [dockSum.sites.length ? W.sitesButton(dockSum.sites.length) : null, dockSum.disputed ? W.sourcesDisagree : null].filter(Boolean).join(". ") || undefined,
+      help: W.docksHelp,
+    },
+    {
+      label: W.columns.dock,
+      value: dockSum.docks === null ? <Muted>{W.notFoundYet}</Muted> : dockSum.models.length ? dockSum.models.join(", ") : <Muted>{W.makerUnknown}</Muted>,
+      note: dockSum.operators.length ? W.runBy(dockSum.operators.join(", ")) : (proofLink(evClaim?.id) ?? undefined),
+      help: W.dockHelp,
+    },
     {
       label: W.keyFields.dockStage,
       value: stageWord(a.dockStage) ?? W.noDockStage,
-      // QA 11 Nov 2026: show which sources prove the Dock stage (and its Expansion), linked to the fact.
-      note: dockStageNote,
+      note: dockStageNote ?? (a.stage ? W.droneStageLine(stageWord(a.stage) ?? "") : undefined),
       help: W.dockStageHelp,
-    },
-    {
-      label: W.keyFields.droneStage,
-      value: stageWord(a.stage) ?? W.noStage,
-      note: [a.stageWhen, a.expansion ? W.expansion(stageWord(a.expansion.stage) ?? "") : null].filter(Boolean).join(". ") || undefined,
-    },
-    {
-      label: W.keyFields.evidence,
-      value: (
-        <EvidenceLine
-          value={evClaim?.confidence}
-          setByHand={evClaim?.isManual}
-        />
-      ),
-      note: evidenceNote(evClaim),
-      help: W.evidenceHelp,
-    },
-    {
-      label: W.keyFields.freshness,
-      value: band ? <DotWord value={band}>{FRESHNESS_WORDS[band]}</DotWord> : "—",
-      note: newest ? W.newestFact(formatDay(newest)) : undefined,
-      help: W.freshnessHelp,
     },
     {
       label: W.keyFields.tier,
       value: a.tier ? `Tier ${a.tier}` : W.notScored,
       // The Score card below says who set it, when and why.
       note: a.fitOverride !== null ? SCORE_CARD_WORDS.setByHand : undefined,
+    },
+    {
+      label: W.columns.primaryContact,
+      value: primary ? <Link href={`/contacts/${primary.personId}`}>{primary.name}</Link> : <Muted>{W.notFoundYet}</Muted>,
+      note: [primaryStatus, primary?.title].filter(Boolean).join(", ") || undefined,
     },
     {
       label: "Lead",
@@ -938,55 +1034,15 @@ export async function AccountRecordPanel({
         )
       ) : undefined,
     },
-    {
-      label: "Champion",
-      value: champion ? (
-        <Link href={`/contacts/${champion.personId}`}>{champion.name}</Link>
-      ) : (
-        <Muted>{W.nobodyNamed}</Muted>
-      ),
-      note: champion?.title ?? undefined,
-    },
-    {
-      label: W.sections.contacts,
-      value: <Num>{people.length}</Num>,
-      note: contactsNote || undefined,
-    },
-    ...(a.agencyType
-      ? [{ label: W.filters.agencyType, value: typeWord(a.agencyType) ?? a.agencyType }]
-      : []),
-    ...(a.countryCode
-      ? [
-          {
-            label: W.filters.country,
-            value: <Link href={`/countries/${a.countryCode}`}>{countryName(a.countryCode)}</Link>,
-            note: countryRow ? `Country priority: ${MARKET_PRIORITY_WORDS[countryRow.priority]}` : undefined,
-          },
-        ]
-      : []),
     { label: W.filters.owner, value: a.ownerName ?? W.noStage },
-    ...(firstRelated
-      ? [
-          {
-            label: W.sections.related,
-            value: <Link href={`/accounts/${firstRelated.id}`}>{firstRelated.name}</Link>,
-            note: `${firstRelated.line}${relatedMore > 0 ? ` · ${relatedMore} more` : ""}`,
-          },
-        ]
-      : []),
+    {
+      label: W.columns.latestSource,
+      value: latestDay ? formatDay(latestDay) : <Muted>—</Muted>,
+      note: latestDay ? [latestPage ? (hostOf(latestPage.url) ?? latestPage.publisher) : null, formatAgo(latestDay, new Date())].filter(Boolean).join(", ") : undefined,
+    },
   ];
   const details = (
-    <Card
-      title="Details"
-      icon={<Icon name="accounts" size={16} />}
-      action={
-        latestPage ? (
-          <Small>
-            {`Latest source: ${formatDay(latestPage.publishDate ?? latestPage.savedAt)}, ${hostOf(latestPage.url) ?? latestPage.publisher ?? ""}`.replace(/, $/, "")}
-          </Small>
-        ) : undefined
-      }
-    >
+    <Card title="Details" icon={<Icon name="accounts" size={16} />}>
       <FieldGrid fields={fields} />
       {kundliLine}
     </Card>
@@ -1035,7 +1091,7 @@ export async function AccountRecordPanel({
         {details}
         <SectionErrorBoundary label="what was added automatically">
           <Suspense fallback={null}>
-            <AddedAutomaticallyCard accountId={a.id} accountName={a.name} />
+            <AddedAutomaticallyCard accountId={a.id} accountName={a.name} compact />
           </Suspense>
         </SectionErrorBoundary>
         <SectionErrorBoundary label="event rows pending review">
@@ -1278,13 +1334,14 @@ function ActivityBody({ item, withQuote }: { item: ActivityItem; withQuote: bool
         <Disclosure summary={W.quoteAndSource}>
           <QuoteBlock
             quote={quote.quote}
-            english={quote.translation}
             source={
               <a href={quote.sourceUrl} target="_blank" rel="noreferrer noopener">
                 {quote.sourceTitle ?? quote.sourceUrl}
               </a>
             }
           />
+          {/* Owner decision 29: the English under the quote (stored, else Chrome translates it). */}
+          <QuoteTranslate text={quote.quote} english={quote.translation} />
         </Disclosure>
       ) : withQuote && item.href && !claim ? (
         <Small>
@@ -1317,6 +1374,10 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
     .slice(0, 5);
   const docks = claims.filter((c) => c.claimType === "dock_deployment");
   const dockHistory = stageHistory(claims.filter((c) => c.aboutDock));
+  const dockSum = dockSummary(
+    docks.map((c) => ({ value: c.value, confidence: c.confidence, knownDate: c.knownDateIso })),
+    { agencyNames: [a.name] },
+  );
   return (
     <Stack gap={5}>
       <Card
@@ -1423,33 +1484,71 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
           <AccountLeadQualificationCard accountId={a.id} accountName={a.name} tier={a.tier} />
         </Suspense>
       </SectionErrorBoundary>
-      {/* Remediation plan Phase 5 item 2: Fit, Intent and the reasons next to the tier, Re-check score, Set by hand. */}
-      <SectionErrorBoundary label="the score">
-        <Suspense fallback={null}>
-          <AccountScoreCard accountId={a.id} canWrite={canWrite} />
-        </Suspense>
-      </SectionErrorBoundary>
-      <CardGrid cols={2}>
-        <Card
-          title={W.sections.dockStage}
-          icon={<Icon name="accounts" size={16} />}
-          action={<TextLink href={`/accounts/${a.id}/activity`}>All facts</TextLink>}
-        >
-          <StageRail current={a.dockStage} />
-          {docks.map((c) => (
+      {/* Decision 30: the dock first (stage rail + sites, like Dock Radar's Org journey), then contacts. */}
+      <Card
+        title={W.sections.dockStage}
+        icon={<Icon name="accounts" size={16} />}
+        action={<TextLink href={`/accounts/${a.id}/activity`}>All facts</TextLink>}
+      >
+        <StageRail current={a.dockStage} />
+        {dockSum.sites.length ? (
+          <DataTable
+            caption={W.sitesButton(dockSum.sites.length)}
+            rows={dockSum.sites}
+            rowKey={(st) => st.name}
+            columns={[
+              { key: "site", header: "Site", cell: (st) => st.name },
+              { key: "docks", header: W.columns.docks, align: "right", cell: (st) => (st.atLeast ? <AtLeast title={W.docksHelp}>{`${st.docks}+`}</AtLeast> : st.docks) },
+              { key: "dock", header: W.columns.dock, cell: (st) => (st.models.length ? st.models.join(", ") : <Muted>{W.makerUnknown}</Muted>) },
+              { key: "date", header: W.columns.latestSource, cell: (st) => (st.newestDate ? formatDay(st.newestDate) : <Muted>—</Muted>) },
+            ]}
+          />
+        ) : (
+          docks.map((c) => (
             <div key={c.id} style={cardRow}>
               <Link href={`/claims/${c.id}`}>{c.sentence}</Link>
               <Small>
                 <EvidenceLine value={c.confidence} setByHand={c.isManual} note={c.when ?? undefined} />
               </Small>
             </div>
-          ))}
-          {dockHistory ? (
-            <Small>{dockHistory}</Small>
-          ) : docks.length ? null : (
-            <Muted>{W.noDockStage}</Muted>
-          )}
-        </Card>
+          ))
+        )}
+        {dockHistory ? (
+          <Small>{dockHistory}</Small>
+        ) : docks.length ? null : (
+          <Muted>{W.noDockStage}</Muted>
+        )}
+      </Card>
+      <DataTable
+        caption={W.sections.contacts}
+        title={
+          <>
+            {W.sections.contacts} <Small>{named.length}</Small>
+          </>
+        }
+        icon={<Icon name="contacts" size={16} />}
+        action={named.length ? <TextLink href={`/accounts/${a.id}/contacts`}>{`All ${named.length} contacts`}</TextLink> : undefined}
+        rows={named.slice(0, 5)}
+        rowKey={(c) => c.personId}
+        columns={[
+          { key: "name", header: "Name", cell: (c) => <Link href={`/contacts/${c.personId}`} style={{ fontWeight: 500 }}>{c.name}</Link> },
+          {
+            key: "status",
+            header: "Status",
+            cell: (c) => (c.status ? <Tag tone={STATUS_TONE[c.status]}>{contactStatusWord(c.status)}</Tag> : <Muted>{contactStatusWord(null)}</Muted>),
+          },
+          { key: "title", header: "Title", cell: (c) => c.title ?? <Muted>—</Muted> },
+          { key: "event", header: W.sections.whereToMeet, cell: (c) => (c.nextEvent ? <>{c.nextEvent.name}<CellSub>{formatDay(c.nextEvent.date)}</CellSub></> : <Muted>{W.noEvent}</Muted>) },
+        ]}
+        empty={<EmptyState title={W.nobodyNamed} />}
+        howToRead={[
+          { term: "Name", text: "Up to five current contacts at the account; former and Not relevant contacts are left out. The link above opens them all." },
+          { term: "Status", text: "Champion first, then Decision maker, Drone advocate and Not checked yet." },
+          { term: "Title", text: "The job title as the saved page writes it." },
+          { term: W.sections.whereToMeet, text: "The next event edition the contact is known to attend." },
+        ]}
+      />
+      <CardGrid cols={2}>
         <Card
           title={W.sections.gaps}
           icon={<Icon name="accounts" size={16} />}
@@ -1467,48 +1566,6 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
             <Muted>—</Muted>
           )}
         </Card>
-      </CardGrid>
-      <CardGrid cols={2}>
-        <DataTable
-          caption={W.sections.contacts}
-          title={
-            <>
-              {W.sections.contacts} <Small>{named.length}</Small>
-            </>
-          }
-          icon={<Icon name="contacts" size={16} />}
-          action={
-            named.length ? (
-              <TextLink href={`/accounts/${a.id}/contacts`}>{`All ${named.length} contacts`}</TextLink>
-            ) : undefined
-          }
-          rows={named.slice(0, 4)}
-          rowKey={(c) => c.personId}
-          columns={[
-            {
-              key: "name",
-              header: "Name",
-              cell: (c) => <Link href={`/contacts/${c.personId}`}>{c.name}</Link>,
-            },
-            { key: "title", header: "Title", cell: (c) => c.title ?? <Muted>—</Muted> },
-            {
-              key: "status",
-              header: "Status",
-              cell: (c) =>
-                c.status ? (
-                  <Tag tone={STATUS_TONE[c.status]}>{contactStatusWord(c.status)}</Tag>
-                ) : (
-                  <Muted>{contactStatusWord(null)}</Muted>
-                ),
-            },
-          ]}
-          empty={<EmptyState title={W.nobodyNamed} />}
-          howToRead={[
-            { term: "Name", text: "Up to four current contacts at the account; former and Not relevant contacts are left out. The link above opens them all." },
-            { term: "Title", text: "The job title as the saved page writes it." },
-            { term: "Status", text: "Champion first, then Decision maker, Drone advocate and Not checked yet." },
-          ]}
-        />
         <Card
           title="Recent activity"
           icon={<Icon name="accounts" size={16} />}
@@ -1528,6 +1585,12 @@ async function OverviewTab({ a, claims, contacts, vendors }: TabProps) {
           )}
         </Card>
       </CardGrid>
+      {/* Remediation plan Phase 5 item 2: Fit, Intent and the reasons next to the tier, Re-check score, Set by hand. */}
+      <SectionErrorBoundary label="the score">
+        <Suspense fallback={null}>
+          <AccountScoreCard accountId={a.id} canWrite={canWrite} />
+        </Suspense>
+      </SectionErrorBoundary>
       <RelatedCard a={a} />
     </Stack>
   );

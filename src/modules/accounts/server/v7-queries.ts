@@ -2,7 +2,7 @@ import "server-only";
 import { unstable_rethrow } from "next/navigation";
 import { cache } from "react";
 import { z } from "zod";
-import { CONFIDENCE_LABELS, type Confidence } from "@/modules/claims";
+import { CONFIDENCE_LABELS, dockSummary, type Confidence, type DockSummary } from "@/modules/claims";
 import { listAppUsers } from "@/modules/admin/server";
 import { nextBestAction } from "@/modules/recommendations";
 import type { LeadMissingPart } from "@/modules/leads";
@@ -32,7 +32,7 @@ export const loadFreshnessParams = cache(async (): Promise<FreshnessParams> => {
 });
 
 export type EvidenceCell = { value: Confidence; setByHand: boolean } | null;
-export type TopContact = { personId: string; name: string; status: string | null; emailState: string } | null;
+export type TopContact = { personId: string; name: string; status: string | null; emailState: string; title: string | null } | null;
 export type V7RowExtras = {
   evidence: EvidenceCell;
   newestFact: string | null;
@@ -40,6 +40,10 @@ export type V7RowExtras = {
   topContact: TopContact;
   kundliVersion: number | null;
   next: { label: string; href: string } | null;
+  /** Docks, models and sites (decision 30, rule `dockSummary`). */
+  dock: DockSummary;
+  /** An open MQL (lead qualified). */
+  mql: boolean;
 };
 
 const claimRow = z.object({
@@ -95,7 +99,7 @@ export async function accountRowExtras(rows: AccountListRow[]): Promise<Map<stri
     selectIn(ids, (chunk, from, to) =>
       supabase
         .from("v_contact_list")
-        .select("account_id, person_id, full_name, contact_status, email_state, is_former")
+        .select("account_id, person_id, full_name, contact_status, email_state, is_former, title")
         .in("account_id", chunk)
         .eq("is_former", false)
         .or("contact_status.is.null,contact_status.neq.not_relevant")
@@ -147,11 +151,98 @@ export async function accountRowExtras(rows: AccountListRow[]): Promise<Map<stri
       evidence: evidenceOf(own, row.anchorClaimId),
       newestFact: newest,
       freshness: freshnessBand(newest, now, params),
-      topContact: top ? { personId: top.person_id as string, name: top.full_name as string, status: top.contact_status, emailState: top.email_state ?? "not_found" } : null,
+      topContact: top ? { personId: top.person_id as string, name: top.full_name as string, status: top.contact_status, emailState: top.email_state ?? "not_found", title: top.title ?? null } : null,
       kundliVersion: versions.length ? Math.max(...versions) : null,
       next: next ? { label: PRIORITY_WORDS.actions[next.kind], href: next.href } : null,
+      mql: lead?.status === "qualified",
+      dock: dockSummary(
+        own
+          .filter((c) => c.claim_type === "dock_deployment")
+          .map((c) => ({ value: c.value, confidence: c.confidence_override ?? c.confidence, knownDate: dates.get(c.id) ?? null })),
+        { agencyNames: [row.name, row.nativeName].filter((n): n is string => Boolean(n)) },
+      ),
     });
   }
+  return out;
+}
+
+/**
+ * Docks, models and sites for a set of accounts (decision 30): the "Dock at account" cell on Leads, Contacts and
+ * Signals, computed by the same rule as the Accounts list. Accounts with no dock fact are left out of the map.
+ */
+export async function getDockSummaries(accountIds: string[]): Promise<Map<string, DockSummary>> {
+  await requireUser();
+  const out = new Map<string, DockSummary>();
+  const ids = [...new Set(accountIds)];
+  if (ids.length === 0) return out;
+  const supabase = await createClient();
+  const rows = await selectIn(
+    ids,
+    (chunk, from, to) =>
+      supabase
+        .from("claim")
+        .select("id, subject_account_id, claim_type, confidence, confidence_override, value")
+        .in("subject_account_id", chunk)
+        .eq("claim_type", "dock_deployment")
+        .neq("status", "archived")
+        .order("id")
+        .range(from, to),
+    { what: "the accounts' dock facts", cap: 20_000 },
+  ).then((r) => z.array(claimRow).parse(r));
+  const [dates, nameRows] = await Promise.all([
+    knownDates(supabase, rows.map((c) => c.id)),
+    selectIn(
+      [...new Set(rows.map((c) => c.subject_account_id))],
+      (chunk, from, to) => supabase.from("account").select("id, canonical_name, native_name").in("id", chunk).order("id").range(from, to),
+      { what: "the accounts' names", cap: 20_000 },
+    ),
+  ]);
+  const names = { data: nameRows };
+  const byAccount = new Map<string, typeof rows>();
+  for (const c of rows) byAccount.set(c.subject_account_id, [...(byAccount.get(c.subject_account_id) ?? []), c]);
+  for (const [id, facts] of byAccount) {
+    const n = (names.data ?? []).find((a) => a.id === id);
+    out.set(
+      id,
+      dockSummary(
+        facts.map((c) => ({ value: c.value, confidence: c.confidence_override ?? c.confidence, knownDate: dates.get(c.id) ?? null })),
+        { agencyNames: [n?.canonical_name, n?.native_name].filter((x): x is string => Boolean(x)) },
+      ),
+    );
+  }
+  return out;
+}
+
+/**
+ * The approachable contact per account (decision 30): the first Champion, else the first Decision maker, current
+ * and not Not relevant. For the Leads table's "Champion or Decision maker" column.
+ */
+export async function getApproachableContacts(accountIds: string[]): Promise<Map<string, NonNullable<TopContact>>> {
+  await requireUser();
+  const out = new Map<string, NonNullable<TopContact>>();
+  const ids = [...new Set(accountIds)];
+  if (ids.length === 0) return out;
+  const supabase = await createClient();
+  const rows = await selectIn(
+    ids,
+    (chunk, from, to) =>
+      supabase
+        .from("v_contact_list")
+        .select("account_id, person_id, full_name, contact_status, email_state, is_former, title")
+        .in("account_id", chunk)
+        .eq("is_former", false)
+        .in("contact_status", ["champion", "decision_maker"])
+        .order("account_id")
+        .order("person_id")
+        .range(from, to),
+    { what: "the accounts' champions", cap: 20_000 },
+  );
+  const sorted = [...rows].sort(
+    (a, b) => (STATUS_RANK[a.contact_status ?? ""] ?? 3) - (STATUS_RANK[b.contact_status ?? ""] ?? 3) || (a.full_name ?? "").localeCompare(b.full_name ?? ""),
+  );
+  for (const c of sorted)
+    if (c.account_id && c.person_id && c.full_name && !out.has(c.account_id))
+      out.set(c.account_id, { personId: c.person_id, name: c.full_name, status: c.contact_status, emailState: c.email_state ?? "not_found", title: c.title ?? null });
   return out;
 }
 

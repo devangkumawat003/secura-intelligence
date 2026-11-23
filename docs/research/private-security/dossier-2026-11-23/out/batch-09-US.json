@@ -1,0 +1,1619 @@
+[
+ {
+  "account_id": "83918087-3c41-409b-9e9f-14f1684bde7e",
+  "name": "ADT Inc.",
+  "country": "US",
+  "website": {
+   "url": "https://www.adt.com/",
+   "status": "blocked",
+   "note": "adt.com returns 403 Access Denied to our fetcher; newsroom.adt.com and investor.adt.com read fine."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/adt/",
+   "found_via": "website footer",
+   "found_on": "https://newsroom.adt.com/corporate-news/autonomous-indoor-drones-get-first-pilot-sale-adt-commercial-announces"
+  },
+  "revenue": [
+   {
+    "amount": 5129000000,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "annual_report",
+    "source_url": "https://investor.adt.com/News--Events/news/news-details/2026/ADT-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Announces-New-1-5-Billion-Share-Repurchase-Authorization/default.aspx",
+    "quote": "Total revenue was $1,276 million for the fourth quarter and $5,129 million for the full year, up 1% and 5%, respectively.",
+    "note": "Company results release (2 Mar 2026). Matches the known 10-K figure (filing, USD 5,128,607 thousand, FY2025), which stays the primary record. FY2026 not yet closed."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "trial",
+    "summary": "ADT Commercial (the former commercial unit) piloted and made a first pilot sale of Tando autonomous indoor drones from Israel-based Indoor Robotics to Movado's distribution center; this unit was sold to GTCR in October 2023 and is now Everon, so it no longer belongs to ADT Inc.",
+    "maker": "Indoor Robotics",
+    "model": "Tando",
+    "client_or_site": "Movado Group distribution center, Moonachie, New Jersey",
+    "quote": "The company recently sold the Tando autonomous indoor drones to existing pilot partner, luxury Swiss watchmaker Movado to continue field-testing the solution in their distribution center.",
+    "quote_en": "",
+    "source_url": "https://newsroom.adt.com/corporate-news/autonomous-indoor-drones-get-first-pilot-sale-adt-commercial-announces",
+    "page_date": "2023-03-27"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "trial",
+    "summary": "ADT Commercial's Emerging Technologies team explored autonomous indoor drones for 24/7 surveillance (EvoGuard brand), shown at ISC West 2022; commercial unit since divested (Everon).",
+    "maker": "Indoor Robotics",
+    "model": "Tando",
+    "client_or_site": "",
+    "quote": "The organization’s exploration of autonomous indoor drone technology can be potentially leveraged as an additional layer of 24/7 surveillance in commercial facilities, including offices, warehouses, and datacenters with always-on video feeds, whether the drone is in flight or monitoring from a docking station.",
+    "quote_en": "",
+    "source_url": "https://newsroom.adt.com/adt-commercial/adt-commercial-previews-humanoid-robotics-indoor-drones-isc-west",
+    "page_date": "2022-03-21"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "trial",
+    "summary": "ADT Commercial's EvoGuard suite also included humanoid robots by 1X Technologies (pilot stage, 2023; unit since divested).",
+    "maker": "1X Technologies",
+    "model": "",
+    "client_or_site": "",
+    "quote": "the EvoGuard suite of intelligent autonomous guarding solutions, which currently includes both the Tando autonomous indoor drones and humanoid robots by 1X Technologies (formerly Halodi Robotics).",
+    "quote_en": "",
+    "source_url": "https://newsroom.adt.com/corporate-news/autonomous-indoor-drones-get-first-pilot-sale-adt-commercial-announces",
+    "page_date": "2023-03-27"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Indoor Robotics",
+    "model": "Tando docking station (indoor)",
+    "role": "trial",
+    "client_or_site": "Movado Group distribution center, Moonachie, New Jersey",
+    "status_words": "field-testing; \"Primary features in development, currently being piloted by Movado and others\"",
+    "quote": "Always-on video feed to provide more comprehensive surveillance coverage — whether in flight or monitoring from a docking station",
+    "quote_en": "",
+    "source_url": "https://newsroom.adt.com/corporate-news/autonomous-indoor-drones-get-first-pilot-sale-adt-commercial-announces",
+    "page_date": "2023-03-27"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Indoor Robotics",
+    "relation": "Drone maker; ADT Commercial co-piloted its Tando indoor drone (pre-divestiture)",
+    "quote": "It’s been actively field-testing the technology in collaboration with ADT Commercial and Israel-based Indoor Robotics to serve as a supplemental physical security measure for overnight and weekend coverage.",
+    "source_url": "https://newsroom.adt.com/corporate-news/autonomous-indoor-drones-get-first-pilot-sale-adt-commercial-announces"
+   }
+  ],
+  "crm_known": [
+   "flytforce: prospect (none) as \"ADT\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "Everon (former ADT Commercial; sold to GTCR, no longer part of ADT)",
+     "place": "US",
+     "source_url": "https://newsroom.adt.com/corporate-news/adt-completes-sale-of-commercial-business"
+    }
+   ],
+   "note": "ADT completed the sale of its commercial business to GTCR on 2 Oct 2023: \"today completed the previously announced divestiture of its commercial security, fire and life safety business unit to GTCR, a leading private equity firm, for a purchase price of $1.6 billion\". All drone work found was in that divested unit."
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.adt.com/",
+    "why": "blocked",
+    "looking_for": "any current residential/small-business drone or robotics offer; footer LinkedIn link confirmation"
+   }
+  ],
+  "searches": [
+   "site:adt.com drone",
+   "\"ADT\" security drone",
+   "ADT commercial drone-in-a-box dock",
+   "\"ADT\" \"DJI Dock\"",
+   "ADT Inc annual revenue 2025",
+   "ADT commercial sale GTCR Everon (SearXNG empty; WebSearch)",
+   "ADT drone 2026 (SearXNG empty: engines suspended)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://newsroom.adt.com/corporate-news/autonomous-indoor-drones-get-first-pilot-sale-adt-commercial-announces",
+    "result": "ok"
+   },
+   {
+    "url": "https://newsroom.adt.com/adt-commercial/adt-commercial-previews-humanoid-robotics-indoor-drones-isc-west",
+    "result": "ok"
+   },
+   {
+    "url": "https://newsroom.adt.com/corporate-news/adt-completes-sale-of-commercial-business",
+    "result": "ok"
+   },
+   {
+    "url": "https://investor.adt.com/News--Events/news/news-details/2026/ADT-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Announces-New-1-5-Billion-Share-Repurchase-Authorization/default.aspx",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.adt.com/",
+    "result": "blocked"
+   }
+  ],
+  "gaps": "adt.com blocked (403). No 2024-2026 drone activity found for ADT Inc. after the commercial divestiture; current ADT is residential/small business.",
+  "summary": "ADT Inc. is now a residential and small-business monitoring company (FY2025 revenue $5.13B). Its only drone work found was ADT Commercial's EvoGuard pilots of Tando indoor drones (Indoor Robotics) with a docking station at Movado in 2022-2023, and that unit was sold to GTCR in October 2023 and became Everon. No DJI dock, no outdoor dock, no partner link found."
+ },
+ {
+  "account_id": "d70e44a2-f81c-4287-b699-fd27e9e7512f",
+  "name": "Advance Pro Security",
+  "country": "US",
+  "website": {
+   "url": "https://advanceprosecurity.com/",
+   "status": "ok",
+   "note": "Miami-based guard company (State License No. B1400177)."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "website footer",
+   "found_on": "https://advanceprosecurity.com/",
+   "note": "The footer links to https://www.linkedin.com/in/advanceprosecurity, a personal-profile (/in/) address, not a company page."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": "",
+   "note": "A directory (naicslist.com) reportedly lists about 45 employees, but the page was blocked by Cloudflare, so not recorded."
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Offers self-flying security drone patrols in the Miami / Fort Lauderdale area, alone or with existing security set-ups.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Working seamlessly with your existing security set-ups or alone, Advance Pro Security self-flying security drones multiply the reach and speed of your security monitoring.",
+    "quote_en": "",
+    "source_url": "https://advanceprosecurity.com/drone-security/",
+    "page_date": "no date on page (images uploaded 2018/11 per file path)"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Drones patrol around the clock with obstacle avoidance and remote live monitoring.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Self-flying drones from Advance Pro Security act as your flying security guards. They tirelessly patrol your property around the clock and actively deter intruders by establishing a physical presence at the site.",
+    "quote_en": "",
+    "source_url": "https://advanceprosecurity.com/drone-security/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Each drone comes with a self-charging dock with hot-swap coverage; maker not named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Every self-flying drone comes with a self-charging dock, so recharging drones is an automated “hands-off” task. The system can be set to “hot swap” coverage, too, so when drones return to recharge batteries, a fully charged drone launches to take its place.",
+    "quote_en": "",
+    "source_url": "https://advanceprosecurity.com/drone-security/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "",
+    "status_words": "\"Every self-flying drone comes with a self-charging dock\" (offer wording; no client or deployment named)",
+    "quote": "Every self-flying drone comes with a self-charging dock, so recharging drones is an automated “hands-off” task.",
+    "quote_en": "",
+    "source_url": "https://advanceprosecurity.com/drone-security/",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [
+   {
+    "name": "Unnamed software control dashboard",
+    "quote": "Advance Pro Security's drone packages come with a software control dashboard to set up security patrols and observe patrol footage.",
+    "source_url": "https://advanceprosecurity.com/drone-security/"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://naicslist.com/company-profile/advance-pro-security-llc-miami-fl-33180",
+    "why": "blocked",
+    "looking_for": "employee count / revenue estimate"
+   }
+  ],
+  "searches": [
+   "\"Advance Pro Security\" drone (SearXNG: engines suspended, no results)",
+   "\"Advance Pro Security\" drone Fort Lauderdale (WebSearch)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://advanceprosecurity.com/drone-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://advanceprosecurity.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://advanceprosecurity.com/about/",
+    "result": "ok"
+   },
+   {
+    "url": "https://naicslist.com/company-profile/advance-pro-security-llc-miami-fl-33180",
+    "result": "blocked"
+   }
+  ],
+  "gaps": "SearXNG engines were suspended (rate-limited) during this run, so site: searches could not run; WebSearch found no third-party coverage of its drones. No revenue source found (small private firm; unlikely to meet the revenue floor, but it is a drone security operator so exempt). The drone page looks old (2018 image paths) and names no drone or dock maker.",
+  "summary": "Advance Pro Security is a small Miami guard firm whose website offers self-flying security drone patrols, each with a self-charging dock and a control dashboard. The page names no drone, dock or software maker, no client and no date. No DJI dock, partner or revenue figure found."
+ },
+ {
+  "account_id": "11c8347b-8035-4ffa-9478-e9f369fbef5b",
+  "name": "Aerial Fences",
+  "country": "US",
+  "website": {
+   "url": "https://aerialfence.com/",
+   "status": "changed",
+   "note": "Input had no website. Company site is aerialfence.com; footer reads \"Aerial Fence Inc. 17440 Dallas Parkway #138, Dallas TX 75287, United States.\" LinkedIn page is named aerial-fences-llc."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/aerial-fences-llc/",
+   "found_via": "website footer",
+   "found_on": "https://aerialfence.com/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Builds and runs drone-in-a-box systems; deployed a DJI Dock 2 on FlytBase for autonomous fence patrols, livestock detection and intrusion monitoring at a 120-acre ranch in Celeste, Texas.",
+    "maker": "DJI",
+    "model": "Dock 2 + M30T (as the page states)",
+    "client_or_site": "120-acre ranch, Celeste, Texas",
+    "quote": "Aerial Fences deployed a DJI Dock 2 with Matrice 30T integrated into the FlytBase Remote Operations Center (ROC), creating an end-to-end autonomous monitoring system.",
+    "quote_en": "",
+    "source_url": "https://flytbase.com/case-studies/aerial-fences-automating-ranch-security-oversight-drones-flytbase",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "FlytBase describes Aerial Fences as a builder of turnkey drone-in-a-box systems for perimeter security, agriculture and estates.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Aerial Fences specializes in building turnkey drone-in-a-box systems for perimeter security, agricultural oversight, and large-estate monitoring.",
+    "quote_en": "",
+    "source_url": "https://flytbase.com/case-studies/aerial-fences-automating-ranch-security-oversight-drones-flytbase",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Company mission page: autonomous drone technology for client security and operations.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "We aim to enhance operational efficiency and security for our clients by leveraging autonomous drone technology.",
+    "quote_en": "",
+    "source_url": "https://aerialfence.com/about-us/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "DJI",
+    "model": "Dock 2",
+    "role": "operates",
+    "client_or_site": "120-acre ranch, Celeste, Texas",
+    "status_words": "\"deployed\"; \"Autonomous patrols executed on schedule\"; \"Aerial Fences is expanding deployments across ranches, farms, solar sites, and estates\"",
+    "quote": "By deploying a DJI Dock 2 integrated with FlytBase APIs, Aerial Fences enabled fully autonomous fence patrols, livestock detection, and intrusion monitoring.",
+    "quote_en": "",
+    "source_url": "https://flytbase.com/case-studies/aerial-fences-automating-ranch-security-oversight-drones-flytbase",
+    "page_date": "no date on page"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "sells",
+    "client_or_site": "",
+    "status_words": "homepage offer",
+    "quote": "Manage Your Assets With Drone-In-A-Box!",
+    "quote_en": "",
+    "source_url": "https://aerialfence.com/",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "yes",
+  "software": [
+   {
+    "name": "FlytBase (Remote Operations Center + APIs)",
+    "quote": "Software: FlytBase ROC managed mission scheduling, telemetry, and media uploads.",
+    "source_url": "https://flytbase.com/case-studies/aerial-fences-automating-ranch-security-oversight-drones-flytbase"
+   },
+   {
+    "name": "Aerial Fences custom dashboard (AFRM – Aerial Fence Ranch Management)",
+    "quote": "APIs: FlytBase APIs integrated drone data into Aerial Fences’ custom dashboard.",
+    "source_url": "https://flytbase.com/case-studies/aerial-fences-automating-ranch-security-oversight-drones-flytbase"
+   }
+  ],
+  "uses_flytbase": true,
+  "partners": [
+   {
+    "partner": "DJI",
+    "relation": "DJI logo shown in the company's own partner strip (with FlytBase and ReadyMonitor); runs DJI Dock 2",
+    "quote": "Stronger together with our partners",
+    "source_url": "https://aerialfence.com/",
+    "page_date": "no date on page"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "ReadyMonitor",
+    "relation": "Logo in the company's partner strip; role not stated",
+    "quote": "Stronger together with our partners",
+    "source_url": "https://aerialfence.com/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"Aerial Fences\" OR \"Aerial Fence\" drone-in-a-box Dallas Texas ranch DJI Dock (WebSearch; SearXNG engines suspended)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://aerialfence.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://aerialfence.com/about-us/",
+    "result": "ok"
+   },
+   {
+    "url": "https://aerialfence.com/ranchland-management",
+    "result": "ok"
+   },
+   {
+    "url": "https://aerialfence.com/resources",
+    "result": "ok"
+   },
+   {
+    "url": "https://aerialfence.com/know-more",
+    "result": "ok"
+   },
+   {
+    "url": "https://flytbase.com/case-studies/aerial-fences-automating-ranch-security-oversight-drones-flytbase",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No revenue or employee figure found (small Dallas integrator; drone security operator so the revenue floor does not apply). The case study says \"DJI Dock 2 with Matrice 30T\", which does not match DJI's Dock 2 aircraft (Matrice 3D/3TD); quoted as written. Case study shows no date. SearXNG was rate-limited, so site: searches did not run.",
+  "summary": "Aerial Fences (Aerial Fence Inc., Dallas TX) is a small integrator that builds drone-in-a-box systems for ranch, farm, solar and estate security. A FlytBase case study shows it running a DJI Dock 2 on FlytBase ROC and APIs at a 120-acre ranch in Celeste, Texas, and expanding to more sites. It is a FlytBase user and shows DJI as a partner on its site."
+ },
+ {
+  "account_id": "d4adf901-ade2-46c2-9e61-f5c42985d06a",
+  "name": "Alert 360",
+  "country": "US",
+  "website": {
+   "url": "https://alert360.com/",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/alert360usa/",
+   "found_via": "website footer",
+   "found_on": "https://alert360.com/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "autonomous_drones",
+    "role": "sells",
+    "summary": "Sells an 'Alert 360 Drone Patrol' autonomous perimeter drone service with live video and manual take-over on alerts; drone maker not named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Monitor your perimeter and detect intruders with Alert 360 Autonomous Drone Patrol. Secure the perimeter, view live-streaming video, and take over to fly the drone manually in the event of an alert.",
+    "quote_en": "",
+    "source_url": "https://alert360.com/drone-patrol/",
+    "page_date": "no date on page (images uploaded 2026/05-06 per file paths)"
+   },
+   {
+    "kind": "drones",
+    "role": "sells",
+    "summary": "Drone launches on a schedule or on a security event to survey the target area.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "A scheduled route or security event sends the drone into the air to survey the targeted area.",
+    "quote_en": "",
+    "source_url": "https://alert360.com/drone-patrol/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "resells",
+    "summary": "Delivers automated ground patrol with Asylon Robotics' DroneDog (Boston Dynamics Spot with Asylon PupPack payload), which returns to a weatherproof charging dock.",
+    "maker": "Asylon Robotics / Boston Dynamics",
+    "model": "DroneDog (Spot + PupPack)",
+    "client_or_site": "",
+    "quote": "Alert 360 delivers automated ground patrol featuring the DroneDog robot from Asylon Robotics. DroneDog, built on the Spot® platform from Boston Dynamics, combines proven robotic mobility with Asylon’s purpose-built security technology and 24/7 remote operations.",
+    "quote_en": "",
+    "source_url": "https://alert360.com/drone-dog/",
+    "page_date": "no date on page (images uploaded 2026/09-10 per file paths)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Asylon Robotics",
+    "relation": "Supplier of DroneDog ground robot and 24/7 remote operations behind Alert 360's robotic patrol (Asylon is a competitor dock maker); the drone patrol page does not name its drone supplier",
+    "quote": "Alert 360 delivers automated ground patrol featuring the DroneDog robot from Asylon Robotics.",
+    "source_url": "https://alert360.com/drone-dog/"
+   },
+   {
+    "name": "Boston Dynamics",
+    "relation": "Spot platform under DroneDog",
+    "quote": "DroneDog, built on the Spot® platform from Boston Dynamics",
+    "source_url": "https://alert360.com/drone-dog/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.sdmmag.com/articles/105352-sdm-100-top-100-security-dealers-of-2026",
+    "why": "blocked",
+    "looking_for": "Alert 360's 2025 total annual revenue / RMR in the SDM 100 2026 table (Cloudflare; the digital edition table is an image)"
+   }
+  ],
+  "searches": [
+   "\"Alert 360\" drone patrol Asylon OR Skydio OR dock 2026 (WebSearch)",
+   "\"Alert 360\" SDM 100 2026 revenue (WebSearch)",
+   "\"Alert 360\" Asylon Robotics partnership DroneDog drone (WebSearch)",
+   "SearXNG queries failed: engines suspended (rate-limited)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://alert360.com/drone-patrol/",
+    "result": "ok"
+   },
+   {
+    "url": "https://alert360.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://alert360.com/drone-dog/",
+    "result": "ok"
+   },
+   {
+    "url": "https://digitaledition.sdmmag.com/may-2026/f1a-sdm-100-rankings-feature/",
+    "result": "ok (table is an image, not readable)"
+   },
+   {
+    "url": "https://digitaledition.sdmmag.com/may-2026/f1b-total-annual-revenue-feat/",
+    "result": "ok (table is an image)"
+   },
+   {
+    "url": "https://www.sdmmag.com/articles/105352-sdm-100-top-100-security-dealers-of-2026",
+    "result": "blocked"
+   }
+  ],
+  "gaps": "Drone patrol page names no drone or dock maker and no dock words, so no dock recorded (the service likely uses a docked system; Asylon is a plausible supplier but not stated for the drone). Revenue: only a Similarweb estimate range seen in search snippets (not recorded); SDM 100 table not readable.",
+  "summary": "Alert 360 (US alarm and monitoring dealer) launched an 'Alert 360 Drone Patrol' autonomous perimeter drone service in 2026 and resells Asylon Robotics' DroneDog ground robot with Asylon's 24/7 remote operations. Its site names no drone or dock maker for the aerial service. No DJI dock, partner link or revenue figure found."
+ },
+ {
+  "account_id": "e59434ec-612f-4b34-9da7-a45f3027b396",
+  "name": "Allied Universal",
+  "country": "US",
+  "website": {
+   "url": "https://www.aus.com/",
+   "status": "ok",
+   "note": ""
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/allied-universal",
+   "found_via": "website footer",
+   "found_on": "https://www.aus.com/security-services/integrated-technology-services/robotics-and-autonomous-technology"
+  },
+  "revenue": [
+   {
+    "amount": 23000000000,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "press",
+    "source_url": "https://rss.globenewswire.com/news-release/2025/11/18/3190001/0/en/Allied-Universal-Details-Recent-Merger-and-Acquisition-Activities-Targeting-Strategic-Growth.html",
+    "quote": "Annual revenue is approximately $23 billion.",
+    "note": "Company boilerplate in its own press release dated 18 Nov 2025 (company-supplied, rounded, year not stated). Private company; no filed accounts found. Search snippets show the same boilerplate in 2026 releases."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "https://rss.globenewswire.com/news-release/2025/11/18/3190001/0/en/Allied-Universal-Details-Recent-Merger-and-Acquisition-Activities-Targeting-Strategic-Growth.html",
+   "quote": "Allied Universal is the third-largest private employer in North America and seventh in the world."
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "sells",
+    "summary": "Group offers drones and robotics as part of its integrated technology services, with service plans; no named drone product, maker or client.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Drones and robotics leverage artificial intelligence to enable quick threat identification and informed decision-making, boosting the efficiency and effectiveness of security programs.",
+    "quote_en": "",
+    "source_url": "https://www.aus.com/security-services/integrated-technology-services/robotics-and-autonomous-technology",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "resells",
+    "summary": "Partnered with Knightscope (Feb 2022) to provide autonomous security robots to US customers; also earlier RAD robot supply agreement.",
+    "maker": "Knightscope",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Knightscope Partners With Allied Universal To Provide Autonomous Security Robots To Their U.S. Based Customers",
+    "quote_en": "",
+    "source_url": "https://securityinformed.com/news/knightscope-partners-allied-universal-provide-autonomous-co-9699-ga-co-12903-ga.1644984221.html",
+    "page_date": "2022-02-15"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "resells",
+    "summary": "G4S (an Allied Universal unit) in EMEA partnered with Dedrone to bring drone detection and tracking to customers in its 50 markets.",
+    "maker": "Dedrone",
+    "model": "",
+    "client_or_site": "G4S EMEA customers",
+    "quote": "technology, is broadening its international reach through a new partnership with G4S, a unit of global security group Allied Universal that will integrate drone detection, tracking",
+    "quote_en": "",
+    "source_url": "https://dronedj.com/2023/01/19/dedrone-expands-global-counter-uav-reach-in-drone-detection-links-with-security-group-g4s/",
+    "page_date": "2023-01-19"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Dedrone",
+    "relation": "Counter-drone partnership with G4S EMEA, an Allied Universal unit (Jan 2023); EMEA, not the US company",
+    "quote": "a new partnership with G4S, a unit of global security group Allied Universal that will integrate drone detection, tracking",
+    "source_url": "https://dronedj.com/2023/01/19/dedrone-expands-global-counter-uav-reach-in-drone-detection-links-with-security-group-g4s/",
+    "page_date": "2023-01-19"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "Knightscope",
+    "relation": "Autonomous ground security robot partner (US)",
+    "quote": "Knightscope Partners With Allied Universal To Provide Autonomous Security Robots To Their U.S. Based Customers",
+    "source_url": "https://securityinformed.com/news/knightscope-partners-allied-universal-provide-autonomous-co-9699-ga-co-12903-ga.1644984221.html"
+   }
+  ],
+  "crm_known": [
+   "flytforce: prospect (none) as \"Allied Universal\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "G4S (unit of Allied Universal, operates in ~50 markets, EMEA)",
+     "place": "global / EMEA",
+     "source_url": "https://dronedj.com/2023/01/19/dedrone-expands-global-counter-uav-reach-in-drone-detection-links-with-security-group-g4s/"
+    }
+   ],
+   "note": "Allied Universal is the group; the full list of US regional branches was not compiled."
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"Allied Universal\" drone-in-a-box OR \"drone dock\" OR \"docked drone\" security (WebSearch)",
+   "\"Allied Universal\" DJI Dock OR Skydio OR Percepto OR Asylon OR \"drone\" partnership 2025 2026 (WebSearch)",
+   "Allied Universal annual revenue billion 2025 (WebSearch)",
+   "\"Allied Universal\" \"Annual revenue is approximately\" 2026 (WebSearch)",
+   "\"Allied Universal\" drones security program pilot site autonomous drone patrol news (WebSearch)",
+   "SearXNG unavailable (engines suspended)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.aus.com/security-services/integrated-technology-services/robotics-and-autonomous-technology",
+    "result": "ok"
+   },
+   {
+    "url": "https://dronedj.com/2023/01/19/dedrone-expands-global-counter-uav-reach-in-drone-detection-links-with-security-group-g4s/",
+    "result": "ok"
+   },
+   {
+    "url": "https://securityinformed.com/news/knightscope-partners-allied-universal-provide-autonomous-co-9699-ga-co-12903-ga.1644984221.html",
+    "result": "ok"
+   },
+   {
+    "url": "https://rss.globenewswire.com/news-release/2025/11/18/3190001/0/en/Allied-Universal-Details-Recent-Merger-and-Acquisition-Activities-Targeting-Strategic-Growth.html",
+    "result": "ok"
+   },
+   {
+    "url": "https://asylonrobotics.com/?p=913",
+    "result": "ok (only cites Allied Universal's risk report; no relationship)"
+   }
+  ],
+  "gaps": "No named drone, dock or software found for the US business; the drone offer is generic web copy. G4S country companies' drone programmes (e.g., Europe) were out of scope for this US record. US regional structure not compiled.",
+  "summary": "Allied Universal (group, about $23B revenue per its own boilerplate) markets drones and robotics in its integrated technology services but names no drone or dock product; its documented autonomy work is ground robots (Knightscope, RAD). Its G4S unit partnered with Dedrone for counter-drone in EMEA (2023). No DJI dock or FlytBase link found."
+ },
+ {
+  "account_id": "7097907d-02f1-41f4-950e-ee8a2dec68d0",
+  "name": "Allstate Security Industries, Inc.",
+  "country": "US",
+  "website": {
+   "url": "https://www.allstatesecurity.com/",
+   "status": "ok",
+   "note": "Amarillo, TX (3433 Plains Blvd); alarm, monitoring and guard/patrol company."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/allstate-security-industries-inc",
+   "found_via": "website footer",
+   "found_on": "https://www.allstatesecurity.com/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Offers 'Aerial Drone Surveillance' (guard/patrol and commercial) with live video to its UL monitoring station; no maker named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "ASI’s Aerial Drone Surveillance can send live video to our U.L. Monitoring Station.",
+    "quote_en": "",
+    "source_url": "https://www.allstatesecurity.com/guard-patrol/drones/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Service feature list includes autonomous take-off, flight and landing with preplanned routes (no dock words).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Autonomous take-off, flight, and landing",
+    "quote_en": "",
+    "source_url": "https://www.allstatesecurity.com/commercial/drones/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.sdmmag.com/blogs/14-sdm-blog/post/95226-a-q-and-a-with-allstate-security-about-drones-in-security",
+    "why": "blocked",
+    "looking_for": "2018 Q&A on Allstate's drone programme (operators, FAA licensing, drone model) - Cloudflare; Wayback had no copy"
+   },
+   {
+    "url": "https://www.sdmmag.com/is-it-time-for-security-drones-robots",
+    "why": "blocked",
+    "looking_for": "SDM article describing Allstate's drone guard tours (search snippet: one $30,000 drone, two operators on duty, guard tours with live video to the monitoring station)"
+   }
+  ],
+  "searches": [
+   "\"Allstate Security\" Amarillo drone patrol SDM FAA licensed operators (WebSearch)",
+   "SearXNG unavailable (engines suspended)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://allstatesecurity.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.allstatesecurity.com/commercial/drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.allstatesecurity.com/guard-patrol/drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.sdmmag.com/is-it-time-for-security-drones-robots",
+    "result": "blocked"
+   },
+   {
+    "url": "https://sdmmag.com/articles/print/95226-a-q-and-a-with-allstate-security-about-drones-in-security",
+    "result": "blocked"
+   },
+   {
+    "url": "https://web.archive.org/web/2023/https://www.sdmmag.com/articles/95226-a-q-and-a-with-allstate-security-about-drones-in-security",
+    "result": "404"
+   }
+  ],
+  "gaps": "Drone pages name no maker, model, dock or client. 2018 SDM coverage of its drone programme is behind Cloudflare (search snippets only, not quoted). No revenue source found; regional dealer, likely below the revenue floor but tagged drone security operator.",
+  "summary": "Allstate Security Industries (Amarillo, TX) offers 'Aerial Drone Surveillance' with autonomous take-off and landing and live video to its UL monitoring station, for guard patrol and construction/ag sites. Trade press in 2018 described an early drone guard-tour programme; no dock, maker, DJI dock, partner or revenue found."
+ },
+ {
+  "account_id": "1b977d68-828f-4cbd-9888-c3530070ec36",
+  "name": "Andy Frain Services",
+  "country": "US",
+  "website": {
+   "url": "https://andyfrain.com/",
+   "status": "ok",
+   "note": "HQ Aurora, IL."
+  },
+  "linkedin": {
+   "url": "http://www.linkedin.com/company/andy-frain-services",
+   "found_via": "website footer",
+   "found_on": "https://andyfrain.com/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"Andy Frain\" drone (SearXNG: no results, engines suspended)",
+   "\"Andy Frain Services\" drone OR drones OR UAS security (WebSearch)",
+   "\"Andy Frain Services\" revenue Security Magazine top guard companies Robert Perry (WebSearch)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.andyfrain.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://andyfrain.com/technology-solutions/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No drone, robot or dock wording on the site (technology page lists only guard-tour, incident and yard management software). Revenue: only data-broker estimates in search snippets (ZoomInfo, IncFact), which conflict and are not a valid basis; not recorded. Security Magazine / Perry guard-firm ranking pages not reached.",
+  "summary": "Andy Frain Services (Aurora, IL) is a guard and event-security firm. Its site and web searches show no drone, dock, robot or counter-drone activity and no partner link. No usable revenue figure was found."
+ },
+ {
+  "account_id": "5b368227-c871-4e7a-b6cc-99e80156a411",
+  "name": "APi Group Corporation",
+  "country": "US",
+  "website": {
+   "url": "https://www.apigroupcorp.com/",
+   "status": "ok",
+   "note": "Its earnings release points to www.apigroupinc.com."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/api-group-inc-",
+   "found_via": "website footer",
+   "found_on": "https://www.apigroupcorp.com/"
+  },
+  "revenue": [
+   {
+    "amount": 7911000000,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://s201.q4cdn.com/155847588/files/doc_financials/2025/q4/Q4-2025-Earnings-Press-Release-FINAL.pdf",
+    "quote": "Net revenues $ 2,117 $ 1,861 13.8 % $ 7,911 $ 7,018 12.7 %",
+    "note": "Q4 and full-year 2025 earnings release (25 Feb 2026), table 'Year Ended December 31, 2025': net revenues $7,911M (2024: $7,018M). Group figure incl. Chubb Fire & Security worldwide; the 10-K was not opened."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "Chubb Fire & Security (subsidiary; acquired from Carrier, closed Jan 2022)",
+     "place": "global (UK, Europe, APAC, Canada...)",
+     "source_url": "https://chubbfs.com/hk-en/api-group-completes-acquisition-of-chubb-fire-security-business/"
+    }
+   ],
+   "note": "APi is the parent group: \"APi is a global, market-leading business services provider of fire and life safety, security, elevator and escalator, and specialty services with a substantial recurring revenue base and over 500 locations worldwide.\" US operating companies not enumerated."
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.businesswire.com/news/home/20260225198443/en/APi-Group-Reports-Record-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
+    "why": "blocked",
+    "looking_for": "same results release (PDF copy on q4cdn read instead)"
+   }
+  ],
+  "searches": [
+   "\"APi Group\" drone OR drones security services Chubb (WebSearch)",
+   "APi Group reports fourth quarter full year 2025 results net revenues (WebSearch)",
+   "\"Chubb Fire & Security\" OR \"APi Group\" drone inspection OR \"drone detection\" OR \"drone-in-a-box\" (WebSearch)",
+   "SearXNG unavailable (engines suspended)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.apigroupcorp.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://s201.q4cdn.com/155847588/files/doc_financials/2025/q4/Q4-2025-Earnings-Press-Release-FINAL.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.businesswire.com/news/home/20260225198443/en/APi-Group-Reports-Record-Fourth-Quarter-and-Full-Year-2025-Financial-Results",
+    "result": "blocked"
+   },
+   {
+    "url": "https://airboxsystems.com/information-centre/case-studies/chubb-collaborates-with-airbox-systems-to-integrate-situational-awareness-tools-with-security-solutions/",
+    "result": "ok (Chubb/Airbox situational-awareness software, no drones)"
+   }
+  ],
+  "gaps": "No drone, dock or counter-drone activity found for APi Group or Chubb. Chubb's country sites (chubbfs.com) were not crawled page by page; a Chubb country company (e.g., UK) could still offer drone detection.",
+  "summary": "APi Group (fire and life safety, security and specialty services; FY2025 net revenues $7.91B, group) owns Chubb Fire & Security. No drone, dock, counter-drone or partner link was found for APi or Chubb."
+ },
+ {
+  "account_id": "ea8ff1ae-0b3e-40fc-8504-f32e6e793a48",
+  "name": "Arrow Security",
+  "country": "US",
+  "website": {
+   "url": "https://arrowsecurity.com/",
+   "status": "ok",
+   "note": "Corporate HQ Smithtown, NY."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/arrow-security/",
+   "found_via": "website footer",
+   "found_on": "https://arrowsecurity.com/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "more than 7,000",
+   "source_url": "https://messengerpapers.com/2025/11/arrow-security-celebrates-40th-anniversary-2/",
+   "quote": "Founded in 1985, Arrow Security has grown into one of the largest privately held security guard companies in the United States, employing more than 7,000 people nationwide and providing over nine million hours of guard service each year."
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "resells",
+    "summary": "Drones are available to clients only through Arrow's 'Strategic Alliance Network' of vetted third parties; Arrow does not say it operates drones.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Arrow’s Strategic Alliance Network offers clients access to vetted electronic and cyber security integrators, canines, drones, and much more.",
+    "quote_en": "",
+    "source_url": "https://arrowsecurity.com/protective-services/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "Smithtown (Corporate Headquarters)",
+     "place": "Smithtown, NY",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "New York City office",
+     "place": "New York, NY",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "White Plains office",
+     "place": "White Plains, NY",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Elmsford office",
+     "place": "Elmsford, NY",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Melville office",
+     "place": "Melville, NY",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Boca Raton office",
+     "place": "Boca Raton, FL",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Boston office",
+     "place": "Boston, MA",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Springfield office",
+     "place": "Springfield, MA",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Hartford office",
+     "place": "Hartford, CT",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Union office",
+     "place": "Union, NJ",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Springfield office",
+     "place": "Springfield, NJ",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Philadelphia office",
+     "place": "Philadelphia, PA",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Erie office",
+     "place": "Erie, PA",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    },
+    {
+     "name": "Puerto Rico office (Calle Tetuán)",
+     "place": "San Juan, PR",
+     "source_url": "https://arrowsecurity.com/locations-2/"
+    }
+   ],
+   "note": "Site also has location pages for Missouri, Nevada, North Carolina, Rhode Island, South Carolina, Texas, US Virgin Islands and Washington (not opened)."
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"Arrow Security\" Smithtown drone OR drones OR robot security guard company revenue (WebSearch)",
+   "SearXNG unavailable (engines suspended)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://arrowsecurity.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://arrowsecurity.com/protective-services/",
+    "result": "ok"
+   },
+   {
+    "url": "https://arrowsecurity.com/locations-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://messengerpapers.com/2025/11/arrow-security-celebrates-40th-anniversary-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://prnewswire.com/news-releases/arrow-security-appoints-industry-leaders-from-madison-square-garden-and-blackrock-302290553.html",
+    "result": "ok (no drone or revenue text)"
+   }
+  ],
+  "gaps": "No stated revenue (only data-broker estimates that conflict: ZoomInfo ~$1.4B, Growjo ~$201M, IncFact $100-500M; not recorded). No named drone supplier in its alliance network. Arrowtec (a drone firm) is a different company.",
+  "summary": "Arrow Security is a large private guard company (HQ Smithtown NY, 7,000+ employees per a Nov 2025 local article) with offices across the Northeast, Florida, Pennsylvania and Puerto Rico. Drones appear only as something clients can access through its 'Strategic Alliance Network' of third parties; no dock, DJI dock, partner or revenue figure found."
+ },
+ {
+  "account_id": "1eecf625-3855-48b6-8aae-d98fdf162000",
+  "name": "Asylon",
+  "country": "US",
+  "website": {
+   "url": "https://asylonrobotics.com/",
+   "status": "ok",
+   "note": "Asylon Robotics. Note: Asylon is on our competitor dock-maker list; it builds its own drone, dock (DroneHome) and software (DroneIQ) and runs them as a service from its RSOC."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/asylon/",
+   "found_via": "website footer",
+   "found_on": "https://asylonrobotics.com/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Runs its own Guardian security drone from a DroneHome base station with automated landing and battery swap, monitored 24/7 from its Robotic Security Operations Center (RSOC).",
+    "maker": "Asylon",
+    "model": "Guardian + DroneHome",
+    "client_or_site": "",
+    "quote": "The DroneHome is a hardened, all-weather base station that enables autonomous takeoff, landing, and rapid battery swaps. It ensures Guardian™ is always charged, connected, and ready to launch.",
+    "quote_en": "",
+    "source_url": "https://asylonrobotics.com/solutions/guardiandrone/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Guardian launches autonomously under FAA-certified RSOC operator oversight.",
+    "maker": "Asylon",
+    "model": "Guardian",
+    "client_or_site": "",
+    "quote": "From Asylon’s 24/7 Robotic Security Operations Center (RSOC), FAA-certified operators monitor and oversee Guardian missions in real time.",
+    "quote_en": "",
+    "source_url": "https://asylonrobotics.com/solutions/guardiandrone/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "operates",
+    "summary": "DroneDog (Boston Dynamics Spot with Asylon payload) ground patrol; client testimonial from GXO Logistics for DroneDog and Guardian.",
+    "maker": "Asylon / Boston Dynamics",
+    "model": "DroneDog",
+    "client_or_site": "GXO Logistics",
+    "quote": "The DroneDog and Gaurdian advanced security system is an example of how we’re leveraging technology to boost our 24/7 security presence and protect our people and our customer’s products. GXO is committed to innovating in all areas of our business",
+    "quote_en": "",
+    "source_url": "https://asylonrobotics.com/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "US Air Force (Warner Robins Air Logistics Complex) Phase III contract to integrate Guardian, DroneDog and DroneIQ into the MARIA aircraft-inspection system.",
+    "maker": "Asylon",
+    "model": "Guardian",
+    "client_or_site": "Warner Robins Air Logistics Complex (US Air Force)",
+    "quote": "Under the contract, Asylon will integrate its Guardian small unmanned aerial system, DroneDog quadruped unmanned ground vehicle, Range autonomy software, and DroneIQ command-and-control platform into the MARIA system.",
+    "quote_en": "",
+    "source_url": "https://thedefensepost.com/2026/07/17/asylon-autonomous-aircraft-inspections-us/",
+    "page_date": "2026-07-17"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Asylon",
+    "model": "DroneHome base station (Guardian)",
+    "role": "operates",
+    "client_or_site": "commercial and critical infrastructure sites; government installations",
+    "status_words": "\"more than 250,000 robotic security missions across commercial and critical infrastructure sites nationwide\" (SiliconANGLE, Jul 2025, combined drone + robot missions)",
+    "quote": "Guardian’s base station enables fully automated landings and patented rapid battery swaps in less than 3 minutes.",
+    "quote_en": "",
+    "source_url": "https://asylonrobotics.com/solutions/guardiandrone/",
+    "page_date": "no date on page"
+   },
+   {
+    "maker": "Asylon",
+    "model": "Guardian ruggedized dock",
+    "role": "sells",
+    "client_or_site": "government facilities and installations",
+    "status_words": "offer page",
+    "quote": "Its ruggedized dock and support enclosure help protect the system between missions, enabling reliable launch, recovery, charging, and readiness in demanding operational environments.",
+    "quote_en": "",
+    "source_url": "https://asylonrobotics.com/government/",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [
+   {
+    "name": "DroneIQ (Asylon's own)",
+    "quote": "DroneIQ manages flight planning, data capture, and system health while integrating seamlessly with your security infrastructure.",
+    "source_url": "https://asylonrobotics.com/solutions/guardiandrone/"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Boston Dynamics",
+    "relation": "Spot platform under DroneDog",
+    "quote": "DroneDog, built on the Spot® platform from Boston Dynamics",
+    "source_url": "https://alert360.com/drone-dog/"
+   },
+   {
+    "name": "Alert 360 (reseller, same batch)",
+    "relation": "Alert 360 delivers DroneDog ground patrol with Asylon's 24/7 remote operations",
+    "quote": "Alert 360 delivers automated ground patrol featuring the DroneDog robot from Asylon Robotics.",
+    "source_url": "https://alert360.com/drone-dog/"
+   }
+  ],
+  "crm_known": [
+   "flytforce: prospect (none) as \"Asylonrobotics\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "Asylon Robotics 2026 funding OR revenue OR \"Inc. 5000\" OR contract Guardian drone (WebSearch)",
+   "SearXNG unavailable (engines suspended)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://asylonrobotics.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asylonrobotics.com/solutions/guardiandrone/",
+    "result": "ok"
+   },
+   {
+    "url": "https://asylonrobotics.com/government/",
+    "result": "ok"
+   },
+   {
+    "url": "https://siliconangle.com/2025/07/22/robot-guard-dog-firm-asylon-raises-26m-autonomous-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://thedefensepost.com/2026/07/17/asylon-autonomous-aircraft-inspections-us/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No revenue figure published (venture-funded; $26M Series B per SiliconANGLE, Jul 2025 - funding is not revenue). Customer list beyond GXO and the US Air Force not compiled.",
+  "summary": "Asylon is a US robotic-security company (and a competitor dock maker) that runs its own Guardian drones from DroneHome docks with battery swap, plus DroneDog ground robots, from a 24/7 RSOC on its DroneIQ software. Clients include GXO Logistics and the US Air Force; Alert 360 resells DroneDog. No DJI dock, FlytBase or partner link; no revenue figure."
+ },
+ {
+  "account_id": "e52b74ef-5e0b-4322-aa8f-5ee1f36bde22",
+  "name": "BarnardHQ",
+  "country": "US",
+  "website": {
+   "url": "https://www.barnardhq.com/",
+   "status": "ok",
+   "note": "One-person drone services business (Bill Barnard), Eugene, OR; FAA Part 107."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "website footer",
+   "found_on": "https://www.barnardhq.com/",
+   "note": "The site links only to a personal profile (https://www.linkedin.com/in/billjbarnard/), not a company page."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Flies scheduled and on-call thermal security patrols and investigations over industrial yards, construction sites and events in the Eugene/Willamette Valley area with a DJI M30T (primary) and M4TD (alternate), hand-flown (no dock).",
+    "maker": "DJI",
+    "model": "M30T; M4TD; Mavic 3 Pro",
+    "client_or_site": "Eugene / Springfield, OR industrial yards, construction sites, events",
+    "quote": "I fly the M30T with a 640×512 radiometric thermal sensor and 200x hybrid zoom out of Eugene. 852 flights logged, 206.5 hours, FAA Part 107.",
+    "quote_en": "",
+    "source_url": "https://www.barnardhq.com/services/security-patrol",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [
+   {
+    "name": "DroneOps (own self-hosted evidence/log software; DroneOps Sync, DJI controller log uploader)",
+    "quote": "DroneOps SyncDJI controller log uploader",
+    "source_url": "https://www.barnardhq.com/"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "SearXNG unavailable (engines suspended); company site read directly"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.barnardhq.com/services/security-patrol",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.barnardhq.com/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Sole-operator business; no revenue and no third-party coverage looked for beyond the site (searches rate-limited). The M4TD is a dock-version aircraft but the site has no dock words; recorded as drones only.",
+  "summary": "BarnardHQ is a one-person Part 107 drone business in Eugene, Oregon that flies manual thermal security patrols and investigations with DJI M30T and M4TD drones. No dock, DJI dock, partner or revenue found; it is far below the enterprise ICP."
+ },
+ {
+  "account_id": "d83e816a-377a-4356-908f-ddb7d02f4b34",
+  "name": "Bay Alarm Company",
+  "country": "US",
+  "website": {
+   "url": "https://www.bayalarm.com/",
+   "status": "blocked",
+   "note": "Live site returns 503 (Wordfence 'access limited'); read through Wayback copies (Oct 2026 homepage, Jul 2026 blog)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/bay-alarm-company/",
+   "found_via": "website footer",
+   "found_on": "http://web.archive.org/web/20261002165704/https://www.bayalarm.com/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Bay Alarm's blog discusses pros and cons of drones and robots for perimeter security; it does not say Bay Alarm offers or operates them.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "There’s no doubt that drones and robotics hold great potential for businesses looking to expand their aerial surveillance capabilities. But are they the future of perimeter security? And should your organization adopt a robotics strategy?",
+    "quote_en": "",
+    "source_url": "http://web.archive.org/web/20260710135442/https://www.bayalarm.com/blog/are-robotics-and-drones-the-future-of-perimeter-security/",
+    "page_date": "no date seen on page (Wayback capture 2026-07-10)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.bayalarm.com/",
+    "why": "blocked",
+    "looking_for": "current services, any drone/robot offer, branch list (CA, AZ, WA)"
+   },
+   {
+    "url": "https://www.sdmmag.com/articles/105352-sdm-100-top-100-security-dealers-of-2026",
+    "why": "blocked",
+    "looking_for": "Bay Alarm's 2025 total annual revenue in the SDM 100 2026 table (Bay Alarm is No. 7 by RMR; the digital edition table is an image)"
+   }
+  ],
+  "searches": [
+   "\"Bay Alarm\" drone (SearXNG: no results, engines suspended)",
+   "\"Bay Alarm\" drone OR drones OR robot security California (WebSearch)",
+   "Wayback CDX search for bayalarm.com drone URLs (archive offline)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.bayalarm.com/",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.bayalarm.com/?p=34824",
+    "result": "blocked"
+   },
+   {
+    "url": "http://web.archive.org/web/20261002165704/https://www.bayalarm.com/",
+    "result": "ok"
+   },
+   {
+    "url": "http://web.archive.org/web/20260710135442/https://www.bayalarm.com/blog/are-robotics-and-drones-the-future-of-perimeter-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://digitaledition.sdmmag.com/may-2026/f1_sdm-100-feature/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Revenue not found: SDM 100 2026 lists Bay Alarm as No. 7 (\"As No. 7, Bay Alarm Company put it, “We achieved our sales and profitability goals in 2025 despite a volatile and challenging economic environment.”\" - https://digitaledition.sdmmag.com/may-2026/f1_sdm-100-feature/) but the figures are in an image/Cloudflare-blocked table. Branches not compiled (live site blocked).",
+  "summary": "Bay Alarm Company is a large family-owned West Coast alarm dealer (No. 7 in the SDM 100 2026). The only drone material found is a blog post weighing drones and robots for perimeter security; no drone service, dock, DJI dock or partner link. Revenue not readable from the SDM table."
+ },
+ {
+  "account_id": "e32a8f17-3eea-4d75-bdba-ddcbb78d870a",
+  "name": "Brinks Home",
+  "country": "US",
+  "website": {
+   "url": "https://www.brinkshome.com/",
+   "status": "ok",
+   "note": "Residential alarm monitoring (formerly Monitronics), Dallas TX."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "",
+   "found_on": "",
+   "note": "No LinkedIn link on brinkshome.com home or about pages; no LinkedIn company URL seen in search results (only a mirror site). Likely linkedin.com/company/brinks-home, unconfirmed - check in Chrome."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [],
+   "note": "About page: \"We provide cutting-edge products and alarm monitoring services to more than 1 million customers throughout North America\"."
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.sdmmag.com/articles/105352-sdm-100-top-100-security-dealers-of-2026",
+    "why": "blocked",
+    "looking_for": "Brinks Home 2025 total annual revenue in the SDM 100 2026 table"
+   }
+  ],
+  "searches": [
+   "\"Brinks Home\" drone OR drones security 2025 2026 (WebSearch)",
+   "Brinks Home linkedin company page (WebSearch)",
+   "SearXNG unavailable (engines suspended)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.brinkshome.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://brinkshome.com/about-us",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Residential-only alarm company; no drone, robot or dock activity found. Revenue not found (private since its restructurings; SDM 100 table not readable).",
+  "summary": "Brinks Home is a Dallas-based residential alarm monitoring company serving over 1 million customers in North America. No drone, dock, DJI dock or partner link was found, and no revenue figure could be read."
+ },
+ {
+  "account_id": "4269aebc-c784-451e-8e97-d54380b26aa3",
+  "name": "Campus Guardian Angel",
+  "country": "US",
+  "website": {
+   "url": "https://www.campusguardianangel.com/",
+   "status": "ok",
+   "note": "Service brand of Mithril Defense (Austin, TX) per DroneXL."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/campusguardianangel/",
+   "found_via": "website footer",
+   "found_on": "https://www.campusguardianangel.com/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Runs its own less-lethal indoor drones ('Black Arrows') stored in ceiling-mounted charging boxes in schools and flown remotely by pilots at the Austin operations center; first installation at Deltona High School (Volusia County, FL); state-funded pilots in Broward, Leon and Volusia County districts.",
+    "maker": "Mithril Defense (own)",
+    "model": "Black Arrow",
+    "client_or_site": "Deltona High School, Volusia County, FL; Broward, Leon and Volusia County school districts (Florida pilot)",
+    "quote": "The drones — called “Black Arrows” — sit in ceiling-mounted charging boxes, dormant until a staff member hits a silent panic button or an AI-enabled camera detects a weapon.",
+    "quote_en": "",
+    "source_url": "https://dronexl.co/2026/04/06/mithril-defense-school-drones-florida",
+    "page_date": "2026-04-06"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Builds its own drones and firmware for indoor use; indoor only pending FAA approval for outdoor flight.",
+    "maker": "Campus Guardian Angel / Mithril Defense (own)",
+    "model": "",
+    "client_or_site": "",
+    "quote": "We manufacture our own drones and their firmware, because our needs are very specific - agile drones for indoor use, allowing remote piloting from thousands of miles away.",
+    "quote_en": "",
+    "source_url": "https://www.campusguardianangel.com/faq",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Drones are unlocked from lock-boxes on campus and flown by remote pilots to confront an active shooter with less-lethal effects.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "5 seconds to unlock our safety drones from their discrete lock-boxes placed throughout campus",
+    "quote_en": "",
+    "source_url": "https://www.campusguardianangel.com/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Mithril Defense (own; maker not separately named)",
+    "model": "ceiling-mounted charging box / lock-box",
+    "role": "operates",
+    "client_or_site": "Deltona High School, Volusia County, FL (first installation); Florida pilot districts",
+    "status_words": "\"The first installation goes into Deltona High School in Volusia County on Monday\"; \"Florida has committed $557,000 in state funding across three school districts\"",
+    "quote": "When a threat is confirmed, drones launch in waves of three from the nearest charging box, running on encrypted connections with an average battery life of 10 to 15 m",
+    "quote_en": "",
+    "source_url": "https://dronexl.co/2026/04/06/mithril-defense-school-drones-florida",
+    "page_date": "2026-04-06"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [
+   {
+    "name": "Own digital-twin operating picture (built on the Fortnite/Unreal engine per DroneXL)",
+    "quote": "Mithril builds a 3D digital twin of every school it protects using the same engine that powers the video game Fortnite",
+    "source_url": "https://dronexl.co/2026/04/06/mithril-defense-school-drones-florida"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Proventus (ARROW Center, Jonesboro AR)",
+    "relation": "Training and demonstration partner (not a drone supplier), announced 14 Jul 2026",
+    "quote": "Campus Guardian Angel, developer of the nation's first active shooter suppression service, and Proventus, a veteran-owned security training and crisis preparedness company founded by former U.S. Navy special operations veterans, today announced a strategic partnership",
+    "source_url": "https://www.campusguardianangel.com/press-article/campus-guardian-angel-and-proventus-partner-to-bring-rapid"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Mithril Defense",
+    "quote": "the Austin, Texas startup deploying fleets of rapid-response drones inside American high schools as part of its Campus Guardian Angel platform.",
+    "source_url": "https://dronexl.co/2026/04/06/mithril-defense-school-drones-florida"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"Campus Guardian Angel\" drones school district deployed contract 2026 (WebSearch)",
+   "SearXNG unavailable (engines suspended)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.campusguardianangel.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.campusguardianangel.com/press",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.campusguardianangel.com/faq",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.campusguardianangel.com/press-article/campus-guardian-angel-and-proventus-partner-to-bring-rapid",
+    "result": "ok"
+   },
+   {
+    "url": "https://dronexl.co/2026/04/06/mithril-defense-school-drones-florida",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No revenue (startup; state pilot funding of $557,000 in Florida is contract value, not revenue). Georgia and Texas pilots seen only in search snippets (Texas Tribune, WABE) and not quoted. Indoor-only less-lethal use case; outside our DJI dock ICP.",
+  "summary": "Campus Guardian Angel (Mithril Defense, Austin TX) builds and runs its own less-lethal indoor drones kept in ceiling-mounted charging boxes in schools, flown remotely from its Austin operations center; Florida funded pilots in three districts with the first installation at Deltona High School (2026). No DJI dock, FlytBase or partner link; no revenue figure."
+ }
+]

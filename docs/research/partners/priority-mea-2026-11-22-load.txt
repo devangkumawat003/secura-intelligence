@@ -1,0 +1,148 @@
+WRITE
+partner FS Systems → account [4dcdb2f2-10e9-44bb-b375-8e03f77999bb]
+ADDED event hefma24: HEFMA Conference 2024 [7f96268f-e8c8-402a-849e-07f7e380b456] · dates 2024-10-14→2024-10-17 · from "HEFMA Conference"
+  ADDED presence FS Systems as exhibitor · page d1b60e53: "FS exhibited at this year's conference to showcase technologies that can best pr" (pending review)
+ADDED event camprosa24: CAMPROSA 2024 [f93668af-2d64-4ebf-a7de-f6516edc001d] · dates 2024-10-06→2024-10-06 · from "CAMPROSA"
+  ADDED presence FS Systems as exhibitor · page 88c952c1: "The technology showcased at out stand included the DJI Dock 2 - also known as dr" (pending review)
+  CREATE person Francois De Wit → [0a1ff781-54b0-49cc-9c65-7665af67137e] @ FS Systems as "Head of Technology" · page 88c952c1
+    contact only (page role "presenter" is not an appearance)
+ADDED event africacom24: AfricaCom 2024 [5490566e-cd06-466d-bf15-3f675c90c705] · dates 2024-11-12→2024-11-14 · from "AfricaCom"
+  ADDED presence FS Systems as exhibitor (booth Canadian Pavilion) · page dd317569: "FS Systems was proud to participate in this premier event as the master distribu" (pending review)
+ADDED event clientsupplier24: Client & Supplier Event 2024 [c762a540-8205-4598-b541-0cd65d85bc2e] · from "Client & Supplier Event"
+  ADDED presence FS Systems as organiser · page be2faec6: "A special thank you to our sponsors for making this event a success" (pending review)
+ADDED event clientsupplier25: Client & Supplier Event 2025 [99a000a3-6b31-4f78-86df-519d6d4d35bd] · from "Client & Supplier event"
+  ADDED presence FS Systems as organiser · page 131f9502: "Our Cape Town Client & Supplier event connected key partners, valued clients, an" (pending review)
+ADDED event hefma26: HEFMA Conference 2026 [8d516d6a-7fc1-45b3-aea3-08871cd01aa8] · dates 2026-10-12→2026-10-15 · from "HEFMA Conference"
+  ADDED presence FS Systems as presenter · page b045ac52: "Dorian’s presentation, delivered alongside Tarryn Fortune from Gallagher Securit" (pending review)
+
+WRITE SUMMARY: 6 editions in the file · loaded 6 (new series 6, joined an existing series 0) · presences exhibitor 3, organiser 2, presenter 1 · people 1 new, 0 linked · appearances 0 · contact only 1 · held 0 · skipped/failed 0 · left out 0
+WRITE
+partner Fusion Integrated Solutions → account [4c67815f-952b-4457-baa4-6d337977eda3]
+FOUND event milipolqa26: 2026 [8aa9744f-eb7d-49d7-9c59-b433fb82d55e] · from "Milipol Qatar"
+  ADDED presence Fusion Integrated Solutions as sponsor · page c9dc691b: "Fusion Group Holding marked its presence at Milipol Qatar 2026 as a Diamond Spon" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Milipol Qatar) · presences sponsor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+WRITE
+partner MSS Security → account [5eefdf6b-3cf1-4dfa-837d-66ad1ebf98ff]
+SKIP event tefma24: "TEFMA conference" would join the existing series "HEFMA Conference" (score 0.70). Same event → add "join": true; different event → use the page's fuller name
+FOUND event sec25: 2025 [911ccbb7-e94d-442b-84f6-e05bd1888025] · from "Security Exhibition & Conference"
+  ADDED presence MSS Security as sponsor · page ceccf350: "MSS Security is honoured to sponsor this year’s Gala Dinner, proudly presented b" (pending review)
+
+WRITE SUMMARY: 2 editions in the file · loaded 1 (new series 0, joined an existing series 1: Security Exhibition & Conference) · presences sponsor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+WRITE
+partner MSS Security → account [5eefdf6b-3cf1-4dfa-837d-66ad1ebf98ff]
+ADDED event tefma24: TEFMA conference 2024 [f4f6fe79-2510-4735-9c59-df72f7512ca6] · from "TEFMA conference"
+  ADDED presence MSS Security as sponsor · page a3f6af2d: "As proud sponsors of the Security Stream, we were thrilled to co-chair 6 dynamic" (pending review)
+FOUND event sec25: 2025 [911ccbb7-e94d-442b-84f6-e05bd1888025] · from "Security Exhibition & Conference"
+  ADDED presence MSS Security as sponsor · page ceccf350: "MSS Security is honoured to sponsor this year’s Gala Dinner, proudly presented b" (pending review)
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 1, joined an existing series 1: Security Exhibition & Conference) · presences sponsor 2 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+## HEFMA
+  c89268ae HEFMA Conference [[2024,null,"ZA","2024-10-14"],[2026,"Gaborone","BW","2026-10-12"]]
+## TEFMA
+  ebe3e996 TEFMA conference [[2024,"Bundoora","AU",null]]
+## CAMPROSA
+  88f07a71 CAMPROSA [[2024,"Bloemfontein","ZA","2024-10-06"]]
+## AfricaCom
+  8ff4ef90 AfricaCom [[2024,"Cape Town","ZA","2024-11-12"]]
+## Client & Supplier
+  afe63ec0 Client & Supplier Event [[2024,"Cape Town","ZA",null],[2025,"Cape Town","ZA",null]]
+## Milipol Qatar
+  57abfd20 Milipol Qatar [[2024,"Doha","QA",null],[2026,"Doha","QA","2026-10-20"]]
+## Security Exhibition
+  466767eb Security Exhibition & Conference [[2025,null,"AU",null],[2026,"Sydney","AU","2026-09-02"],[2027,"Sydney","AU","2027-08-25"]]
+
+## Pass 2 (local Firecrawl), 22 Nov 2026
+### fs-systems dry run
+DRY RUN
+partner FS Systems → account [4dcdb2f2-10e9-44bb-b375-8e03f77999bb]
+event wccluster25: "Western Cape Cluster Seminar" 2025 ZA 2025-05-14→2025-05-14 · page 546400ef · new series "Western Cape Cluster Seminar"
+  person Alistair Witbooi: NEW contact @ FS Systems · appears as speaker: Drone Technology & Digital Support Services · page 546400ef
+event camprosa25: "CAMPROSA" 2025 George, ZA 2025-10-05→2025-10-09 · page 7aa8f068 · joins "CAMPROSA"
+  presence FS Systems as sponsor · page 7aa8f068: "Sponsor Presentation: FS- Systems- “Smart Campuses, Safer Students:"
+  presence FS Systems as presenter · page 7aa8f068: "Sponsor Presentation: FS- Systems- “Smart Campuses, Safer Students:"
+event wccluster26: "WESTERN CAPE CAMPROSA CLUSTER MEETING" 2026 ZA 2026-05-20→2026-05-20 · page 0b386cb0 · joins series "Western Cape Cluster Seminar" (named in the file)
+  person Alistair Witbooi: EXISTS at FS Systems (created earlier this run, wccluster25) → link · appears as speaker: Drone technology and operational functionality · page 0b386cb0
+  person Robert Peacock: EXISTS at FS Systems [68375e55-bc67-4872-9a6f-aa16463040c8] → link · appears as speaker: Drone technology and operational functionality · page 0b386cb0
+
+DRY RUN SUMMARY: 3 editions in the file · would load 3 (new series 2, joined an existing series 1: CAMPROSA) · presences sponsor 1, presenter 1 · people 1 new, 2 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### fs-systems write
+WRITE
+partner FS Systems → account [4dcdb2f2-10e9-44bb-b375-8e03f77999bb]
+ADDED event wccluster25: Western Cape Cluster Seminar 2025 [c6188bde-223a-414d-9115-ad88294cdcaf] · dates 2025-05-14→2025-05-14 · from "Western Cape Cluster Seminar"
+  CREATE person Alistair Witbooi → [faab4b57-a480-4c84-8a1b-2d5a87f04be9] @ FS Systems · page 546400ef
+    ADDED appearance Alistair Witbooi as speaker (pending review) · "Mr. Witbooi from FS Systems presented the latest developments in drone"
+ADDED event camprosa25: CAMPROSA 2025 [2a5a966e-fdb8-4ab4-89fe-667c7e113fde] · dates 2025-10-05→2025-10-09 · from "CAMPROSA"
+  ADDED presence FS Systems as sponsor · page 7aa8f068: "Sponsor Presentation: FS- Systems- “Smart Campuses, Safer Students:" (pending review)
+  ADDED presence FS Systems as presenter · page 7aa8f068: "Sponsor Presentation: FS- Systems- “Smart Campuses, Safer Students:" (pending review)
+ADDED event wccluster26: Western Cape Cluster Seminar 2026 [d5f36549-2d4b-4b2d-b1e7-41b72b155e7c] · dates 2026-05-20→2026-05-20 · from "WESTERN CAPE CAMPROSA CLUSTER MEETING"
+  LINK person Alistair Witbooi → [faab4b57-a480-4c84-8a1b-2d5a87f04be9] (already at FS Systems)
+    ADDED appearance Alistair Witbooi as speaker (pending review) · "Presentations FS Systems – Alistair Witbooi"
+  LINK person Robert Peacock → [68375e55-bc67-4872-9a6f-aa16463040c8] (already at FS Systems)
+    ADDED appearance Robert Peacock as speaker (pending review) · "Robert Peacock • Drone technology and operational functionality."
+
+WRITE SUMMARY: 3 editions in the file · loaded 3 (new series 2, joined an existing series 1: CAMPROSA) · presences sponsor 1, presenter 1 · people 1 new, 2 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### mss-security dry run
+DRY RUN
+partner MSS Security → account [5eefdf6b-3cf1-4dfa-837d-66ad1ebf98ff]
+event aaa25: "AAA National Conference" 2025 Gold Coast, AU 2025-12-01→2025-12-04 · page 94f09157 · new series "AAA National Conference"
+  person Gregory Neyland: NEW contact @ MSS Security as "Head of Aviation and Emerging Technologies" · appears as speaker: Securing the airport perimeter using drone technology (Aviation Security Stream, 2 December) · page 94f09157
+event sec26: "Security Exhibition" 2026 Sydney, AU (no dates) · page f0f59830 · joins series "Security Exhibition & Conference" (named in the file)
+  presence MSS Security as sponsor · page f0f59830: "The 40th Gala Dinner, proudly sponsored by MSS Security, is the pinnacle securit"
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 1, joined an existing series 1: Security Exhibition & Conference) · presences sponsor 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### mss-security write
+WRITE
+partner MSS Security → account [5eefdf6b-3cf1-4dfa-837d-66ad1ebf98ff]
+ADDED event aaa25: AAA National Conference 2025 [528cb2d2-5fa9-41b9-b257-eb62f082fec5] · dates 2025-12-01→2025-12-04 · from "AAA National Conference"
+  CREATE person Gregory Neyland → [1964274e-270b-4f7b-b748-16df66a1d848] @ MSS Security as "Head of Aviation and Emerging Technologies" · page 94f09157
+    ADDED appearance Gregory Neyland as speaker (pending review) · "Gregory Neyland, Head of Aviation and Emerging Technologies"
+FOUND event sec26: Security Exhibition & Conference 2026 [20e8903a-5d5e-408b-acb8-6b48fe871872] · from "Security Exhibition"
+  ADDED presence MSS Security as sponsor · page f0f59830: "The 40th Gala Dinner, proudly sponsored by MSS Security, is the pinnacle securit" (pending review)
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 1, joined an existing series 1: Security Exhibition & Conference) · presences sponsor 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### aisc dry run
+DRY RUN
+partner AISC → account [fd75c6a7-bfd4-41b9-92c9-796fca0aaf83]
+event wds24: "World Defense Show" 2024 Riyadh, SA 2024-02-04→2024-02-08 · page ea6950f7 · new series "World Defense Show"
+  presence AISC as exhibitor (booth Atheeb Group booth) · page ea6950f7: "Atheeb Group participated in the World Defense Show for the second consecutive t"
+event wds26: "World Defense Show" 2026 Malham, SA 2026-02-08→2026-02-12 · page 75fe707d · joins series "World Defense Show" (named in the file)
+  presence AISC as exhibitor (booth Atheeb Group pavilion) · page 75fe707d: "During the Show, Atheeb Group and its subsidiaries demonstrated their expertise "
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 2, joined an existing series 0) · presences exhibitor 2 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### aisc write
+WRITE
+partner AISC → account [fd75c6a7-bfd4-41b9-92c9-796fca0aaf83]
+ADDED event wds24: World Defense Show 2024 [6d697a0a-a5d1-4ff7-882a-37b5f0cab593] · dates 2024-02-04→2024-02-08 · from "World Defense Show"
+  ADDED presence AISC as exhibitor (booth Atheeb Group booth) · page ea6950f7: "Atheeb Group participated in the World Defense Show for the second consecutive t" (pending review)
+ADDED event wds26: World Defense Show 2026 [008fdd11-610f-4bea-9435-39318fb28fbd] · dates 2026-02-08→2026-02-12 · from "World Defense Show"
+  ADDED presence AISC as exhibitor (booth Atheeb Group pavilion) · page 75fe707d: "During the Show, Atheeb Group and its subsidiaries demonstrated their expertise " (pending review)
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 2, joined an existing series 0) · presences exhibitor 2 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### fusion-integrated-solutions dry run
+DRY RUN
+partner Fusion Integrated Solutions → account [4c67815f-952b-4457-baa4-6d337977eda3]
+event milipolqa26x: "Milipol Qatar" 2026 QA 2026-10-20→2026-10-22 · page 2044dfaa · joins "Milipol Qatar"
+  presence Fusion Integrated Solutions as exhibitor (booth H042) · page 2044dfaa: "Present on exhibition Milipol Qatar From 20 to October 22, 2026 Stands : H042"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: Milipol Qatar) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### fusion-integrated-solutions write
+WRITE
+partner Fusion Integrated Solutions → account [4c67815f-952b-4457-baa4-6d337977eda3]
+FOUND event milipolqa26x: 2026 [8aa9744f-eb7d-49d7-9c59-b433fb82d55e] · dates 2026-10-20→2026-10-22 · from "Milipol Qatar"
+  ADDED presence Fusion Integrated Solutions as exhibitor (booth H042) · page 2044dfaa: "Present on exhibition Milipol Qatar From 20 to October 22, 2026 Stands : H042" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Milipol Qatar) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+### series after pass 2
+## Western Cape
+  32c23f74 Western Cape Cluster Seminar [[2025,null,"ZA","2025-05-14"],[2026,null,"ZA","2026-05-20"]]
+## CAMPROSA
+  88f07a71 CAMPROSA [[2024,"Bloemfontein","ZA","2024-10-06"],[2025,"George","ZA","2025-10-05"]]
+## AAA National
+  9d0f4bb2 AAA National Conference [[2025,"Gold Coast","AU","2025-12-01"]]
+## World Defense
+  1918b7cb World Defense Show [[2024,"Riyadh","SA","2024-02-04"],[2026,"Malham","SA","2026-02-08"]]
+## Security Exhibition
+  466767eb Security Exhibition & Conference [[2025,null,"AU",null],[2026,"Sydney","AU","2026-09-02"],[2027,"Sydney","AU","2027-08-25"]]
+## Milipol Qatar
+  57abfd20 Milipol Qatar [[2024,"Doha","QA",null],[2026,"Doha","QA","2026-10-20"]]

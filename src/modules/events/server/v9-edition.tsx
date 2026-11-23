@@ -7,6 +7,7 @@ import { countryName } from "@/shared/shell/scope";
 import { getEventSynopses, WriteNowButton } from "@/modules/extraction/server";
 import { EVENTS_V9_WORDS as W } from "@/shared/ui/words-v8-events";
 import { cfsState, dateRange } from "../rules/v8";
+import { isDroneSession } from "../rules/vocab";
 import { EditDetailsButton } from "../ui/v8-controls";
 import { AttendanceSelect, NotesEditor, NotesView, ReopenCompaniesButton } from "../ui/v9-controls";
 import st from "../ui/events-v9.module.css";
@@ -73,6 +74,10 @@ export async function EditionPageV9({ header, tabs }: { header: EditionHeader; t
     getEditionAgendaCheck(e.id),
     getSeriesCadenceProof(series.id),
   ]);
+  // S-local-110: drone sessions in their own card; the other agenda topics (remote monitoring, AI video analytics,
+  // perimeter / critical infrastructure) in a second card.
+  const droneList = sessions.filter((x) => isDroneSession(x.topics));
+  const otherList = sessions.filter((x) => !isDroneSession(x.topics));
   // S-local-94: closed to companies, with its page.
   let closedUrl: string | null = null;
   if (series.closedProof) {
@@ -357,11 +362,11 @@ export async function EditionPageV9({ header, tabs }: { header: EditionHeader; t
           <section className={st.card} aria-label={W.page.droneSessions}>
             <h2 className={st.h2}>
               {W.page.droneSessions}
-              {sessions.length ? <span className={st.count}>{sessions.length}</span> : null}
+              {droneList.length ? <span className={st.count}>{droneList.length}</span> : null}
             </h2>
-            {sessions.length ? (
+            {droneList.length ? (
               <div>
-                {sessions.map((x) => (
+                {droneList.map((x) => (
                   <div key={x.id} className={st.spk}>
                     <span style={{ fontWeight: 600 }}>{x.title}</span>
                     <span className={st.small}>
@@ -407,6 +412,43 @@ export async function EditionPageV9({ header, tabs }: { header: EditionHeader; t
               </span>
             ) : null}
           </section>
+
+          {otherList.length ? (
+            <section className={st.card} aria-label={W.page.otherSessions}>
+              <h2 className={st.h2}>
+                {W.page.otherSessions}
+                <span className={st.count}>{otherList.length}</span>
+              </h2>
+              <div>
+                {otherList.map((x) => (
+                  <div key={x.id} className={st.spk}>
+                    <span style={{ fontWeight: 600 }}>{x.title}</span>
+                    <span className={st.small}>
+                      {[x.track, x.date ? formatDay(x.date) : null, x.topics.map((t) => W.page.sessionTopics[t as keyof typeof W.page.sessionTopics] ?? t).join(", ")].filter(Boolean).join(" · ")}
+                    </span>
+                    {x.speakers.map((p) => (
+                      <span key={p.id} className={st.small}>
+                        {W.page.sessionRoles[p.role as keyof typeof W.page.sessionRoles] ?? p.role}:{" "}
+                        {p.personId ? (
+                          <Link className={st.link} href={`/contacts/${p.personId}`}>
+                            {p.name}
+                          </Link>
+                        ) : (
+                          p.name
+                        )}
+                        {[p.title, p.organisation].filter(Boolean).length ? `, ${[p.title, p.organisation].filter(Boolean).join(", ")}` : ""}
+                      </span>
+                    ))}
+                    {x.pageUrl ? (
+                      <a className={`${st.link} ${st.small}`} href={x.pageUrl} target="_blank" rel="noreferrer noopener">
+                        {W.allPage.scaleSource}
+                      </a>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           <section className={st.card} aria-label={W.page.speakers}>
             <h2 className={st.h2}>

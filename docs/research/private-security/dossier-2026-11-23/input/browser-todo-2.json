@@ -1,0 +1,202 @@
+[
+ {
+  "account_id": "eac6ec7f-06b0-4608-8a96-8f92bca3c8ea",
+  "name": "Bavak Security Group",
+  "country": "NL",
+  "url": "https://www.beveiliging.nl/business/bavak-demonstreert-autonome-drone-voor-cameratoezicht-op-terreinen",
+  "why": "blocked",
+  "looking_for": "Firecrawl SSL error; Dutch trade article on Bavak's Skeyetech demo, may name sites or clients"
+ },
+ {
+  "account_id": "3d5d6cff-9e2e-4ecd-9b0a-bf436e32b934",
+  "name": "I-SEC Nederland B.V.",
+  "country": "NL",
+  "url": "https://www.i-sec.com/nl",
+  "why": "blocked",
+  "looking_for": "Services and news pages (any drone detection / counter-UAS at Schiphol), LinkedIn link in footer"
+ },
+ {
+  "account_id": "b8082389-a033-475b-863c-a3f78e5b4031",
+  "name": "ICTS International N.V.",
+  "country": "NL",
+  "url": "https://www.i-sec.com/",
+  "why": "blocked",
+  "looking_for": "Group news/technology pages for any drone detection or counter-UAS offer"
+ },
+ {
+  "account_id": "6ff7916c-554f-4b8b-a933-3afde645eca6",
+  "name": "Schipper Security B.V.",
+  "country": "NL",
+  "url": "https://www.liza.nl/en/30226388/schipper-security",
+  "why": "blocked",
+  "looking_for": "FTE count and filed-accounts details (search snippet said the newest jaarrekening was filed for 31-12-2023 with no turnover shown)"
+ },
+ {
+  "account_id": "205c630c-5d1f-431b-9cdd-19bf5930d887",
+  "name": "Security Monitoring Centre B.V.",
+  "country": "NL",
+  "url": "https://smc-monitoring.com/nl-nl/nieuws/",
+  "why": "javascript",
+  "looking_for": "News/press list (rendered almost empty: only tag links); check for any drone or video-verification-by-drone news"
+ },
+ {
+  "account_id": "58a7a97c-fd15-4acb-bf18-c0ae39dc32f4",
+  "name": "SERIS Security B.V.",
+  "country": "NL",
+  "url": "https://www.lejournaldesentreprises.com/article/la-start-up-drone-xtr-sassocie-seris-security-pour-surveiller-les-aeroports-francais-contre-la-2077318",
+  "why": "blocked",
+  "looking_for": "Group-level counter-drone contract (Drone XTR with SERIS Security / SERIS TLS, French airports, DSNA) seen only in a search snippet; returned 502 to us. French entity, not SERIS NL."
+ },
+ {
+  "account_id": "f65a4562-6723-4e8e-9772-c162ce7dfabe",
+  "name": "Unica",
+  "country": "NL",
+  "url": "https://bavakassetsprodeuw.blob.core.windows.net/bavak-corporate-website-prod/assets/Azur_EN_f22ea92282.pdf",
+  "why": "blocked",
+  "looking_for": "Bavak's Azur/Skeyetech brochure: dock (station) model, deployments in NL (curl got no response)"
+ },
+ {
+  "account_id": "f8864f16-3d0b-469b-a1ea-420cfb6ebc2d",
+  "name": "Westvlietbewaking B.V.",
+  "country": "NL",
+  "url": "https://www.liza.nl/en/27186970/westvlietbewaking",
+  "why": "blocked",
+  "looking_for": "Filed-accounts summary (search snippet: 67 FTE in 2025, no turnover shown); liza.nl returns a Cloudflare check to us"
+ },
+ {
+  "account_id": "25b562fa-8532-40cc-881d-5a70c3db0e2f",
+  "name": "Workrate Security",
+  "country": "NL",
+  "url": "https://www.liza.nl/en/08117067/workrate-security",
+  "why": "blocked",
+  "looking_for": "Filed-accounts summary (search snippets: no turnover shown; 136 employees for Workrate Security, 187 and a 2023 gross margin of 4.0M EUR for the 'Workrate' entity)"
+ },
+ {
+  "account_id": "4b44777c-d660-49ce-b9cf-9410935de336",
+  "name": "Workrate Security Holding",
+  "country": "NL",
+  "url": "https://www.liza.nl/en/08117067/workrate-security",
+  "why": "blocked",
+  "looking_for": "Filed-accounts summary (search snippets: no turnover shown; 136 employees for Workrate Security, 187 and a 2023 gross margin of 4.0M EUR for the 'Workrate' entity)"
+ },
+ {
+  "account_id": "230e6846-9940-447d-9dca-617c2ab9a830",
+  "name": "Security Services Holdings, LLC",
+  "country": "US",
+  "url": "https://hartfordbusiness.com/honoree/2026-business-excellence-awards-protos-security/",
+  "why": "blocked",
+  "looking_for": "Company-supplied revenue/growth figure and employee count (search snippet: revenue up 'more than 300% since 2020', 309 employees)"
+ },
+ {
+  "account_id": "230e6846-9940-447d-9dca-617c2ab9a830",
+  "name": "Security Services Holdings, LLC",
+  "country": "US",
+  "url": "https://www.inc.com/profile/protos-security",
+  "why": "blocked",
+  "looking_for": "Inc. 5000 2026 listing and revenue band (a data site shows an 'Inc Fastest Growing Private Companies 2026' badge, unconfirmed)"
+ },
+ {
+  "account_id": "31cc5b2d-5824-403d-96a7-3ead6dcd90d9",
+  "name": "Servexo",
+  "country": "US",
+  "url": "https://www.youtube.com/watch?v=8QZVR1ADKxM",
+  "why": "javascript",
+  "looking_for": "'ROBOTS are Revolutionizing SECURITY | John Palmer' interview (29 Mar 2023): which drones/robots Servexo deploys"
+ },
+ {
+  "account_id": "b994d49b-f6fe-4170-b796-447896a2ed23",
+  "name": "Shield Security",
+  "country": "US",
+  "url": "https://shieldsecurity.group/drones/",
+  "why": "blocked",
+  "looking_for": "Check whether 'Shield Security Group' (DJI M30T drone surveillance page in a search snippet) is a US company and the account meant; domain did not resolve (403 via Firecrawl, DNS fail via WebFetch, no Wayback copy of /drones/)"
+ },
+ {
+  "account_id": "d6238056-cc5c-4487-a3fe-1929b88b40fa",
+  "name": "Signal Security",
+  "country": "US",
+  "url": "https://www.teamsignal.com/?s=drone",
+  "why": "blocked",
+  "looking_for": "Site search for drone/robot posts (Cloudflare challenge on search; sitemap of 180 URLs showed no drone URLs)"
+ },
+ {
+  "account_id": "e8de23ad-8ff0-4bff-aa26-2a7e77cf95b8",
+  "name": "St. Moritz Security Services",
+  "country": "US",
+  "url": "https://www.securitymagazine.com/articles/topic/2737-top-guard-and-security-officer-companies",
+  "why": "blocked",
+  "looking_for": "A newer Security Magazine / Robert H. Perry top guard firm list row with St. Moritz revenue (403 to tools)"
+ },
+ {
+  "account_id": "8ddcbe73-9eca-462a-96f8-290def22a7f8",
+  "name": "Sting Alarm",
+  "country": "US",
+  "url": "https://www.youtube.com/watch?v=1MygpfPgp9I",
+  "why": "javascript",
+  "looking_for": "Video 'This will change the way you look at security\u2026 Autonomous Security Drone with Camera' (Sting Alarm, 2024-07-18): maker/model of the drone and base station (thumbnail shows a grey clamshell base with a flower logo that resembles Sunflower Labs' Hive, unconfirmed)"
+ },
+ {
+  "account_id": "8ddcbe73-9eca-462a-96f8-290def22a7f8",
+  "name": "Sting Alarm",
+  "country": "US",
+  "url": "https://www.youtube.com/watch?v=t9QRewJtQMk",
+  "why": "javascript",
+  "looking_for": "Video 'Have you ever flown a drone like this?' (2024-08-05): maker named in video or description"
+ },
+ {
+  "account_id": "94cc0b27-9052-4b60-861b-f574702f6e2c",
+  "name": "Sunstates Security",
+  "country": "US",
+  "url": "https://www.inc.com/profile/sunstates-security",
+  "why": "blocked",
+  "looking_for": "Inc. 5000 2023/2024 profile with revenue band and growth (company confirms both listings)"
+ },
+ {
+  "account_id": "94cc0b27-9052-4b60-861b-f574702f6e2c",
+  "name": "Sunstates Security",
+  "country": "US",
+  "url": "https://www.securitymagazine.com/articles/topic/2737-top-guard-and-security-officer-companies",
+  "why": "blocked",
+  "looking_for": "Security Letter / Security Magazine guard-firm ranking row with Sunstates revenue (debuted #25 in 2014)"
+ },
+ {
+  "account_id": "9973686a-1d01-4d04-9de0-90f7809c29e5",
+  "name": "Vector Security",
+  "country": "US",
+  "url": "https://www.vectorsecurity.com/",
+  "why": "blocked",
+  "looking_for": "Current site: any drone/robot/remote video service, news page, SDM 100 announcement with revenue"
+ },
+ {
+  "account_id": "9973686a-1d01-4d04-9de0-90f7809c29e5",
+  "name": "Vector Security",
+  "country": "US",
+  "url": "https://digitaledition.sdmmag.com/may-2026/f1a-sdm-100-rankings-feature/",
+  "why": "javascript",
+  "looking_for": "Vector Security's 2026 SDM 100 row (2025 annual revenue, RMR); tables render as images/widgets, text not extractable"
+ },
+ {
+  "account_id": "9973686a-1d01-4d04-9de0-90f7809c29e5",
+  "name": "Vector Security",
+  "country": "US",
+  "url": "https://www.sdmmag.com/articles/105352-sdm-100-top-100-security-dealers-of-2026",
+  "why": "blocked",
+  "looking_for": "Vector Security's 2026 SDM 100 revenue (search snippet for the 2025 list showed RMR about $19.66M and a possible ~$432M annual figure, unverified)"
+ },
+ {
+  "account_id": "55b21b01-a4cf-44d7-94ed-93be94b20880",
+  "name": "Vigilant Eye Security",
+  "country": "US",
+  "url": "https://www.openpr.com/news/4528088/vigilant-eye-security-launches-advanced-drone-patrols",
+  "why": "blocked",
+  "looking_for": "Original openPR release (bunny.net bot check); same text read on a syndicated copy"
+ },
+ {
+  "account_id": "56b06db4-3dd5-4f53-82cf-5c95c87e01e4",
+  "name": "Walden Security",
+  "country": "US",
+  "url": "https://savannahchamber.com/membership/member-directory/business-and-professional-services/walden-security-21476",
+  "why": "empty",
+  "looking_for": "Directory text with 'about 7,000 employees and sales of nearly $360 million' (search snippet; page returns 404 to tools)"
+ }
+]

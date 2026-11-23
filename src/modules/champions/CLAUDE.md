@@ -37,3 +37,6 @@
 ## S-local-95 (19 Nov 2026): page speed
 - `/contacts` (`listContacts`): the quick-view counts and the Account filter options come from RPC `contact_list_summary(p_country)` (groups `(contact_status, tier, n)` + distinct accounts, one jsonb), run in parallel with the page query. It no longer reads every contact. `countContactViews` takes rows or groups with `n` (same rule, tested).
 - Index `event_appearance_person_idx` speeds up `v_contact_list`'s next-event lookup (~300 → ~90 ms per call).
+
+## Decision 30 (23 Nov 2026): one table pattern
+- Contacts list: Name (frozen) · Status · Title · Account (country under) · Dock (`DockAtAccountCell` from `@/modules/accounts/server`, with `getDockSummaries`) · Email · Role last confirmed · Next event.

@@ -121,7 +121,8 @@ for (const a of ags) {
     if (!a.item) { skip("published programme without its page"); continue; }
     a.item = (await resolveId(a.item)) ?? a.item;
     if ((await pageText(a.item)) === null) { skip(`page ${a.item} not found (give the full page id)`); continue; }
-    const { count: n, error } = await db.from("event_session").select("id", { count: "exact", head: true }).eq("edition_id", edition).neq("review_status", "undone");
+    // S-local-110: only sessions with a drone topic count (the other agenda topics are not drone sessions).
+    const { count: n, error } = await db.from("event_session").select("id", { count: "exact", head: true }).eq("edition_id", edition).neq("review_status", "undone").overlaps("topics", ["drones", "dfr", "docked_drones", "drone_autonomy", "public_safety_drones", "security_drones", "counter_drone"]);
     if (error) throw new Error(error.message);
     count = n ?? 0;
     // A zero would say "no drone sessions" when the researcher found some that are not rows in the app: not stored.

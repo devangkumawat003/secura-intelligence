@@ -444,13 +444,13 @@ export function researcherTools(opts: ResearcherToolsOptions): ToolSet {
       }),
     }),
     translate_page: tool({
-      description: "Translate a saved page into English (once; cached). Returns the start of the translation.",
+      description: "The English of a saved page, when there is one (pages are translated in Chrome the first time someone opens them in the app). Returns the start of the translation.",
       inputSchema: z.object({ itemId: uuid }),
       execute: run("translate_page", true, async ({ itemId }) => {
         const r = await translatePage(opts.db, itemId, "ui");
         if (!r.ok) return fail(r.message);
         const t = await getPageTranslation(itemId);
-        return ok(`${r.cached ? "Already translated" : "Translated"} (${r.chars} characters).\n${(t?.text ?? "").slice(0, 3000)}`, { links: [{ label: "The page", href: `/pages/${itemId}` }], costUsd: r.costUsd });
+        return ok(`In English (${r.chars} characters).\n${(t?.text ?? "").slice(0, 3000)}`, { links: [{ label: "The page", href: `/pages/${itemId}` }], costUsd: r.costUsd });
       }),
     }),
   };

@@ -392,6 +392,7 @@ function toListRow(
     agencyType: r.agency_type,
     countryCode: r.country_code,
     countryName: countryName(r.country_code),
+    region: r.region,
     stage: r.stage,
     dockStage: r.dock_stage,
     stageStale: r.stage_stale ?? false,

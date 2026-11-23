@@ -5,6 +5,7 @@
  *   list   <cc>                                  accounts with suggestions waiting, most first
  *   show   <accountId>                           every waiting fact: question, values, words, English, page, ids
  *   accept <accountId> <answerId,answerId…> ['{"field":"value"}']   accept one fact (acceptAnswerGroupAction)
+ *   acceptwho <accountId> <ids> <edits JSON or ''> <full name as on the page | personId>   a people fact with no person yet (acceptWithPersonAction)
  * Rejections stay with a person (delegated-review rules).
  *   npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/review.mts <cmd> …
  */
@@ -21,7 +22,7 @@ if (signErr) throw signErr;
 await import("@/modules/accounts/server");
 const { loadOpenAnswers } = await import("@/modules/accounts/server/review");
 const { groupAnswers } = await import("@/modules/accounts/rules/answers");
-const { acceptAnswerGroupAction } = await import("@/modules/accounts/server/review-actions");
+const { acceptAnswerGroupAction, acceptWithPersonAction } = await import("@/modules/accounts/server/review-actions");
 
 if (cmd === "list") {
   const { data: accs } = await db.from("account").select("id, canonical_name, native_name").eq("country_code", a1.toUpperCase()).is("merged_into_id", null).limit(5000);
@@ -147,7 +148,15 @@ if (cmd === "list") {
   const edits = a3 ? (JSON.parse(a3) as Record<string, string | number>) : {};
   const res = await acceptAnswerGroupAction({ accountId: a1, answerIds: a2.split(",").filter(Boolean), edits });
   console.log(res.ok ? `ACCEPTED · ${res.message}` : `NOT ACCEPTED · ${res.message}`);
+} else if (cmd === "acceptwho") {
+  // A people suggestion with no person yet ("Who is this?", acceptWithPersonAction): a4 is the full name exactly as the
+  // page spells it, or an existing person's id. 22 Nov 2026 (one-step-away MQL accounts).
+  const edits = a3 ? (JSON.parse(a3) as Record<string, string | number>) : {};
+  const who = process.argv[6] ?? "";
+  const person = /^[0-9a-f-]{36}$/.test(who) ? { existingId: who } : { fullName: who };
+  const res = await acceptWithPersonAction({ accountId: a1, answerIds: a2.split(",").filter(Boolean), edits, person });
+  console.log(res.ok ? `ACCEPTED · ${res.message}` : `NOT ACCEPTED · ${res.message}`);
 } else {
-  console.error("list <cc> | show <accountId> | accept <accountId> <ids> [edits]");
+  console.error("list <cc> | show <accountId> | accept <accountId> <ids> [edits] | acceptwho <accountId> <ids> <edits|''> <full name|personId>");
   process.exit(1);
 }

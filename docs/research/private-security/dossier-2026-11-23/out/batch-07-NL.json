@@ -1,0 +1,3211 @@
+[
+ {
+  "account_id": "b17a16f5-a6f2-4f8d-adb8-c04615806f44",
+  "name": "Alarm Control Nederland B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://alarmcontrol.nl/",
+   "status": "changed",
+   "note": "Input had no website; found via search. Small WordPress site of a private alarm receiving centre (PAC) in Roosendaal (Borchwerf 27). No news or blog section; sitemap lists 23 pages, none about drones."
+  },
+  "linkedin": {
+   "url": "https://nl.linkedin.com/company/alarm-control-nederland-b.v.",
+   "found_via": "search result",
+   "found_on": "SearXNG result for \"Alarm Control Nederland\" omzet (the site itself links only to two personal LinkedIn profiles on /contact/)"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Feenstra (Feenstra Veiligheid B.V.)",
+    "quote": "Alarm Control Nederland, onderdeel van Feenstra, is gecertificeerd door middel van het CCV-Certificatieschema Particuliere Alarmcentrales",
+    "quote_en": "Alarm Control Nederland, part of Feenstra, is certified under the CCV certification scheme for private alarm centres",
+    "source_url": "https://feenstrabeveiliging.com/alarm-control-nederland-particuliere-alarmcentrale/",
+    "note": "A companyinfo.nl search snippet lists 'Feenstra Veiligheid B.V., Van 2010' under management/shareholders (snippet only, page not opened). feenstra.com also says: 'Daarom heeft Feenstra een eigen particuliere meldkamer Alarm Control Nederland' (search snippet)."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"Alarm Control Nederland\" (SearXNG)",
+   "\"Alarm Control Nederland\" drone (SearXNG)",
+   "Alarm Control Nederland Roosendaal beveiliging (SearXNG)",
+   "linkedin.com/company \"Alarm Control Nederland\" (SearXNG)",
+   "\"Alarm Control Nederland\" omzet (SearXNG)",
+   "site:alarmcontrol.nl drone (SearXNG: only regular service pages, none about drones)",
+   "Feenstra beveiliging drone (SearXNG: only home alarm/camera pages)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://alarmcontrol.nl/",
+    "result": "ok"
+   },
+   {
+    "url": "https://alarmcontrol.nl/sitemap_index.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://alarmcontrol.nl/page-sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://alarmcontrol.nl/dienstverlening/",
+    "result": "ok"
+   },
+   {
+    "url": "https://alarmcontrol.nl/bedrijven/",
+    "result": "ok"
+   },
+   {
+    "url": "https://alarmcontrol.nl/contact/",
+    "result": "ok"
+   },
+   {
+    "url": "https://alarmcontrol.nl/alarmopvolging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://feenstrabeveiliging.com/alarm-control-nederland-particuliere-alarmcentrale/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No revenue found: no annual report or ranking names the company; KvK jaarrekening (KvK 20079231) not publicly readable without purchase. Employee count not published. Parent Feenstra's own site shows home alarm and camera products only, no drones.",
+  "summary": "Alarm Control Nederland is Feenstra's private alarm receiving centre (meldkamer) in Roosendaal, handling alarm follow-up for homes and businesses. Its site and web searches show no drones, docks or robots. No public revenue figure was found."
+ },
+ {
+  "account_id": "eac6ec7f-06b0-4608-8a96-8f92bca3c8ea",
+  "name": "Bavak Security Group",
+  "country": "NL",
+  "website": {
+   "url": "https://www.bavak.com/",
+   "status": "ok",
+   "note": "Site readable with Firecrawl and curl; sitemap.xml lists 576 pages including ~55 drone / drone-detection news posts. The old solution page /solutions/integrated-security/autonomous-surveillance-drone/ now redirects to /news/bavak-autonomous-surveillance-drone. bavak.nl serves the same site."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/bavak-security-group",
+   "found_via": "website footer",
+   "found_on": "https://www.bavak.com/ (Firecrawl link list)"
+  },
+  "revenue": [
+   {
+    "amount": 20000000,
+    "currency": "EUR",
+    "fiscal_year": 2023,
+    "scope": "company",
+    "basis": "press",
+    "source_url": "https://www.bavak.com/news/press-release-unica-acquires-bavak-security-group",
+    "quote": "Bavak Security Group, based in Noordwijk (NL), has more than 80 employees and achieved revenues of € 20 million last year.",
+    "note": "Press release on Bavak's own site dated May 22, 2024; 'last year' = 2023. Also in Computable.nl 23 May 2024 snippet: 'realiseerde vorig jaar een omzet van twintig miljoen euro'. No newer figure found; aggregator figures (RocketReach $13.4M, ContactOut $3.6M) ignored as unsourced estimates."
+   }
+  ],
+  "employees": {
+   "value": "more than 80 (2024)",
+   "source_url": "https://www.bavak.com/news/press-release-unica-acquires-bavak-security-group",
+   "quote": "Bavak Security Group, based in Noordwijk (NL), has more than 80 employees"
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "resells",
+    "summary": "Bavak is the official Dutch distributor of Azur Drones' Skeyetech drone-in-a-box system, marketing, installing and maintaining it.",
+    "maker": "Azur Drones",
+    "model": "Skeyetech",
+    "client_or_site": "",
+    "quote": "Bavak is the official distributor of the Skeyetech drone solution of Azur Drones. This ASD-system is specifically built for the safety and security of sites.",
+    "quote_en": "",
+    "source_url": "https://www.bavak.com/news/eyes-in-the-sky-with-skeyetech-drones-bavak",
+    "page_date": "April 6, 2021"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "sells",
+    "summary": "Bavak sells the Skeyetech E2 as a turn-key autonomous BVLOS surveillance drone, including permit application, installation, SMS integration, insurance, training and service.",
+    "maker": "Azur Drones",
+    "model": "Skeyetech E2",
+    "client_or_site": "",
+    "quote": "Bavak delivers the autonomous drone complete including permit application, including installation, including integration into your Security Management System, including insurance, including training and including periodic service moments.",
+    "quote_en": "",
+    "source_url": "https://www.bavak.com/news/bavak-delivers-the-autonomous-drone-as-a-turn-key-solution",
+    "page_date": "June 15, 2023"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "trial",
+    "summary": "Bavak flew near-daily live demonstrations of Azur's Autonomous Surveillance Drone at its own site from July 2021.",
+    "maker": "Azur Drones",
+    "model": "Autonomous Surveillance Drone (Skeyetech)",
+    "client_or_site": "Bavak, Noordwijk (demonstrations)",
+    "quote": "Since the beginning of July, Bavak has been doing demonstrations on almost a daily base with Azur's Autonomous Surveillance Drone.",
+    "quote_en": "",
+    "source_url": "https://www.bavak.com/news/live-demo-automatic-surveillance-drone",
+    "page_date": "August 31, 2021"
+   },
+   {
+    "kind": "drones",
+    "role": "sells",
+    "summary": "Bavak offers the drone as a service: purchase or subscription, with training, service and maintenance (press report).",
+    "maker": "Azur Drones",
+    "model": "Skeyetech",
+    "client_or_site": "",
+    "quote": "The latest development within Bavak’s services is Drone as a Service (DaaS). Bavak customers will soon be able to purchase an autonomous flying surveillance drone or purchase it on a subscription basis.",
+    "quote_en": "",
+    "source_url": "https://www.dronewatch.eu/bavak-first-to-offer-flying-security-camera-solution-in-the-netherlands/",
+    "page_date": "2021-06-08 (article:published_time)"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Bavak designs and supplies drone detection systems (RF, radar, acoustic, cameras) built on DedroneTracker.AI, and rents mobile drone detection for events and state visits.",
+    "maker": "Dedrone",
+    "model": "DedroneTracker.AI",
+    "client_or_site": "",
+    "quote": "DedroneTracker.AI combines the data from these sensors into one up-to-date view of drone activity within the monitored airspace.",
+    "quote_en": "",
+    "source_url": "https://www.bavak.com/products/drone-detection/drone-detection-system",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Azur Drones",
+    "model": "Skeyetech E2",
+    "role": "resells",
+    "client_or_site": "",
+    "status_words": "The ultimate fully automated drone-in-a-box solution; Bavak is proud to present the SKEYETECH E2",
+    "quote": "The ultimate fully automated drone-in-a-box solution to protect people, assets and the environment.",
+    "quote_en": "",
+    "source_url": "https://www.bavak.com/news/bavak-presents-the-skeyetech-e2-autonomous-surveillance-drone",
+    "page_date": "May 3, 2023"
+   },
+   {
+    "maker": "Azur Drones",
+    "model": "Skeyetech",
+    "role": "resells",
+    "client_or_site": "Netherlands (distribution territory)",
+    "status_words": "announce the signing of a distribution agreement for Skeyetech system",
+    "quote": "Bavak Security Group now distributes Skeyetech drone-in-a-box solution in the Netherlands.",
+    "quote_en": "",
+    "source_url": "https://www.dronewatch.eu/bavak-security-group-announces-distribution-agreement-with-azur-drones/",
+    "page_date": "October 29, 2020"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Genetec",
+    "relation": "Bavak was appointed Genetec Elite Partner (VMS / security management integrator).",
+    "quote": "On January 30, 2026, Bavak was officially appointed Genetec Elite Partner.",
+    "source_url": "https://www.bavak.com/news/bavak-appointed-as-genetec-elite-partner",
+    "page_date": "February 4, 2026"
+   },
+   {
+    "partner": "Milestone Systems",
+    "relation": "Bavak is a Milestone Premier Partner and integrates Milestone XProtect.",
+    "quote": "As a Milestone Premier Partner, Bavak supports organisations with the selection, implementation and management of Milestone XProtect.",
+    "source_url": "https://www.bavak.com/products/video-management-solutions/milestone-xprotect",
+    "page_date": "no date on page"
+   },
+   {
+    "partner": "Dedrone",
+    "relation": "Bavak's drone detection system is built on DedroneTracker.AI (supplier relationship).",
+    "quote": "DedroneTracker.AI combines the data from these sensors into one up-to-date view of drone activity within the monitored airspace.",
+    "source_url": "https://www.bavak.com/products/drone-detection/drone-detection-system",
+    "page_date": "no date on page"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "Azur Drones",
+    "relation": "Distribution agreement: Bavak markets, installs and maintains Skeyetech in the Netherlands.",
+    "quote": "Bavak will be in charge of marketing, installing and maintaining Skeyetech system in the Netherlands.",
+    "source_url": "https://www.dronewatch.eu/bavak-security-group-announces-distribution-agreement-with-azur-drones/"
+   },
+   {
+    "name": "DronePort Rotterdam",
+    "relation": "Strategic partnership on drone and counter-drone solutions (seen only in a search snippet of a personal LinkedIn post; not opened).",
+    "quote": "Bavak and DronePort Rotterdam continue their collaboration and have extended their strategic partnership.",
+    "source_url": "search snippet (linkedin.com personal profile, not opened per rules)"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Unica (Unica Access & Security cluster)",
+    "quote": "Bavak Security Group becomes part of the Unica Access & Security cluster, in which all services related to access and security are bundled.",
+    "source_url": "https://www.bavak.com/news/press-release-unica-acquires-bavak-security-group"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.beveiliging.nl/business/bavak-demonstreert-autonome-drone-voor-cameratoezicht-op-terreinen",
+    "why": "blocked",
+    "looking_for": "Firecrawl SSL error; Dutch trade article on Bavak's Skeyetech demo, may name sites or clients"
+   }
+  ],
+  "searches": [
+   "Bavak drone (SearXNG test query)",
+   "Bavak DronePort Rotterdam (SearXNG)",
+   "Bavak \"DJI Dock\" (SearXNG: only DJI product pages, nothing on Bavak)",
+   "Bavak Security Group omzet (SearXNG)",
+   "Bavak Security Group revenue (SearXNG)",
+   "Bavak Skeyetech klant drone-in-a-box (SearXNG)",
+   "site:bavak.com dock (SearXNG: no dock pages besides the ASD page)",
+   "bavak.com sitemap.xml grep: drone|azur|skeye|uav|dock|robot|dji|genetec|milestone|dedrone"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.bavak.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/about-us",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/bavak-presents-the-skeyetech-e2-autonomous-surveillance-drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/eyes-in-the-sky-with-skeyetech-drones-bavak",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/bavak-delivers-the-autonomous-drone-as-a-turn-key-solution",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/use-of-the-azur-drone-when-and-why",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/the-highlights-of-the-autonomous-surveillance-drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/live-demo-automatic-surveillance-drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/autonomous-surveillance-drone-continuous-monitoring-without-interruption",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/why-use-an-autonomous-drone-for-site-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/bavak-autonomous-surveillance-drone",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/solutions/integrated-security/autonomous-surveillance-drone/",
+    "result": "ok (redirects to /news/bavak-autonomous-surveillance-drone)"
+   },
+   {
+    "url": "https://www.bavak.com/news/press-release-unica-acquires-bavak-security-group",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/news/bavak-appointed-as-genetec-elite-partner",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/products/video-management-solutions/milestone-xprotect",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.bavak.com/products/drone-detection/drone-detection-system",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.dronewatch.eu/bavak-security-group-announces-distribution-agreement-with-azur-drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.dronewatch.eu/bavak-first-to-offer-flying-security-camera-solution-in-the-netherlands/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.beveiliging.nl/business/bavak-demonstreert-autonome-drone-voor-cameratoezicht-op-terreinen",
+    "result": "blocked"
+   }
+  ],
+  "gaps": "No Bavak page names a client site where a Skeyetech dock is installed (pages talk of offer, demos and sectors only); dronewatch.nl (May 2023) mentions Azur's 250+ users incl. TotalEnergies, BASF, ArcelorMittal, which are Azur's users, not Bavak's. No dock software named. No DJI relationship found. Newest revenue is the FY2023 ~EUR 20M from the May 2024 acquisition release; KvK accounts not publicly readable. DronePort Rotterdam partnership only seen in a LinkedIn snippet.",
+  "summary": "Bavak (Noordwijk, part of Unica since 2024) is a high-security system integrator that has distributed Azur Drones' Skeyetech drone-in-a-box in the Netherlands since a 2020 agreement and sells it turn-key (Skeyetech E2), plus Dedrone-based drone detection. No deployed client site and no DJI dock was found. It is a Genetec Elite and Milestone Premier partner; revenue about EUR 20M (2023)."
+ },
+ {
+  "account_id": "6d0448c1-7af3-4e1f-a19c-3d8c2646a841",
+  "name": "D&B Security",
+  "country": "NL",
+  "website": {
+   "url": "https://www.db.nl/the-security-hosts",
+   "status": "ok",
+   "note": "D&B Security has no site of its own; its security service ('Security Hosts', hospitality-style office security) is a page on the group site db.nl."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/d&b-the-facility-group/",
+   "found_via": "website footer",
+   "found_on": "https://www.db.nl/ (raw HTML, written d&amp;b-the-facility-group)",
+   "note": "Group page; no separate D&B Security company page seen."
+  },
+  "revenue": [
+   {
+    "amount": 20700000,
+    "currency": "EUR",
+    "fiscal_year": 2018,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-omzet-groei-pbos/",
+    "quote": "De omzet steeg naar 20,7 miljoen euro (2017: 16,8 miljoen euro), waarmee het bedrijf van de zevende naar de vijfde plaats stijgt.",
+    "note": "Security Management omzetonderzoek PBO's 2018 (published 2 Dec 2019), company-supplied figures; covers D&B The Facility Group's security activities. Translation: 'Revenue rose to EUR 20.7 million (2017: EUR 16.8 million), moving the company from seventh to fifth place.' The FY2019 survey (published 10 Jan 2021) lists D&B 5th but its per-company figure is only in the magazine. No newer survey found."
+   }
+  ],
+  "employees": {
+   "value": "about 1000",
+   "source_url": "https://www.db.nl/innovation",
+   "quote": "Wij staan juist open voor alle nieuwe inzichten van onze 1000 medewerkers."
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "D&B The Facility Group",
+    "quote": "The Security Hosts | D&B The Facility Group",
+    "source_url": "https://www.db.nl/the-security-hosts",
+    "note": "Page title; the security service is presented as a D&B The Facility Group service."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"D&B The Facility Group\" (SearXNG)",
+   "\"D&B Security\" beveiliging (SearXNG: no results, engines rate-limited: brave too many requests, duckduckgo/google cse suspended)",
+   "WebSearch: \"D&B\" beveiliging omzet miljoen ranking particuliere beveiligingsorganisaties",
+   "WebSearch: securitymanagement.nl omzetonderzoek PBO's 2022 OR 2023 OR 2024 omzet Intergarde D&B MAATbeveiliging",
+   "WebSearch: \"D&B The Facility Group\" drone OR drones OR robot beveiliging (no D&B drone result)",
+   "db.nl sitemaps grep: drone|robot|security|beveilig|camera|innov"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.db.nl/",
+    "result": "ok (curl; Firecrawl returned a Wix 404 page)"
+   },
+   {
+    "url": "https://www.db.nl/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/pages-sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/blog-posts-sitemap.xml",
+    "result": "ok (43 posts, none about drones or robots in security)"
+   },
+   {
+    "url": "https://www.db.nl/the-security-hosts",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/innovation",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/highlights",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/topics",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/contact",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-omzet-groei-pbos/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzetonderzoek-pbos-2019-g4s-blijft-de-nummer-1/",
+    "result": "ok (FY2019 survey; per-company figures only in the magazine, not on the page)"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzet-particuliere-beveiligingsorganisaties-stabiel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/beveiligingsbranche-krimpt-2/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No separate D&B Security website or LinkedIn page. Security revenue newest public figure is FY2018 (ranking). The innovation page discusses cleaning robots and sensors in facility services, not security drones or robots. SearXNG was rate-limited for part of the searches; WebSearch used instead.",
+  "summary": "D&B Security is the 'Security Hosts' office-security service of D&B The Facility Group (Amstelveen). Its pages and web searches show no drones, docks or security robots; the service is hospitality-style manned guarding. Newest public security revenue is EUR 20.7M (2018, Security Management ranking)."
+ },
+ {
+  "account_id": "7b647e76-d6f4-467c-bf00-682b6184be32",
+  "name": "D&B The Facility Group",
+  "country": "NL",
+  "website": {
+   "url": "https://www.db.nl/",
+   "status": "ok",
+   "note": "Wix site; Firecrawl gets a 404 shell but curl reads all pages. Multi-service facility provider (reception, security, cleaning, catering, mobility)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/d&b-the-facility-group/",
+   "found_via": "website footer",
+   "found_on": "https://www.db.nl/ (raw HTML, written d&amp;b-the-facility-group)"
+  },
+  "revenue": [
+   {
+    "amount": 20700000,
+    "currency": "EUR",
+    "fiscal_year": 2018,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-omzet-groei-pbos/",
+    "quote": "De omzet steeg naar 20,7 miljoen euro (2017: 16,8 miljoen euro), waarmee het bedrijf van de zevende naar de vijfde plaats stijgt.",
+    "note": "Security activities only, not the group total. Security Management omzetonderzoek PBO's 2018 (published 2 Dec 2019), company-supplied figures; covers D&B The Facility Group's security activities. Translation: 'Revenue rose to EUR 20.7 million (2017: EUR 16.8 million), moving the company from seventh to fifth place.' The FY2019 survey (published 10 Jan 2021) lists D&B 5th but its per-company figure is only in the magazine. No newer survey found."
+   }
+  ],
+  "employees": {
+   "value": "about 1000",
+   "source_url": "https://www.db.nl/innovation",
+   "quote": "Wij staan juist open voor alle nieuwe inzichten van onze 1000 medewerkers."
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": "",
+    "note": "No parent named on the site."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"D&B The Facility Group\" (SearXNG)",
+   "\"D&B Security\" beveiliging (SearXNG: no results, engines rate-limited: brave too many requests, duckduckgo/google cse suspended)",
+   "WebSearch: \"D&B\" beveiliging omzet miljoen ranking particuliere beveiligingsorganisaties",
+   "WebSearch: securitymanagement.nl omzetonderzoek PBO's 2022 OR 2023 OR 2024 omzet Intergarde D&B MAATbeveiliging",
+   "WebSearch: \"D&B The Facility Group\" drone OR drones OR robot beveiliging (no D&B drone result)",
+   "db.nl sitemaps grep: drone|robot|security|beveilig|camera|innov"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.db.nl/",
+    "result": "ok (curl; Firecrawl returned a Wix 404 page)"
+   },
+   {
+    "url": "https://www.db.nl/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/pages-sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/blog-posts-sitemap.xml",
+    "result": "ok (43 posts, none about drones or robots in security)"
+   },
+   {
+    "url": "https://www.db.nl/the-security-hosts",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/innovation",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/highlights",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/topics",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.db.nl/contact",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-omzet-groei-pbos/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzetonderzoek-pbos-2019-g4s-blijft-de-nummer-1/",
+    "result": "ok (FY2019 survey; per-company figures only in the magazine, not on the page)"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzet-particuliere-beveiligingsorganisaties-stabiel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/beveiligingsbranche-krimpt-2/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No group revenue total found (KvK accounts not publicly readable); only the security-segment ranking figure. Innovation page mentions robots in facility services ('robotisering binnen onze facilitaire diensten'), cleaning sensors (Tork Vision) and a TPEX AI partnership, nothing about drones. SearXNG partly rate-limited.",
+  "summary": "D&B The Facility Group is a Dutch multi-service facility company (about 1000 staff) whose security arm supplies 'Security Hosts' in office buildings. No drones, docks or security robots were found on its site or in searches. Only revenue found is the FY2018 security revenue of EUR 20.7M from the Security Management ranking."
+ },
+ {
+  "account_id": "d739b1c5-3eca-439c-b468-a21382fd1037",
+  "name": "Drone Control Nederland",
+  "country": "NL",
+  "website": {
+   "url": "https://www.dronecontrolnederland.com/",
+   "status": "changed",
+   "note": "Input had no website; the known_drone_services source URLs are on this domain. Small Jouwweb site (5 pages), Groningen; brand written 'DroneControl Nederland'."
+  },
+  "linkedin": {
+   "url": "https://linkedin.com/company/dronecontrolnederland",
+   "found_via": "website footer",
+   "found_on": "https://www.dronecontrolnederland.com/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Offers 24/7 drone-in-a-box alarm verification: the drone launches from a docking station on the client site and is flown remotely from its own DroneControlRoom.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Vanuit een dockingstation op uw terrein wordt de drone direct ingezet wanneer er een alarmmelding binnenkomt.",
+    "quote_en": "From a docking station on your site the drone is deployed immediately when an alarm comes in.",
+    "source_url": "https://www.dronecontrolnederland.com/diensten/drone-in-a-box-24-7-beveiliging",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Autonomous security drone on standby 24/7 that takes off automatically on alarm, flown remotely by certified pilots with live stream to the control room.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Zodra een alarm wordt gedetecteerd, stijgt de drone automatisch op en voert binnen 1 tot 2 minuten een nauwkeurige visuele inspectie uit.",
+    "quote_en": "As soon as an alarm is detected, the drone takes off automatically and carries out an accurate visual inspection within 1 to 2 minutes.",
+    "source_url": "https://www.dronecontrolnederland.com/diensten",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Also flies manually controlled drones on location for events, temporary risk sites and inspections (thermal/IR).",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Naast onze 24/7 Drone‑in‑a‑Box oplossingen biedt DroneControl Nederland ook dynamische dronebeveiliging met handmatig bestuurbare drones op locatie.",
+    "quote_en": "Besides our 24/7 drone-in-a-box solutions, DroneControl Nederland also offers dynamic drone security with manually controlled drones on location.",
+    "source_url": "https://www.dronecontrolnederland.com/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "trial",
+    "summary": "Test project with Preventief Veiligheidsdiensten in Hoogezand to develop a drone-based remote security response service, funded by the Just Transition Fund.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "Hoogezand (with Preventief Veiligheidsdiensten)",
+    "quote": "In samenwerking met Preventief veiligheidsdiensten voert DroneControl Nederland een testproject uit waarin een dienst voor Drone-based Remote Security Response wordt ontwikkeld. Dit project vindt plaats in Hoogezand en wordt gesubsidieerd vanuit het Just Transition Fund (JTF).",
+    "quote_en": "Together with Preventief veiligheidsdiensten, DroneControl Nederland runs a test project developing a drone-based remote security response service. The project takes place in Hoogezand and is subsidised by the Just Transition Fund (JTF).",
+    "source_url": "https://www.dronecontrolnederland.com/onze-projecten",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "Hoogezand test project (site of the dock not stated)",
+    "status_words": "testproject; ILT-vergunning nog in behandeling (licence still pending)",
+    "quote": "De drone staat veilig opgeborgen, automatisch opgeladen en volledig klaar voor inzet. Het dockingstation beschermt de drone tegen alle weersinvloeden.",
+    "quote_en": "The drone is stored safely, charged automatically and fully ready for use. The docking station protects the drone from all weather.",
+    "source_url": "https://www.dronecontrolnederland.com/diensten/drone-in-a-box-24-7-beveiliging",
+    "page_date": "no date on page",
+    "note": "Page text names no maker. Image file names on the homepage and DIAB page read 'dji-dock-3-met-een-vliegende-drone-op-een-zonnepar…' and '4td-standard.jpg' (suggesting DJI Dock 3 / Matrice 4TD), but no page sentence says so."
+   }
+  ],
+  "dji_dock": "unclear",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Drone Flight Academy",
+    "relation": "Drone Flight Company (whose Facebook/Instagram accounts are 'droneflightacademy') coached the founder and advised on two permit types; it published a profile of the company.",
+    "quote": "In dit traject is zij begeleid door Drone Flight Company, waarbij we haar hebben ondersteund in het opbouwen van kennis en een realistisch beeld van de mogelijkheden.",
+    "source_url": "https://droneflightcompany.com/dronebeveiliging-in-ontwikkeling-hoe-nieuwe-initiatieven-de-markt-in-beweging-brengen/",
+    "page_date": "2026-04-20 (article:published_time)",
+    "note": "Match is by the shared social handles (sameAs facebook.com/droneflightacademy, instagram.com/droneflightacademy on droneflightcompany.com); confirm that partner 'Drone Flight Academy' = Drone Flight Company."
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "Preventief Veiligheidsdiensten B.V.",
+    "relation": "Security partner in the Hoogezand test project; a search snippet shows its DGA also listed as DroneControl pilot.",
+    "quote": "In samenwerking met Preventief veiligheidsdiensten voert DroneControl Nederland een testproject uit",
+    "source_url": "https://www.dronecontrolnederland.com/onze-projecten"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Drone Control Nederland is opgericht door Githe Kruizenga.",
+    "source_url": "https://droneflightcompany.com/dronebeveiliging-in-ontwikkeling-hoe-nieuwe-initiatieven-de-markt-in-beweging-brengen/",
+    "note": "Independent start-up founded by Githe Kruizenga; no parent group named."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "WebSearch: \"DroneControl Nederland\" OR \"Drone Control Nederland\" Hoogezand Preventief drone (no relevant result)",
+   "\"DroneControl Nederland\" (SearXNG)",
+   "Preventief veiligheidsdiensten drone Hoogezand (SearXNG)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.dronecontrolnederland.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.dronecontrolnederland.com/diensten/drone-in-a-box-24-7-beveiliging",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.dronecontrolnederland.com/diensten",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.dronecontrolnederland.com/onze-projecten",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.dronecontrolnederland.com/over-ons",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.dronecontrolnederland.com/contact",
+    "result": "ok"
+   },
+   {
+    "url": "https://droneflightcompany.com/dronebeveiliging-in-ontwikkeling-hoe-nieuwe-initiatieven-de-markt-in-beweging-brengen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://droneflightcompany.com/over-ons/",
+    "result": "ok"
+   },
+   {
+    "url": "https://droneflightcompany.com/diensten/automatische-dronebox/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Dock maker not named in any page text (only image file names suggest DJI Dock 3 and Matrice 4TD); dock software not named. No revenue or employee figures (young company; KvK accounts not public). A search snippet shows a LinkedIn page 'Drone Security' listing DroneControl Nederland and FlytBase as similar pages, which proves nothing about FlytBase use. SearXNG partly rate-limited.",
+  "summary": "DroneControl Nederland (Groningen, founded by Githe Kruizenga) sells drone security: 24/7 drone-in-a-box alarm verification flown from its own DroneControlRoom, plus manual drones for events. It runs a JTF-funded test project in Hoogezand with Preventief Veiligheidsdiensten, while its own ILT licence is pending. The dock maker is not named in the text, but image file names point to DJI Dock 3, so DJI dock is 'unclear'. It was coached by Drone Flight Company (Drone Flight Academy)."
+ },
+ {
+  "account_id": "00827c46-7f6e-4b60-96d3-81801e36ae0a",
+  "name": "Dronebotics B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://nl.dronebotics.nl/",
+   "status": "ok",
+   "note": "dronebotics.nl serves the Dutch site at nl.dronebotics.nl (WordPress; post- and page-sitemaps list ~58 URLs). No social links in the site HTML."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "",
+   "found_on": "",
+   "note": "No LinkedIn link on the website and no company-page URL in search results (only personal profiles of staff). The earlier LinkedIn pass (out/linkedin.json) recorded https://www.linkedin.com/company/dronebotics; lead to confirm in Chrome."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Runs a drone-in-a-box security system at J. Heebink Logistic Services in Veenendaal (about 7.5 ha), supplying hardware and the BVLOS permit; alarms are followed up by Schipper Security.",
+    "maker": "DJI (per Dronebotics' general security page)",
+    "model": "",
+    "client_or_site": "J. Heebink Logistic Services, Veenendaal",
+    "quote": "Op de vestiging in Veenendaal surveilleert een op afstand bestuurde beveiligingsdrone periodiek boven een terrein van circa 7,5 hectare, waar trailers, opslagfaciliteiten en distributieactiviteiten samenkomen.",
+    "quote_en": "At the Veenendaal branch a remotely controlled security drone periodically patrols a site of about 7.5 hectares where trailers, storage and distribution come together.",
+    "source_url": "https://nl.dronebotics.nl/heebink-veenendaal-slim-luchttoezicht/",
+    "page_date": "2026-05-28"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Drone-in-a-box security on business parks De Geer and Groote Lindt in Zwijndrecht with park manager Parktrust and security firm Alert; operator in its Pilotencentrale streams to the patrol car.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "Zwijndrecht (De Geer, Groote Lindt) with Parktrust and Alert",
+    "quote": "In Zwijndrecht werken wij sinds enkele weken met beheerder Parktrust en beveiligingsbedrijf Alert samen op de bedrijventerreinen De Geer en Groote Lindt.",
+    "quote_en": "In Zwijndrecht we have been working for a few weeks with manager Parktrust and security company Alert on the business parks De Geer and Groote Lindt.",
+    "source_url": "https://nl.dronebotics.nl/drone-waarde-incidenten-gesignaleerd/",
+    "page_date": "2026-05-11"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "trial",
+    "summary": "Drone-as-first-responder pilot with Meldkamer Midden-Nederland: drones fly automatically from existing droneboxes on five Veenendaal business parks to incidents, under a Dronebotics pilot.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "Meldkamer Midden-Nederland / Veiligheidsregio's Utrecht, Flevoland, Gooi en Vechtstreek; Veenendaal parks Nijverkamp, Ambacht, De Factorij, De Batterijen, De Compagnie",
+    "quote": "Vervolgens stijgt de geselecteerde drone automatisch op en vliegt deze onder toezicht van een piloot van Dronebotics naar de incidentlocatie.",
+    "quote_en": "The selected drone then takes off automatically and flies, supervised by a Dronebotics pilot, to the incident location.",
+    "source_url": "https://nl.dronebotics.nl/veiligheidsregio-utrecht-gebruikt-dronebotics-droneboxnetwerk/",
+    "page_date": "2026-06-22"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Pilot with an automatic drone (DJI Dock 3 + Matrice 4TD) for 'Schoon, Heel en Veilig' inspections on business park Halfweg-Molenwatering.",
+    "maker": "DJI",
+    "model": "Dock 3 + Matrice 4TD",
+    "client_or_site": "Bedrijventerrein Halfweg-Molenwatering",
+    "quote": "Dronebotics levert voor het project de hardware in de vorm van een DJI Dock 3, in combinatie met een DJI Matrice 4TD.",
+    "quote_en": "For the project Dronebotics supplies the hardware in the form of a DJI Dock 3 combined with a DJI Matrice 4TD.",
+    "source_url": "https://nl.dronebotics.nl/pilot-bedrijventerrein-halfweg-molenwatering/",
+    "page_date": "2026-10-08"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Automatic drone deployment at road/waterway incidents near Den Helder with Rijkswaterstaat (trial until May 2027) using a DJI Dock 3 with Matrice 4TD.",
+    "maker": "DJI",
+    "model": "Dock 3 + Matrice 4TD",
+    "client_or_site": "Rijkswaterstaat, Den Helder (Drone2Go)",
+    "quote": "Voor de proef is een complete drone-in-a-box oplossing geleverd, bestaande uit een DJI Dock 3 met een weerbestendige Matrice 4 TD drone.",
+    "quote_en": "For the trial a complete drone-in-a-box solution was supplied: a DJI Dock 3 with a weatherproof Matrice 4TD drone.",
+    "source_url": "https://nl.dronebotics.nl/dronebotics-rijkswaterstaat-drone2go-den-helder/",
+    "page_date": "2026-05-18"
+   },
+   {
+    "kind": "drones",
+    "role": "sells",
+    "summary": "Rents out a DJI Matrice 30T with or without pilot.",
+    "maker": "DJI",
+    "model": "Matrice 30T",
+    "client_or_site": "",
+    "quote": "Naast deze oplossingen heeft Dronebotics in overige drone diensten een DJI Matrice 30T drone te huur, met of zonder piloot.",
+    "quote_en": "Besides these solutions Dronebotics has a DJI Matrice 30T drone for rent, with or without pilot.",
+    "source_url": "https://nl.dronebotics.nl/over-ons/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "DJI",
+    "model": "Dock 3",
+    "role": "operates",
+    "client_or_site": "Bedrijventerrein Halfweg-Molenwatering",
+    "status_words": "Pilot met automatische drone gestart",
+    "quote": "Dronebotics levert voor het project de hardware in de vorm van een DJI Dock 3, in combinatie met een DJI Matrice 4TD. Vanuit de dronebox kan de drone zelfstandig opstijgen",
+    "quote_en": "Dronebotics supplies a DJI Dock 3 with a DJI Matrice 4TD. From the drone box the drone can take off on its own",
+    "source_url": "https://nl.dronebotics.nl/pilot-bedrijventerrein-halfweg-molenwatering/",
+    "page_date": "2026-10-08"
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock 3",
+    "role": "operates",
+    "client_or_site": "Rijkswaterstaat, Den Helder",
+    "status_words": "De huidige proef, die loopt tot mei 2027",
+    "quote": "Voor de proef is een complete drone-in-a-box oplossing geleverd, bestaande uit een DJI Dock 3 met een weerbestendige Matrice 4 TD drone.",
+    "quote_en": "For the trial a complete drone-in-a-box solution was supplied: a DJI Dock 3 with a weatherproof Matrice 4TD drone.",
+    "source_url": "https://nl.dronebotics.nl/dronebotics-rijkswaterstaat-drone2go-den-helder/",
+    "page_date": "2026-05-18"
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock 3 (on trailer)",
+    "role": "sells",
+    "client_or_site": "rental",
+    "status_words": "te huur",
+    "quote": "Dronebotics heeft een aanhangwagen te huur met daarop de DJI Dock 3",
+    "quote_en": "Dronebotics has a trailer for rent carrying the DJI Dock 3",
+    "source_url": "https://nl.dronebotics.nl/dronebox-aanhanger-huren/",
+    "page_date": "no date on page"
+   },
+   {
+    "maker": "DJI",
+    "model": "DJI Docks (model not named per site)",
+    "role": "operates",
+    "client_or_site": "security sites incl. J. Heebink, Veenendaal; Zwijndrecht parks; Veenendaal dronebox network",
+    "status_words": "Voor drone beveiliging werkt Dronebotics met DJI Docks",
+    "quote": "Voor drone beveiliging werkt Dronebotics met DJI Docks.",
+    "quote_en": "For drone security Dronebotics works with DJI Docks.",
+    "source_url": "https://nl.dronebotics.nl/drone-beveiliging/",
+    "page_date": "no date on page",
+    "note": "The Heebink, Zwijndrecht and Veenendaal-network posts name no dock maker themselves."
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock 2",
+    "role": "writes_about",
+    "client_or_site": "",
+    "status_words": "De software van Dronebotics is ook geschikt voor de DJI Dock 2; wrapping offered",
+    "quote": "De software van Dronebotics is ook geschikt voor de DJI Dock 2.",
+    "quote_en": "Dronebotics' software is also suitable for the DJI Dock 2.",
+    "source_url": "https://nl.dronebotics.nl/nieuw-dji-dock-2/",
+    "page_date": "2024-03-27"
+   }
+  ],
+  "dji_dock": "yes",
+  "software": [
+   {
+    "name": "Dronebotics Commando Centrum (DCC), own software",
+    "quote": "Met het Dronebotics Commando Centrum (DCC) beheer je de drone-in-a-box met het aanmaken van vluchtroutes, inzicht in gemaakte en toekomende vluchten in vluchtschema’s, besturing en bijbehorende administratie.",
+    "source_url": "https://nl.dronebotics.nl/drone-software-dronebotics-commando-centrum-dcc/"
+   },
+   {
+    "name": "DCC integration of DJI Dock 3 (completed)",
+    "quote": "*UPDATE: De integratie van de DJI Dock 3 in het Dronebotics Commando Centrum is voltooid.*",
+    "source_url": "https://nl.dronebotics.nl/dji-dock-3-integratie-dcc/"
+   },
+   {
+    "name": "Pilotencentrale (remote pilot centre, built on DCC)",
+    "quote": "Het platform is gebaseerd op de door Dronebotics ontwikkelde DCC-software",
+    "source_url": "https://nl.dronebotics.nl/pilot-bedrijventerrein-halfweg-molenwatering/"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Schipper Security",
+    "relation": "Security company that follows up alarms at the Heebink site (not on our partner list; a separate account in the CRM).",
+    "quote": "Voor de opvolging van meldingen op dit terrein werkt Dronebotics samen met beveiligingsbedrijf Schipper Security.",
+    "source_url": "https://nl.dronebotics.nl/heebink-veenendaal-slim-luchttoezicht/"
+   },
+   {
+    "name": "Alert (security company) and Parktrust",
+    "relation": "Joint drone security on Zwijndrecht business parks.",
+    "quote": "In Zwijndrecht werken wij sinds enkele weken met beheerder Parktrust en beveiligingsbedrijf Alert samen",
+    "source_url": "https://nl.dronebotics.nl/drone-waarde-incidenten-gesignaleerd/"
+   },
+   {
+    "name": "KPN",
+    "relation": "Dronebotics is a KPN Partner reselling Data Only SIM subscriptions for drones.",
+    "quote": "Deze kans grepen we met beide handen aan en zodoende is Dronebotics nu KPN Partner.",
+    "source_url": "https://nl.dronebotics.nl/dronebotics-kpn-partner/"
+   },
+   {
+    "name": "DJI",
+    "relation": "Hardware maker of the docks and drones Dronebotics uses (no dealer/partner relationship stated).",
+    "quote": "Onze software en/of hardware zijn vooralsnog beschikbaar voor DJI Enterprise drones en DJI docks.",
+    "source_url": "https://nl.dronebotics.nl/over-ons/"
+   }
+  ],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": "",
+    "note": "No parent named; founders Arjan (van der Zouwen) and partner per the over-ons page."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "nl.dronebotics.nl sitemap.xml (post-sitemap, page-sitemap) grep",
+   "WebSearch: Dronebotics Veenendaal dronebox linkedin OR omzet OR FlytBase (suasnews article on the Meldkamer pilot; nothing on FlytBase or revenue)",
+   "Dronebotics B.V. linkedin (SearXNG: only personal profiles)",
+   "\"Dronebotics\" FlytBase (SearXNG: no Dronebotics-FlytBase link)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://nl.dronebotics.nl/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/nieuw-dji-dock-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/dji-dock-3-integratie-dcc/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/heebink-veenendaal-slim-luchttoezicht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/veiligheidsregio-utrecht-gebruikt-dronebotics-droneboxnetwerk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/drone-beveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/drone-software-dronebotics-commando-centrum-dcc/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/ontwikkelaars/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/darstation/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/dronebox-aanhanger-huren/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/pilot-bedrijventerrein-halfweg-molenwatering/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/dronebotics-rijkswaterstaat-drone2go-den-helder/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/dronebotics-kpn-partner/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/over-ons/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/dji-dock-dronebox-wrappen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/dronebotics-exploitatie-vergunning-ilt-bvlos/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/tarieven/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/dronebox-meer-dan-beveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/pilotencentrale-dronebotics/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/drone-huren/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/een-is-geen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://nl.dronebotics.nl/drone-waarde-incidenten-gesignaleerd/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No revenue or employee figure published (KvK accounts not public). The Heebink, Zwijndrecht and Veenendaal dronebox-network posts do not name the dock model; the general security page says Dronebotics works with DJI Docks. No FlytBase use: it runs its own DCC software. Company LinkedIn URL not seen on site or in search results.",
+  "summary": "Dronebotics (Veenendaal region) is a drone-in-a-box operator and software maker: it runs DJI Docks (Dock 3 named at Halfweg-Molenwatering and the Rijkswaterstaat Den Helder trial) with its own Dronebotics Commando Centrum software and a remote Pilotencentrale, and holds ILT BVLOS permits. Security sites include J. Heebink in Veenendaal (follow-up by Schipper Security) and Zwijndrecht business parks (with Alert), plus a drone-as-first-responder pilot with Meldkamer Midden-Nederland. No revenue found and no partner-list link apart from DJI hardware."
+ },
+ {
+  "account_id": "4372e498-a24a-4df1-9feb-b1d4d02947fb",
+  "name": "Holland Security Group B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://www.hollandsecuritygroup.com/",
+   "status": "ok",
+   "note": "WordPress site; all 66 URLs in post- and page-sitemap read with curl, none mentions drones."
+  },
+  "linkedin": {
+   "url": "http://linkedin.com/company/holland-security-group-nl",
+   "found_via": "website footer",
+   "found_on": "https://www.hollandsecuritygroup.com/",
+   "note": "Footer slug is holland-security-group-nl; the earlier LinkedIn pass recorded /company/hollandsecuritygroup (page name 'Holland Security Group_NL'); lead to check which resolves."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "more than 250",
+   "source_url": "https://www.hollandsecuritygroup.com/personeelsplanner/",
+   "quote": "Holland Security Group is een landelijk operand beveiligingsbedrijf met ruim 250 medewerkers."
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Holland Security Group is in 2014 voortgekomen uit Van de Ven Beveiliging, dat opgericht is door Walco van de Ven in 2002.",
+    "source_url": "https://www.hollandsecuritygroup.com/over-hsg/",
+    "note": "No parent group; owner-founder Walco van de Ven. Formed from the January 2015 merger of Van de Ven Beveiliging and DSP Security (site text). Offices: 'Het hoofd­kantoor is gevestigd in Uden, met nevenvestigingen in Eindhoven en Düsseldorf' (over-hsg page)."
+   },
+   "regional_bodies": [
+    {
+     "name": "Holland Security Group (head office)",
+     "place": "Uden",
+     "source_url": "https://www.hollandsecuritygroup.com/over-hsg/"
+    },
+    {
+     "name": "Holland Security Group branch",
+     "place": "Eindhoven",
+     "source_url": "https://www.hollandsecuritygroup.com/over-hsg/"
+    },
+    {
+     "name": "Holland Security Group branch",
+     "place": "Düsseldorf (DE)",
+     "source_url": "https://www.hollandsecuritygroup.com/over-hsg/"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "hollandsecuritygroup.com post/page sitemaps: every page grepped for drone/drones (0 hits)",
+   "WebSearch: \"Holland Security Group\" drone OR drones Uden beveiliging (no result about the company)",
+   "\"Holland Security Group\" omzet (SearXNG: no results, engines rate-limited)",
+   "\"Holland Security Group\" drone Paaspop (SearXNG: no results, rate-limited)",
+   "WebSearch: \"Holland Security Group\" omzet OR jaaromzet Uden beveiliging (only a modelled Prospeo estimate, not used)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.hollandsecuritygroup.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://hollandsecuritygroup.com/sitemap_index.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/eventbeveiliger-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/detection-dogs-holland-security-group-in-de-strijd-tegen-drugs/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/oproep-servicemedewerker-mv-forward2go/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/sports-fashion-outdoor-op-topshelf-2015/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/inbrekers-werken-tijdens-uw-vakantie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/nieuw-hoofdkantoor-holland-security-group/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/in-company-security-manager-ontzorgt/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/event-beveiliger-leeuwarden-oproep/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/event-beveiliger-zeeland-oproep/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/event-beveiliger-groningen-oproep/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/event-beveiliger-noord-en-zuid-limburg-oproep/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/objectbeveiliger/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/zorgen-over-internationale-crises-en-terrorisme/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/een-zichzelf-regulerende-menigte/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/integraal-benaderen-van-een-veiligheidsvraagstuk-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/vijf-tips-tegen-winkeldiefstal/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/holland-security-group-en-social-media/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/holland-security-group-wordt-huisleverancier-nieuwe-ferro-dome/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/een-stap-verder-in-security-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/dat-kun-je-er-niet-bij-hebben/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/partner-in-eventmanagement/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/gastheerschap-gastvrij-en-veilig/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/een-breed-dienstenaanbod/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/mankracht-achter-de-hand/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/vacature-evenementenbeveiliger-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/beveiliger-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/feest-in-belgie-leegte-in-nederland/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/alle-beveiligers-dezelfde-bescherming-tegen-geweld/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/is-er-nog-een-festivalzomer/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/nederland-weer-open/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/grotere-buitenevenementen-mogelijk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/beveiligingsbranche-hard-getroffen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/groen-licht-voor-het-festivalseizoen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/event-security-officer-in-opleiding/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/vacature-hr-topper/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/mobiele-surveillant/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/objectbeveiliger-uden/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/objectbeveiliger-waalwijk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/objectbeveiliger-tilburg/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/objectbeveiliger-eindhoven/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/objectbeveiliger-noord-brabant/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/evenementenbeveiliging-landelijk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/objectbeveiliger-landelijk-meerdere-locaties/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/evenementenbeveiliger-in-opleiding/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/allround-beveiliger/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/winkelsurveillant-venlo-eindhoven/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/beveiliger-psv/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/nachtbeveiliger-evenementen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/personeelsplanner/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/centralist-meldkamer/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/nieuws/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/werken-bij-forward2go/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/privacy-en-cookies/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/over-hsg/algemene-voorwaarden/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/beveiliging-inhuren-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/werken-in-de-beveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/beveiliging-inhuren/beveiliging-particulieren/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/beveiliging-inhuren/beveiliging-evenementen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/beveiliging-inhuren/beveiliging-publieke-sector/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/over-hsg/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/vacatures/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/beveiliging-inhuren/beveiliging-overige-sectoren/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/opleidingen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/contact/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.hollandsecuritygroup.com/beveiliging-inhuren/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No revenue: no ranking, press or public filing found; Prospeo's modelled USD 2.8M estimate not used. The LinkedIn pass noted a Drone Visual post saying its drones supported crowd control at events where HSG did security (e.g. Paaspop); that LinkedIn post was not read here and the drones are Drone Visual's, so it is not recorded. SearXNG rate-limited; WebSearch used.",
+  "summary": "Holland Security Group (Uden, offices in Eindhoven and Düsseldorf, 250+ staff) does event, business, retail and public-sector guarding, reception and detection dogs. None of its 66 web pages or web searches show own drones, docks or robots. No revenue figure was found."
+ },
+ {
+  "account_id": "3d5d6cff-9e2e-4ecd-9b0a-bf436e32b934",
+  "name": "I-SEC Nederland B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://www.i-sec.com/nl",
+   "status": "blocked",
+   "note": "nl.i-sec.com now redirects (Wayback) to www.i-sec.com/nl; the live site returns 403 to curl and Firecrawl. Read via Wayback copy of 8 Dec 2025."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "",
+   "found_on": "",
+   "note": "No LinkedIn link in the Wayback copy of the site; search results showed only personal profiles. The earlier LinkedIn pass recorded https://www.linkedin.com/company/i-sec-nederland-b.v. (23 followers, 'likely')."
+  },
+  "revenue": [
+   {
+    "amount": 111800000,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "filing",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm",
+    "quote": "Revenue in The Netherlands during the years 2025, 2024 and 2023 totaled $111.8 million (21% of total revenue), $106.0 million (22% of total revenue) and $101.5 million (24% of total revenue)",
+    "note": "Kept from input. ICTS International N.V. Form 20-F for FY ended Dec 31, 2025 (the newest annual report); figure is the group's Netherlands segment revenue, not I-SEC Nederland B.V. alone. Re-confirmed via WebFetch (sec.gov blocks curl/Firecrawl)."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": "",
+   "note": "Group total 9,895 employees at Dec 31, 2025 (20-F); no Netherlands-only figure read."
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "ICTS International N.V. (via I-SEC International Security B.V. and I-SEC Benelux Holdings B.V.)",
+    "quote": "I-SEC Nederland B.V. (Netherlands – 100%) which holds the shares of:",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm",
+    "note": "From the 20-F subsidiary list (read via WebFetch): I-SEC International Security B.V. (100%) → I-SEC Benelux Holdings B.V. (100%) → I-SEC Nederland B.V. (100%), which holds I-SEC Schiphol Security B.V. (75%)."
+   },
+   "regional_bodies": [
+    {
+     "name": "I-SEC Schiphol Security B.V. (75%)",
+     "place": "Schiphol",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm"
+    },
+    {
+     "name": "I-SEC Nederland Security Services B.V.",
+     "place": "Netherlands",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.i-sec.com/nl",
+    "why": "blocked",
+    "looking_for": "Services and news pages (any drone detection / counter-UAS at Schiphol), LinkedIn link in footer"
+   }
+  ],
+  "searches": [
+   "nl.i-sec.com, www.i-sec.com, i-sec.com (curl: 403; Firecrawl: 403)",
+   "Wayback https://web.archive.org/web/2026/https://nl.i-sec.com/ (ok, redirects to 20251208 copy of www.i-sec.com/nl)",
+   "WebSearch: I-SEC OR \"ICTS International\" drone OR \"drone detection\" OR \"counter-drone\" security aviation",
+   "WebSearch: \"ICTS International N.V.\" website investor relations Schiphol OR \"I-SEC Tech\"",
+   "WebSearch: linkedin.com/company \"I-SEC Nederland\" OR \"ICTS International\" (no company page in results)",
+   "sec.gov 20-F FY2025 grep drone|unmanned|UAV (via WebFetch, first 200,000 of 210,257 characters: no hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://nl.i-sec.com/",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.i-sec.com/",
+    "result": "blocked"
+   },
+   {
+    "url": "https://web.archive.org/web/20251208163653/https://www.i-sec.com/nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm",
+    "result": "ok via WebFetch (blocked for curl and Firecrawl: 'Undeclared Automated Tool')"
+   }
+  ],
+  "gaps": "No I-SEC Nederland stand-alone revenue (KvK accounts not read); the revenue recorded is the ICTS group's Netherlands segment. sec.gov refuses automated clients without a contact e-mail in the User-Agent (not sent, per privacy rules); the 20-F was read through WebFetch, which found no drone, UAV, unmanned or robot wording. www.i-sec.com blocks bots (403); only the Wayback copy of the NL page was read. A WebSearch hit shows an ICTS UK & Ireland brochure listing 'Security Drone Services', but ICTS UK & Ireland (ICTS Europe lineage) is not listed among ICTS International N.V.'s subsidiaries in the 20-F excerpt read, so it is not recorded.",
+  "summary": "I-SEC Nederland is ICTS International's Dutch aviation-security company (Schiphol screening and security). Its site (blocked; Wayback copy) and the group's FY2025 20-F show no drones, docks or counter-drone work. Netherlands segment revenue was USD 111.8M in 2025 (group figure)."
+ },
+ {
+  "account_id": "b8082389-a033-475b-863c-a3f78e5b4031",
+  "name": "ICTS International N.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://www.i-sec.com/",
+   "status": "not found",
+   "note": "No ICTS International corporate website found; the aviation security business trades as I-SEC (www.i-sec.com, blocked to bots). Filings are on SEC EDGAR (CIK 1010134)."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "",
+   "found_on": "",
+   "note": "No company page URL in search results. The earlier LinkedIn pass recorded https://www.linkedin.com/company/icts-international-nv-ictsf- (352 followers)."
+  },
+  "revenue": [
+   {
+    "amount": 534400000,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "filing",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm",
+    "quote": "Total revenue in 2025 was $534.4 million compared to $483.3 million in 2024.",
+    "note": "ICTS International N.V. Form 20-F, fiscal year ended December 31, 2025. Read via WebFetch (sec.gov returns 403 to curl and Firecrawl)."
+   }
+  ],
+  "employees": {
+   "value": "9,895 (Dec 31, 2025, group)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm",
+   "quote": "As of December 31, 2025, the Company has 9,895 employees",
+   "note": "Partial sentence as returned by WebFetch."
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": "",
+    "note": "Listed holding company (OTC: ICTSF), Schiphol."
+   },
+   "regional_bodies": [
+    {
+     "name": "I-SEC International Security B.V.",
+     "place": "Netherlands",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm"
+    },
+    {
+     "name": "I-SEC Nederland B.V.",
+     "place": "Netherlands",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm"
+    },
+    {
+     "name": "I-SEC Spain Holdings B.V.",
+     "place": "Spain",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm"
+    },
+    {
+     "name": "I-SEC Nordic Holding B.V.",
+     "place": "Denmark/Sweden",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm"
+    },
+    {
+     "name": "I-SEC German Holding B.V.",
+     "place": "Germany",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm"
+    },
+    {
+     "name": "I-SEC Tech B.V.",
+     "place": "Netherlands",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm"
+    },
+    {
+     "name": "Huntleigh U.S.A.",
+     "place": "USA",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm"
+    },
+    {
+     "name": "AU10TIX (66.30%)",
+     "place": "Israel",
+     "source_url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.i-sec.com/",
+    "why": "blocked",
+    "looking_for": "Group news/technology pages for any drone detection or counter-UAS offer"
+   }
+  ],
+  "searches": [
+   "nl.i-sec.com, www.i-sec.com, i-sec.com (curl: 403; Firecrawl: 403)",
+   "Wayback https://web.archive.org/web/2026/https://nl.i-sec.com/ (ok, redirects to 20251208 copy of www.i-sec.com/nl)",
+   "WebSearch: I-SEC OR \"ICTS International\" drone OR \"drone detection\" OR \"counter-drone\" security aviation",
+   "WebSearch: \"ICTS International N.V.\" website investor relations Schiphol OR \"I-SEC Tech\"",
+   "WebSearch: linkedin.com/company \"I-SEC Nederland\" OR \"ICTS International\" (no company page in results)",
+   "sec.gov 20-F FY2025 grep drone|unmanned|UAV (via WebFetch, first 200,000 of 210,257 characters: no hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://nl.i-sec.com/",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.i-sec.com/",
+    "result": "blocked"
+   },
+   {
+    "url": "https://web.archive.org/web/20251208163653/https://www.i-sec.com/nl",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1010134/000117891326002313/zk2635115.htm",
+    "result": "ok via WebFetch (blocked for curl and Firecrawl: 'Undeclared Automated Tool')"
+   }
+  ],
+  "gaps": "sec.gov refuses automated clients without a contact e-mail in the User-Agent (not sent, per privacy rules); the 20-F was read through WebFetch, which found no drone, UAV, unmanned or robot wording. www.i-sec.com blocks bots (403); only the Wayback copy of the NL page was read. A WebSearch hit shows an ICTS UK & Ireland brochure listing 'Security Drone Services', but ICTS UK & Ireland (ICTS Europe lineage) is not listed among ICTS International N.V.'s subsidiaries in the 20-F excerpt read, so it is not recorded. Subsidiary place names for Nordic/Huntleigh/AU10TIX are from WebSearch summaries of the 20-F, not verbatim quotes.",
+  "summary": "ICTS International N.V. (Schiphol, listed OTC) owns the I-SEC aviation-security companies in the Netherlands, Germany, Spain, the Nordics and Japan, plus Huntleigh USA and a stake in AU10TIX. Its FY2025 20-F shows no drone, dock or counter-drone activity. Group revenue was USD 534.4M in 2025."
+ },
+ {
+  "account_id": "aff3ea3a-f63e-4498-b958-56720035e2d4",
+  "name": "Intergarde B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://intergarde.nl/",
+   "status": "ok",
+   "note": "WordPress site; all 52 sitemap URLs read with curl, drone pages also with Firecrawl. HQ Withuisveld 18, Maastricht."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/intergarde/",
+   "found_via": "website footer",
+   "found_on": "https://intergarde.nl/"
+  },
+  "revenue": [
+   {
+    "amount": 17500000,
+    "currency": "EUR",
+    "fiscal_year": 2018,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-omzet-groei-pbos/",
+    "quote": "Intergarde moest een plek inleveren ten opzichte van 2017, ondanks dat de omzet groeide naar 17,5 miljoen euro (+ 1,1 miljoen euro).",
+    "note": "Kept from input; Security Management omzetonderzoek PBO's 2018 (published 2 Dec 2019), company-supplied. Translation: 'Intergarde lost a place compared with 2017 despite revenue growing to EUR 17.5 million (+1.1 million).' The FY2019 survey (Jan 2021) lists Intergarde in the top 10 but its figure is only in the magazine. No newer figure found."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Intergarde's 'Drone Control' service at business park Beatrixhaven, Maastricht: a BVLOS drone takes off automatically on alarm and streams to Intergarde's control room; LUGN Security supplies drone, permits and certified pilots, Intergarde's meldkamer directs and dispatches patrols.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "Bedrijventerrein Beatrixhaven, Maastricht (initiative of SBBM and SIM)",
+    "quote": "De samenwerking is daarbij helder verdeeld. LUGN Security verzorgt onder meer de drone, vergunningen en gecertificeerde piloten. Intergarde houdt vanuit de meldkamer de regie: wij bepalen wanneer de drone wordt ingezet, beoordelen de livebeelden en sturen indien nodig onze surveillanten aan.",
+    "quote_en": "The work is clearly split. LUGN Security provides the drone, permits and certified pilots. Intergarde keeps control from the control room: we decide when the drone is used, assess the live images and dispatch our patrol officers if needed.",
+    "source_url": "https://intergarde.nl/drone-control-officieel-gelanceerd-op-de-beatrixhaven/",
+    "page_date": "2026-11-13 (article:published_time)"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "BVLOS 24/7 remote flying at Beatrixhaven starts from 26 November; the drone can be airborne within 30 seconds and over the farthest company within 2.5 minutes.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "Beatrixhaven, Maastricht",
+    "quote": "Een belangrijk onderdeel van Drone Control is de mogelijkheid om BVLOS te vliegen: Beyond Visual Line of Sight. De drone stijgt automatisch op en kan op afstand worden bestuurd. Binnen 30 seconden kan de drone in de lucht zijn. Vanaf 26 november wordt deze manier van vliegen ingezet, waarbij de drone 24/7 op afstand bestuurd kan worden.",
+    "quote_en": "An important part of Drone Control is BVLOS flight. The drone takes off automatically and can be flown remotely. It can be airborne within 30 seconds. From 26 November this way of flying is used, with the drone remotely controlled 24/7.",
+    "source_url": "https://intergarde.nl/drone-control-officieel-gelanceerd-op-de-beatrixhaven/",
+    "page_date": "2026-11-13 (article:published_time)"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Intergarde announced it is the first Dutch control room to work with LUGN Security on security drones; drones are flown remotely from the LUGN Control Center.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Intergarde zet een grote stap in moderne beveiliging door als eerste Nederlandse meldkamer samen te werken met LUGN Security voor de inzet van beveiligingsdrones.",
+    "quote_en": "Intergarde takes a big step in modern security as the first Dutch control room to work with LUGN Security on deploying security drones.",
+    "source_url": "https://intergarde.nl/intergarde-versterkt-beveiliging-met-inzet-van-drones-dankzij-samenwerking-met-lugn/",
+    "page_date": "2025-11-26 (article:published_time)"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "trial",
+    "summary": "Pilot of drone security on Beatrixhaven as an addition to existing measures.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "Beatrixhaven, Maastricht (SBBM and SIM)",
+    "quote": "Hier is een innovatieve pilot gestart waarbij dronebeveiliging wordt ingezet als aanvulling op bestaande beveiligingsmaatregelen.",
+    "quote_en": "Here an innovative pilot has started using drone security as an addition to existing security measures.",
+    "source_url": "https://intergarde.nl/dronebeveiliging-op-beatrixhaven-innovatie-die-veiligheid-dichterbij-brengt/",
+    "page_date": "2026-09-24 (article:published_time)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "LUGN Security",
+    "relation": "Intergarde's Drone Control service is developed with and run by LUGN Security (drone, permits, pilots; LUGN Control Center), with Intergarde's control room directing.",
+    "quote": "Met Drone Control voegen we de nieuwste technologie toe aan onze dienstverlening; ontwikkeld in samenwerking met LUGN Security, specialist in drone- en sensorintegratie.",
+    "source_url": "https://intergarde.nl/diensten/drone-control/",
+    "page_date": "no date on page"
+   }
+  ],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": "",
+    "note": "No parent named. Polygarde (social enterprise, part of Intergarde since 2021) now trades under the Intergarde name (post 2026-10-13)."
+   },
+   "regional_bodies": [
+    {
+     "name": "Intergarde head office",
+     "place": "Withuisveld 18, Maastricht",
+     "source_url": "https://intergarde.nl/contact/"
+    },
+    {
+     "name": "Intergarde dienstwoning (service house)",
+     "place": "Echt (Limburg)",
+     "source_url": "https://intergarde.nl/nieuwe-dienstwoning-in-echt-een-mooie-stap-in-onze-groei-binnen-limburg/"
+    },
+    {
+     "name": "Polygarde (now Intergarde)",
+     "place": "Maastricht",
+     "source_url": "https://intergarde.nl/polygarde-gaat-verder-onder-de-naam-intergarde/"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "intergarde.nl post/page/diensten sitemaps: every page grepped for drone|lugn|dock",
+   "WebSearch: securitymanagement.nl omzetonderzoek PBO's 2022 OR 2023 OR 2024 omzet Intergarde D&B MAATbeveiliging",
+   "WebSearch: Intergarde Maastricht omzet miljoen 2023 OR 2024 OR 2025 beveiliging (no newer figure; an unclear 2019 USD 20.3M directory entry for 'Intergarde Veilig Venlo B.V.' not used)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://intergarde.nl/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/sitemap_index.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/drone-control/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-omzet-groei-pbos/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzetonderzoek-pbos-2019-g4s-blijft-de-nummer-1/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/samen-sterk-voor-veiligheid-op-maastrichtse-bedrijventerreinen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/waarom-zijn-controle-rondes-essentieel-voor-veiligheid/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/nieuwe-look-vertrouwde-veiligheid/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/waarom-evenementenbeveiliging-zon-leuke-tak-van-sport-is/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/polygarde-sluit-zich-aan-bij-social-enterprise-nl/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/intergarde-versterkt-beveiliging-met-inzet-van-drones-dankzij-samenwerking-met-lugn/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/beveiliger-in-opleiding-bij-intergarde/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/maatschappelijk-impact-in-de-praktijk-samen-iets-betekenen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/intergarde-stijgt-in-de-mt1000-en-sluit-het-jaar-sterk-af/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/samen-sterk-in-de-beveiliging-john-en-jules-zijn-het-visitekaartje-van-intergarde/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/afscheid-van-sjaak-en-wouter-een-blijvende-indruk-bij-intergarde/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/nieuwe-dienstwoning-in-echt-een-mooie-stap-in-onze-groei-binnen-limburg/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/intergarde-polygarde-en-vista-college-bundelen-hun-krachten-voor-veiligheid-in-de-zorg/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/intergarde-en-polygarde-opnieuw-vca-en-iso-9001-gecertificeerd/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/intergarde-behaalt-en-50518-certificering-voor-alarmcentrale/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/samen-sterker-in-zorg-en-veiligheid-een-praktijkgericht-scholingstraject-voor-de-zorg/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/investeren-in-kennis-versterken-van-kwaliteit-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/intergarde-en-polygarde-opnieuw-gecertificeerd-voor-keurmerk-beveiliging-en-maatschappelijk-verantwoord-beveiligen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/kennisontwikkeling-binnen-intergarde-glenn-behaalt-dhm-diploma/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/glanerbrook-kiest-voor-integrale-veiligheid/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/moveoo-kiest-voor-een-partner-op-het-gebied-van-beveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/dronebeveiliging-op-beatrixhaven-innovatie-die-veiligheid-dichterbij-brengt/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/bonnefanten-kiest-opnieuw-voor-intergarde/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/polygarde-gaat-verder-onder-de-naam-intergarde/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/nederlandse-primeur-eerste-beveiligers-slagen-voor-opleiding-museumbeveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/drone-control-officieel-gelanceerd-op-de-beatrixhaven/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/algemene-voorwaarden/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/contact/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/cookie-verklaring/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/privacy-verklaring/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/nieuws/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/over-intergarde/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/advies-integrale-veiligheid/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/intergarde-inclusief/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/certificaten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/certificaten-copy/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/videotoezicht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/alarmcentrale/aansluiting-alarmcentrale/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/alarmcentrale/persoonsalarmering/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/beveiligingstechniek/toegangscontrole/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/beveiligingstechniek/branddetectie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/beveiligingstechniek/inbraakbeveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/beveiligingstechniek/camerabewaking/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/mobiele-surveillance/mobiele-surveillance/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/alarmcentrale/alarmverificatie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/mobiele-surveillance/keyholding-alarmopvolging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/facilitair/safety-host/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/facilitair/receptiediensten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://intergarde.nl/diensten/bewaking/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Intergarde pages use no dock words and name no drone or dock maker, so no dock is recorded even though the drone 'stijgt automatisch op' (takes off automatically); LUGN's own site/records (FlytBase user per CRM and the LinkedIn pass) likely show the dock. The site testimonial ('responstijd ... met 70% verkort', railway graffiti case study) is unattributed and not recorded. No revenue newer than FY2018; no employee count on site.",
+  "summary": "Intergarde (Maastricht) runs 'Drone Control' with our partner LUGN Security: since a Nov 2025 announcement and a Beatrixhaven pilot, a BVLOS drone launches automatically on alarms at Beatrixhaven business park, flown by LUGN pilots and directed from Intergarde's control room, going 24/7 BVLOS from 26 Nov 2026. Dock maker and software are not named on Intergarde's pages. Newest revenue is EUR 17.5M (2018 ranking)."
+ },
+ {
+  "account_id": "0eb705e1-fb7b-48f4-b2f1-dbfea2865ec3",
+  "name": "Klaassen Total Security B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://klaassentotalsecurity.nl/",
+   "status": "changed",
+   "note": "Input had no website; the domain comes from the e-mail on a Kiwa EN 50518 certificate found by WebSearch and was confirmed by the site itself. WordPress site, 95 content URLs in its sitemaps, all read with curl."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/klaassen-total-security-b-v-/",
+   "found_via": "website footer",
+   "found_on": "https://klaassentotalsecurity.nl/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "KLAASSEN TOTAL SECURITY b.v. met zijn zusterbedrijf animale beveiliging b.v.",
+    "source_url": "https://klaassentotalsecurity.nl/",
+    "note": "No parent named; works as a group with sister company Animale Beveiliging B.V. (Helmond). Contact: Nico Klaassen."
+   },
+   "regional_bodies": [
+    {
+     "name": "Animale Beveiliging B.V. (sister company)",
+     "place": "Helmond",
+     "source_url": "https://klaassentotalsecurity.nl/"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "WebSearch: \"Klaassen Total Security\" (Kiwa certificate K101954 gave the domain)",
+   "klaassentotalsecurity.nl sitemaps: all 95 content pages grepped for 'drone' (0 hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://careers.kiwa.com/api/certificatefinder/download/K101954-2",
+    "result": "not opened (search snippet only)"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/wp-sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/sitemap_index.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2020/07/13/landelijke-toename-in-aantal-inbraken/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2020/07/27/audit-iso9001-en-keurmerk-beveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2020/08/03/lastige-jongeren-in-pompstation/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2020/08/10/verhuizing-mobiele-surveillance/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2020/10/29/allround-beveiligers-gezocht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2021/06/04/collectieve-beveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2021/06/10/fraude/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2021/06/24/maar-liefst-twee-keer-inbraakpoging-voorkomen-in-week-tijd-nieuwsbron-sbh/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2022/02/24/samen-sterk-in-de-praktijk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2022/04/28/nieuwe-bedrijfsfilm/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2022/04/29/allrond-beveiliger-gezocht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2022/06/02/dashcams-in-surveillanceautos/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2022/08/30/drie-keer-betrapt-door-surveillancedienst/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2022/11/30/beveiligers-voorkomen-inbraak/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2022/12/06/beveiligers-melden-vuurwerkoverlast/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2022/12/08/allround-beveiliger-gezocht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2022/12/22/iso-9001-en-en-50518-certificering-klaassen-total-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2023/06/25/succesvol-herkeurd-2023/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/2023/12/22/inbreker-betrapt-op-heterdaad/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/bedrijfsfilm/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/blocks/footer-nieuwsbrief/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/blocks/footer-over-klaassen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/contact/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/courses/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/detecttower/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/nieuws/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/over_ons/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product-category/bags/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product-category/booking/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product-category/hoodies/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product-category/uncategorized/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/adelia-bag-nypd/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/alanya-braided-leather/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/all-star-canvas-hi-converse/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/all-star-print-ox-converse/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/arizona-racer-ox-converse/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/beyond-top-nly-trend/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/bjorn-tee-ss-jack-jones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/brooklyn-long-sleeve-sweater/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/classic-bag-svea/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/daisy-bag-sonia-by-sonia-rykiel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/fluro-big-pullover-designers-remix/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/flying-ninja/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/happy-ninja-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/harissa-o-neck-sweat/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/indigo-blue-tee-lee-jeans/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/jeansmaker-tee-lee-jeans/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/land-tee-jack-jones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/lawrance-polo-tee-jack-jones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/lenox-star-knit-hunkydory/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/lucy-slim-jeans-nok-379-noisy-may/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/luxury-hotel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/magnete-exposure-diesel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/ninja-silhouette-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/on1-jersey-unif/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/osaka-entry-tee-superdry/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/patient-ninja/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/pima-ss-o-neck-noos-selected-homme/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/pink-check-shirt/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/premium-quality-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/print-ls-college-sweat/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/raglan-tee-denim-supply-ralph-lauren/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/randal-tee-jack-jones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/ship-your-idea-3/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/small-fortune-bag-converse/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/ss-crew-california-sub-river-island/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/sunny-tank-selected-femme-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/surfing-in-portugal/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/sweat-blouse-gestuz/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/talifa-bag-nypd/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/u-era-vans/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/u-old-skool-vans/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/u420gkw-nok-799-new-balance-nelly-com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/union-sweater-nly-trend/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/varanise-cn-tee-hilfiger-denim/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/weekend-in-london/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/weekend-in-san-fransico/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/weekend-wine-course/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/wicked-ss-o-neck-selected-homme/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/woo-album-1/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/woo-album-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/woo-album-3/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/woo-album-4/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/woo-logo-3/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/woo-ninja-3/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/woo-single-1/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/woo-single-2/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/product/yoga-course/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/producten_en_diensten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/referentie_overzicht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/referenties/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/registration-success/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/registration/",
+    "result": "ok"
+   },
+   {
+    "url": "https://klaassentotalsecurity.nl/shop/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No revenue or staff figure published; KvK accounts not public. The 'DetectTower' product page (mobile camera tower) has no drone content. News section stops at Dec 2023. SearXNG was rate-limited; WebSearch used.",
+  "summary": "Klaassen Total Security (Helmond/Rosmalen area) runs a certified alarm receiving and video-monitoring centre, mobile patrols, dog handlers and business-park security, together with sister company Animale Beveiliging. Its whole site and searches show no drones, docks or robots. No revenue found."
+ },
+ {
+  "account_id": "0659904c-98b0-4752-9451-72f81f7e975c",
+  "name": "LUGN Security",
+  "country": "NL",
+  "website": {
+   "url": "https://lugnsecurity.com/",
+   "status": "changed",
+   "note": "Input had no website; www.lugnsecurity.com redirects to lugnsecurity.com (WordPress). All 56 sitemap URLs (except Q&A/test pages) read with curl."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/lugn-security/",
+   "found_via": "website footer",
+   "found_on": "https://lugnsecurity.com/ (href carries ?originalSubdomain=nl)"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Operates autonomous security drones in docking stations on or next to client sites, flown remotely (BVLOS) from its LUGN Control Centre on the Brightlands campus in Heerlen.",
+    "maker": "DJI",
+    "model": "Dock 2 / Dock 3 with Matrice drones (per job ad)",
+    "client_or_site": "",
+    "quote": "LUGN Security ontwikkelt en opereert autonome securitydrones vanuit de LUGN Control Centre op de Brightlands Smart Services Campus in Heerlen. Onze drones staan in een dockingstation op of naast het terrein. Onze piloten sturen ze op afstand aan, ook buiten het directe zicht (BVLOS).",
+    "quote_en": "LUGN Security develops and operates autonomous security drones from the LUGN Control Centre on the Brightlands Smart Services Campus in Heerlen. Our drones sit in a docking station on or next to the site. Our pilots fly them remotely, also beyond visual line of sight (BVLOS).",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/lugn-brightlands-symposium-2026/",
+    "page_date": "2026-10-05 (article:published_time)"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "trial",
+    "summary": "Trial with NS (Dutch Railways): LUGN manages droneboxes on train stabling yards as Drone-as-a-Service to catch graffiti sprayers; drones launch automatically on sensor alarms, 24/7 from Heerlen.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "NS (Nederlandse Spoorwegen) stabling yards, incl. Emplacement Fuutlaan Eindhoven",
+    "quote": "LUGN Security beheert de droneboxen op de opstelterreinen en levert de inzet als Drone-as-a-Service. Gaat er een sensor af, dan stijgt de drone automatisch op en patrouilleert hij naar de locatie van de melding.",
+    "quote_en": "LUGN Security manages the drone boxes on the stabling yards and delivers the service as Drone-as-a-Service. When a sensor goes off, the drone takes off automatically and patrols to the alarm location.",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/ns-drones-graffiti/",
+    "page_date": "2026-10-05 (article:published_time)"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Pilot of drone security at Beatrixhaven, Maastricht with Intergarde and SBBM: LUGN flies the drone and handles permits from its Control Centre; Intergarde's control room watches live.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "Bedrijventerrein Beatrixhaven, Maastricht (SBBM, Intergarde)",
+    "quote": "LUGN verzorgt de vluchten, vergunningen en certificeringen. Onze piloten voeren de vluchten uit vanuit de LUGN Control Centre in Heerlen.",
+    "quote_en": "LUGN handles the flights, permits and certifications. Our pilots fly from the LUGN Control Centre in Heerlen.",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/lugn-intergarde-beatrixhaven/",
+    "page_date": "2026-10-05 (article:published_time)"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "24/7 remote service live in the Netherlands and, by Sept 2026, also in Belgium and Germany; Control Centre opened by Constantijn van Oranje-Nassau.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "locations across NL, BE, DE",
+    "quote": "Eerder dit jaar zijn we live gegaan met onze 24/7-dienstverlening: BVLOS-gecertificeerde piloten sturen dag en nacht drones aan op locaties door heel Nederland, en inmiddels ook in België en Duitsland.",
+    "quote_en": "Earlier this year we went live with our 24/7 service: BVLOS-certified pilots fly drones day and night at locations across the Netherlands, and now also in Belgium and Germany.",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/opening-lugn-control-centre/",
+    "page_date": "2026-09-10 (article:published_time)"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Demonstrates a C-UAS (counter-drone) solution: airspace detection triggers a docked security drone to fly to the intruding drone or its pilot's location.",
+    "maker": "Unknown",
+    "model": "",
+    "client_or_site": "",
+    "quote": "We demonstreren tijdens dit event onze C-UAS oplossing",
+    "quote_en": "At this event we demonstrate our C-UAS solution",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/lugn-mobile-unit-counter-drone-c-uas/",
+    "page_date": "2026-07-07 (article:published_time)"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "DJI",
+    "model": "Dock 2 and Dock 3",
+    "role": "operates",
+    "client_or_site": "",
+    "status_words": "job ad: interns learn to fly autonomously and manually with DJI Dock 2 and Dock 3",
+    "quote": "– autonoom en handmatig vliegen met DJI Dock 2 en Dock 3 en Matrice-drones",
+    "quote_en": "– flying autonomously and manually with DJI Dock 2 and Dock 3 and Matrice drones",
+    "source_url": "https://lugnsecurity.com/vacature/stage-remote-drone-operator-mbo-4/",
+    "page_date": "2026-08-05 (article:published_time)"
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock 2 / Matrice 4TD",
+    "role": "writes_about",
+    "client_or_site": "rail yard example",
+    "status_words": "De dronelaag bestaat in dit voorbeeld uit een DJI Dock 2 / Matrice 4TD",
+    "quote": "De dronelaag bestaat in dit voorbeeld uit een DJI Dock 2 / Matrice 4TD met RGB-, wide- en thermische camera’s, voorzien van een interventie-unit met speaker en verlichting.",
+    "quote_en": "In this example the drone layer consists of a DJI Dock 2 / Matrice 4TD with RGB, wide and thermal cameras and an intervention unit with speaker and lights.",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/rail/",
+    "page_date": "2026-03-09 (article:published_time)"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "trial",
+    "client_or_site": "NS stabling yards (e.g. Emplacement Fuutlaan, Eindhoven)",
+    "status_words": "start het spoorbedrijf een proef met automatische securitydrones",
+    "quote": "Na de vlucht keert de drone zelfstandig terug naar het dock om op te laden.",
+    "quote_en": "After the flight the drone returns by itself to the dock to recharge.",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/ns-drones-graffiti/",
+    "page_date": "2026-10-05 (article:published_time)"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "NS Emplacement Fuutlaan, Eindhoven",
+    "status_words": "De drone staat opgesteld in een automatisch oplaadstation op het terrein.",
+    "quote": "De drone staat opgesteld in een automatisch oplaadstation op het terrein. Bij een alarm of melding geeft het NS Security Control Centre (SCC) opdracht om de drone te laten opstijgen.",
+    "quote_en": "The drone is set up in an automatic charging station on the site. On an alarm the NS Security Control Centre orders the drone to take off.",
+    "source_url": "https://lugnsecurity.com/bedrijf/droneoperatie-ns-emplacement-fuutlaan-eindhoven/",
+    "page_date": "2026-05-27 (article:published_time)"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "Securitas Technology open day 2026 (demo)",
+    "status_words": "live demo",
+    "quote": "Bezoekers zagen hoe de drone geautomatiseerd opsteeg uit het dockingstation, een ronde vloog en weer landde om op te laden.",
+    "quote_en": "Visitors saw the drone take off automatically from the docking station, fly a round and land again to recharge.",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/securitas-technology-open-dag-2026/",
+    "page_date": "2026-06-16 (article:published_time)"
+   }
+  ],
+  "dji_dock": "yes",
+  "software": [
+   {
+    "name": "FlytBase",
+    "quote": "In het vliegmanagementsysteem (zoals FlytBase) verschijnt de locatie van de indringer en de vermoedelijke RC-locatie op het operationele dashboard van de dienstdoende drone piloot.",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/kritieke-infrastructuur-wwke-terreinbewaking/",
+    "note": "Page says 'such as FlytBase' for the flight management system in its C-UAS response flow (2026-04-15). The LinkedIn pass also has a LUGN post: 'fully operational and powered by FlytBase flight management software' (not read here)."
+   }
+  ],
+  "uses_flytbase": true,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Intergarde",
+    "relation": "Security company whose control room is connected to the LUGN Control Centre; joint Drone Control service at Beatrixhaven.",
+    "quote": "Intergarde was eerder al de eerste meldkamer die volledig aansloot op de LUGN Control Centre.",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/lugn-intergarde-beatrixhaven/"
+   },
+   {
+    "name": "NS (Nederlandse Spoorwegen)",
+    "relation": "Client: drone trial on stabling yards.",
+    "quote": "Samen met LUGN Security start het spoorbedrijf een proef met automatische securitydrones.",
+    "source_url": "https://lugnsecurity.com/kenniscentrum/ns-drones-graffiti/"
+   }
+  ],
+  "crm_known": [
+   "flytforce: prospect (open_deal) as \"LUGN\"",
+   "flytforce: partner (live) as \"LUGN\""
+  ],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "Twee oprichters. Eén overtuiging.",
+    "source_url": "https://lugnsecurity.com/",
+    "note": "Independent scale-up founded by Alex Hermans and Dirk Bekke; Control Centre on Brightlands Data & AI Campus, Heerlen."
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "lugn.nl, lugnsecurity.nl, lugn.eu, lugn.com, www.lugnsecurity.com (curl probes; lugnsecurity.com is the site)",
+   "LUGN Security Heerlen drone (SearXNG: no results, rate-limited)",
+   "lugnsecurity.com sitemap: every page grepped for dock|dronebox|docking|hangar|laadstation|DJI|FlytBase and for partner-list names"
+  ],
+  "pages_read": [
+   {
+    "url": "https://lugnsecurity.com/sitemap.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/vacature/stage-remote-drone-operator-mbo-4/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/vacature/remote-drone-operator-rdo/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/vacature/afstudeerstage/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/vacature/meeloopstage/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/vacature/open-sollicitatie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/diensten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/vacatures/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/klantportaal/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/over-lugn/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/voor-beveiligingsbedrijven/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/security-as-a-service/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/contact/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/meldkamers/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/controleer-uw-locatie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/festival-events-crowd-management-met-drone-luchtbeelden/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/counterdrone-wat-mag-u-inzetten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/lugn-security-is-erkend-leerbedrijf/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/14-10-2026-siemens-one-security-summit-2026-in-zug/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/criminaliteit-transport-logistiek/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/ctr-zonering-security-drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/lugn-brightlands-symposium-2026/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/lugn-intergarde-beatrixhaven/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/ns-drones-graffiti/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/lugn-nestgen26-dronepatrouilles-spoor/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/opening-lugn-control-centre/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/privacy-by-design-filter/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/kvo-b-werksessie-security-drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/drone-it-yourself/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/security-drones-euralarm/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/politie-bewaken-beveiligen-security-drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/eerste-jubileum-lugn/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/lugn-mobile-unit-counter-drone-c-uas/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/incidentopvolging-patrouilleren-drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/security-drones-tapa-fsr/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/security-drones-vrki/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/securitas-technology-open-dag-2026/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/defensie-bewaken-beveiligen-security-drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/lugn-bij-wdr/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/kritieke-infrastructuur-wwke-terreinbewaking/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/meldkamerplein-security-drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/besparingen-security-drones/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/aegis-avg-ai-inspectie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/alarmopvolging-3-minuten-bedrijventerrein/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/eric-expo-2026/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/fire-safety-security-event-2026/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/rail/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/bedrijf/erp-droneoperatie-ns-emplacement-fuutlaan-eindhoven/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/bedrijf/droneoperatie-ns-emplacement-fuutlaan-eindhoven/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/bedrijf/ns/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/case-study/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/events/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/webinar/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/innovatie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://lugnsecurity.com/kenniscentrum/whitepaper/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Our partner and FlytBase user (CRM), so partner links were not re-researched. No revenue or employee figures on the site; KvK accounts not public. The NS and Beatrixhaven dock pages name no dock maker (DJI Dock 2/3 named only in a job ad and an example page). LUGN's other client names beyond NS, Intergarde/SBBM and Brightlands are not stated on the pages read.",
+  "summary": "LUGN Security (Heerlen) is a drone-security scale-up and our partner: it runs docked security drones (DJI Dock 2 and Dock 3 per its job ad) flown 24/7 BVLOS from its LUGN Control Centre, with FlytBase named as its flight management system. Live work includes an NS rail-yard drone trial (Eindhoven), the Beatrixhaven pilot with Intergarde, and service in NL, BE and DE, plus a C-UAS offer. No revenue figure was found."
+ },
+ {
+  "account_id": "5b5e2377-05fc-4ba4-8c69-af2429e17fe1",
+  "name": "MAATbeveiliging B.V.",
+  "country": "NL",
+  "website": {
+   "url": "https://www.maatbeveiliging.nl/",
+   "status": "ok",
+   "note": "maatbeveiliging.nl redirects to www.; 69 sitemap URLs (pages, news, sectors) read with curl, none mentions drones."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/maatbeveiliging-b-v-/",
+   "found_via": "website footer",
+   "found_on": "https://www.maatbeveiliging.nl/"
+  },
+  "revenue": [
+   {
+    "amount": 35000000,
+    "currency": "EUR",
+    "fiscal_year": null,
+    "scope": "group",
+    "basis": "press",
+    "source_url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-overgenomen-door-sicuritalia/",
+    "quote": "Sicuritalia, marktleider in de particuliere beveiligingssector in Italië, heeft de overname afgerond van de MAAT Group, voornamelijk gespecialiseerd in de beveiliging van grootschalige retail, logistiek en evenementen, met een geconsolideerde omzet van 35 miljoen euro, 900 medewerkers en vestigingen in België, Nederland en Duitsland.",
+    "note": "MAAT Group consolidated revenue (BE, NL, DE), stated in MAAT's own news post dated 17 February 2023; the page does not name the fiscal year (likely 2022, not stated). Translation: '...MAAT Group ... with consolidated revenue of EUR 35 million, 900 employees and offices in Belgium, the Netherlands and Germany.'"
+   },
+   {
+    "amount": 17800000,
+    "currency": "EUR",
+    "fiscal_year": 2017,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.securitymanagement.nl/omzet-particuliere-beveiligingsorganisaties-stabiel/",
+    "quote": "Maat Beveiliging en Profi-Sec Security hebben beide een totaalomzet van 17,8 miljoen euro. Nieuwkomer Maat Beveiliging realiseerde deze omzet volledig met manbeveiliging in Nederland; de activiteiten in Duitsland en België zijn buiten beschouwing gelaten.",
+    "note": "Security Management omzetonderzoek over 2017 (published 3 Sep 2018), Dutch activities only, company-supplied. The FY2018 survey says MAATbeveiliging grew by EUR 1.9M (incl. 0.9M Services) but gives no total on the page."
+   }
+  ],
+  "employees": {
+   "value": "900 (MAAT Group, 2023)",
+   "source_url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-overgenomen-door-sicuritalia/",
+   "quote": "met een geconsolideerde omzet van 35 miljoen euro, 900 medewerkers en vestigingen in België, Nederland en Duitsland"
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "crm_known": [],
+  "structure": {
+   "parent": {
+    "name": "Sicuritalia (via MAAT Group)",
+    "quote": "Sicuritalia, marktleider in de particuliere beveiligingssector in Italië, heeft de overname afgerond van de MAAT Group",
+    "source_url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-overgenomen-door-sicuritalia/"
+   },
+   "regional_bodies": [
+    {
+     "name": "MAATbeveiliging / MAAT Security head office",
+     "place": "Capelle aan den IJssel",
+     "source_url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-overgenomen-door-sicuritalia/"
+    },
+    {
+     "name": "MAAT Group (Belgium: MAAT Security)",
+     "place": "Belgium",
+     "source_url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-overgenomen-door-sicuritalia/"
+    },
+    {
+     "name": "MAAT Group (Germany)",
+     "place": "Germany",
+     "source_url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-overgenomen-door-sicuritalia/"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "www.maatbeveiliging.nl page/brabo_news/brabo_sectors sitemaps: all 69 pages grepped for 'drone' (0 hits)",
+   "WebSearch: MAATbeveiliging OR \"MAAT Security\" drone OR drones beveiliging Sicuritalia (no result naming MAAT)",
+   "WebSearch: securitymanagement.nl omzetonderzoek PBO's 2022 OR 2023 OR 2024 omzet Intergarde D&B MAATbeveiliging"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.maatbeveiliging.nl/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sitemap_index.xml",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/omzet-particuliere-beveiligingsorganisaties-stabiel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitymanagement.nl/krappe-arbeidsmarkt-bedreigt-omzet-groei-pbos/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/beveiliger-opleiding/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/offerte-beveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/disclaimer/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/maat-app/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/bedrijfsbeveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/beveiliging-amsterdam/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/beveiliging-gezocht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/beveiliging-inhuren/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/beveiliging-vacatures/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/beveiliging-vacatures-amsterdam/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/beveiliging-ziekenhuis/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/derving/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/derving-detailhandel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/diefstal-preventie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/retailbeveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/retailsecurity/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/tips-tricks-anticiperen-op-winkeldiefstal/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/winkeldiefstal-door-personeel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/winkelsurveillance/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/winkelsurveillant/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/beveiliger-vacatures/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/beveiliging-werk/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/contact/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/menselijke-maat-in-beveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/privacy-statement/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/baan-als-beveiliger/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/veiligheid-in-de-zorg/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/oplossingen/recherche-en-fraude-onderzoek/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/oplossingen/maat-services/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/oplossingen/maat-academy/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/oplossingen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/oplossingen/winkelbeveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/oplossingen/beveiliging-van-stadscentra/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/oplossingen/beveiliging-van-winkelcentra/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/ons-verhaal/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/team/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/gemeente-den-haag-en-maatbeveiliging-starten-samenwerking/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/de-beveiliger-neemt-het-stokje-over-van-de-politie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/gemeente-amsterdam-en-maatbeveiliging-starten-samenwerking/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-traint-winkelbeveiligers-in-omgaan-met-dementie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-tekent-code-verantwoordelijk-marktgedrag/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-bestaat-10-jaar/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/hudsons-bay-kiest-voor-maatbeveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/training-goed-omgaan-met-dementie-nu-voor-alle-medewerkers-veiligheid-toezicht/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-schrijft-lesboek-winkelbeveiliging/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/campagne-respectvoorbeveiligers-van-start/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/applaus-voor-onze-helden/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/ard-van-der-steur-bezoekt-beveiligers-op-vaccinatiestraten/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/wat-voor-beveiliger-ben-jij-veiligheidsbranche-start-wervingscampagne/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-overgenomen-door-sicuritalia/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/maat-jubilarissen-race/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/president-macron-bij-amare-den-haag/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/beveiliger-roel-in-het-nieuws/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/veiligheid-en-samenwerking-zijn-de-nieuwe-norm-in-het-amsterdamse-winkelgebied/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/albert-en-gino-pakken-dagelijks-dieven-in-drukste-winkelcentrum-van-nederland/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/opening-grootste-zara-ter-wereld/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/actueel/maatbeveiliging-beste-beveiligingsbedrijf-volgens-mt1000-2024/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sectoren/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sectoren/logistiek/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sectoren/onderwijs/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sectoren/kantoren/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sectoren/datacenters/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sectoren/industrie/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sectoren/zorginstellingen/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sectoren/leisure/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sectoren/publieke-sector/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.maatbeveiliging.nl/sectoren/retail/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No Dutch-company revenue newer than FY2017 (ranking); the newest figure is the MAAT Group consolidated EUR 35M without a stated year. Sicuritalia's own drone activities in Italy were not researched (outside this NL account). Not to be confused with Maat Security & Consultancy (Lunteren), which posts about drones at events, or Maat Security (BE).",
+  "summary": "MAATbeveiliging (Capelle aan den IJssel) is a guarding company focused on retail, logistics, events and healthcare, part of the MAAT Group that Italy's Sicuritalia took over in 2023. Its 69 web pages and searches show no drones, docks or robots. MAAT Group revenue was EUR 35M (900 staff) at the 2023 takeover; Dutch revenue was EUR 17.8M in 2017."
+ }
+]

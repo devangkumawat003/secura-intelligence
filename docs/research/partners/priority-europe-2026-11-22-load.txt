@@ -1,0 +1,103 @@
+##### lugn-security dry run
+DRY RUN
+partner LUGN Security → account [0659904c-98b0-4752-9451-72f81f7e975c]
+event nestgen26: "NestGen" 2026  (no dates) · page a004b046 · joins "NestGen"
+  person Alex Hermans: NEW contact @ LUGN Security · appears as speaker: Patrolling Dutch Rail Corridors Against Graffiti and Trespass with Autonomous Docked Drones · page a004b046
+SKIP event twente25: "workshop and demonstration on the use of drone technology for security solutions" not on page 03649d4d or its second pages
+
+DRY RUN SUMMARY: 2 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 1 · left out 0
+##### lugn-security write
+WRITE
+partner LUGN Security → account [0659904c-98b0-4752-9451-72f81f7e975c]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · from "NestGen"
+  CREATE person Alex Hermans → [fdc67191-f35b-4e58-8b84-3fe3df6863f1] @ LUGN Security · page a004b046
+    ADDED appearance Alex Hermans as speaker (pending review) · "Patrolling Dutch Rail Corridors Against Graffiti and Trespass with Aut"
+ADDED event twente25: workshop and demonstration at Twente Airport 2025 [3337a15b-16d2-4576-bd15-3c109e11487d] · dates 2025-10-30→2025-10-30 · from "workshop and demonstration at Twente Airport"
+  ADDED presence LUGN Security as presenter · page 09415557: "Companies such as LUGN and Nestfly demonstrated the possibilities for tackling t" (pending review)
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 1, joined an existing series 1: NestGen) · presences presenter 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### groupe-protec dry run
+DRY RUN
+partner Groupe Protec → account [1d1803d2-e48a-49b3-b03a-fd9bccf2aa6f]
+event nestgen26: "NestGen" 2026  (no dates) · page a004b046 · joins "NestGen"
+  person Philippe Gabet: NEW contact @ Groupe Protec · appears as speaker: How Chanel Automated On-Site Security Response with Fully Air-Gapped Docked Drones · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### groupe-protec write
+WRITE
+partner Groupe Protec → account [1d1803d2-e48a-49b3-b03a-fd9bccf2aa6f]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · from "NestGen"
+  CREATE person Philippe Gabet → [acf940ce-fa79-480a-a547-6b4d3de6a3fb] @ Groupe Protec · page a004b046
+    ADDED appearance Philippe Gabet as speaker (pending review) · "How Chanel Automated On-Site Security Response with Fully Air-Gapped D"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### dronedivision dry run
+DRY RUN
+partner DroneDivision → account [5bed6e3f-db0c-4794-ac25-cc1975ed7f49]
+event nestgen26: "NestGen" 2026  (no dates) · page a004b046 · joins "NestGen"
+  person Stefaan Degryse: NEW contact @ DroneDivision · appears as speaker: How G4S Is Modernizing Security Operations Using Docked Drones with DroneDivision · page a004b046
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### dronedivision write
+WRITE
+partner DroneDivision → account [5bed6e3f-db0c-4794-ac25-cc1975ed7f49]
+FOUND event nestgen26: 2026 [49a92532-45aa-45f6-98e4-777cbcb29506] · from "NestGen"
+  CREATE person Stefaan Degryse → [6536f5c8-8bc5-44f0-afe7-6b597edf0cdc] @ DroneDivision · page a004b046
+    ADDED appearance Stefaan Degryse as speaker (pending review) · "How G4S Is Modernizing Security Operations Using Docked Drones with Dr"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: NestGen) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+
+########## Pass 2 (local Firecrawl), 22 Nov 2026
+##### lugn-security pass 2 dry run
+DRY RUN
+partner LUGN Security → account [0659904c-98b0-4752-9451-72f81f7e975c]
+event eric26: "eRIC: Expo Rampenbestrijding, Incidentmanagement & Crisisbeheersing" 2026 Enschede, NL 2026-04-22→2026-04-23 · page 98ef8993 · new series "eRIC: Expo Rampenbestrijding, Incidentmanagement & Crisisbeheersing"
+  presence LUGN Security as exhibitor · page 98ef8993: "LUGN Security staat samen met het Meldkamerplein op de beursvloer."
+  person Dirk Bekke: NEW contact @ LUGN Security · appears as speaker: duopresentatie over Drone Safety & Security · page 98ef8993
+event stopen26: "Open Dag van Securitas Technology" 2026 Dordrecht, NL 2026-06-18→2026-06-18 · page 3e8d6d0c · new series "Open Dag van Securitas Technology"
+  presence LUGN Security as presenter · page 3e8d6d0c: "Tijdens het evenement lieten we onze drone-in-a-dock live vliegen."
+  person Alex Hermans: EXISTS at LUGN Security [fdc67191-f35b-4e58-8b84-3fe3df6863f1] → link · appears as speaker: presentatie · page 3e8d6d0c
+event brightsym26: "Brightlands Symposium 2026" 2026 Born, NL 2026-09-24→2026-09-24 · page 3310278d · new series "Brightlands Symposium"
+  presence LUGN Security as presenter · page 3310278d: "LUGN demonstreerde haar LUGN Mobile Unit"
+event pvo26: "Criminaliteit in transport en logistiek" 2026 Born, NL 2026-06-30→2026-06-30 · page 11ba1c37 · new series "Criminaliteit in transport en logistiek"
+  presence LUGN Security as organiser · page 11ba1c37: "Deze bijeenkomst wordt georganiseerd in samenwerking met Platform Veilig Onderne"
+event fss25: "FireSafety & Security Congres 2025" 2025 's-Hertogenbosch, NL 2025-10-01→2025-10-01 · page 02848569 · new series "FireSafety & Security Congres"
+  presence LUGN Security as sponsor · page 00c38549: "• LUGN Security • Milestone"
+  person Dirk Bekke: EXISTS at LUGN Security (created earlier this run, eric26) → link · appears as speaker: innovatiereis met securitydrones · page 02848569
+
+DRY RUN SUMMARY: 5 editions in the file · would load 5 (new series 5, joined an existing series 0) · presences exhibitor 1, presenter 2, organiser 1, sponsor 1 · people 1 new, 2 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### lugn-security pass 2 write
+WRITE
+partner LUGN Security → account [0659904c-98b0-4752-9451-72f81f7e975c]
+ADDED event eric26: eRIC: Expo Rampenbestrijding, Incidentmanagement & Crisisbeheersing 2026 [726ad05a-d329-4946-b49b-663ddb36a983] · dates 2026-04-22→2026-04-23 · from "eRIC: Expo Rampenbestrijding, Incidentmanagement & Crisisbeheersing"
+  ADDED presence LUGN Security as exhibitor · page 98ef8993: "LUGN Security staat samen met het Meldkamerplein op de beursvloer." (pending review)
+  CREATE person Dirk Bekke → [39601d00-1052-450d-bf36-637274ce5c05] @ LUGN Security · page 98ef8993
+    ADDED appearance Dirk Bekke as speaker (pending review) · "Samen met dr. ir. Abeje Mersha van Hoge School Saxion, houdt LUGN’s dr"
+ADDED event stopen26: Open Dag van Securitas Technology 2026 [acf9259e-0dd8-48f2-8d4c-3b27bda2ae3c] · dates 2026-06-18→2026-06-18 · from "Open Dag van Securitas Technology"
+  ADDED presence LUGN Security as presenter · page 3e8d6d0c: "Tijdens het evenement lieten we onze drone-in-a-dock live vliegen." (pending review)
+  LINK person Alex Hermans → [fdc67191-f35b-4e58-8b84-3fe3df6863f1] (already at LUGN Security)
+    ADDED appearance Alex Hermans as speaker (pending review) · "oprichter Alex Hermans de huidige status van de markt treffend samen t"
+ADDED event brightsym26: Brightlands Symposium 2026 [5940ef6c-7e21-4012-a58e-c896380f90d8] · dates 2026-09-24→2026-09-24 · from "Brightlands Symposium 2026"
+  ADDED presence LUGN Security as presenter · page 3310278d: "LUGN demonstreerde haar LUGN Mobile Unit" (pending review)
+ADDED event pvo26: Criminaliteit in transport en logistiek 2026 [06d77014-c27b-4de0-9742-d7ece8180feb] · dates 2026-06-30→2026-06-30 · from "Criminaliteit in transport en logistiek"
+  ADDED presence LUGN Security as organiser · page 11ba1c37: "Deze bijeenkomst wordt georganiseerd in samenwerking met Platform Veilig Onderne" (pending review)
+ADDED event fss25: FireSafety & Security Congres 2025 [96c8160e-1e92-4e62-9fbe-a321e541ca22] · dates 2025-10-01→2025-10-01 · from "FireSafety & Security Congres 2025"
+  ADDED presence LUGN Security as sponsor · page 00c38549: "• LUGN Security • Milestone" (pending review)
+  LINK person Dirk Bekke → [39601d00-1052-450d-bf36-637274ce5c05] (already at LUGN Security)
+    ADDED appearance Dirk Bekke as speaker (pending review) · "Tijdens het FireSafety & Security Congres 2025 op 1 oktober in ‘s-Hert"
+
+WRITE SUMMARY: 5 editions in the file · loaded 5 (new series 5, joined an existing series 0) · presences exhibitor 1, presenter 2, organiser 1, sponsor 1 · people 1 new, 2 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### adesco pass 2 dry run
+DRY RUN
+partner Adesco → account [2771d165-f33a-4af9-b05b-6d5fd62fa3df]
+event energiatec26: "ENERGIA.TEC 2026" 2026 Paiania, GR 2026-10-09→2026-10-11 · page 91d588c3 · new series "ENERGIA.TEC"
+  presence Adesco as exhibitor · page 91d588c3: "At ENERGIA.TEC 2026, ADESCO is presenting its range of universal GPRS/LTEM commu"
+
+DRY RUN SUMMARY: 1 editions in the file · would load 1 (new series 1, joined an existing series 0) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0
+##### adesco pass 2 write
+WRITE
+partner Adesco → account [2771d165-f33a-4af9-b05b-6d5fd62fa3df]
+ADDED event energiatec26: ENERGIA.TEC 2026 [7e27038d-a940-44a0-ae93-3ffd9da1c56a] · dates 2026-10-09→2026-10-11 · from "ENERGIA.TEC 2026"
+  ADDED presence Adesco as exhibitor · page 91d588c3: "At ENERGIA.TEC 2026, ADESCO is presenting its range of universal GPRS/LTEM commu" (pending review)
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 1, joined an existing series 0) · presences exhibitor 1 · people 0 new, 0 linked · appearances 0 · contact only 0 · held 0 · skipped/failed 0 · left out 0

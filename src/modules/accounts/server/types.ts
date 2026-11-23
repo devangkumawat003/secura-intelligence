@@ -78,6 +78,8 @@ export type AccountListRow = {
   agencyType: AgencyType | null;
   countryCode: string | null;
   countryName: string | null;
+  /** Region or province, as stored on the account (decision 30: the grey line under Country). */
+  region: string | null;
   /** Drone stage: rule 9.3 v2 over all stage facts (S-local-45). */
   stage: DfrStage | null;
   /** Dock stage: the same rule over the facts about the dock / DFR programme only (S-local-45). */

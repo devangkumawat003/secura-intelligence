@@ -6,6 +6,7 @@ import k from "@/shared/kit/kit.module.css";
 import { AppLink } from "@/shared/ui/app-link";
 import { Card } from "@/shared/ui/card";
 import { ConfirmWithReasonModal } from "@/shared/ui/confirm-with-reason-modal";
+import { QuoteTranslate } from "@/shared/ui/english";
 import { OriginMarker } from "@/shared/ui/origin-marker";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
 import { internalSourceLabel, STANCE_WORDS, TIER_WORDS } from "@/shared/ui/words";
@@ -39,7 +40,7 @@ export function ProofCard({ evidence, onRemove }: { evidence: EvidenceItem; onRe
         <b>{`“${e.quote}”`}</b>
         {e.suffix && <span className={k.muted}>{` ${e.suffix}…`}</span>}
       </p>
-      {e.translation && <span className={k.small}>{`In English: ${e.translation}`}</span>}
+      <QuoteTranslate text={e.quote} english={e.translation} />
       <div className={c.wrap}>
         <TierBadge tier={e.page.tier} />
         <PageTitleLink title={e.page.title} url={e.page.url} href={`/pages/${e.page.id}?evidence=${e.id}`} size="xsmall" />

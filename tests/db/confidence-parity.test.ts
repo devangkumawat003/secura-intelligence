@@ -36,7 +36,7 @@ const con = (item: string, quote?: string) => ({ item, stance: "contradicts" as 
 const SCENARIOS: Scenario[] = [
   { name: "no evidence → unverified", items: {}, evidence: [], expected: { label: "single_weak_source", disputed: false } },
   { name: "Primary alone → confirmed", items: { a: { tier: "primary" } }, evidence: [sup("a")], expected: { label: "verified", disputed: false } },
-  { name: "Strong alone → likely", items: { a: { tier: "strong" } }, evidence: [sup("a")], expected: { label: "likely", disputed: false } },
+  { name: "Strong alone → verified (9.1 v6, owner decision 28)", items: { a: { tier: "strong" } }, evidence: [sup("a")], expected: { label: "verified", disputed: false } },
   { name: "Weak alone → unverified", items: { a: { tier: "weak" } }, evidence: [sup("a")], expected: { label: "single_weak_source", disputed: false } },
   {
     name: "three Weak origins → unverified",
@@ -51,16 +51,16 @@ const SCENARIOS: Scenario[] = [
     expected: { label: "verified", disputed: false },
   },
   {
-    name: "two Strong, same origin (translation) → likely",
+    name: "two Strong, same origin (translation) → verified (one origin is enough since 9.1 v6)",
     items: { a: { tier: "strong" }, b: { tier: "strong", copyOf: "a" } },
     evidence: [sup("a"), sup("b")],
-    expected: { label: "likely", disputed: false },
+    expected: { label: "verified", disputed: false },
   },
   {
-    name: "three copies of one press release count once → likely",
+    name: "three copies of one press release count once → verified (one origin is enough since 9.1 v6)",
     items: { pr: { tier: "strong" }, c1: { tier: "strong", copyOf: "pr" }, c2: { tier: "strong", copyOf: "pr" }, c3: { tier: "strong", copyOf: "pr" } },
     evidence: [sup("c1"), sup("c2"), sup("c3")],
-    expected: { label: "likely", disputed: false },
+    expected: { label: "verified", disputed: false },
   },
   {
     name: "origin counts at its best item's tier (Weak root + Strong copy + other Strong) → confirmed",
@@ -75,11 +75,11 @@ const SCENARIOS: Scenario[] = [
     expected: { label: "verified", disputed: false },
   },
   {
-    name: "copy marked after evidence drops two Strong to one origin → likely",
+    name: "copy marked after evidence drops two Strong to one origin → still verified (9.1 v6)",
     items: { a: { tier: "strong" }, b: { tier: "strong", copyOf: "a" } },
     evidence: [sup("a"), sup("b")],
     linkAfterEvidence: true,
-    expected: { label: "likely", disputed: false },
+    expected: { label: "verified", disputed: false },
   },
   ...(
     [
@@ -88,7 +88,7 @@ const SCENARIOS: Scenario[] = [
       ["strong", "strong", "sources_disagree", false],
       ["primary", "weak", "verified", true],
       ["primary", "strong", "verified", true],
-      ["strong", "weak", "likely", true],
+      ["strong", "weak", "verified", true],
       ["weak", "weak", "sources_disagree", false],
     ] as const
   ).map(

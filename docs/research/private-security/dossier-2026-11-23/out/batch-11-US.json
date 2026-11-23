@@ -1,0 +1,2163 @@
+[
+ {
+  "account_id": "e07ddf16-1f1b-403f-9cc0-a61fcce12309",
+  "website": {
+   "url": "https://www.kastle.com/",
+   "status": "ok",
+   "note": "Kastle, Falls Church, Virginia; 'Founded in Falls Church, Virginia, in 1972' (About page)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/kastle-systems",
+   "found_via": "website footer",
+   "found_on": "https://www.kastle.com/"
+  },
+  "revenue": [
+   {
+    "amount": 140000000,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://www.kastle.com/news/2026-sdm-report",
+    "quote": "Kastle Systems ranks No. 13 on SDM’s 2026 Top Systems Integrators list, with $140 million in North American systems integration revenue.",
+    "note": "Company-supplied figure in SDM's 2026 Top Systems Integrators list (the 2026 list reports the prior year; the page does not state the year). Covers North American systems integration revenue only. The SDM article itself (sdmmag.com) was not opened (blocks tools)."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "i2G Systems (strategic investment, operates independently; anti-drone mentioned only in third-party job listings, not on i2gsystems.com)",
+     "place": "US (Detroit, Chicago, South Bend, Phoenix job listings)",
+     "source_url": "https://www.kastle.com/news/i2g-investment"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.sdmmag.com/articles/105546-sdms-2026-top-systems-integrators-find-their-lane",
+    "why": "blocked",
+    "looking_for": "Kastle's exact 2026 SDM Top Systems Integrators revenue row and fiscal year"
+   }
+  ],
+  "searches": [
+   "Kastle Systems drone (SearXNG)",
+   "site:kastle.com drone (SearXNG)",
+   "\"Kastle Systems\" drone (SearXNG)",
+   "\"Kastle\" drone security dock (SearXNG)",
+   "\"Kastle Systems\" revenue 2025 (SearXNG)",
+   "\"Kastle Systems\" \"drone-in-a-box\" (SearXNG)",
+   "\"i2G Systems\" anti-drone (SearXNG)",
+   "site:i2gsystems.com drone (SearXNG: engines suspended, no results)",
+   "\"Kastle\" \"drone\" security robotics site:kastle.com (SearXNG: no results)",
+   "\"Kastle\" drone security robotics OR \"drone-in-a-box\" OR \"anti-drone\" (WebSearch)",
+   "FAA Part 107 waivers issued: \"Kastle\" (0 rows)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.kastle.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.kastle.com/about",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.kastle.com/news",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.kastle.com/news/i2g-investment",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.kastle.com/news/2026-sdm-report",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.kastle.com/news/2025-power-partner-award-winner",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.i2gsystems.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.i2gsystems.com/solutions.html",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.faa.gov/uas/commercial_operators/part_107_waivers/waivers_issued?saa_field_media_file=Kastle",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No drone, dock or counter-drone words on kastle.com pages read or in site searches; Glassdoor/Indeed snippets (third-party job ads) mention 'robotics, drones' and i2G 'anti-drone…' but were not treated as proof. SearXNG got rate-limited mid-company; switched to WebSearch. Revenue aggregators (RocketReach $147.9M, Business Journals $189M) are estimates and not recorded.",
+  "summary": "Kastle is a managed access-control and video security provider (US and Australia) with no drone or dock offering found on its own site. It made a strategic investment in integrator i2G Systems in March 2025; i2G's own site shows no drone words. Revenue: $140M North American systems integration revenue in SDM's 2026 Top Systems Integrators list (company-supplied).",
+  "name": "Kastle Systems International",
+  "country": "US",
+  "crm_known": []
+ },
+ {
+  "account_id": "9cb0ca76-6c49-4c20-b98b-555795e4399a",
+  "website": {
+   "url": "https://www.landsky.ai/",
+   "status": "ok",
+   "note": "Based in New Jersey (FAQ: 'We are based in New Jersey, but our operations extend across multiple countries.'). Wix site."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/landskyai",
+   "found_via": "website footer",
+   "found_on": "https://www.landsky.ai/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "LandSkyAI runs SkyGuard, a fully managed drone-in-a-box patrol and alarm-response service flown by its own FAA-certified remote pilots.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Autonomous drone-in-a-box patrols, instant alarm response, and 24/7 remote monitoring by FAA-certified pilots. SkyGuard drones, run end to end by our VirtualGuard managed service.",
+    "quote_en": "",
+    "source_url": "https://www.landsky.ai/drone-roboticsecurity",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Hardware-agnostic Drone-as-a-Service: drone-in-a-box, indoor, tethered and long-range VTOL drones, operated and maintained 24/7.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "data centers, campuses, pipelines, warehouses, events (use cases, no named client)",
+    "quote": "SkyGuard is LandSkyAI’s fully managed Drone-as-a-Service for security. We’re hardware agnostic and rigorously vet every solution we offer, so you only get the best drone technology on the market: free-fly drone-in-a-box systems, indoor security drones, tethered drones, and long-range VTOL drones.",
+    "quote_en": "",
+    "source_url": "https://www.landsky.ai/drone-roboticsecurity",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Homepage: 'America’s Premier Drone‑in‑a‑Box Operator'; claims 100,000+ fully remote BVLOS missions.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Fully Remote BVLOS Drone Missions Completed",
+    "quote_en": "",
+    "source_url": "https://www.landsky.ai/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "operates",
+    "summary": "AirGuard: managed drone and drone-pilot detection (Remote ID, DJI tracking, RF, radar, optical).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "facilities, events, critical infrastructure",
+    "quote": "AirGuard is LandSkyAI’s fully managed drone and drone pilot detection solution designed to protect facilities, events, and critical infrastructure from unauthorized drones.",
+    "quote_en": "",
+    "source_url": "https://www.landsky.ai/dronedetection",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "ground_robots",
+    "role": "operates",
+    "summary": "Ground robot patrols as part of the managed service.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "LandSkyAI changes that with a fully managed solution for autonomous drones, counter-drone, and ground robotics.",
+    "quote_en": "",
+    "source_url": "https://www.landsky.ai/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Alliance with PCC Secure: SkyGuard autonomous drone package for executive estates, corporate campuses and commercial sites.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "PCC Secure (implementation partner)",
+    "quote": "SkyGuard integrates an autonomous drone package, capable of conducting aerial patrols, real-time threat detection, and autonomous response, with PCC Secure’s threat analysis, physical security protocols, and emergency planning.",
+    "quote_en": "",
+    "source_url": "https://securitytoday.com/articles/2025/10/08/pcc-secure-and-landskyai-form-strategic-alliance.aspx",
+    "page_date": "2025-10-08 (URL date)"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "",
+    "status_words": "fully managed service; dock included in subscription",
+    "quote": "Drone hardware, dock, and replacement coverage — if a unit goes down, we swap it",
+    "quote_en": "",
+    "source_url": "https://www.landsky.ai/drone-security-cost",
+    "page_date": "no date on page"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "",
+    "status_words": "fully automated 'drone-in-a-box' systems",
+    "quote": "Our solutions feature fully automated 'drone-in-a-box' systems for aerial surveillance and ground robots that use wireless or contact charging.",
+    "quote_en": "",
+    "source_url": "https://vcpost.com/articles/127712/20240627/landskyais-autonomous-drone-and-robot-systems-modernize-security.htm",
+    "page_date": "2024-06-27"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "writes_about",
+    "client_or_site": "Securitas Technology, League City TX; Beaumont CA (cost footnote in LandSkyAI guide; not stated as LandSkyAI deployments)",
+    "status_words": "two docks (cost example)",
+    "quote": "Securitas Tec League City, TX (2026): ~$293K/yr, two docks. Beaumont, CA: $900K over 3 years, four systems ($350K in years 2–3).",
+    "quote_en": "",
+    "source_url": "https://www.landsky.ai/_files/ugd/0caf76_b76c49f8173542e88588a12d7485f51e.pdf",
+    "page_date": "2027 edition buyer's guide (no publish date)"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [
+   {
+    "name": "VirtualGuard (LandSkyAI managed-service platform)",
+    "quote": "By combining the best-in-class technology from our manufacturers with our VirtualGuard platform, we offer a truly automated solution.",
+    "source_url": "https://www.landsky.ai/about"
+   },
+   {
+    "name": "Swarm (LandSkyAI operator platform)",
+    "quote": "Swarm is the secure platform used by LandSkyAI operators to monitor and manage drone detection systems.",
+    "source_url": "https://www.landsky.ai/dronedetection"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Starling",
+    "relation": "Starling Systems logo shown among manufacturers/security companies on LandSkyAI's partner page. Our partner record names only 'Starling'; starling-systems.com is the likeliest match but not confirmed.",
+    "quote": "Trusted by Leading Robotic Manufacturers & Security Companies Worldwide",
+    "source_url": "https://www.landsky.ai/partnerprogram",
+    "page_date": "no date on page"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "Sunflower Labs (Beehive drone-in-a-box maker; competitor dock maker)",
+    "relation": "Sunflower Labs lists LandSkyAI under 'Key partners'; LandSkyAI shows the Sunflower Labs logo on its homepage and partner page. Neither page says which dock LandSkyAI deploys.",
+    "quote": "From integrations with security systems to compliance with cybersecurity standards, our partners help to extend the power of the Beehive system.",
+    "source_url": "https://sunflower-labs.com"
+   },
+   {
+    "name": "AirSight",
+    "relation": "logo on LandSkyAI partner page (counter-drone / airspace security)",
+    "quote": "Trusted by Leading Robotic Manufacturers & Security Companies Worldwide",
+    "source_url": "https://www.landsky.ai/partnerprogram"
+   },
+   {
+    "name": "Fotokite (tethered drones)",
+    "relation": "logo on LandSkyAI partner page",
+    "quote": "Trusted by Leading Robotic Manufacturers & Security Companies Worldwide",
+    "source_url": "https://www.landsky.ai/partnerprogram"
+   },
+   {
+    "name": "Preferred Technologies",
+    "relation": "logo on LandSkyAI partner page",
+    "quote": "Trusted by Leading Robotic Manufacturers & Security Companies Worldwide",
+    "source_url": "https://www.landsky.ai/partnerprogram"
+   },
+   {
+    "name": "PCC Secure",
+    "relation": "strategic alliance, SkyGuard implementation partner (Oct 2025)",
+    "quote": "PCC Secure serves as SkyGuard's strategic implementation partner, conducting site assessments, integrating drone patrols into physical and behavioral security planning, and aligning the system with existing protocols or private security teams.",
+    "source_url": "https://securitytoday.com/articles/2025/10/08/pcc-secure-and-landskyai-form-strategic-alliance.aspx"
+   },
+   {
+    "name": "PSA (security integrator cooperative)",
+    "relation": "PSA added LandSkyAI to its technology partner lineup (search-result headline; article not opened)",
+    "quote": "",
+    "source_url": "https://www.securityinformed.com/news/psa-addition-landskyai-lineup-technology-partners-co-3292-ga-co-1668774746-ga.1668776408.html"
+   }
+  ],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [],
+  "searches": [
+   "site LandSkyAI homepage links",
+   "FAA Part 107 waivers issued: \"LandSky\" / \"Land Sky\" (0 rows)",
+   "LandSkyAI Sunflower Labs drone-in-a-box Hive (WebSearch)",
+   "\"LandSkyAI\" OR \"LandSky AI\" drone security news (WebSearch)",
+   "\"LandSkyAI\" \"DJI Dock\" OR \"Skydio\" OR \"docking station\" OR \"drone dock\" (WebSearch: no LandSkyAI hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.landsky.ai/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.landsky.ai/drone-roboticsecurity",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.landsky.ai/about",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.landsky.ai/partnerprogram",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.landsky.ai/drone-security-cost",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.landsky.ai/faq",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.landsky.ai/dronedetection",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.landsky.ai/blog",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.landsky.ai/_files/ugd/0caf76_b76c49f8173542e88588a12d7485f51e.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://sunflower-labs.com",
+    "result": "ok"
+   },
+   {
+    "url": "https://starling-systems.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securityinfowatch.com/perimeter-security/robotics/unmanned-aerial-vehicles-drones/article/55301947/landskyai-ceo-on-drones-and-the-future-of-perimeter-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://securitytoday.com/articles/2025/10/08/pcc-secure-and-landskyai-form-strategic-alliance.aspx",
+    "result": "ok"
+   },
+   {
+    "url": "https://vcpost.com/articles/127712/20240627/landskyais-autonomous-drone-and-robot-systems-modernize-security.htm",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Dock maker is never named on LandSkyAI pages (hardware agnostic). Sunflower Labs (Beehive) is the probable dock source given the mutual partner listing, but no page says so. No revenue figure found (private start-up; one aggregator lists $200K raised, not recorded). No FAA Part 107 waiver listed under LandSky. CRM already has LandSkyAI as a FlytForce prospect.",
+  "summary": "LandSkyAI (New Jersey) is a pure drone security operator: SkyGuard managed drone-in-a-box patrols with its own remote pilots, AirGuard counter-drone and ground robots. It runs docks but never names the maker; Sunflower Labs (Beehive) lists LandSkyAI as a key partner. No DJI Dock or FlytBase evidence; a Starling logo appears on its partner page.",
+  "name": "LandSkyAI",
+  "country": "US",
+  "crm_known": [
+   "flytforce: prospect (none) as \"Landsky\"",
+   "flytforce: prospect (none) as \"LandSkyAI\""
+  ]
+ },
+ {
+  "account_id": "7b226cb3-1eb8-40b6-99d7-9b81c0061916",
+  "website": {
+   "url": "https://www.mcdean.com/",
+   "status": "ok",
+   "note": "M.C. Dean, Inc., cyber-physical design-build and systems integration; HQ Tysons/McLean, Virginia area."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/m-c-dean-inc/",
+   "found_via": "website footer",
+   "found_on": "https://www.mcdean.com/"
+  },
+  "revenue": [
+   {
+    "amount": 2458777008,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://flo.uri.sh/visualisation/29163421/embed",
+    "quote": "$2,458,777,008",
+    "note": "Kept from known_revenue (ranking, company-supplied). No newer year found; search snippets (Wikipedia, aggregators, 'more than $3 billion') are estimates and not recorded."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Under the US Air Force FPS IV contract M.C. Dean acquires, integrates and sustains base-defense security systems including counter-small UAS equipment.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "FPS IV (Force Protection Site Security Systems Solutions) contract, military sites",
+    "quote": "M.C. Dean supports the Force Protection Site Security Systems Solutions (FPS IV) contract through the acquisition, integration, and sustainment of Integrated Base Defense physical security and force protection electronic security systems, including ESS, IDS, ACS, AECS, surveillance, tactical security, delay/denial, and counter-small unmanned aerial systems and equipment.",
+    "quote_en": "",
+    "source_url": "https://www.mcdean.com/contracts/",
+    "page_date": "no date on page (page metadata modified 2026-10-23)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "M.C. Dean San Jose office",
+     "place": "San Jose, California",
+     "source_url": "https://www.mcdean.com/m-c-dean-expands-california-operations/"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "site:mcdean.com drone (SearXNG)",
+   "\"M.C. Dean\" drone OR counter-UAS OR \"counter-drone\" OR \"drone dock\" (WebSearch: no M.C. Dean hits)",
+   "site:mcdean.com UAS OR counter-drone OR unmanned (SearXNG)",
+   "\"M.C. Dean\" revenue 2025 billion (SearXNG)",
+   "FAA Part 107 waivers issued: \"Dean\" (only an unrelated police department person)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.mcdean.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.mcdean.com/secure/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.mcdean.com/legacy-innovation/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.mcdean.com/news-events/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.mcdean.com/contracts/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.mcdean.com/about/",
+    "result": "404"
+   }
+  ],
+  "gaps": "Only counter-sUAS integration on a federal contract found; no drone operations, docks or drone suppliers named. Employee count not found on the company's own pages (Wikipedia snippet says 5,800; not recorded as proof). CRM already lists M.C. Dean as a FlytForce prospect.",
+  "summary": "M.C. Dean is a large US design-build and cyber-physical systems integrator (federal, data centers, power). The only drone link is counter-small-UAS equipment it integrates under the FPS IV base-defense contract; no drones, docks or partners from our list found. Revenue kept at $2.46B (FY2025, ranking).",
+  "name": "M.C. Dean",
+  "country": "US",
+  "crm_known": [
+   "flytforce: prospect (none) as \"Mcdean\""
+  ]
+ },
+ {
+  "account_id": "bdfeee7d-b5da-4047-95c0-60403432c4ca",
+  "website": {
+   "url": "https://marksman-titan.com/",
+   "status": "ok",
+   "note": "Combined brand of Titan Security Group (Chicago) and Marksman Security Corporation (Fort Lauderdale), merged Sept 2024. Not the same company as our partner Titan Protection (Kansas City)."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "",
+   "found_on": "No LinkedIn link on the homepage or contact page; no company-page URL in search results."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "structure": {
+   "parent": {
+    "name": "Quad-C Management, Inc. (private equity owner of Titan Security Group)",
+    "quote": "Titan is a portfolio company of Quad-C Management, Inc.",
+    "source_url": "https://marksman-titan.com/titan-security-group-and-marksman-security-corporation-announce-strategic-merger-creating-a-boutique-security-services-provider-with-a-national-footprint/"
+   },
+   "regional_bodies": [
+    {
+     "name": "Marksman Titan Atlanta",
+     "place": "Atlanta",
+     "source_url": "https://marksman-titan.com/location/atlanta/"
+    },
+    {
+     "name": "Marksman Titan Birmingham",
+     "place": "Birmingham",
+     "source_url": "https://marksman-titan.com/location/birmingham/"
+    },
+    {
+     "name": "Marksman Titan Center Valley Pa",
+     "place": "Center Valley Pa",
+     "source_url": "https://marksman-titan.com/location/center-valley-pa/"
+    },
+    {
+     "name": "Marksman Titan Central Florida",
+     "place": "Central Florida",
+     "source_url": "https://marksman-titan.com/location/central-florida/"
+    },
+    {
+     "name": "Marksman Titan Charleston South Carolina",
+     "place": "Charleston South Carolina",
+     "source_url": "https://marksman-titan.com/location/charleston-south-carolina/"
+    },
+    {
+     "name": "Marksman Titan Charlotte",
+     "place": "Charlotte",
+     "source_url": "https://marksman-titan.com/location/charlotte/"
+    },
+    {
+     "name": "Marksman Titan Chicago Illinois",
+     "place": "Chicago Illinois",
+     "source_url": "https://marksman-titan.com/location/chicago-illinois/"
+    },
+    {
+     "name": "Marksman Titan Columbus",
+     "place": "Columbus",
+     "source_url": "https://marksman-titan.com/location/columbus/"
+    },
+    {
+     "name": "Marksman Titan Dallas",
+     "place": "Dallas",
+     "source_url": "https://marksman-titan.com/location/dallas/"
+    },
+    {
+     "name": "Marksman Titan Detroit",
+     "place": "Detroit",
+     "source_url": "https://marksman-titan.com/location/detroit/"
+    },
+    {
+     "name": "Marksman Titan Downers Grove Illinois",
+     "place": "Downers Grove Illinois",
+     "source_url": "https://marksman-titan.com/location/downers-grove-illinois/"
+    },
+    {
+     "name": "Marksman Titan Houston",
+     "place": "Houston",
+     "source_url": "https://marksman-titan.com/location/houston/"
+    },
+    {
+     "name": "Marksman Titan Indiana",
+     "place": "Indiana",
+     "source_url": "https://marksman-titan.com/location/indiana/"
+    },
+    {
+     "name": "Marksman Titan Las Vegas",
+     "place": "Las Vegas",
+     "source_url": "https://marksman-titan.com/location/las-vegas/"
+    },
+    {
+     "name": "Marksman Titan Los Angeles",
+     "place": "Los Angeles",
+     "source_url": "https://marksman-titan.com/location/los-angeles/"
+    },
+    {
+     "name": "Marksman Titan Louisville",
+     "place": "Louisville",
+     "source_url": "https://marksman-titan.com/location/louisville/"
+    },
+    {
+     "name": "Marksman Titan Miami Florida",
+     "place": "Miami Florida",
+     "source_url": "https://marksman-titan.com/location/miami-florida/"
+    },
+    {
+     "name": "Marksman Titan Milwaukee",
+     "place": "Milwaukee",
+     "source_url": "https://marksman-titan.com/location/milwaukee/"
+    },
+    {
+     "name": "Marksman Titan Nashville Tennessee",
+     "place": "Nashville Tennessee",
+     "source_url": "https://marksman-titan.com/location/nashville-tennessee/"
+    },
+    {
+     "name": "Marksman Titan Ontario California",
+     "place": "Ontario California",
+     "source_url": "https://marksman-titan.com/location/ontario-california/"
+    },
+    {
+     "name": "Marksman Titan Phoenix",
+     "place": "Phoenix",
+     "source_url": "https://marksman-titan.com/location/phoenix/"
+    },
+    {
+     "name": "Marksman Titan Raleigh",
+     "place": "Raleigh",
+     "source_url": "https://marksman-titan.com/location/raleigh/"
+    },
+    {
+     "name": "Marksman Titan Richmond",
+     "place": "Richmond",
+     "source_url": "https://marksman-titan.com/location/richmond/"
+    },
+    {
+     "name": "Marksman Titan Salt Lake City",
+     "place": "Salt Lake City",
+     "source_url": "https://marksman-titan.com/location/salt-lake-city/"
+    },
+    {
+     "name": "Marksman Titan South Florida",
+     "place": "South Florida",
+     "source_url": "https://marksman-titan.com/location/south-florida/"
+    },
+    {
+     "name": "Marksman Titan Tacoma Wa",
+     "place": "Tacoma Wa",
+     "source_url": "https://marksman-titan.com/location/tacoma-wa/"
+    },
+    {
+     "name": "Marksman Titan Tampa Bay",
+     "place": "Tampa Bay",
+     "source_url": "https://marksman-titan.com/location/tampa-bay/"
+    },
+    {
+     "name": "Marksman Titan Tulsa",
+     "place": "Tulsa",
+     "source_url": "https://marksman-titan.com/location/tulsa/"
+    },
+    {
+     "name": "Titan Electronics (systems integration division)",
+     "place": "",
+     "source_url": "https://marksman-titan.com/titan-electronics/"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"Marksman Titan\" drone (SearXNG: engines suspended, no results)",
+   "\"Marksman Titan\" revenue OR \"Security Magazine\" top guard (SearXNG: no results)",
+   "\"Marksman Titan\" security drone OR \"Marksman Titan Security Group\" revenue (WebSearch: no hits for the company)",
+   "\"Titan Security Group\" OR \"Marksman Security\" annual revenue million guard firms ranking (WebSearch: only aggregator estimates)",
+   "FAA Part 107 waivers issued: \"Marksman\" (0 rows)",
+   "homepage HTML grep for 'drone' (none)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://marksman-titan.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://marksman-titan.com/about-marksman-titan-security-group/",
+    "result": "ok"
+   },
+   {
+    "url": "https://marksman-titan.com/service/security-services/remote-security-services/",
+    "result": "ok"
+   },
+   {
+    "url": "https://marksman-titan.com/service/security-services/mobile-patrols/",
+    "result": "ok"
+   },
+   {
+    "url": "https://marksman-titan.com/titan-electronics/",
+    "result": "ok"
+   },
+   {
+    "url": "https://marksman-titan.com/news-resources/",
+    "result": "ok"
+   },
+   {
+    "url": "https://marksman-titan.com/titan-security-group-and-marksman-security-corporation-announce-strategic-merger-creating-a-boutique-security-services-provider-with-a-national-footprint/",
+    "result": "ok"
+   },
+   {
+    "url": "https://marksman-titan.com/contact/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No drone, dock or counter-drone words on any page read. No published revenue: not found in Security Magazine/Robert H. Perry guard lists via search; aggregator figures (ZoomInfo, Zippia) are not used. No site search possible through SearXNG (rate-limited); WebSearch used instead.",
+  "summary": "Marksman Titan Security Group is a guarding, patrol and systems-integration (Titan Electronics) company formed by the 2024 merger of Titan Security Group (Chicago, Quad-C portfolio) and Marksman Security (Fort Lauderdale), with 28 branch locations listed on its site. No drone, dock or partner evidence found, and no published revenue. It is a different company from our partner Titan Protection.",
+  "name": "Marksman Titan Security Group",
+  "country": "US",
+  "crm_known": []
+ },
+ {
+  "account_id": "e10ca19a-f972-40e8-ae3e-f0732035aa31",
+  "website": {
+   "url": "https://noxaero.ai/",
+   "status": "ok",
+   "note": "NOXAERO, 55 South Ave., Suite 3, Garwood, NJ 07027. Sister/'Partner Company' Quick Copper Technologies (IT, access control, video; same town)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/noxaero-ai/",
+   "found_via": "website footer",
+   "found_on": "https://noxaero.ai/ (footer link wrapped in an Outlook safelinks URL)"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "NOXAERO installs on-site drone docks and flies scheduled and alarm-triggered patrols, overseen remotely by its operations team.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "New Jersey commercial and industrial properties (no named client)",
+    "quote": "Noxaero installs on-site drone docks that protect and recharge equipment between flights. Support scheduled patrols and alert-triggered deployments across New Jersey under remote human supervision.",
+    "quote_en": "",
+    "source_url": "https://noxaero.ai/services/drone-in-a-box-security/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Automated drone patrol routes built around each property.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Noxaero builds automated drone patrols around your property’s layout and priority areas.",
+    "quote_en": "",
+    "source_url": "https://noxaero.ai/services/autonomous-drone-patrols/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "Drone surveillance service for commercial and industrial properties in New Jersey; also markets DFR to law enforcement.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Noxaero provides drone surveillance for commercial and industrial properties across New Jersey.",
+    "quote_en": "",
+    "source_url": "https://noxaero.ai/services/drone-surveillance-services/",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "operates",
+    "summary": "FAA BVLOS waiver (107.31) issued to NOXAERO, effective 16 Oct 2026 to 31 Oct 2030; it names the DJI Matrice 400 and a docking station specified in the CONOPS (maker not given).",
+    "maker": "DJI",
+    "model": "Matrice 400",
+    "client_or_site": "",
+    "quote": "The remote PIC (RPIC) must (when using the DJI Matrice 400 sUA):",
+    "quote_en": "",
+    "source_url": "https://www.faa.gov/sites/faa.gov/files/107W-2026-02332-Sean-Brown-CoW.pdf",
+    "page_date": "This Certificate of Waiver is effective from October 16, 2026, to October 31, 2030"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "New Jersey sites (none named)",
+    "status_words": "installs on-site drone docks",
+    "quote": "The dock stores the drone, protects it from weather, and keeps it charged and ready between flights.",
+    "quote_en": "",
+    "source_url": "https://noxaero.ai/services/drone-in-a-box-security/",
+    "page_date": "no date on page"
+   },
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "operates",
+    "client_or_site": "",
+    "status_words": "docking station specified in the BVLOS waiver CONOPS (waiver effective 2026-10-16)",
+    "quote": "Operations conducted under this Waiver may only occur with the make and model sUAS described in the waiver application. This includes the Docking Station specified in the CONOPS.",
+    "quote_en": "",
+    "source_url": "https://www.faa.gov/sites/faa.gov/files/107W-2026-02332-Sean-Brown-CoW.pdf",
+    "page_date": "2026-10-16"
+   }
+  ],
+  "dji_dock": "unclear",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "DJI (aircraft only)",
+    "relation": "DJI Matrice 400 named in its BVLOS waiver; DJI Avata 360 offered as an expo prize. No dealer/partner relationship shown.",
+    "quote": "Complete the form below to enter for a chance to win a DJI Avata 360.",
+    "source_url": "https://noxaero.ai/2026-police-security-expo/"
+   }
+  ],
+  "structure": {
+   "parent": {
+    "name": "Quick Copper Technologies (listed as 'Partner Company'; IT/security integrator in Garwood NJ that lists NOXAERO the same way)",
+    "quote": "Partner Company- Quick Copper Technologies",
+    "source_url": "https://noxaero.ai/"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.youtube.com/@NOXAERO-AI",
+    "why": "javascript",
+    "looking_for": "video titles naming the dock maker/model (DJI Dock?) and client sites"
+   }
+  ],
+  "searches": [
+   "FAA Part 107 waivers issued: \"Noxaero\" (2 rows: 107W-2026-02332, issued 2026-10-16)",
+   "NOXAERO drone security New Jersey dock DJI (WebSearch: no NOXAERO hits)",
+   "\"Noxaero\" (WebSearch: no hits)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://noxaero.ai/",
+    "result": "ok"
+   },
+   {
+    "url": "https://noxaero.ai/about/",
+    "result": "ok"
+   },
+   {
+    "url": "https://noxaero.ai/services/",
+    "result": "ok"
+   },
+   {
+    "url": "https://noxaero.ai/services/drone-in-a-box-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://noxaero.ai/services/autonomous-drone-patrols/",
+    "result": "ok"
+   },
+   {
+    "url": "https://noxaero.ai/services/drone-surveillance-services/",
+    "result": "ok"
+   },
+   {
+    "url": "https://noxaero.ai/industries/drone-as-first-responder/",
+    "result": "ok"
+   },
+   {
+    "url": "https://noxaero.ai/blog/",
+    "result": "ok"
+   },
+   {
+    "url": "https://noxaero.ai/sitemap/",
+    "result": "ok"
+   },
+   {
+    "url": "https://noxaero.ai/resources/drone-in-a-box-security-guide/",
+    "result": "ok"
+   },
+   {
+    "url": "https://noxaero.ai/2026-police-security-expo/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.faa.gov/sites/faa.gov/files/107W-2026-02332-Sean-Brown-CoW.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://quickcopper.net/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "Dock maker never named on noxaero.ai or in the FAA waiver (CONOPS not public). The waiver names the DJI Matrice 400, which suggests DJI hardware but is not a dock finding, so dji_dock = unclear. Police testimonials on the site (Dunwoody PD, Flagler County SO) are generic 'drone users' quotes, not stated as NOXAERO clients, so not recorded. No revenue found. Local Firecrawl hung during this company; pages read with plain curl. CRM already has NOXAERO as a FlytForce prospect.",
+  "summary": "NOXAERO (Garwood, NJ) is a drone security operator that installs on-site drone docks and flies remote, automated patrols; it also pitches DFR to police. It holds an FAA BVLOS waiver (Oct 2026–Oct 2030) naming the DJI Matrice 400 and an unnamed docking station. No dock maker, software or partner from our list is named.",
+  "name": "NOXAERO",
+  "country": "US",
+  "crm_known": [
+   "flytforce: prospect (none) as \"Noxaero\""
+  ]
+ },
+ {
+  "account_id": "0e7a7aa1-9320-4c88-8a63-48e615d9f5ea",
+  "website": {
+   "url": "https://www.nrg.com/",
+   "status": "ok",
+   "note": "NRG Energy, Inc. (Houston). Energy and home services group; owns Vivint (smart home security) since March 2023 — the likely reason it is on the SSP list. company_type empty in input."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/nrgenergy",
+   "found_via": "website footer",
+   "found_on": "https://www.nrg.com/"
+  },
+  "revenue": [
+   {
+    "amount": 30713000000,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "filing",
+    "source_url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001013871&type=10-K",
+    "quote": "Revenues 2025-01-01 to 2025-12-31: 30713000000 (USD)",
+    "note": "SEC XBRL company facts (us-gaap:Revenues) from Form 10-K accession 0001013871-26-000004, filed 2026-02-24. Prior year 28130000000 (FY2024). Quote is the XBRL value, not prose. Group-wide (energy retail, generation, Vivint Smart Home); Vivint segment revenue not separated."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "Vivint (Vivint Smart Home segment, 'an NRG company')",
+     "place": "Provo, Utah",
+     "source_url": "https://www.vivint.com/company/newsroom/press/vivint-releases-biggest-app-update-ever-introduces-vivint-homeview-total"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://investors.nrg.com/node/45311",
+    "why": "blocked",
+    "looking_for": "FY2025 results release wording for total revenue and Vivint segment figures (403 to curl)"
+   },
+   {
+    "url": "https://www.businesswire.com/news/home/20260223415324/en/NRG-Energy-Inc.-Reports-Full-Year-2025-Financial-Results",
+    "why": "blocked",
+    "looking_for": "same release (403)"
+   }
+  ],
+  "searches": [
+   "NRG Energy drone OR \"drone-in-a-box\" OR \"DJI Dock\" power plant security inspection (WebSearch: nothing NRG-specific)",
+   "NRG Energy full year 2025 results total revenue 10-K Vivint Smart Home segment revenue (WebSearch)",
+   "Vivint NRG home security drone OR \"security drone\" 2025 OR 2026 (WebSearch: no drone product)",
+   "SEC XBRL companyconcept CIK0001013871 us-gaap/Revenues",
+   "FAA Part 107 waivers issued: \"NRG\" (0 rows)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.nrg.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://investors.nrg.com/node/45311",
+    "result": "blocked"
+   },
+   {
+    "url": "https://www.businesswire.com/news/home/20260223415324/en/NRG-Energy-Inc.-Reports-Full-Year-2025-Financial-Results",
+    "result": "blocked"
+   },
+   {
+    "url": "https://nrgenergyinc.gcs-web.com/node/45311",
+    "result": "blocked"
+   },
+   {
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001013871/us-gaap/Revenues.json",
+    "result": "ok"
+   },
+   {
+    "url": "https://dronelife.com/tag/vivint",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No drone, dock or counter-drone evidence for NRG or Vivint; the only drone link is a DroneLife article on a Vivint homeowner survey ('Would You Use a Drone to Secure Your Home?'), which is not an offering. NRG power-plant drone inspection programmes may exist but none was found. Vivint segment revenue not found (only segment Adjusted EBITDA $1,092M in search snippets, not recorded). NRG is a utility group rather than a private security firm; its fit as an SSP account is doubtful.",
+  "summary": "NRG Energy is a US energy and home-services group that owns Vivint smart home security. No drone, dock or partner evidence was found for NRG or Vivint. Group revenue: $30.7B for FY2025 (Form 10-K, SEC XBRL).",
+  "name": "NRG Energy, Inc.",
+  "country": "US",
+  "crm_known": []
+ },
+ {
+  "account_id": "0ec57584-3320-4695-a654-e46195ae043f",
+  "website": {
+   "url": "https://pavion.com/",
+   "status": "ok",
+   "note": "Pavion, service-based systems integrator (fire, security, AV, IT managed services). www.pavion.com redirects to pavion.com."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/pavioncorp/",
+   "found_via": "website footer",
+   "found_on": "https://pavion.com/"
+  },
+  "revenue": [
+   {
+    "amount": 904972750,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://flo.uri.sh/visualisation/29163421/embed",
+    "quote": "$904,972,750",
+    "note": "Kept from known_revenue (ranking, company-supplied). No newer year found."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://pavion.com/about-pavion/locations/",
+    "why": "javascript",
+    "looking_for": "list of Pavion branch locations (map loads by script)"
+   }
+  ],
+  "searches": [
+   "Pavion security integrator drone OR counter-drone OR \"drone detection\" OR robotics (WebSearch: no Pavion drone hits)",
+   "FAA Part 107 waivers issued: \"Pavion\" (0 rows)",
+   "homepage and solution pages grep for drone/UAS/robot (none)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://pavion.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://pavion.com/pavion-solutions/security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://pavion.com/about-pavion/",
+    "result": "ok"
+   },
+   {
+    "url": "https://pavion.com/mergers-acquisitions/",
+    "result": "ok"
+   },
+   {
+    "url": "https://pavion.com/industries/government-defense/",
+    "result": "ok"
+   },
+   {
+    "url": "https://pavion.com/resources/news/",
+    "result": "ok"
+   },
+   {
+    "url": "https://pavion.com/about-pavion/locations/",
+    "result": "empty"
+   }
+  ],
+  "gaps": "No drone, dock, counter-drone or robotics words on Pavion pages read, and no third-party coverage of Pavion drone work. Parent/owner not stated on the pages read. SearXNG site search unavailable (rate-limited).",
+  "summary": "Pavion is a US fire, security and AV systems integrator. No drone, dock, counter-drone or partner evidence was found. Revenue kept at $905M (FY2025, ranking).",
+  "name": "Pavion Corp.",
+  "country": "US",
+  "crm_known": []
+ },
+ {
+  "account_id": "ccd7a82b-26ad-4b0f-b989-3921bc13294c",
+  "website": {
+   "url": null,
+   "status": "not found",
+   "note": "Input had no website. Premier Security (Premier Security Solutions), Michigan: GSOC in Burton MI; a directory lists 134 N Leroy St, Fenton, MI 48430. Its old Squarespace site (salmon-mayflower-b3wy.squarespace.com) has expired; premiersecurity.com is an unrelated Premier Security Systems, Inc."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "",
+   "found_on": "No own website found; no company-page URL seen in search results."
+  },
+  "revenue": [],
+  "employees": {
+   "value": "1,400 hourly guards across 17 states (also stated as 800 hourly guards nationwide in the same case study)",
+   "source_url": "https://flytbase.com/case-studies/premier-security-autonomous-drone-surveillance",
+   "quote": "Premier Security Solutions, a security service provider with 1,400 hourly guards across 17 states, partnered with UVT to deploy autonomous drone surveillance systems at high-value manufacturing facilities."
+  },
+  "drone_operations": [
+   {
+    "kind": "docked_drones",
+    "role": "operates",
+    "summary": "Premier Security flies DJI Dock 2 drones at client manufacturing facilities from its GSOC in Burton, Michigan, with its own Part 107 pilots; 6,000+ flights with UVT.",
+    "maker": "DJI",
+    "model": "Dock 2",
+    "client_or_site": "high-value manufacturing facilities (unnamed); GSOC in Burton, Michigan",
+    "quote": "Hardware Components: DJI Dock 2 autonomous drone systems strategically positioned at client facilities, providing aerial surveillance capabilities with thermal and visual imaging",
+    "quote_en": "",
+    "source_url": "https://flytbase.com/case-studies/premier-security-autonomous-drone-surveillance",
+    "page_date": "no visible date (page metadata 2025-04-29); interview at NestGen '25"
+   },
+   {
+    "kind": "autonomous_drones",
+    "role": "operates",
+    "summary": "Scheduled autonomous patrol flights along pre-programmed routes; operators take manual control for incidents.",
+    "maker": "DJI",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Drones conduct scheduled autonomous patrol flights along pre-programmed routes to monitor facility perimeters and critical areas",
+    "quote_en": "",
+    "source_url": "https://flytbase.com/case-studies/premier-security-autonomous-drone-surveillance",
+    "page_date": "no visible date"
+   },
+   {
+    "kind": "drones",
+    "role": "trial",
+    "summary": "Four-week proof of concept with DJI and UVT using DJI Dock 2 + Matrice 3TD at an American manufacturer in Detroit, under BVLOS waiver 107W-2024-00330.",
+    "maker": "DJI",
+    "model": "Matrice 3TD",
+    "client_or_site": "American manufacturer in Detroit, Michigan",
+    "quote": "In collaboration with an American manufacturer in Detroit, Michigan, commercial security industry leaders Premier Security , DJI , and remote operations pioneers Unmanned Vehicle Technologies (UVT) s pearheaded a four-week proof of concept operation leveraging the DJI Dock 2 for commercial security applications.",
+    "quote_en": "",
+    "source_url": "https://enterprise-insights.dji.com/blog/docked-drones-the-future-of-commercial-security",
+    "page_date": "June 5, 2024"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "operates",
+    "summary": "The system includes drone detection to spot unauthorized drones; further detection systems being explored.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "The system incorporates drone detection capabilities to identify unauthorized aerial vehicles that might be conducting reconnaissance of facilities",
+    "quote_en": "",
+    "source_url": "https://flytbase.com/case-studies/premier-security-autonomous-drone-surveillance",
+    "page_date": "no visible date"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "DJI",
+    "model": "Dock 2",
+    "role": "operates",
+    "client_or_site": "client manufacturing facilities; multiple docks per site",
+    "status_words": "deployed; 'more than 6,000 flights to date'; 'actively expanding'",
+    "quote": "Premier Security and UVT adopted a phased deployment approach, starting with a single drone dock at the initial facility.",
+    "quote_en": "",
+    "source_url": "https://flytbase.com/case-studies/premier-security-autonomous-drone-surveillance",
+    "page_date": "no visible date (metadata 2025-04-29)"
+   },
+   {
+    "maker": "DJI",
+    "model": "Dock 2",
+    "role": "trial",
+    "client_or_site": "American manufacturer, Detroit, Michigan",
+    "status_words": "four-week proof of concept",
+    "quote": "The DJI Dock 2, powered by DJI Flight Hub 2 and integrated with the DJI Matrice 3TD aircraft specifically designed for compatibility with the Dock 2, served as the cornerstone of this mission.",
+    "quote_en": "",
+    "source_url": "https://enterprise-insights.dji.com/blog/docked-drones-the-future-of-commercial-security",
+    "page_date": "June 5, 2024"
+   }
+  ],
+  "dji_dock": "yes",
+  "software": [
+   {
+    "name": "DJI FlightHub 2",
+    "quote": "The DJI Dock 2, powered by DJI Flight Hub 2 and integrated with the DJI Matrice 3TD aircraft specifically designed for compatibility with the Dock 2, served as the cornerstone of this mission.",
+    "source_url": "https://enterprise-insights.dji.com/blog/docked-drones-the-future-of-commercial-security"
+   }
+  ],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "UVT",
+    "relation": "UVT (Unmanned Vehicle Technologies) is Premier's drone partner: trained pilots, regulatory waivers, remote operations; 6,000+ flights together.",
+    "quote": "We've done more than 6,000 flights to date in partnership with UVT, protecting our customer assets and had great success at doing so.",
+    "source_url": "https://flytbase.com/case-studies/premier-security-autonomous-drone-surveillance",
+    "page_date": "no visible date"
+   },
+   {
+    "partner": "DJI",
+    "relation": "DJI co-led the Dock 2 proof of concept with Premier Security and UVT (DJI Enterprise Insights blog).",
+    "quote": "The collaborative effort between the manufacturer, Premier Security, DJI, and Unmanned Vehicle Technologies demonstrated the immense potential of docked drone solutions in revolutionizing commercial security operations to safeguard assets, mitigate security risks, and enhance operational efficiency.",
+    "source_url": "https://enterprise-insights.dji.com/blog/docked-drones-the-future-of-commercial-security",
+    "page_date": "June 5, 2024"
+   }
+  ],
+  "other_drone_suppliers": [
+   {
+    "name": "Cradlepoint / Starlink (connectivity)",
+    "relation": "independent LTE and satellite links for the docks",
+    "quote": "Connectivity Infrastructure: Independent LTE/cellular connections via Cradlepoint modems and Starlink satellite communications, operating completely separate from client networks to address cybersecurity concerns",
+    "source_url": "https://flytbase.com/case-studies/premier-security-autonomous-drone-surveillance"
+   },
+   {
+    "name": "AWS Secure Cloud",
+    "relation": "mission data sharing in the PoC",
+    "quote": "Given the sensitive nature of the data captured during this private security operation, the integration with AWS Secure Cloud provided a robust solution for the swift and secure sharing of mission data.",
+    "source_url": "https://enterprise-insights.dji.com/blog/docked-drones-the-future-of-commercial-security"
+   }
+  ],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "Premier Security Global Security Operations Center (GSOC)",
+     "place": "Burton, Michigan",
+     "source_url": "https://flytbase.com/case-studies/premier-security-autonomous-drone-surveillance"
+    },
+    {
+     "name": "Premier Security (directory listing)",
+     "place": "134 N Leroy St, Fenton, Michigan",
+     "source_url": "https://www.townplanner.com/directory/43016/"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.google.com/search?q=%22Premier+Security+Solutions%22+Burton+Michigan",
+    "why": "empty",
+    "looking_for": "the company's current website and LinkedIn company page (no own site found by tools)"
+   }
+  ],
+  "searches": [
+   "NOXAERO drone security New Jersey dock DJI (WebSearch; surfaced the DJI Insights Premier Security blog)",
+   "\"Premier Security\" Burton Michigan GSOC security guard company website drone (WebSearch)",
+   "\"Todd Lanning\" Premier Security (WebSearch)",
+   "\"Premier Security\" Fenton Michigan security services drones schools (WebSearch)",
+   "domain probes: premiersecurity.com/.us/.net, premiersecurityinc.com, premiersecuritysolutions.com, premiersecurityllc.com, premiersecuritygroup.com, premier-security.us (none are this company)",
+   "FAA Part 107 waivers issued: \"Premier\" / \"Premier Security\" (0 rows)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://flytbase.com/case-studies/premier-security-autonomous-drone-surveillance",
+    "result": "ok"
+   },
+   {
+    "url": "https://enterprise-insights.dji.com/blog/docked-drones-the-future-of-commercial-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.townplanner.com/directory/43016/",
+    "result": "ok"
+   },
+   {
+    "url": "https://salmon-mayflower-b3wy.squarespace.com/aboutus",
+    "result": "404"
+   },
+   {
+    "url": "https://michiganbusinessnetwork.com/premier-security-solutions-for-schools",
+    "result": "ok"
+   },
+   {
+    "url": "https://jobs.flintandgenesee.org/companies/premier-security-solutions/jobs/46093397-unarmed-security-officer-schools",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No own website or LinkedIn found (old Squarespace site expired). The FlytBase case study does not say in its body which fleet software runs the docks; only the DJI PoC names DJI FlightHub 2, so uses_flytbase is left false pending a CRM check. Guard counts in the case study conflict (1,400 vs 800). No revenue found.",
+  "summary": "Premier Security (Premier Security Solutions, Michigan) is a guarding firm that runs DJI Dock 2 drones at client manufacturing sites from its Burton GSOC with partner UVT, after a 2024 four-week DJI Dock 2 proof of concept with DJI and UVT on DJI FlightHub 2. It is a confirmed DJI Dock operator and appears in a FlytBase case study. No website, LinkedIn or revenue found.",
+  "name": "Premier Security",
+  "country": "US",
+  "crm_known": []
+ },
+ {
+  "website": {
+   "url": "https://www.prosegur.us/",
+   "status": "ok",
+   "note": "Prosegur USA (shared site for guarding and integration)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/prosegur",
+   "found_via": "website footer",
+   "found_on": "https://www.prosegur.us/ (global Prosegur group page; no US-specific page linked)"
+  },
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "autonomous_drones",
+    "role": "resells",
+    "summary": "Prosegur USA offers 'Alpha Flight': the Flex Security Alpha mobile surveillance trailer paired with an autonomous drone.",
+    "maker": "",
+    "model": "Alpha Flight (Flex Security trailer + drone)",
+    "client_or_site": "construction sites, parking lots, events (use cases)",
+    "quote": "An advanced security solution that pairs the Alpha platform with an autonomous drone, expanding coverage with aerial visibility and rapid response beyond traditional ground-based surveillance.",
+    "quote_en": "",
+    "source_url": "https://www.prosegur.us/mobile-surveillance-systems",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "writes_about",
+    "summary": "Trailer maker Flex Security (RV Mobile Power) says the Alpha Drone in Alpha Flight is a Sunflower Labs drone-in-a-box (Hive). This is Flex's brochure, not a Prosegur page.",
+    "maker": "Sunflower Labs",
+    "model": "Alpha Drone / Hive",
+    "client_or_site": "",
+    "quote": "Powerful on its own, partnered with Sunflower Labs®, Alpha Drone is a flexible drone-in-a-box solution that integrates with our existing cameras and sensors.",
+    "quote_en": "",
+    "source_url": "https://www.buildersshow.com/assets/docs/ibs/pressKits/PK_206853_FSGSXBrochureFinal.pdf",
+    "page_date": "Copyright© 2025 RV Mobile Power, LLC (no publish date)"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "writes_about",
+    "summary": "Group level (Spain): Prosegur launched an anti-drone protection system in January 2026; no US deployment stated.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Prosegur group (Spain)",
+    "quote": "Prosegur (PSG) has launched its anti-drone protection system to preserve security in sensitive airspaces, such as critical infrastructure, industrial facilities, data centres and transport hubs, as well as large outdoor cultural, musical and sporting events.",
+    "quote_en": "",
+    "source_url": "https://thecorner.eu/?p=123998",
+    "page_date": "28th January 2026"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Sunflower Labs",
+    "model": "Hive (Alpha Drone, sold as Prosegur 'Alpha Flight')",
+    "role": "resells",
+    "client_or_site": "",
+    "status_words": "offered as a product on prosegur.us; no deployment or client named",
+    "quote": "Powerful on its own, partnered with Sunflower Labs®, Alpha Drone is a flexible drone-in-a-box solution that integrates with our existing cameras and sensors.",
+    "quote_en": "",
+    "source_url": "https://www.buildersshow.com/assets/docs/ibs/pressKits/PK_206853_FSGSXBrochureFinal.pdf",
+    "page_date": "2025 brochure (Flex Security). Link to Prosegur: prosegur.us says 'Mobile Surveillance powered by Flex Security' and lists Alpha Flight."
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Flex Security (RV Mobile Power)",
+    "relation": "maker of Prosegur's mobile surveillance trailers incl. Alpha Flight",
+    "quote": "Manufactured in the USA by Flex Security and supported by the expertise of Prosegur Security, these mobile surveillance units combine adv",
+    "source_url": "https://www.prosegur.us/mobile-surveillance-systems"
+   },
+   {
+    "name": "Sunflower Labs (competitor dock maker)",
+    "relation": "drone-in-a-box partner of Flex Security for the Alpha Drone (per Flex brochure)",
+    "quote": "Powerful on its own, partnered with Sunflower Labs®, Alpha Drone is a flexible drone-in-a-box solution that integrates with our existing cameras and sensors.",
+    "source_url": "https://www.buildersshow.com/assets/docs/ibs/pressKits/PK_206853_FSGSXBrochureFinal.pdf"
+   }
+  ],
+  "structure": {
+   "parent": {
+    "name": "Prosegur Compañía de Seguridad, S.A. (Madrid); Prosegur Security business unit",
+    "quote": "“The United States is now our second largest market in terms of sales and the largest in terms of profitability and growth,”",
+    "source_url": "https://www.prosegur.com/en/sobre-nosotros/somos-prosegur/prosegur-security-eeuu/prosegur-security-eeuu-br"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.prosegur.us/about/office-locations",
+    "why": "javascript",
+    "looking_for": "the 30+ US office locations (list loads by script)"
+   },
+   {
+    "url": "https://digitaledition.sdmmag.com/may-2026/f1b-total-annual-revenue-feat/",
+    "why": "blocked",
+    "looking_for": "confirm Prosegur US integration revenue row"
+   }
+  ],
+  "searches": [
+   "Prosegur \"Alpha Flight\" drone trailer (WebSearch)",
+   "\"Flex Security\" \"Alpha Flight\" drone dock trailer (WebSearch; found Flex brochure naming Sunflower Labs)",
+   "Prosegur 2025 annual results revenue \"millones de euros\" ventas 2025 (WebSearch)",
+   "Prosegur USA security guard revenue 2025 top guard companies ranking (WebSearch: only ZoomInfo estimate)",
+   "FAA Part 107 waivers issued: \"Prosegur\" (0 rows)",
+   "prosegur.us pages grep for drone/robot/dock"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.prosegur.us/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/mobile-surveillance-systems",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/security-solutions/hybrid-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/security-services/remote-security-services",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/about/news",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/about/office-locations",
+    "result": "empty"
+   },
+   {
+    "url": "https://www.prosegur.us/careers/innovation",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/security-solutions/integrated-security-systems",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.buildersshow.com/assets/docs/ibs/pressKits/PK_206853_FSGSXBrochureFinal.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://thecorner.eu/?p=123998",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.com/en/sobre-nosotros/somos-prosegur/prosegur-security-eeuu/prosegur-security-eeuu-br",
+    "result": "ok"
+   }
+  ],
+  "account_id": "aaa68d07-6511-4ff6-a386-dce37cab646a",
+  "revenue": [
+   {
+    "amount": 4930000000,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento",
+    "quote": "The group has obtained a consolidated net profit of €119 million, up 52.8%, with total sales of €4.930 billion",
+    "note": "Prosegur group results release, 27 Feb 2026."
+   },
+   {
+    "amount": 2604000000,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento",
+    "quote": "Prosegur Security recorded its highest-ever turnover of €2.604 billion in 2025",
+    "note": "Prosegur Security business unit worldwide (not US only); the release says growth was 'led by Spain and the United States'."
+   }
+  ],
+  "gaps": "No US-only guarding revenue published (ZoomInfo $169.6M estimate not used); group and global Security-unit figures recorded instead. The Alpha Flight drone offer is on prosegur.us but no US deployment, client or dock count is named; the Sunflower Labs dock comes from the trailer maker's brochure. No DJI, FlytBase or partner-list links found. Guarding and integration share one website, so the same drone findings are recorded on both Prosegur US accounts.",
+  "summary": "Prosegur Security USA (Prosegur group, Spain) is a large guarding firm; the US is the group's second-largest Security market. Its site sells 'Alpha Flight', a Flex Security trailer with an autonomous drone that Flex says is a Sunflower Labs drone-in-a-box; no deployment named and no DJI Dock evidence. Group sales €4.93B in 2025 (Security unit €2.604B).",
+  "name": "Prosegur Security",
+  "country": "US",
+  "crm_known": []
+ },
+ {
+  "website": {
+   "url": "https://www.prosegur.us/",
+   "status": "ok",
+   "note": "Prosegur USA (shared site for guarding and integration)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/prosegur",
+   "found_via": "website footer",
+   "found_on": "https://www.prosegur.us/ (global Prosegur group page; no US-specific page linked)"
+  },
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "autonomous_drones",
+    "role": "resells",
+    "summary": "Prosegur USA offers 'Alpha Flight': the Flex Security Alpha mobile surveillance trailer paired with an autonomous drone.",
+    "maker": "",
+    "model": "Alpha Flight (Flex Security trailer + drone)",
+    "client_or_site": "construction sites, parking lots, events (use cases)",
+    "quote": "An advanced security solution that pairs the Alpha platform with an autonomous drone, expanding coverage with aerial visibility and rapid response beyond traditional ground-based surveillance.",
+    "quote_en": "",
+    "source_url": "https://www.prosegur.us/mobile-surveillance-systems",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "writes_about",
+    "summary": "Trailer maker Flex Security (RV Mobile Power) says the Alpha Drone in Alpha Flight is a Sunflower Labs drone-in-a-box (Hive). This is Flex's brochure, not a Prosegur page.",
+    "maker": "Sunflower Labs",
+    "model": "Alpha Drone / Hive",
+    "client_or_site": "",
+    "quote": "Powerful on its own, partnered with Sunflower Labs®, Alpha Drone is a flexible drone-in-a-box solution that integrates with our existing cameras and sensors.",
+    "quote_en": "",
+    "source_url": "https://www.buildersshow.com/assets/docs/ibs/pressKits/PK_206853_FSGSXBrochureFinal.pdf",
+    "page_date": "Copyright© 2025 RV Mobile Power, LLC (no publish date)"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "writes_about",
+    "summary": "Group level (Spain): Prosegur launched an anti-drone protection system in January 2026; no US deployment stated.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Prosegur group (Spain)",
+    "quote": "Prosegur (PSG) has launched its anti-drone protection system to preserve security in sensitive airspaces, such as critical infrastructure, industrial facilities, data centres and transport hubs, as well as large outdoor cultural, musical and sporting events.",
+    "quote_en": "",
+    "source_url": "https://thecorner.eu/?p=123998",
+    "page_date": "28th January 2026"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Sunflower Labs",
+    "model": "Hive (Alpha Drone, sold as Prosegur 'Alpha Flight')",
+    "role": "resells",
+    "client_or_site": "",
+    "status_words": "offered as a product on prosegur.us; no deployment or client named",
+    "quote": "Powerful on its own, partnered with Sunflower Labs®, Alpha Drone is a flexible drone-in-a-box solution that integrates with our existing cameras and sensors.",
+    "quote_en": "",
+    "source_url": "https://www.buildersshow.com/assets/docs/ibs/pressKits/PK_206853_FSGSXBrochureFinal.pdf",
+    "page_date": "2025 brochure (Flex Security). Link to Prosegur: prosegur.us says 'Mobile Surveillance powered by Flex Security' and lists Alpha Flight."
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [
+   {
+    "name": "Flex Security (RV Mobile Power)",
+    "relation": "maker of Prosegur's mobile surveillance trailers incl. Alpha Flight",
+    "quote": "Manufactured in the USA by Flex Security and supported by the expertise of Prosegur Security, these mobile surveillance units combine adv",
+    "source_url": "https://www.prosegur.us/mobile-surveillance-systems"
+   },
+   {
+    "name": "Sunflower Labs (competitor dock maker)",
+    "relation": "drone-in-a-box partner of Flex Security for the Alpha Drone (per Flex brochure)",
+    "quote": "Powerful on its own, partnered with Sunflower Labs®, Alpha Drone is a flexible drone-in-a-box solution that integrates with our existing cameras and sensors.",
+    "source_url": "https://www.buildersshow.com/assets/docs/ibs/pressKits/PK_206853_FSGSXBrochureFinal.pdf"
+   }
+  ],
+  "structure": {
+   "parent": {
+    "name": "Prosegur Compañía de Seguridad, S.A. (Madrid); Prosegur Security business unit",
+    "quote": "“The United States is now our second largest market in terms of sales and the largest in terms of profitability and growth,”",
+    "source_url": "https://www.prosegur.com/en/sobre-nosotros/somos-prosegur/prosegur-security-eeuu/prosegur-security-eeuu-br"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.prosegur.us/about/office-locations",
+    "why": "javascript",
+    "looking_for": "the 30+ US office locations (list loads by script)"
+   },
+   {
+    "url": "https://digitaledition.sdmmag.com/may-2026/f1b-total-annual-revenue-feat/",
+    "why": "blocked",
+    "looking_for": "confirm Prosegur US integration revenue row"
+   }
+  ],
+  "searches": [
+   "Prosegur \"Alpha Flight\" drone trailer (WebSearch)",
+   "\"Flex Security\" \"Alpha Flight\" drone dock trailer (WebSearch; found Flex brochure naming Sunflower Labs)",
+   "Prosegur 2025 annual results revenue \"millones de euros\" ventas 2025 (WebSearch)",
+   "Prosegur USA security guard revenue 2025 top guard companies ranking (WebSearch: only ZoomInfo estimate)",
+   "FAA Part 107 waivers issued: \"Prosegur\" (0 rows)",
+   "prosegur.us pages grep for drone/robot/dock"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.prosegur.us/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/mobile-surveillance-systems",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/security-solutions/hybrid-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/security-services/remote-security-services",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/about/news",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/about/office-locations",
+    "result": "empty"
+   },
+   {
+    "url": "https://www.prosegur.us/careers/innovation",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.us/security-solutions/integrated-security-systems",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.buildersshow.com/assets/docs/ibs/pressKits/PK_206853_FSGSXBrochureFinal.pdf",
+    "result": "ok"
+   },
+   {
+    "url": "https://thecorner.eu/?p=123998",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prosegur.com/en/sobre-nosotros/somos-prosegur/prosegur-security-eeuu/prosegur-security-eeuu-br",
+    "result": "ok"
+   }
+  ],
+  "account_id": "5e840b38-8a16-4715-a363-437187a77c58",
+  "revenue": [
+   {
+    "amount": 373196500,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://digitaledition.sdmmag.com/may-2026/f1b-total-annual-revenue-feat/",
+    "quote": "$373,196,500",
+    "note": "Kept from known_revenue (SDM 2026 Top Systems Integrators, company-supplied). No newer year."
+   },
+   {
+    "amount": 4930000000,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento",
+    "quote": "The group has obtained a consolidated net profit of €119 million, up 52.8%, with total sales of €4.930 billion",
+    "note": "Prosegur group results release, 27 Feb 2026."
+   },
+   {
+    "amount": 2604000000,
+    "currency": "EUR",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://www.prosegur.com/en/media/article/press/prosegur-eleva-beneficio-neto-consolidado-2025-hasta-119-millones-superando-metas-y-consolidando-senda-crecimiento",
+    "quote": "Prosegur Security recorded its highest-ever turnover of €2.604 billion in 2025",
+    "note": "Prosegur Security business unit worldwide (not US only); the release says growth was 'led by Spain and the United States'."
+   }
+  ],
+  "gaps": "Same website as Prosegur Security (guarding); drone findings duplicated. The SDM ranking page (sdmmag.com) blocks tools and was not re-opened. No DJI, FlytBase or partner-list links found; dock maker Sunflower Labs is from the Flex Security brochure, not a Prosegur page.",
+  "summary": "Prosegur Security Integration is Prosegur USA's systems-integration arm ($373M in SDM's 2026 list). It offers the Alpha Flight trailer with an autonomous drone; the trailer maker names Sunflower Labs as the drone-in-a-box. No DJI Dock, FlytBase or partner evidence.",
+  "name": "Prosegur Security Integration",
+  "country": "US",
+  "crm_known": []
+ },
+ {
+  "account_id": "f2ca3600-e072-4a58-84d3-2e4bb069cff9",
+  "website": {
+   "url": "https://protossecurity.com/",
+   "status": "ok",
+   "note": "Protos Security, founded 2006; vendor-managed guarding model (orchestrates local guard vendors and off-duty law enforcement)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/protos-security",
+   "found_via": "website footer",
+   "found_on": "https://protossecurity.com/"
+  },
+  "revenue": [],
+  "employees": {
+   "value": "reach across nearly 100,000 guards in its vendor network (not employees)",
+   "source_url": "https://protossecurity.com/knowledge-hub/",
+   "quote": "Protos Security partnered with LifeWay Network to create human trafficking awareness training for security professionals across its vendor network. The collaboration brings LifeWay Network’s experience in survivor support and education together with Protos’ reach across nearly 100,000 guards in the"
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "structure": {
+   "parent": {
+    "name": "Security Services Holdings, LLC",
+    "quote": "Mark Hjelle is the CEO of Security Services Holdings, LLC as well as Protos Security and its subsidiaries.",
+    "source_url": "https://protossecurity.com/"
+   },
+   "regional_bodies": [
+    {
+     "name": "Blue Star (specialized services unit within Protos)",
+     "place": "",
+     "source_url": "https://protossecurity.com/security-services/specialized-services/"
+    },
+    {
+     "name": "AT-RISK International (acquired; headline on PR Newswire page)",
+     "place": "",
+     "source_url": "https://www.prnewswire.com/news-releases/protos-security-marks-20-years-with-launch-of-ai-driven-security-operations-platform-at-isc-west-2026-302701435.html"
+    }
+   ]
+  },
+  "needs_browser": [],
+  "searches": [
+   "\"Protos Security\" drone OR drones OR \"Security Services Holdings\" revenue (WebSearch: no Protos drone or revenue hits)",
+   "FAA Part 107 waivers issued: \"Protos\" (0 rows)",
+   "protossecurity.com pages grep for drone/UAV/robot/dock"
+  ],
+  "pages_read": [
+   {
+    "url": "https://protossecurity.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://protossecurity.com/security-services/specialized-services/",
+    "result": "ok"
+   },
+   {
+    "url": "https://protossecurity.com/security-services/remote-video-guarding-services/",
+    "result": "ok"
+   },
+   {
+    "url": "https://protossecurity.com/about-protos-security/",
+    "result": "ok"
+   },
+   {
+    "url": "https://protossecurity.com/work-with-us/corporate-development/",
+    "result": "ok"
+   },
+   {
+    "url": "https://protossecurity.com/knowledge-hub/",
+    "result": "ok"
+   },
+   {
+    "url": "https://protossecurity.com/blog/can-robots-replace-human-security-data-centers/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.prnewswire.com/news-releases/protos-security-marks-20-years-with-launch-of-ai-driven-security-operations-platform-at-isc-west-2026-302701435.html",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No drone, dock or counter-drone words found; the only robotics content is a blog post on security robots at data centers (writes about, no drones). No revenue published by Protos or its parent; not found in rankings via search.",
+  "summary": "Protos Security is a US vendor-managed guarding and off-duty law enforcement platform owned by Security Services Holdings, LLC. No drone, dock, partner or revenue evidence was found.",
+  "name": "Protos Security",
+  "country": "US",
+  "crm_known": []
+ },
+ {
+  "account_id": "cac13f26-474b-4fc1-a125-83cdfd4a5649",
+  "website": {
+   "url": "https://pyebarkerfs.com/",
+   "status": "ok",
+   "note": "Pye-Barker Fire & Safety, founded in Atlanta, Georgia; describes itself as 'the largest fully integrated and full-service fire protection, life safety and security services provider in the United States' (news page)."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/pye-barker-fire-&-safety/",
+   "found_via": "website footer",
+   "found_on": "https://www.pyebarkerfs.com/"
+  },
+  "revenue": [
+   {
+    "amount": 2000000000,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://flo.uri.sh/visualisation/29163421/embed",
+    "quote": "$2,000,000,000",
+    "note": "Kept from known_revenue (ranking, company-supplied, round figure). No newer year found."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://pyebarkerfs.com/about-us/acquisitions/",
+    "why": "javascript",
+    "looking_for": "list of acquired regional companies/brands and locations (not read; locations menu is script-driven)"
+   }
+  ],
+  "searches": [
+   "\"Pye-Barker\" drone OR \"drone detection\" OR \"counter-drone\" OR robotics security (WebSearch: no Pye-Barker hits)",
+   "FAA Part 107 waivers issued: \"Pye\" (0 rows)",
+   "pyebarkerfs.com homepage, about, history, news grep for drone/UAV/robot"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.pyebarkerfs.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://pyebarkerfs.com/about-us/overview/",
+    "result": "ok"
+   },
+   {
+    "url": "https://pyebarkerfs.com/about-us/history/",
+    "result": "ok"
+   },
+   {
+    "url": "https://pyebarkerfs.com/news/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "No drone, dock or counter-drone words on pages read and none in third-party coverage. Owner/investor not stated on pages read. Branch/acquisition list not extracted.",
+  "summary": "Pye-Barker Fire & Safety is a large US fire protection, life safety and security services provider built by acquisitions. No drone, dock or partner evidence was found. Revenue kept at $2.0B (FY2025, ranking).",
+  "name": "Pye-Barker Fire & Safety",
+  "country": "US",
+  "crm_known": []
+ },
+ {
+  "account_id": "ead2cc57-5b6e-4910-ac2d-c351aa9c75b5",
+  "website": {
+   "url": "https://www.securitastechnology.com/",
+   "status": "ok",
+   "note": "Securitas Technology (Securitas AB's technology unit, North America and other markets). Site sits behind a Cloudflare check for plain curl; read through local Firecrawl."
+  },
+  "linkedin": {
+   "url": null,
+   "found_via": "",
+   "found_on": "Homepage loads a LinkedIn icon, but no company-page link was extracted from the homepage or blog; not seen in search results."
+  },
+  "revenue": [
+   {
+    "amount": 155113000000,
+    "currency": "SEK",
+    "fiscal_year": 2025,
+    "scope": "group",
+    "basis": "annual_report",
+    "source_url": "https://news.cision.com/securitas/r/securitas-ab-full-year-report-q4-2025---january-december,c4302134",
+    "quote": "Total sales MSEK 155 113 (161 921)",
+    "note": "Securitas AB group total, January–December 2025. Technology and solutions were 34% of group sales per search summary (not recorded as a figure); Securitas Technology's own revenue not broken out on the pages read."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Securitas Technology sells and installs drone detection (RF scanners, radar, optical sensors) and dispatches officers to the drone controller's location.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "corrections facilities, data centers, airports (use cases)",
+    "quote": "Drone security detects and locates nearby drones, and alerts you when they are in the vicinity of your premises.",
+    "quote_en": "",
+    "source_url": "https://www.securitastechnology.com/solutions/drone-detection-security-systems",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Blog: Securitas Technology implements drone detection with RF sensors, radar and camera detection.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Securitas Technology can help you implement the right drone detection system, with a range of different technologies available, including RF sensors, radar and camera detection.",
+    "quote_en": "",
+    "source_url": "https://www.securitastechnology.com/blog/drone-detection-technology-on-rise-2025",
+    "page_date": "22 January 2025"
+   },
+   {
+    "kind": "docked_drones",
+    "role": "sells",
+    "summary": "Group level, Ireland (not this US account): Securitas Ireland offers drone-in-a-box patrol systems; maker not named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "Securitas Ireland",
+    "quote": "Securitas offers drone-in-a-box systems that automatically deploy in response to security triggers.",
+    "quote_en": "",
+    "source_url": "https://www.securitas.ie/products-and-services/electronic-security/drone-solutions/",
+    "page_date": "no date on page"
+   }
+  ],
+  "docks": [
+   {
+    "maker": "Unknown",
+    "model": "",
+    "role": "sells",
+    "client_or_site": "Securitas Ireland (group sister company, not Securitas Technology US)",
+    "status_words": "offers drone-in-a-box systems",
+    "quote": "Housed in secure docking stations, these autonomous drones use high-resolution cameras, sensors, and AI to detect and track threats.",
+    "quote_en": "",
+    "source_url": "https://www.securitas.ie/products-and-services/electronic-security/drone-solutions/",
+    "page_date": "no date on page"
+   }
+  ],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [],
+  "other_drone_suppliers": [],
+  "structure": {
+   "parent": {
+    "name": "Securitas AB",
+    "quote": "Total sales MSEK 155 113 (161 921)",
+    "source_url": "https://news.cision.com/securitas/r/securitas-ab-full-year-report-q4-2025---january-december,c4302134"
+   },
+   "regional_bodies": []
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.securitastechnology.com/",
+    "why": "blocked",
+    "looking_for": "LinkedIn company-page link in footer (Cloudflare to curl; Firecrawl did not return it)"
+   },
+   {
+    "url": "https://www.securitastechnology.com/global-technology-outlook-report-2027",
+    "why": "blocked",
+    "looking_for": "whether the report describes Securitas Technology's own drone/robot offerings"
+   }
+  ],
+  "searches": [
+   "League City Texas drone dock Securitas Technology contract (WebSearch: League City PD uses BRINC via Motorola; no Securitas link)",
+   "\"Securitas Technology\" drone OR \"drone-in-a-box\" OR \"DJI Dock\" OR Skydio OR Percepto partnership (WebSearch)",
+   "Securitas AB full year 2025 report total sales MSEK (WebSearch)",
+   "FAA Part 107 waivers issued: \"Securitas\" (0 rows)"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.securitastechnology.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitastechnology.com/solutions/drone-detection-security-systems",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitastechnology.com/blog/drone-detection-technology-on-rise-2025",
+    "result": "ok"
+   },
+   {
+    "url": "https://news.cision.com/securitas/r/securitas-ab-full-year-report-q4-2025---january-december,c4302134",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.securitas.ie/products-and-services/electronic-security/drone-solutions/",
+    "result": "ok"
+   }
+  ],
+  "gaps": "US: only counter-drone detection found; no drone patrol or dock offer from Securitas Technology itself. Group: Securitas Ireland sells drone-in-a-box (maker not named) and Securitas Germany has a BVLOS approval (search snippet, not opened). A LandSkyAI cost footnote mentions 'Securitas Tec League City, TX (2026)… two docks', but League City's program is a BRINC/Motorola police DFR contract and no page ties it to Securitas Technology, so it is not recorded here. Securitas Technology's own revenue not broken out.",
+  "summary": "Securitas Technology (Securitas AB) sells drone detection systems in the US; no drone operations, docks or partner-list links found for the US unit. Sister company Securitas Ireland sells drone-in-a-box patrols (maker not named). Group sales SEK 155.1bn in 2025.",
+  "name": "Securitas Technology",
+  "country": "US",
+  "crm_known": []
+ },
+ {
+  "account_id": "6c5ccd1d-e328-4195-8f4e-e1caa42ecb01",
+  "website": {
+   "url": "https://www.security101.com/",
+   "status": "ok",
+   "note": "Security 101, nationwide security integrator with local offices in many states."
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/security-101/",
+   "found_via": "website footer",
+   "found_on": "https://www.security101.com/"
+  },
+  "revenue": [
+   {
+    "amount": 300765253,
+    "currency": "USD",
+    "fiscal_year": 2025,
+    "scope": "company",
+    "basis": "ranking",
+    "source_url": "https://digitaledition.sdmmag.com/may-2026/f1b-total-annual-revenue-feat/",
+    "quote": "$300,765,253",
+    "note": "Kept from known_revenue (SDM 2026 Top Systems Integrators, company-supplied). No newer year found."
+   }
+  ],
+  "employees": {
+   "value": "",
+   "source_url": "",
+   "quote": ""
+  },
+  "drone_operations": [
+   {
+    "kind": "autonomous_drones",
+    "role": "sells",
+    "summary": "Security 101 markets integration of autonomous security drones into clients' security systems; no maker, model or client named.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "By integrating autonomous and dynamically controlled security drones into your security framework, you can enhance situational awareness, mitigate potential threats, and respond cohesively and rapidly.",
+    "quote_en": "",
+    "source_url": "https://www.security101.com/solutions/integrated-security-intelligence-technologies/counter-drone-security",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "counter_drone",
+    "role": "sells",
+    "summary": "Counter-drone / drone detection solutions for critical infrastructure, campuses, healthcare, government.",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "To combat these challenges, it is essential to strengthen your airspace security with cutting-edge, counter-drone security solutions.",
+    "quote_en": "",
+    "source_url": "https://www.security101.com/solutions/integrated-security-intelligence-technologies/counter-drone-security",
+    "page_date": "no date on page"
+   },
+   {
+    "kind": "drones",
+    "role": "writes_about",
+    "summary": "Blog posts on drones for physical security (industries, sports venues, supply chain, 4th of July).",
+    "maker": "",
+    "model": "",
+    "client_or_site": "",
+    "quote": "Use thermal imaging during nighttime operations of loading docks, trailer yards and parking areas to identify unauthorized access in restricted areas and provide security teams with additional information before responding.",
+    "quote_en": "",
+    "source_url": "https://www.security101.com/blog/industries-that-can-benefit-from-drones-to-optimize-physical-security",
+    "page_date": "2025-06-25 (page metadata)"
+   }
+  ],
+  "docks": [],
+  "dji_dock": "no evidence found",
+  "software": [],
+  "uses_flytbase": false,
+  "partners": [
+   {
+    "partner": "Avigilon",
+    "relation": "listed technology (manufacturer) partner of Security 101",
+    "quote": "Avigilon ™ , a Motorola Solutions company, provides integrated cloud & AI-powered video security & access control solutions",
+    "source_url": "https://www.security101.com/partners",
+    "page_date": "no date on page"
+   },
+   {
+    "partner": "Genetec",
+    "relation": "listed technology (manufacturer) partner of Security 101",
+    "quote": "Genetec® is a global provider of world-class IP video surveillance, access control and automatic license plate recognition (ALPR) solutions.",
+    "source_url": "https://www.security101.com/partners",
+    "page_date": "no date on page"
+   },
+   {
+    "partner": "Hexagon",
+    "relation": "listed technology (manufacturer) partner of Security 101",
+    "quote": "Hexagon is a global technology company known for its broad range of digital solutions that enhance productivity and quality across geospatial and industrial enterprise applications.",
+    "source_url": "https://www.security101.com/partners",
+    "page_date": "no date on page"
+   },
+   {
+    "partner": "Milestone Systems",
+    "relation": "listed technology (manufacturer) partner of Security 101 (page says 'Milestone')",
+    "quote": "The Milestone® VMS provides a way for customers to monitor, record and retrieve images in digital format while becoming the center of an infrastructure-critical business system with endless possibilities.",
+    "source_url": "https://www.security101.com/partners",
+    "page_date": "no date on page"
+   }
+  ],
+  "other_drone_suppliers": [],
+  "structure": {
+   "parent": {
+    "name": "",
+    "quote": "",
+    "source_url": ""
+   },
+   "regional_bodies": [
+    {
+     "name": "Security 101 local offices (listed by state: AL, AZ, CA x7, CO, CT, DC, FL x8, GA, HI, IL, IN, KY, LA, ME, MA, MI x4, MN, MO, NV, NJ, NM, NY x4, NC, OH x5, PA, SC and more)",
+     "place": "nationwide",
+     "source_url": "https://www.security101.com/locations"
+    }
+   ]
+  },
+  "needs_browser": [
+   {
+    "url": "https://www.security101.com/locations",
+    "why": "javascript",
+    "looking_for": "office names and cities per state (the map/list loads by script)"
+   }
+  ],
+  "searches": [
+   "\"Security 101\" integrator drone OR \"drone-in-a-box\" OR \"counter-drone\" partner announcement (WebSearch: no drone partnership found; 3Si and Alarm.com partnerships only)",
+   "FAA Part 107 waivers issued: \"Security 101\" (0 rows)",
+   "security101.com counter-drone, partners, blog, locations, about pages"
+  ],
+  "pages_read": [
+   {
+    "url": "https://www.security101.com/",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.security101.com/solutions/integrated-security-intelligence-technologies/counter-drone-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.security101.com/partners",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.security101.com/blog/industries-that-can-benefit-from-drones-to-optimize-physical-security",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.security101.com/blog/how-drones-are-changing-the-security-landscape-for-large-sports-venues-1",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.security101.com/locations",
+    "result": "ok"
+   },
+   {
+    "url": "https://www.security101.com/about-us",
+    "result": "ok"
+   }
+  ],
+  "gaps": "The drone page markets autonomous security drones and counter-drone but names no drone, dock or detection maker (Dedrone not listed among partners), no client and no deployment. No docks found.",
+  "summary": "Security 101 is a nationwide US security integrator that markets autonomous security drones and counter-drone detection, without naming makers or deployments. Its partner page lists four of our partners (Avigilon, Genetec, Hexagon, Milestone). No dock or DJI evidence; revenue kept at $300.8M (FY2025, SDM ranking).",
+  "name": "Security 101",
+  "country": "US",
+  "crm_known": []
+ }
+]

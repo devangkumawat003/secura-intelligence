@@ -45,3 +45,6 @@
 ## S-local-95 (19 Nov 2026): page speed
 - `loadRows` reads the hidden-CRM ids at the same time as the signal pages (was after them). Filtering, rule 9.15 `capPriority` and counts stay in TS.
 - Dashboard chart: `getSignalsByWeek` reads RPC `signals_by_day(p_country, p_since, p_hidden_crm)` (reviewed signals per UTC day, hidden-CRM agencies left out) and buckets the weeks here, instead of reading the whole 15-month window.
+
+## Decision 30 (23 Nov 2026): one table pattern
+- Signals list: Account (frozen) · Date · Type · Description · Dock (`DockAtAccountCell` + `getDockSummaries` from `@/modules/accounts/server`) · Evidence.

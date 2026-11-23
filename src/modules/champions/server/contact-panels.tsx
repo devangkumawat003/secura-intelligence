@@ -1,9 +1,12 @@
 import "server-only";
+import { EnglishText } from "@/shared/ui/english";
 import { parseSegment } from "@/shared/segment";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound, redirect } from "next/navigation";
 import { AGENCY_TYPE_LABELS } from "@/modules/accounts";
+import { DockAtAccountCell, getDockSummaries } from "@/modules/accounts/server";
+import type { DockSummary } from "@/modules/claims";
 import { getPersonCore, getPersonJobs } from "@/modules/people/server";
 import { jobCheckCounts } from "@/modules/people";
 import { getActiveBlock } from "@/modules/blocking/server";
@@ -14,6 +17,7 @@ import { requireUser } from "@/shared/auth/session";
 import {
   AiText,
   Card,
+  CellSub,
   DataTable,
   EmptyState,
   EVIDENCE_WORD,
@@ -39,7 +43,6 @@ import {
   Tabs,
   TextLink,
   Timeline,
-  Translated,
   H3,
   Row,
   ClearFiltersButton,
@@ -48,7 +51,7 @@ import {
   type Tone,
 } from "@/shared/kit";
 import { countryName, getScopeCountry, listScopeCountries } from "@/shared/shell/scope";
-import { APPEARANCE_ROLE_WORDS, AUTO_ACCEPT_WORDS, CHAMPION_STATUS_WORDS, V7_CONTACT_WORDS as W } from "@/shared/ui/words";
+import { APPEARANCE_ROLE_WORDS, AUTO_ACCEPT_WORDS, CHAMPION_STATUS_WORDS, V7_ACCOUNT_WORDS as ACCOUNT_WORDS, V7_CONTACT_WORDS as W } from "@/shared/ui/words";
 import {
   contactStatusLine,
   contactStatusWord,
@@ -102,26 +105,42 @@ function WhereToMeet({ r }: { r: ContactRow }) {
 
 const rowKey = (r: ContactRow) => `${r.personId}:${r.accountId}`;
 
-function columns(withAccount: boolean, ids: string[]): Column<ContactRow>[] {
+function columns(withAccount: boolean, ids: string[], docks?: Map<string, DockSummary>): Column<ContactRow>[] {
+  // Decision 30 (23 Nov 2026): frozen name, Status next to it, and on the list the account's country and dock.
   const cols: Column<ContactRow>[] = [
-    { key: "sel", header: <SelectAllCheckbox ids={ids} />, width: "28px", cell: (r) => <RowCheckbox id={rowKey(r)} /> },
+    { key: "sel", header: <SelectAllCheckbox ids={ids} />, frozen: 52, cell: (r) => <RowCheckbox id={rowKey(r)} /> },
     {
       key: "name",
       header: W.columns.name,
+      frozen: true,
+      width: "240px",
       cell: (r) => (
         <Stack gap={1}>
-          <Link href={`/contacts/${r.personId}`} style={{ fontWeight: 600, textDecoration: "none" }}>
+          <Link href={`/contacts/${r.personId}`} style={{ fontWeight: 500, textDecoration: "none" }}>
             {r.name}
           </Link>
           {r.former ? <Small>{W.former}</Small> : null}
         </Stack>
       ),
     },
-    { key: "title", header: W.columns.title, cell: (r) => r.title ?? <Muted>—</Muted> },
-  ];
-  if (withAccount) cols.push({ key: "account", header: W.columns.account, cell: (r) => <Link href={`/accounts/${r.accountId}`}>{r.accountName}</Link> });
-  cols.push(
     { key: "status", header: W.columns.status, help: W.statusHelp, cell: (r) => <StatusCell r={r} /> },
+    { key: "title", header: W.columns.title, cell: (r) => (r.title ? <EnglishText text={r.title} /> : <Muted>—</Muted>) },
+  ];
+  if (withAccount)
+    cols.push(
+      {
+        key: "account",
+        header: W.columns.account,
+        cell: (r) => (
+          <>
+            <Link href={`/accounts/${r.accountId}`}>{r.accountName}</Link>
+            {r.countryCode ? <CellSub>{countryName(r.countryCode)}</CellSub> : null}
+          </>
+        ),
+      },
+      { key: "dock", header: ACCOUNT_WORDS.columns.dock, cell: (r) => <DockAtAccountCell dock={docks?.get(r.accountId)} /> },
+    );
+  cols.push(
     { key: "email", header: W.columns.email, cell: (r) => emailStateWord(r.emailState) },
     { key: "role", header: W.columns.roleLastConfirmed, cell: (r) => roleLastConfirmedWord(r.roleLastConfirmed) },
     { key: "meet", header: W.columns.whereToMeet, cell: (r) => <WhereToMeet r={r} /> },
@@ -134,7 +153,12 @@ function howToRead(withAccount: boolean) {
   return [
     { term: W.columns.name, text: "The person; Former when their job at this account has ended." },
     { term: W.columns.title, text: "The job title as the saved page writes it." },
-    ...(withAccount ? [{ term: W.columns.account, text: "The account where the person works or worked." }] : []),
+    ...(withAccount
+      ? [
+          { term: W.columns.account, text: "The account where the person works or worked, with its country." },
+          { term: ACCOUNT_WORDS.columns.dock, text: "The dock models at that account and how many docks; “4+” means at least 4." },
+        ]
+      : []),
     {
       term: W.columns.status,
       text: "Champion: spoke for drones in public and can influence buying. Decision maker: can influence buying, no pro-drone statement yet. Drone advocate: spoke for drones, no say in buying. A person sets the status, or the Auto-accept job accepts the AI's proposal with Undo on the account; a status the AI only proposed says Proposed by AI, and Not checked yet means neither.",
@@ -183,6 +207,7 @@ export async function ContactsListPanel({ searchParams }: { searchParams: SP }) 
   ]);
   const filtered = Boolean(lp.get("country") || lp.get("account") || lp.get("status") || lp.get("q"));
   const ids = list.rows.map(rowKey);
+  const docks = await getDockSummaries(list.rows.map((r) => r.accountId));
   return (
     <>
       <PageHeader title={W.title} description={W.description(list.counts.all)} actions={<LinkButton href="/add-page">{W.addContact}</LinkButton>} />
@@ -209,7 +234,8 @@ export async function ContactsListPanel({ searchParams }: { searchParams: SP }) 
           caption={W.title}
           rows={list.rows}
           rowKey={rowKey}
-          columns={columns(true, ids)}
+          columns={columns(true, ids, docks)}
+          minWidth={1400}
           empty={
             filtered ? (
               <EmptyState title={W.empty} action={<ClearFiltersButton keep={["view", "seg"]} />} />
@@ -330,7 +356,7 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
           <span>
             {main.title ? (
               <>
-                <Translated original={main.title} english={titleEnglish.get(main.title)} inline />
+                <EnglishText text={main.title} english={titleEnglish.get(main.title)} showOriginal />
                 {" at "}
               </>
             ) : null}
@@ -474,7 +500,7 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
                     <li key={j.id}>
                       <Stack gap={1}>
                         <span>
-                          {j.title ?? j.titleNative ? <Translated original={(j.title ?? j.titleNative) as string} english={english.get((j.title ?? j.titleNative) as string)} /> : "—"}
+                          {j.title ?? j.titleNative ? <EnglishText text={(j.title ?? j.titleNative) as string} english={english.get((j.title ?? j.titleNative) as string)} showOriginal /> : "—"}
                         </span>
                         <Link href={`/accounts/${j.accountId}`}>{j.accountName}</Link>
                         <Small>
@@ -536,7 +562,7 @@ export async function ContactRecordPanel({ personId, tab }: { personId: string; 
                         <Link href={`/contacts/${c.personId}`}>{c.name}</Link>
                         {c.title ? (
                           <Small>
-                            <Translated original={c.title} english={english.get(c.title)} />
+                            <EnglishText text={c.title} english={english.get(c.title)} showOriginal />
                           </Small>
                         ) : null}
                       </Stack>

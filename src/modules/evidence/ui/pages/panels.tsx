@@ -59,7 +59,7 @@ async function WorkspaceSection({ page, sp }: { page: SavedPage; sp: SearchParam
         ai={ai}
         aside={
           <>
-            {(translation || !isEnglish(page.language)) && <TranslationCard itemId={page.id} translation={translation} />}
+            {(translation || !isEnglish(page.language)) && <TranslationCard itemId={page.id} translation={translation} text={snapshot.text} language={page.language} />}
             <PageEvidenceCard evidence={quote.evidence} />
             {copyCard}
           </>
@@ -78,12 +78,12 @@ export async function SavedPagePanel({ params, searchParams, top }: { params: Pr
   const [{ id }, sp] = await Promise.all([params, searchParams ?? Promise.resolve({} as SearchParams)]);
   const lookup = await getSavedPage(id);
   if (lookup.status === "not_found") notFound();
-  const [mentions, ai, translation] = await Promise.all([getPageMentions(id, null), getPageAi(id, null), getPageTranslation(id)]);
+  const [mentions, ai] = await Promise.all([getPageMentions(id, null), getPageAi(id, null)]);
   const about = new Map<string, { id: string; name: string }>();
   for (const m of mentions) if (m.kind === "account" && m.resolved?.href?.startsWith("/accounts/")) about.set(m.resolved.id, { id: m.resolved.id, name: m.resolved.label });
   return (
     <>
-      <PageMasthead page={lookup.page} about={[...about.values()]} aiLine={ai.line} offerTranslation={!translation && !isEnglish(lookup.page.language)} />
+      <PageMasthead page={lookup.page} about={[...about.values()]} aiLine={ai.line} />
       {top}
       <SectionErrorBoundary label="the page text, names and facts">
         <Suspense fallback={<LoadingBlock rows={12} />}>

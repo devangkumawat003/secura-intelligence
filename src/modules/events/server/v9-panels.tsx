@@ -13,7 +13,8 @@ import { AttendanceSelect, DialogButton } from "../ui/v9-controls";
 import st from "../ui/events-v9.module.css";
 import { EventsPanel } from "./v8-panels";
 import { OverviewView } from "./v9-overview";
-import type { EditionPartnerRow } from "@/modules/partners/server";
+import { listPriorityPartners, type EditionPartnerRow, type PriorityPartnerSummary } from "@/modules/partners/server";
+import { editionTitle } from "../rules/format";
 import { filterRows, getEventsBoard, searchSeries, type EditionWhen, type EventRow, type EventsBoard, type SeriesHit } from "./v9-queries";
 
 /**
@@ -118,7 +119,7 @@ export async function EventsV9Panel({ searchParams }: { searchParams: Promise<Se
     .map((k) => [k, lp.get(k)] as const)
     .filter(([, v]) => v);
   const body =
-    view === "partners" ? <ByPartnerView board={board} rows={rows} />
+    view === "partners" ? <ByPartnerView board={board} rows={rows} priorityList={await listPriorityPartners()} />
     : view === "all" ? <AllEventsView rows={allRows} undatedRows={undatedRows} seriesHits={seriesHits} today={board.today} lp={lp} />
     : <OverviewView board={board} rows={rows} mine={lp.get("mine") === "1"} mineHref={lp.href({ mine: "1" })} allHref={lp.href({ mine: null })} />;
 
@@ -349,8 +350,10 @@ function AllEventsView({
       bodyRows.push(
         <tr key={`band-${p}`} className={st.band}>
           <td colSpan={9}>
-            <PriorityMark p={p} />
-            <span className={st.small}>{W.events(g.length)}</span>
+            <span className={st.bandLabel}>
+              <PriorityMark p={p} />
+              <span className={st.small}>{W.events(g.length)}</span>
+            </span>
           </td>
         </tr>,
       );
@@ -405,7 +408,7 @@ function AllEventsView({
         </div>
         {sorted.length ? (
           <div className={st.tableWrap}>
-            <table className={st.table} style={{ minWidth: 1480 }}>
+            <table className={`${st.table} ${st.allTable}`} style={{ minWidth: 1480 }}>
               {head}
               <tbody>{bodyRows}</tbody>
             </table>
@@ -423,7 +426,7 @@ function AllEventsView({
               <span className={st.small}>{W.allPage.seriesCount(noDate.length)}</span>
             </summary>
             <div className={st.tableWrap}>
-              <table className={st.table} style={{ minWidth: 1480 }}>
+              <table className={`${st.table} ${st.allTable}`} style={{ minWidth: 1480 }}>
                 {head}
                 <tbody>{noDate.map((r) => row(r, true))}</tbody>
               </table>
@@ -501,7 +504,7 @@ function SeriesHitsCard({ hits, today }: { hits: SeriesHit[]; today: string }) {
 
 type PartnerAgg = { partnerId: string; name: string; isPriority: boolean; events: EventRow[] };
 
-function EventTile({ r, today }: { r: EventRow; today: string }) {
+function EventTile({ r, today, note = null }: { r: EventRow; today: string; note?: string | null }) {
   return (
     <div className={st.et}>
       <div className={st.etTop}>
@@ -516,11 +519,12 @@ function EventTile({ r, today }: { r: EventRow; today: string }) {
       <div className={st.small}>{[dateRange(r.start, r.end), place(r)].filter(Boolean).join(", ")}</div>
       {r.segments.length ? <SegmentTagsV9 segments={r.segments} /> : null}
       <span className={st.etAcc}>{r.accounts ? W.accountsN(r.accounts) : ""}</span>
+      {note ? <span className={st.small}>{note}</span> : null}
     </div>
   );
 }
 
-function ByPartnerView({ board, rows }: { board: EventsBoard; rows: EventRow[] }) {
+function ByPartnerView({ board, rows, priorityList }: { board: EventsBoard; rows: EventRow[]; priorityList: PriorityPartnerSummary[] }) {
   const today = board.today;
   const map = new Map<string, PartnerAgg>();
   for (const r of rows) for (const p of r.partners) {
@@ -530,6 +534,23 @@ function ByPartnerView({ board, rows }: { board: EventsBoard; rows: EventRow[] }
   }
   const partners = [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
   const priority = partners.filter((p) => p.isPriority);
+  // Owner, 23 Nov 2026: every partner on the priority list shows, also when none of its events is in the next 12 months.
+  // An upcoming edition counts for a priority partner when the partner is recorded at it or at any earlier edition of the
+  // same event (marked "Attended an earlier edition").
+  const priorityCards = priorityList.map((p) => ({
+    p,
+    events: rows.filter((r) => r.partners.some((x) => x.partnerId === p.id) || p.seriesIds.includes(r.seriesId)),
+  }));
+  const withUpcoming = priorityCards
+    .filter((c) => c.events.length)
+    .map((c) => ({ partnerId: c.p.id, name: c.p.name, isPriority: true, events: c.events }));
+  // Their next edition beyond the 12-month lists (e.g. a 2028 edition), from the series index.
+  const laterOf = (ids: string[]) =>
+    board.seriesIndex
+      .filter((h) => h.next && ids.includes(h.seriesId))
+      .sort((a, b) => (a.next?.start || `${a.next?.year ?? 9999}`).localeCompare(b.next?.start || `${b.next?.year ?? 9999}`));
+  const noUpcoming = priorityCards.filter((c) => !c.events.length).map((c) => ({ ...c.p, later: laterOf(c.p.seriesIds) }));
+  const earlierOnly = (r: EventRow, partnerId: string) => !r.partners.some((x) => x.partnerId === partnerId);
   const others = partners.filter((p) => !p.isPriority);
   const withPartner = rows.filter((r) => r.partners.length);
   const ongoing = withPartner.filter((r) => r.start <= today && today <= r.end);
@@ -589,14 +610,14 @@ function ByPartnerView({ board, rows }: { board: EventsBoard; rows: EventRow[] }
           <div className={st.secText}>
             <h2 className={st.h2}>
               {W.partnersPage.priorityTitle}
-              <span className={st.count}>{priority.length}</span>
+              <span className={st.count}>{withUpcoming.length + noUpcoming.length}</span>
             </h2>
             <span className={st.small}>{W.partnersPage.prioritySub}</span>
           </div>
         </div>
-        {priority.length ? (
+        {withUpcoming.length + noUpcoming.length ? (
           <div className={st.pgrid}>
-            {priority.map((p) => {
+            {withUpcoming.map((p) => {
               const evs = [...p.events].sort((a, b) => a.start.localeCompare(b.start));
               const next = evs[0];
               const targets = evs.filter((e) => e.priority === "high").length;
@@ -623,7 +644,7 @@ function ByPartnerView({ board, rows }: { board: EventsBoard; rows: EventRow[] }
                   </div>
                   <div className={st.pcEvents}>
                     {evs.slice(0, 2).map((r) => (
-                      <EventTile key={r.id} r={r} today={today} />
+                      <EventTile key={r.id} r={r} today={today} note={earlierOnly(r, p.partnerId) ? W.partnersPage.earlierEdition : null} />
                     ))}
                   </div>
                   <div className={st.pcFoot}>
@@ -631,7 +652,7 @@ function ByPartnerView({ board, rows }: { board: EventsBoard; rows: EventRow[] }
                       <DialogButton trigger={W.partnersPage.more(evs.length - 2)} triggerClass={st.moreBtn} title={p.name} sub={W.partnersPage.popupSub(evs.length, targets)}>
                         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                           {evs.map((r) => (
-                            <EventTile key={r.id} r={r} today={today} />
+                            <EventTile key={r.id} r={r} today={today} note={earlierOnly(r, p.partnerId) ? W.partnersPage.earlierEdition : null} />
                           ))}
                         </div>
                       </DialogButton>
@@ -640,6 +661,64 @@ function ByPartnerView({ board, rows }: { board: EventsBoard; rows: EventRow[] }
                 </article>
               );
             })}
+            {noUpcoming.map((p) => (
+              <article key={p.id} className={st.pc}>
+                <div className={st.pcHead}>
+                  <Link className={st.pcName} href={`/partners/${p.id}`}>
+                    {p.name}
+                  </Link>
+                </div>
+                <div className={st.pcStats}>
+                  <div>
+                    <b>0</b>
+                    <span className={st.small}>{W.partnersPage.statEvents}</span>
+                  </div>
+                  <div>
+                    <b>0</b>
+                    <span className={st.small}>{W.partnersPage.statTargets}</span>
+                  </div>
+                  <div>
+                    <b className={st.statText}>{p.later[0]?.next ? (p.later[0].next.start ? W.inDays(daysUntil(today, p.later[0].next.start)) : p.later[0].next.year) : "–"}</b>
+                    <span className={st.small}>{W.partnersPage.statNext}</span>
+                  </div>
+                </div>
+                <div className={st.pcEvents}>
+                  {p.later.length ? (
+                    p.later.map((h) => (
+                      <span key={h.seriesId} className={st.small}>
+                        {W.allPage.cols.date}:{" "}
+                        <Link className={st.link} href={`/events/${h.next?.id ?? ""}`}>
+                          {h.name} {h.next?.year ?? ""}
+                        </Link>
+                        {h.next?.start ? `, ${dateRange(h.next.start, h.next.end)}` : ""} ({W.partnersPage.earlierEdition.toLowerCase()})
+                      </span>
+                    ))
+                  ) : (
+                    <span className={st.small}>{W.partnersPage.noUpcoming}</span>
+                  )}
+                  {p.last ? (
+                    <span className={st.small}>
+                      {W.allPage.cols.lastEdition}:{" "}
+                      <Link className={st.link} href={`/events/${p.last.editionId}`}>
+                        {editionTitle(p.last.seriesName, p.last.editionLabel, p.last.seriesNameOriginal ?? null)}
+                      </Link>
+                      {p.last.roles.length || p.last.people.length
+                        ? ` (${[...p.last.roles, ...p.last.people.map((x) => x.role)].filter((v, i, a) => a.indexOf(v) === i).join(", ")})`
+                        : ""}
+                    </span>
+                  ) : (
+                    <span className={st.small}>{W.partnersPage.noEventFound}</span>
+                  )}
+                </div>
+                <div className={st.pcFoot}>
+                  {p.events > 1 ? (
+                    <Link className={st.moreBtn} href={`/partners/${p.id}`}>
+                      {W.partnersPage.allEvents(p.events)}
+                    </Link>
+                  ) : null}
+                </div>
+              </article>
+            ))}
           </div>
         ) : (
           <p className={st.small}>{W.partnersPage.priorityEmpty}</p>

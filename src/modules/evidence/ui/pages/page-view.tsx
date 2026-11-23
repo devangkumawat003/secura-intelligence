@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition, type 
 import { Banner, Button, EmptyState, HelpTip, LinkButton } from "@/shared/kit";
 import k from "@/shared/kit/kit.module.css";
 import { BlockButton } from "@/modules/blocking";
-import { ReadWithAiButton, TranslateButton } from "@/modules/extraction";
+import { ReadWithAiButton } from "@/modules/extraction";
 import { AppLink } from "@/shared/ui/app-link";
 import { PageTitleLink } from "@/shared/ui/page-title-link";
 import { requestNavCountsRefresh } from "@/shared/ui/nav-refresh";
@@ -42,13 +42,10 @@ export function PageMasthead({
   page,
   about = [],
   aiLine = null,
-  offerTranslation = false,
 }: {
   page: SavedPage;
   about?: { id: string; name: string }[];
   aiLine?: string | null;
-  /** Not in English and not translated yet: show "Translate to English". */
-  offerTranslation?: boolean;
 }) {
   const newerId = page.supersededBy?.id ?? "";
   const meta = [
@@ -111,7 +108,6 @@ export function PageMasthead({
             </a>
             {/* Block / Never this website (owner decision 6); looks up its own state. */}
             <ReadWithAiButton itemId={page.id} />
-            {offerTranslation ? <TranslateButton itemId={page.id} hasTranslation={false} /> : null}
             <BlockButton target={{ kind: "website", url: page.url }} size="small" />
           </>
         )}

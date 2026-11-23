@@ -749,6 +749,8 @@
 - **Readers of the rule:** extraction `checkAnswerSet` (reason `boilerplate_quote`, logged with the run like other quote misses; a dock maker only from a sentence about this dock, else "Unknown"), loaded by `extraction/server/proof-quote-params.ts` (reader, second reader) and the research import; claims `judgeQuote` / `quoteOnPage` (fact form), `createFactFromProofWith` / `addProofToFactWith` (Accept, Auto-accept, added proofs: plain error); accounts `accept-core.ts` vendor proof (`dockMakerMentions`).
 
 ## S-local-70 (18 Nov 2026): English for every text that is not English — **approved by the owner, 18 Nov 2026**
+
+> **23 Nov 2026, owner decision 29 (no schema change):** the cache is now filled by the browser (Chrome's built-in Translator, model `chrome-translator`, `src/shared/ui/english/actions.ts` → `save_text_translations` / `save_page_translation` as the signed-in person). The AI job (`runTextTranslateJob`) and radar lane `translating` are retired; `translatePage` reads the cache only.
 - **Why:** owner, 18 Nov 2026: "everything that is not English should be shown in English as the visual hierarchy first and below it the original language text", for contact titles, quotes, facts and saved-page snippets. Today English exists only for open AI suggestions (`research_answer.words_en`), accepted proofs (`claim_evidence.quote_translation`) and whole pages (`source_item_translation`). Contact titles, country facts and older quotes have none, and there is no write path to change a stored title (only `add_employment` / `end_employment`).
 - **Design:** one shared, derived cache keyed by the original text, never by the record, so the original stays the proof and nothing that is proof is rewritten ("true to sources"). Like `source_item_translation` it is a reading aid: deleting it loses nothing.
 - **Changes** (migration `20261119070000_s_local_70_text_translation.sql`):
@@ -1228,3 +1230,28 @@
   - `reprove_event_row(p_appearance_id, p_source_item_id, p_words)` (evidence.write, a person only, audited old → new): a kept row's proof page and words are replaced by a page about that edition (quote-checked in the loader). `undo_kept_event_rows(p_appearance_ids, p_presence_ids, p_reason)` (approver or admin only, reason required, audited): a kept row that is wrong (wrong person, wrong edition) becomes `undone`; an undone row is never added again (rule 4). This narrows "Keep is final" for event rows only, and only for an approver with a reason.
 - **Loader:** `scripts/research/fix-event-records.mts` (dry run, then `--write`) from the agents' `problems`, each fix listed for the owner first.
 - **Not in this change:** merging duplicate series (`merge-event-series.mts` exists), adding missing past editions (the events loader does that).
+
+### S-local-110: three more agenda topics (owner, 23 Nov 2026)
+
+- **Status:** **approved and applied to dev** (owner, 23 Nov 2026: "what about the other events?? we decided", after choosing the three topics). Migration `20261123020000_s_local_110_session_topics.sql`; tests `tests/db/s-local-110-session-topics.test.ts` (parity + DB) and `src/modules/events/rules/vocab.test.ts`. Plan: `~/.claude/plans/major-events-coverage.md` (Phase 4).
+- **Why:**
+  - The owner wants every major security and public-safety show recorded from 2024, with "drone and other things" from their agendas.
+  - The owner chose three non-drone topics to capture:
+    - remote monitoring / RSOC (remote video monitoring, alarm receiving centres, security operations centres)
+    - AI video analytics (AI on cameras, video analytics, VMS, computer vision for security)
+    - perimeter / critical infrastructure (perimeter intrusion detection, critical infrastructure, utilities, ports and airports)
+  - Today the `event_session.topics` CHECK allows only the seven drone topics (S-local-105).
+- **Change:**
+  - The CHECK on `event_session.topics` gains `remote_monitoring`, `ai_video_analytics` and `perimeter_critical_infrastructure`. The seven drone topics and the rule "at least one topic" stay.
+  - `add_event_session` needs no change: it passes `p_topics` through the CHECK.
+  - The events module's topic vocabulary (and its test) and the screen words:
+    - "Remote monitoring / RSOC"
+    - "AI video analytics"
+    - "Perimeter / critical infrastructure"
+  - These labels are taken from the security industry's own terms: remote video monitoring and RSOC (Remote Security Operations Center, SIA and The Monitoring Association use), video analytics, and perimeter intrusion detection / critical infrastructure protection.
+  - The loader `load-event-sessions.mts` accepts the new topics.
+- **Screens:**
+  - The event page's Drone sessions card keeps drone sessions only.
+  - The other three topics show in a second card, "Other sessions", with each session's topic tag. All events › Drone sessions is unchanged.
+- **Tests:** a DB test that the new topics insert and an unknown topic is refused; a parity test of the vocab against the CHECK.
+- **Not in this change:** counting these sessions toward event priority (`event_priority` unchanged), and any AI step that reads agendas (the research agents and the loader do it, quote-checked).

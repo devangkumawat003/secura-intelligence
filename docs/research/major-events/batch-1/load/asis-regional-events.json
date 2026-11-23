@@ -1,0 +1,119 @@
+{
+ "events": [
+  {
+   "key": "ae24",
+   "item": "9680c980-e371-4d18-a2d0-7c2c204fa7f9",
+   "name": "ASIS Europe",
+   "year": 2024,
+   "city": "Vienna",
+   "country": "AT"
+  },
+  {
+   "key": "ae25",
+   "item": "24f716a3-52bb-4afc-9862-0cb36a59127d",
+   "name": "ASIS Europe",
+   "year": 2025,
+   "city": "Dublin",
+   "country": "IE"
+  },
+  {
+   "key": "ae26",
+   "item": "82c45f6f-2223-4a53-9fa9-2aa77c66799f",
+   "name": "ASIS Europe",
+   "year": 2026,
+   "city": "Antwerp",
+   "country": "BE"
+  },
+  {
+   "key": "ae27",
+   "item": "5b7e71a3-fa35-4c3a-aa3e-ab60255f01c6",
+   "name": "ASIS Europe",
+   "year": 2027,
+   "city": "Liverpool",
+   "country": "GB"
+  },
+  {
+   "key": "sas25",
+   "item": "d3a30192-e084-4a3b-962d-99b500ea720e",
+   "name": "Sub-Saharan Africa Regional Conference (SASCON)",
+   "year": 2025,
+   "city": "Lagos",
+   "country": "NG"
+  },
+  {
+   "key": "sas26",
+   "item": "5b7e71a3-fa35-4c3a-aa3e-ab60255f01c6",
+   "name": "SASCON",
+   "year": 2026,
+   "city": "Cape Town",
+   "country": "ZA",
+   "join": true
+  },
+  {
+   "key": "lac25",
+   "item": "d3a30192-e084-4a3b-962d-99b500ea720e",
+   "name": "Latin America Caribbean Regional Conference",
+   "year": 2025,
+   "city": "Mexico City",
+   "country": "MX"
+  },
+  {
+   "key": "lac26",
+   "item": "e6981811-791e-4f76-ba3b-00904404c0ef",
+   "name": "ASIS Latin America and Caribbean Integrated Security Congress",
+   "year": 2026,
+   "city": "Sao Paolo",
+   "country": "BR",
+   "join": true
+  },
+  {
+   "key": "apac26",
+   "item": "5b7e71a3-fa35-4c3a-aa3e-ab60255f01c6",
+   "name": "ASIS Asia Pacific Conference",
+   "year": 2026,
+   "city": null,
+   "country": null
+  }
+ ],
+ "people": [
+  {
+   "key": "verst",
+   "item": "c5214461-c70a-4349-a712-cf97e32acbf3",
+   "name": "Erwin Verstraelen",
+   "fullName": "Erwin Verstraelen",
+   "country": "BE",
+   "account": "Port of Antwerp-Bruges",
+   "titleWords": "Vice President Innovation for the Port of Antwerp-Bruges",
+   "title": "Vice President Innovation",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "verst",
+   "event": "ae26",
+   "role": "speaker",
+   "topic": "Opening Keynote",
+   "item": "82c45f6f-2223-4a53-9fa9-2aa77c66799f",
+   "words": "Erwin Verstraelen, Vice President Innovation, Port of Antwerp-Bruges - Opening Keynote"
+  }
+ ],
+ "presences": [
+  {
+   "event": "ae25",
+   "account": "Securitas AB",
+   "country": "SE",
+   "role": "sponsor",
+   "item": "ab4ff963-39c3-4547-9a66-5bdcb99b826d",
+   "words": "including headline sponsors Dataminr, Nedap, AlertMedia, Securitas, Genetec, Dragonfly and Sibylline"
+  },
+  {
+   "event": "ae25",
+   "account": "Securitas AB",
+   "country": "SE",
+   "role": "exhibitor",
+   "item": "36a8ddb2-5be5-4f2e-9a27-76efa544c6de",
+   "words": "Securitas is a world-leading safety and security solutions partner"
+  }
+ ]
+}

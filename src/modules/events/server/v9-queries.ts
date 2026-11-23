@@ -13,7 +13,7 @@ import { editionTitle } from "../rules/format";
 import { DEFAULT_EVENT_PRIORITY_PARAMS, eventPriority, priorityAccounts, eventPriorityParamsSchema, type EventPriority, type EventPriorityParams, type EventPriorityReason } from "../rules/priority";
 import { bySoonest, isUpcomingEdition, latestPast } from "../rules/v7";
 import { editionOrdinals } from "../rules/v8";
-import type { EventSegment } from "../rules/vocab";
+import { isDroneSession, type EventSegment } from "../rules/vocab";
 import { accountsAt, EDITION_COLUMNS, editionSchema, englishSeries, readAll, SERIES_COLUMNS, seriesSchema, toEdition, toSeries, type Supabase, type V7Edition, type V7Series, applySegments, readSeriesSegments } from "./v7-queries";
 
 /**
@@ -243,8 +243,8 @@ export async function buildEventsBoard(supabase: Supabase, scope: string | null)
       withPrev,
       (chunk) =>
         readAll(
-          (f, t) => supabase.from("event_session").select("id, edition_id").in("edition_id", chunk).neq("review_status", "undone").order("id").range(f, t),
-          z.object({ id: z.uuid(), edition_id: z.uuid() }),
+          (f, t) => supabase.from("event_session").select("id, edition_id, topics").in("edition_id", chunk).neq("review_status", "undone").order("id").range(f, t),
+          z.object({ id: z.uuid(), edition_id: z.uuid(), topics: z.array(z.string()) }),
           "drone sessions",
         ),
       { size: 100 },
@@ -263,7 +263,8 @@ export async function buildEventsBoard(supabase: Supabase, scope: string | null)
   ]);
   const programme = new Map(programmeRows.map((r) => [r.edition_id, r.published ? ("checked" as const) : ("not_published" as const)]));
   const sessions = new Map<string, number>();
-  for (const r of sessionRows) sessions.set(r.edition_id, (sessions.get(r.edition_id) ?? 0) + 1);
+  // S-local-110: only sessions with a drone topic count as drone sessions (the other agenda topics show on the event page).
+  for (const r of sessionRows) if (isDroneSession(r.topics)) sessions.set(r.edition_id, (sessions.get(r.edition_id) ?? 0) + 1);
   for (const s of englishRows) series.set(s.id, s);
   const speakers = new Map<string, Set<string>>();
   for (const s of speakerRows) speakers.set(s.edition_id, (speakers.get(s.edition_id) ?? new Set()).add(s.person_id));
