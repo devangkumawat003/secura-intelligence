@@ -1,0 +1,148 @@
+=== 72ece529-cc0a-4899-8138-9fd48ef77898
+url: https://themonitoringassociation.growthzoneapp.com/ap/Events/Register/G9FEoXnINCxCK
+title: TMA Annual Meeting 2024 - Event Registration
+published: not stated
+
+This registration page may not work well in Internet Explorer. Please use a different browser to complete your registration.
+
+We're sorry. No registrations are currently available. You may wish to contact the event organizer for assistance.
+
+{{ vm.EventInfo.ErrorMessage }}
+
+{{ vm.model.IsRegistrationUpdate ? 'Registered By Info' : vm.displayInfo.showLoginSection ? 'Sign In' : 'Your Contact Information' }}
+
+Edit
+
+Email address
+
+Company
+
+First Name
+
+Last Name
+
+Username
+
+Password
+
+{{vm.loginInfo.errorMessage}}
+
+Continue
+
+Select Registration Options
+
+Edit
+
+{{vm.regWarningMessage}}
+
+{{vm.regAlertMessage}}
+
+Attendee Registration Options Total Remaining: {{ vm.EventInfo.VacantSpotsPerEvent }}
+
+{{ vm.stats.totalAttendeesCount }} Registered , {{ vm.OverallOverAmount() }} on Waiting List , {{ vm.OverallOverAmount() }} Over Limit
+
+Name Price Qty Quantity
+
+{{ rt.Name }}
+
+{{ rt.IsMemberOnly ? ' (Members Only)' : '' }}
+
+Limit: {{ rt.LimitPerPurchase }}
+
+Included Attendees: {{ rt.AttendeesCountPerOneRegistration }}
+
+{{rt.Price | currency }} {{rt.PriceAfterDiscount | currency }} {{ rt.Price | currency }}
+
+{{ rt.RemainingPerType }} Remaining
+
+{{ rt.RemainingPerType * -1 }} on Waiting List
+
+{{ rt.RemainingPerType * -1 }} Over Limit
+
+Continue
+
+Registration Information
+
+Edit
+
+Exhibitor - {{er.Name}}
+
+Exhibitor #{{ $index + 1 }}
+
+Total: {{exhibitor.TotalPrice | currency}} {{ exhibitor.IsBenefit ? "- Included as a Benefit" : exhibitor.IsDiscounted ? "- Discounts have been applied" : ""}}
+
+{{ cfv.DisplayName }}
+
+Attendee - {{er.Name}}
+
+{{ att.getAttendeeTerm(vm.EventSettings.AdditionalAttendeesTerm, $index) }} #{{ att.getAttendeeIndexDisplay(vm.EventSettings.AdditionalAttendeesTerm, $index) }}
+
+Total: {{att.TotalPrice | currency}} {{att.DiscountMessage | localizeString:'['}}
+
+Add to Waiting List
+
+Exhibitor Staff
+
+Primary Exhibitor Contact
+
+A No Show fee is being assessed for {{fee.EventName}} on {{fee.EventStartLocalTimeString}}.
+
+{{'[[Sponsorship+]]' | localizeString:'['}} - {{er.Name}}
+
+{{'[[Sponsor]]' | localizeString:'['}} #{{ $index + 1 }}
+
+Total: {{sponsor.Price | currency}}
+
+Continue
+
+Additional Items
+
+Edit
+
+{{(vm.EventInfo.Terms.Donation || "Fundraising") + " Opportunities"}}
+
+Campaign Name Item Description Amount
+
+{{item.CampaignName}} {{item.Description + (item.ShowMinimumPrice && item.MinimumPrice ? " (Min: " + item.MinimumPrice + ")" : "")}} {{item.CampaignName}}
+
+Continue
+
+Complete Registration
+
+Edit
+
+Terms & Conditions
+
+I agree to the Terms and Conditions
+
+No Show Policy
+
+{{ vm.EventInfo.EventSettings.NoShowPolicy }}
+
+Promo Codes
+
+Promo Codes
+
+Billing Contact
+
+Bill To
+
+Bill-To Email
+
+Registration Protection
+
+Total Amount
+
+Total Discount
+
+Tax
+
+Insurance
+
+Payment Amount
+
+Payment Amount
+
+Send Event Confirmation Email to Registrant
+
+This event is synced to a webinar so no confirmation email will be sent from GrowthZone.

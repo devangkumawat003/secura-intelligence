@@ -1,0 +1,212 @@
+{
+ "events": [
+  {
+   "key": "r26",
+   "item": "21f29b80-024c-44d2-bc72-29578a2ff54c",
+   "name": "RETTmobil International",
+   "year": 2026,
+   "city": "Fulda",
+   "country": "DE",
+   "start": "2026-05-06",
+   "end": "2026-05-08"
+  },
+  {
+   "key": "r24",
+   "item": "b52f023d-2c06-4429-8430-e5d0038d2831",
+   "name": "RETTmobil International",
+   "year": 2024,
+   "city": "Fulda",
+   "country": "DE"
+  },
+  {
+   "key": "r25",
+   "item": "615edb36-2d02-48fc-921e-adf0e33814eb",
+   "name": "RETTmobil International",
+   "year": 2025,
+   "city": "Fulda",
+   "country": "DE"
+  },
+  {
+   "key": "r27",
+   "item": "335b9a50-2e59-47a6-915d-964b7c38d4fc",
+   "name": "RETTmobil International",
+   "year": 2027,
+   "city": "Fulda",
+   "country": "DE",
+   "start": "2027-05-12",
+   "end": "2027-05-14"
+  }
+ ],
+ "people": [
+  {
+   "key": "conrad",
+   "item": "aaddeab7-16bd-4471-955d-f5e4786e0b3f",
+   "name": "Dr. Arne Conrad",
+   "fullName": "Arne Conrad",
+   "country": "DE",
+   "account": "German Federal Police",
+   "titleWords": "Leiter Medzinische Einsatzversorgung, Bundespolizeipräsidium",
+   "title": "Leiter Medizinische Einsatzversorgung",
+   "verified": true
+  },
+  {
+   "key": "hornburger",
+   "item": "aaddeab7-16bd-4471-955d-f5e4786e0b3f",
+   "name": "Peter Hornburger",
+   "fullName": "Peter Hornburger",
+   "country": "DE",
+   "account": "München Fire Department (Berufsfeuerwehr)",
+   "titleWords": "Branddirektor, Feuerwehr München",
+   "title": "Branddirektor",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "conrad",
+   "event": "r26",
+   "role": "speaker",
+   "topic": "Lebensbedrohliche Einsatzlagen: Kooperation Bundespolizei und Rettungsdienst",
+   "item": "aaddeab7-16bd-4471-955d-f5e4786e0b3f",
+   "words": "Bundespolizei und Rettungsdienst Dr. Arne Conrad Leiter Medzinische Einsatzversorgung, Bundespolizeipräsidium"
+  },
+  {
+   "person": "hornburger",
+   "event": "r26",
+   "role": "speaker",
+   "topic": "Zimmerbrand – Person am Fenster ... ein Standardeinsatz wird zur LebEL",
+   "item": "aaddeab7-16bd-4471-955d-f5e4786e0b3f",
+   "words": "ein Standardeinsatz wird zur LebEL Dipl.-Bio. Peter Hornburger Branddirektor, Feuerwehr München"
+  }
+ ],
+ "presences": [
+  {
+   "event": "r24",
+   "account": "Johanniter Accident Assistance",
+   "country": "DE",
+   "role": "exhibitor",
+   "item": "b52f023d-2c06-4429-8430-e5d0038d2831",
+   "words": "Johanniter-Unfall-Hilfe e.V. www.johanniter.de 2 206"
+  },
+  {
+   "event": "r24",
+   "account": "Malteser Relief Service",
+   "country": "DE",
+   "role": "exhibitor",
+   "item": "b52f023d-2c06-4429-8430-e5d0038d2831",
+   "words": "Malteser Hilfsdienst gGmbH www.malteser.de/rettungsdienst.html D 1014"
+  },
+  {
+   "event": "r24",
+   "account": "Berlin Fire Department (Berufsfeuerwehr)",
+   "country": "DE",
+   "role": "presenter",
+   "item": "2ac20879-4cd2-4f25-b8da-7d35606e7d96",
+   "words": "Taktische Zusammenarbeit von Rettungsdiensten, Polizei & Feuerwehr Dr. Rolf Erbe Berliner Feuerwehr- & Rettungsdienst-Akademie, Berlin"
+  },
+  {
+   "event": "r25",
+   "account": "Hesse Police",
+   "country": "DE",
+   "role": "presenter",
+   "item": "615edb36-2d02-48fc-921e-adf0e33814eb",
+   "words": "Polizei Valentin Walter Polizei Hessen"
+  },
+  {
+   "event": "r25",
+   "account": "Berlin Fire Department (Berufsfeuerwehr)",
+   "country": "DE",
+   "role": "presenter",
+   "item": "615edb36-2d02-48fc-921e-adf0e33814eb",
+   "words": "Feuerwehr Dr. Rolf-Dieter Erbe Berliner Feuerwehr"
+  },
+  {
+   "event": "r25",
+   "account": "München Fire Department (Berufsfeuerwehr)",
+   "country": "DE",
+   "role": "presenter",
+   "item": "615edb36-2d02-48fc-921e-adf0e33814eb",
+   "words": "Luftrettung Roman Leitow Feuerwehr München"
+  },
+  {
+   "event": "r25",
+   "account": "Johanniter Accident Assistance",
+   "country": "DE",
+   "role": "delegation",
+   "item": "11da0e7d-6622-4387-9c92-acf9f28dc068",
+   "words": "Auch die Spitzen von ASB, DRK, Johannitern, Maltesern sowie des Deutschen Feuerwehr-Verbandes und des Technischen Hilfswerks setzten sich in den RETTmobil-Tagen wieder zusammen"
+  },
+  {
+   "event": "r25",
+   "account": "Malteser Relief Service",
+   "country": "DE",
+   "role": "delegation",
+   "item": "11da0e7d-6622-4387-9c92-acf9f28dc068",
+   "words": "Auch die Spitzen von ASB, DRK, Johannitern, Maltesern sowie des Deutschen Feuerwehr-Verbandes und des Technischen Hilfswerks setzten sich in den RETTmobil-Tagen wieder zusammen"
+  },
+  {
+   "event": "r25",
+   "account": "Federal Agency for Technical Relief (THW)",
+   "country": "DE",
+   "role": "delegation",
+   "item": "11da0e7d-6622-4387-9c92-acf9f28dc068",
+   "words": "Auch die Spitzen von ASB, DRK, Johannitern, Maltesern sowie des Deutschen Feuerwehr-Verbandes und des Technischen Hilfswerks setzten sich in den RETTmobil-Tagen wieder zusammen"
+  },
+  {
+   "event": "r26",
+   "account": "German Federal Police",
+   "country": "DE",
+   "role": "exhibitor",
+   "item": "7e568e7c-1076-4bc4-8880-49d32e7cff1f",
+   "words": "Bundespolizeiabteilung Hünfeld www.bundespolizei.de L F98 Merlo Teleskoplader, Präsentation der Bundesbereitschaftspolizei"
+  },
+  {
+   "event": "r26",
+   "account": "German Maritime Search and Rescue Service",
+   "country": "DE",
+   "role": "exhibitor",
+   "item": "7e568e7c-1076-4bc4-8880-49d32e7cff1f",
+   "words": "Die Seenotretter - DGzRS www.seenotretter.de E F67 Infostand der Seenotretter"
+  },
+  {
+   "event": "r26",
+   "account": "Johanniter Accident Assistance",
+   "country": "DE",
+   "role": "exhibitor",
+   "item": "7e568e7c-1076-4bc4-8880-49d32e7cff1f",
+   "words": "Johanniter-Unfall-Hilfe e.V. www.johanniter.de 2 206"
+  },
+  {
+   "event": "r26",
+   "account": "Malteser Relief Service",
+   "country": "DE",
+   "role": "exhibitor",
+   "item": "7e568e7c-1076-4bc4-8880-49d32e7cff1f",
+   "words": "Malteser Hilfsdienst gGmbH www.malteser.de/rettungsdienst.html D 1019"
+  },
+  {
+   "event": "r26",
+   "account": "Frankfurt am Main Fire Department (Berufsfeuerwehr)",
+   "country": "DE",
+   "role": "presenter",
+   "item": "e2934f54-fce7-4e88-99c4-8aabbaeaf020",
+   "words": "eine groß angelegte Einsatzübung des ASB gemeinsam mit der Berufsfeuerwehr Frankfurt am Main sowie der Feuerwehr Fulda"
+  },
+  {
+   "event": "r26",
+   "account": "Federal Office of Civil Protection and Disaster Assistance",
+   "country": "DE",
+   "role": "delegation",
+   "item": "e2934f54-fce7-4e88-99c4-8aabbaeaf020",
+   "words": "trafen gemeinsam mit dem Deutschen Feuerwehrverband (DFV), dem Bundesamt für Bevölkerungsschutz und Katastrophenhilfe (BBK)"
+  },
+  {
+   "event": "r26",
+   "account": "German Life Saving Association (DLRG)",
+   "country": "DE",
+   "role": "delegation",
+   "item": "e2934f54-fce7-4e88-99c4-8aabbaeaf020",
+   "words": "Vertreter aller Hilfsorganisationen – darunter ASB, DRK, JUH, MHD und DLRG – trafen gemeinsam"
+  }
+ ]
+}

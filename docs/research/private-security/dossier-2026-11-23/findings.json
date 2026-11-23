@@ -1,108 +1,100 @@
 [
  {
-  "headline": "9 companies show DJI Dock work, and 6 of them are drone operators, not guarding firms.",
-  "number": "9 companies with DJI Docks",
-  "body": "Five run a DJI Dock at a named site or service (ASEL, Dronebotics, LUGN, Aerial Fences, Premier Security), three ran trials (Corps Security, Security Drone Group, Schipper Security) and one sells them (Flying Lion). Only three are guarding firms: ASEL (£157M turnover, DJI Dock 2 at Team Valley, Newcastle), Corps Security (£130M, DJI Dock 2 and Dock 3 trials with Security Drone Group) and Schipper Security (alarm follow-up on a Dronebotics DJI Dock 3 trial in Veenendaal). The Corps group parent carries the same evidence as Corps Security, so the DJI Dock list below shows 10 accounts.",
-  "so_what": "In private security, DJI Docks reach the guarding firm through a small drone operator. ASEL and Corps are the only guarding firms above £100M with their own DJI Dock work.",
-  "next": "Qualify ASEL and Corps Security first: they are the only guarding firms above £100M that run or have trialled DJI Docks themselves.",
-  "accounts": [
-   "Argenbright Security Europe Limited",
-   "Corps Security (UK) Limited",
-   "Security Drone Group",
-   "Dronebotics B.V.",
-   "LUGN Security",
-   "Schipper Security B.V.",
-   "Aerial Fences",
-   "Flying Lion",
-   "Premier Security"
-  ]
+  "headline": "9 of 159 security companies run, trial or sell DJI Docks, and 5 of the 9 are small drone operators.",
+  "number": "9",
+  "number_label": "companies with DJI Dock work",
+  "base": "159 SSP accounts (130 companies, 29 groups) in 13 countries, checked on the web, LinkedIn and official registers, 23 Nov 2026.",
+  "cut": "UK and Netherlands: 6 of the 9. United States: 3. Belgium and the groups: none named DJI.",
+  "body": "Five run a DJI Dock at a named site or as a service: ASEL, Dronebotics, LUGN, Aerial Fences and Premier Security. Three ran trials: Corps Security, Security Drone Group and Schipper Security. Flying Lion sells DJI Docks inside its own enclosure. The four guarding firms are ASEL (£157M turnover), Corps Security (£130M), Schipper Security and Premier Security; Corps and Premier each fly with a drone partner.",
+  "so_what": "Docks reach guarding clients mostly through a small drone operator. ASEL and Corps Security are the only guarding firms above £100M that have run DJI Docks themselves.",
+  "next": "Qualify ASEL and Corps Security first, then the operators that already fly DJI Docks for guarding clients: Dronebotics and Security Drone Group.",
+  "quote": { "text": "The ASEL team deployed a DJI Dock 2 drone-in-a-box system using Sorair’s autonomous surveillance system – the Soranet™", "who": "ASEL, guarding, United Kingdom", "url": "https://asel.co.uk/quiet-morning-on-team-valley/" },
+  "chart": { "title": "Companies with DJI Dock work, by company type", "items": [["Drone operators", 5], ["Guarding firms", 4]] },
+  "confidence": "Premier Security is typed as a drone security operator in the app, but its own description is a guarding firm, so it is counted as guarding here. The Corps group parent repeats Corps Security's evidence, so the DJI Dock list shows 10 accounts for 9 companies. Corps' docks are trials and a recommendation; no live paying site is named.",
+  "accounts": ["Argenbright Security Europe Limited", "Corps Security (UK) Limited", "Security Drone Group", "Dronebotics B.V.", "LUGN Security", "Schipper Security B.V.", "Aerial Fences", "Flying Lion", "Premier Security"]
  },
  {
-  "headline": "7 of the 9 DJI Dock accounts are not in our CRM.",
-  "number": "7 of 9 not in FlytForce",
-  "body": "Only LUGN (a live partner) and Flying Lion (a prospect with no status) are linked in FlytForce. ASEL, Corps Security, Security Drone Group, Dronebotics, Schipper Security, Aerial Fences and Premier Security have no CRM record. Aerial Fences and Premier Security already appear in FlytBase case studies.",
-  "so_what": "The firms that already fly DJI Docks for security clients are mostly unknown to sales. Two of them are FlytBase case-study users with no account record.",
-  "next": "Add the 7 as target accounts and check with the case-study owners how Aerial Fences and Premier Security came in.",
-  "accounts": [
-   "Argenbright Security Europe Limited",
-   "Corps Security (UK) Limited",
-   "Security Drone Group",
-   "Dronebotics B.V.",
-   "Schipper Security B.V.",
-   "Aerial Fences",
-   "Premier Security"
-  ]
+  "headline": "7 of the 9 DJI Dock companies are not in our CRM.",
+  "number": "7 of 9",
+  "number_label": "not in FlytForce",
+  "base": "The 9 DJI Dock companies, checked against FlytForce links in Secura Intelligence.",
+  "cut": "Two of the seven, Aerial Fences and Premier Security, already appear in FlytBase case studies.",
+  "body": "Only LUGN (a live partner) and Flying Lion (a prospect with no status) are linked in FlytForce. ASEL, Corps Security, Security Drone Group, Dronebotics, Schipper Security, Aerial Fences and Premier Security have no CRM record.",
+  "so_what": "The firms that already fly DJI Docks for security clients are mostly unknown to sales, including two that appear in our own case studies.",
+  "next": "Add the seven as target accounts and ask the case-study owners how Aerial Fences and Premier Security came in.",
+  "quote": { "text": "Premier Security and UVT adopted a phased deployment approach, starting with a single drone dock at the initial facility.", "who": "FlytBase case study, Premier Security, United States", "url": "https://flytbase.com/case-studies/premier-security-autonomous-drone-surveillance" },
+  "chart": { "title": "DJI Dock companies in FlytForce", "items": [["Not in FlytForce", 7], ["In FlytForce", 2]] },
+  "confidence": "CRM links are the ones the app holds from the FlytForce sync on 23 Nov 2026. A company could be in FlytForce under another name; the seven were checked by name only.",
+  "accounts": ["Argenbright Security Europe Limited", "Corps Security (UK) Limited", "Security Drone Group", "Dronebotics B.V.", "Schipper Security B.V.", "Aerial Fences", "Premier Security"]
  },
  {
-  "headline": "2 of the 9 DJI Dock accounts run FlytBase on record. The rest use Soranet, Dronebotics' own software or DJI FlightHub 2.",
-  "number": "2 on FlytBase",
-  "body": "LUGN's own page names FlytBase as its flight management system (\"zoals FlytBase\") and LUGN is a live partner in FlytForce; Aerial Fences runs its DJI Dock 2 on FlytBase. ASEL flies through Sorair's Soranet. Dronebotics, and Schipper through it, use Dronebotics' own control centre software. Premier Security's 2024 trial ran on DJI FlightHub 2; the FlytBase case study does not name the software it runs today. Corps, Security Drone Group and Flying Lion name no software.",
-  "so_what": "The dock is DJI in every case; the software is the open question. Soranet and in-house control centres are the alternatives we meet in this segment.",
-  "next": "Confirm Premier Security's current software from our own records, and treat ASEL and Dronebotics as replacement opportunities, not new installs.",
-  "accounts": [
-   "LUGN Security",
-   "Aerial Fences",
-   "Argenbright Security Europe Limited",
-   "Dronebotics B.V.",
-   "Premier Security"
-  ]
+  "headline": "In 4 Dutch and UK partnerships, the guarding firm keeps the client and a drone operator flies the dock.",
+  "number": "4",
+  "number_label": "guarding firm and drone operator pairs",
+  "base": "Partnerships named on the companies' own pages and in trade press, Netherlands and United Kingdom.",
+  "cut": "Netherlands: 3 pairs (Schipper and Alert with Dronebotics, Intergarde with LUGN). United Kingdom: 1 (Corps Security with Security Drone Group).",
+  "body": "In each pair the operator owns the dock, the pilots and the flight permits; the guarding firm owns the site contract and the alarm response. Intergarde's page spells out the split.",
+  "so_what": "Every dock site involves two companies. The operator decides the software; the guarding firm decides how many sites get a dock.",
+  "next": "Approach each pair together: the operator about the software, the guarding firm about more sites.",
+  "quote": { "text": "De samenwerking is daarbij helder verdeeld. LUGN Security verzorgt onder meer de drone, vergunningen en gecertificeerde piloten. Intergarde houdt vanuit de meldkamer de regie", "en": "The work is clearly split. LUGN Security provides the drone, permits and certified pilots. Intergarde keeps control from the alarm centre.", "who": "Intergarde, guarding, Netherlands", "url": "https://intergarde.nl/drone-control-officieel-gelanceerd-op-de-beatrixhaven/" },
+  "pairs": [["Schipper Security", "Dronebotics"], ["Alert", "Dronebotics"], ["Intergarde", "LUGN Security"], ["Corps Security", "Security Drone Group"]],
+  "confidence": "Premier Security and UVT form a fifth pair in the United States; it is left out of the count because UVT is not an SSP account. Alert's dock work comes from a Dronebotics LinkedIn post and a search summary, not Alert's own page.",
+  "accounts": ["Schipper Security B.V.", "Viewcontrol B.V. h.o.d.n. Alert (Alert Security B.V.)", "Dronebotics B.V.", "Intergarde B.V.", "LUGN Security", "Corps Security (UK) Limited", "Security Drone Group"]
  },
  {
-  "headline": "The largest groups run docks, but none of them names DJI.",
-  "number": "5 large groups with docks, 0 named DJI",
-  "body": "G4S signed a 2021 deal to resell Azur Drones' Skeyetech drone-in-a-box in 24 countries, and G4S Belgium sells a drone-in-a-box with no maker named. Securitas runs automated flights from drone hangars in Germany and sells drone-in-a-box in Ireland. Prosegur in the US sells a drone trailer that the supplier's brochure says carries a Sunflower Labs drone-in-a-box. GardaWorld lists drone-in-a-box for ports. SECOM builds its own drone and hangar.",
-  "so_what": "The big groups are still choosing dock makers country by country. Where the page names no maker, the dock could still be DJI.",
-  "next": "Find the maker behind G4S Belgium's drone-in-a-box and Securitas Germany's hangars first. G4S and DroneDivision, our partner, presented docked drones at NestGen 2026.",
-  "accounts": [
-   "G4S Secure Solutions NV",
-   "Securitas AB",
-   "Prosegur Security",
-   "GardaWorld",
-   "SECOM Co., Ltd."
-  ]
+  "headline": "2 of the 9 DJI Dock companies run FlytBase on record. The dock is DJI every time; the software is not.",
+  "number": "2 of 9",
+  "number_label": "on FlytBase",
+  "base": "The 9 DJI Dock companies, software named on their own pages, case studies or partner pages.",
+  "cut": "Netherlands: LUGN names FlytBase; Dronebotics and Schipper run Dronebotics' own control centre software. United Kingdom: ASEL flies on Sorair's Soranet.",
+  "body": "LUGN names FlytBase as its flight management system and is a live partner. Aerial Fences runs its DJI Dock 2 on FlytBase. Premier Security's 2024 trial ran on DJI FlightHub 2; its FlytBase case study does not name the software it runs today. Corps Security, Security Drone Group and Flying Lion name no software.",
+  "so_what": "Soranet and in-house control centres are the software we compete with in this segment. Three of the nine have not named any.",
+  "next": "Treat ASEL and Dronebotics as replacement conversations, and ask Corps Security, Security Drone Group and Flying Lion what they fly on.",
+  "quote": { "text": "In het vliegmanagementsysteem (zoals FlytBase) verschijnt de locatie van de indringer en de vermoedelijke RC-locatie op het operationele dashboard van de dienstdoende drone piloot.", "en": "In the flight management system (such as FlytBase) the intruder's location and the likely remote-control location appear on the duty pilot's dashboard.", "who": "LUGN Security, drone operator, Netherlands", "url": "https://lugnsecurity.com/kenniscentrum/kritieke-infrastructuur-wwke-terreinbewaking/" },
+  "chart": { "title": "Software named by the 9 DJI Dock companies", "items": [["Not named", 3], ["FlytBase", 2], ["Dronebotics' own", 2], ["Soranet", 1], ["DJI FlightHub 2 (2024 trial)", 1]] },
+  "confidence": "Software is counted once per company from the newest page that names it. Premier Security is counted under FlightHub 2 from its 2024 trial page; it may have moved since.",
+  "accounts": ["LUGN Security", "Aerial Fences", "Argenbright Security Europe Limited", "Dronebotics B.V.", "Schipper Security B.V.", "Premier Security"]
  },
  {
-  "headline": "In the Netherlands and the UK, the guarding firm keeps the client and a drone operator flies the dock.",
-  "number": "4 guard and operator pairs",
-  "body": "Schipper Security and Alert work with Dronebotics, Intergarde works with LUGN, and Corps Security works with Security Drone Group. In each pair the operator owns the dock and the pilots; the guarding firm owns the site contract and the alarm response.",
-  "so_what": "Two companies are involved at every dock site: the operator runs the dock, the pilots and the software, and the guarding firm holds the site contract and the alarm response.",
-  "next": "Approach each pair together: the operator for the software, the guarding firm for more sites.",
-  "accounts": [
-   "Schipper Security B.V.",
-   "Viewcontrol B.V. h.o.d.n. Alert (Alert Security B.V.)",
-   "Dronebotics B.V.",
-   "Intergarde B.V.",
-   "LUGN Security",
-   "Corps Security (UK) Limited",
-   "Security Drone Group"
-  ]
+  "headline": "5 of the largest groups run or sell docks, and none of their pages names DJI.",
+  "number": "0 of 5",
+  "number_label": "large groups naming DJI",
+  "base": "The group accounts and their country companies: G4S, Securitas, Prosegur, GardaWorld and SECOM.",
+  "cut": "Belgium: G4S sells a drone-in-a-box with no maker named and presented docked drones with DroneDivision, our partner, at NestGen 2026. Germany: Securitas flies from drone hangars under a BVLOS approval.",
+  "body": "G4S signed a 2021 deal to resell Azur Drones' Skeyetech drone-in-a-box in 24 countries. Securitas runs automated flights from drone hangars in Germany and sells drone-in-a-box in Ireland. Prosegur in the US sells a drone trailer that its supplier's brochure says carries a Sunflower Labs drone-in-a-box. GardaWorld lists drone-in-a-box for ports. SECOM builds its own drone and hangar.",
+  "so_what": "The big groups are still choosing dock makers country by country. Where a page names no maker, the dock could still be DJI.",
+  "next": "Find the maker behind G4S Belgium's drone-in-a-box and Securitas Germany's hangars first, starting from the G4S and DroneDivision NestGen session.",
+  "quote": { "text": "The uncrewed systems take off and land autonomously from drone hangars, which also serve as maintenance and charging stations.", "who": "Unmanned Airspace on Securitas Germany, 8 Jul 2024", "url": "https://www.unmannedairspace.info/uncategorized/germany-grants-bvlos-approval-to-securitas-for-critical-infrastructure-protection-by-drone/" },
+  "chart": { "title": "Dock maker named by the 5 large groups", "items": [["Not named", 2], ["Azur Drones", 1], ["Sunflower Labs", 1], ["Own build", 1]] },
+  "confidence": "G4S counts once although both Azur (2021, group level) and an unnamed Belgian dock appear; it is counted under Azur. The Azur deal is from 2021 and its current status is unknown. Allied Universal, G4S's owner, shows counter-drone and ground robots but no dock.",
+  "accounts": ["G4S Secure Solutions NV", "Securitas AB", "Prosegur Security", "GardaWorld", "SECOM Co., Ltd."]
  },
  {
-  "headline": "5 US firms hold FAA waivers to fly from a docking station, and none names the maker.",
-  "number": "5 FAA dock waivers",
-  "body": "Community Oriented Patrol & Security, Enhanced Patrol, Flying Lion, NOXAERO and Shield Security each hold a Part 107 waiver whose text covers a docking station. Shield Security's (Detroit) was issued on 3 Nov 2026. NOXAERO's waiver names a DJI Matrice 400 with the docking station in its plan.",
-  "so_what": "These are dock programmes the regulator has already approved. The maker is the question to ask.",
+  "headline": "5 US security firms hold FAA waivers to fly from a docking station, and none names the maker.",
+  "number": "5",
+  "number_label": "FAA dock waivers",
+  "base": "The FAA Part 107 waiver list, searched for every US SSP account.",
+  "cut": "Shield Security (Detroit) got its waiver on 3 Nov 2026. NOXAERO's names a DJI Matrice 400, with the docking station in its plan.",
+  "body": "Community Oriented Patrol & Security, Enhanced Patrol, Flying Lion, NOXAERO and Shield Security each hold a waiver whose text covers a docking station. The waiver letters refer to the make and model in the application, which is not public.",
+  "so_what": "These are dock programmes the regulator has already approved. The maker is the first question to ask.",
   "next": "Research the dock maker for each, starting with Shield Security and NOXAERO.",
-  "accounts": [
-   "Community Oriented Patrol & Security, Inc",
-   "Enhanced Patrol LLC",
-   "Flying Lion",
-   "NOXAERO",
-   "Shield Security"
-  ]
+  "quote": { "text": "Operations conducted under this Waiver may only occur with the make and model sUAS described in the waiver application. This includes the Docking Station specified in the CONOPS.", "who": "FAA waiver, Shield Security, United States, 3 Nov 2026", "url": "https://www.faa.gov/sites/faa.gov/files/107W-2026-02663-Cameron-Blue-CoW.pdf" },
+  "chart": { "title": "US SSP accounts with an FAA dock waiver", "items": [["With a dock waiver", 5], ["Without", 50]] },
+  "confidence": "Waivers are matched to accounts by the holder's name and company on the FAA list. A waiver shows approval to fly, not that flights have started.",
+  "accounts": ["Community Oriented Patrol & Security, Inc", "Enhanced Patrol LLC", "Flying Lion", "NOXAERO", "Shield Security"]
  },
  {
-  "headline": "5 active accounts partner with Genetec or Milestone, the video systems Secura already launches drones from.",
-  "number": "5 Genetec or Milestone partners",
-  "body": "ASEL (Genetec Elite partner), Bavak (Genetec and Milestone), Security 101 (Genetec and Milestone), VLV (Milestone) and Openview (Milestone Gold channel partner) list them as partners on their own sites. Secura's site says operators can launch drones from Milestone, Genetec and their dispatch system. Ambos Security also lists both, but it stopped trading on 31 Oct 2026.",
-  "so_what": "For these firms the first conversation can start from the video system their control room already uses.",
-  "next": "Lead with the Genetec and Milestone integration in the first message to these 5.",
-  "accounts": [
-   "Argenbright Security Europe Limited",
-   "Bavak Security Group",
-   "Security 101",
-   "VLV SA",
-   "Openview Security Solutions Limited"
-  ]
+  "headline": "5 active security firms partner with Genetec or Milestone, video systems Secura already launches drones from.",
+  "number": "5",
+  "number_label": "Genetec or Milestone partners",
+  "base": "Partner pages on the companies' own sites, all 159 accounts.",
+  "cut": "ASEL is both a DJI A-Level Enterprise partner and a Genetec Elite partner.",
+  "body": "ASEL (Genetec Elite), Bavak (Genetec Elite and Milestone Premier), Security 101 (Genetec and Milestone), VLV (Milestone) and Openview (Milestone Gold) list them on their own sites. Secura's site says operators can launch drones from Milestone, Genetec and their dispatch system.",
+  "so_what": "For these five, the first conversation can start from the video system their control room already runs.",
+  "next": "Lead with the Genetec and Milestone integration in the first message to these five.",
+  "quote": { "text": "Being an Elite Partner with Genetec positions us at the forefront of unified security platforms.", "who": "ASEL, guarding, United Kingdom", "url": "https://asel.co.uk/who-we-work-with/technology-partnerships/" },
+  "chart": { "title": "Security firms listing each video system", "items": [["Milestone", 4], ["Genetec", 3]] },
+  "confidence": "Ambos Security also lists both but stopped trading on 31 Oct 2026, so it is left out. Partner logos read only as images were checked in the browser.",
+  "accounts": ["Argenbright Security Europe Limited", "Bavak Security Group", "Security 101", "VLV SA", "Openview Security Solutions Limited"]
  }
 ]

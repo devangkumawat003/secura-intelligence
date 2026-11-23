@@ -8,18 +8,18 @@ Run 3 batches at a time (RAM). Each batch follows BRIEF.md and writes `batch-<n>
 | --- | --- | --- |
 | 1 | GSX, ASIS Europe, IFSEC International (with FIREX), International Security Expo, The Security Event | done (23 Nov) |
 | ISC | ISC West, ISC East, ISC Brasil | done (23 Nov) |
-| 2 | Intersec, Intersec Saudi Arabia, Intersec Europe, Security Essen, Perimeter Protection | running |
-| 3 | Expoprotection, APS, Milipol Paris, FireSafety & Security Event (with its Congres), Infopol Xpo | running |
-| 4 | Danish Security Fair, Sectech Norge, FinnSec, Skydd, Securex (with PROTEGA) | running |
-| 5 | ESX, TMA Annual Meeting, Securing New Ground, NRF Protect, Security TWENTY | queued |
-| 6 | SICUR, SICUREZZA, Expo Seguridad México (with Monterrey), Security Exhibition & Conference, Secutech | queued |
-| 7 | IACP Annual Conference and Exposition, IACP Technology Conference, APCO Annual Conference & Expo, FDIC International, Fire-Rescue International | queued |
-| 8 | GPEC (with GPEC digital), INTERSCHUTZ, Eurosatory, Enforce Tac, Security & Policing | queued |
-| 9 | XPONENTIAL, XPONENTIAL Europe, Commercial UAV Expo, Amsterdam Drone Week, DRONERESPONDERS NACON | queued |
-| 10 | Critical Communications World, BAPCO, PMRExpo, Emergency Services Show, The Emergency Tech Show | queued |
-| 11 | eRIC (join the two series), BEDEX, Dronevision, RETTmobil International, World Police Summit | queued |
-| 12 | Milipol Qatar, Milipol TechX (MTX), Milipol India, Sikringskonferansen, Sikkerhedsdagen | queued |
-| 13 | Intersec Buenos Aires, Intersec Shanghai, Secutech India, Secutech Vietnam, Secutech Thailand | queued |
+| 2 | Intersec, Intersec Saudi Arabia, Intersec Europe, Security Essen, Perimeter Protection | done (23 Nov) |
+| 3 | Expoprotection, APS, Milipol Paris, FireSafety & Security Event (with its Congres), Infopol Xpo | done (23 Nov) |
+| 4 | Danish Security Fair, Sectech Norge, FinnSec, Skydd, Securex (with PROTEGA) | done (23 Nov) |
+| 5 | ESX, TMA Annual Meeting, Securing New Ground, NRF Protect, Security TWENTY | done (23 Nov) |
+| 6 | SICUR, SICUREZZA, Expo Seguridad México (with Monterrey), Security Exhibition & Conference, Secutech | done (23 Nov) |
+| 7 | IACP Annual Conference and Exposition, IACP Technology Conference, APCO Annual Conference & Expo, FDIC International, Fire-Rescue International | done (23 Nov) |
+| 8 | GPEC (with GPEC digital), INTERSCHUTZ, Eurosatory, Enforce Tac, Security & Policing | done (23 Nov) |
+| 9 | XPONENTIAL, XPONENTIAL Europe, Commercial UAV Expo, Amsterdam Drone Week, DRONERESPONDERS NACON | done (23 Nov) |
+| 10 | Critical Communications World, BAPCO, PMRExpo, Emergency Services Show, The Emergency Tech Show | done (23 Nov) |
+| 11 | eRIC (join the two series), BEDEX, Dronevision, RETTmobil International, World Police Summit | running |
+| 12 | Milipol Qatar, Milipol TechX (MTX), Milipol India, Sikringskonferansen, Sikkerhedsdagen | running |
+| 13 | Intersec Buenos Aires, Intersec Shanghai, Secutech India, Secutech Vietnam, Secutech Thailand | running |
 | 14 | Adria Security Summit, Bulgarian Security Summit, Romanian Security Summit, IFSEC India (done in batch 1: skip) | queued |
 | G5-1 | Future Forces Forum, Portugal Smart Cities Summit, ΕΤΗΣΙΟ ΤΑΚΤΙΚΟ ΣΥΝΕΔΡΙΟ Κ.Ε.Δ.Ε., European Police Congress, Dronitaly, REAS | queued |
 | G5-2 | Κλιματική Κρίση και Πολιτική Προστασία, ISAF International, LE GIORNATE DI POLIZIA LOCALE E SICUREZZA URBANA, Belügyi Drón Kupa, ICAR Congress, congres crisisbeheersing | queued |

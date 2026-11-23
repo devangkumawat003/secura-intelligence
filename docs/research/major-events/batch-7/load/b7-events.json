@@ -1,0 +1,21 @@
+{
+ "events": [
+  { "key": "tech24", "item": "05456334-88d8-482e-b6b2-f320a8ddfd51", "name": "IACP Technology Conference", "year": 2024, "city": "Charlotte", "country": "US", "start": "2024-05-21", "end": "2024-05-23" },
+  { "key": "apco24", "item": "e6cf8378-e2c3-45e6-9edb-5dfa299fd718", "name": "APCO International’s Annual Conference & Expo", "year": 2024, "city": "Orlando", "country": "US" },
+  { "key": "fdic26", "item": "4e0d261a-a896-4e67-99b3-2edc3dc8c02f", "name": "FDIC", "year": 2026, "city": "Indianapolis", "country": "US", "start": "2026-04-20", "end": "2026-04-25" },
+  { "key": "fri24", "item": "05210bb2-3763-42e7-82a0-fac468efd020", "name": "Fire-Rescue International", "year": 2024, "city": "Dallas", "country": "US", "start": "2024-08-14", "end": "2024-08-16" },
+  { "key": "iacp26", "item": "37a02ea6-9b75-48ab-9da5-efa566d9014a", "name": "IACP", "year": 2026, "city": "Orlando", "country": "US", "join": true }
+ ],
+ "people": [
+  { "key": "wijsman", "item": "37a02ea6-9b75-48ab-9da5-efa566d9014a", "name": "Oscar Wijsman", "fullName": "Oscar Wijsman", "country": "NL", "account": "Netherlands Police", "verified": true },
+  { "key": "boutcher", "item": "37a02ea6-9b75-48ab-9da5-efa566d9014a", "name": "Jon Boutcher", "fullName": "Jon Boutcher", "country": "GB", "account": "Police Service of Northern Ireland", "verified": true },
+  { "key": "coxon", "item": "37a02ea6-9b75-48ab-9da5-efa566d9014a", "name": "Shawna Coxon", "fullName": "Shawna Coxon", "country": "IE", "account": "An Garda Síochána", "verified": true }
+ ],
+ "appearances": [
+  { "person": "wijsman", "event": "iacp26", "role": "speaker", "topic": "Live by the Sword, Die by the Sword: Police and Criminal Use of AI", "item": "37a02ea6-9b75-48ab-9da5-efa566d9014a", "words": "Oscar Wijsman - National Police of the Netherlands" },
+  { "person": "wijsman", "event": "iacp26", "role": "panellist", "topic": "The Double-Edged Sword of AI in Policing: Innovation, Risk, and Policy in a Rapidly Evolving Landscape", "item": "37a02ea6-9b75-48ab-9da5-efa566d9014a", "words": "Oscar Wijsman - National Police of the Netherlands" },
+  { "person": "boutcher", "event": "iacp26", "role": "speaker", "topic": "Contemporary Policing Challenges and Leadership Lessons from Northern Ireland", "item": "37a02ea6-9b75-48ab-9da5-efa566d9014a", "words": "Chief Constable Jon Boutcher will reflect on the enormous progress policing has made in Northern Ireland" },
+  { "person": "coxon", "event": "iacp26", "role": "speaker", "topic": "The Saga Continues: Review of National and International Developments in AI Law and Regulation", "item": "37a02ea6-9b75-48ab-9da5-efa566d9014a", "words": "Shawna Coxon, Ph.D. - An Garda Siochana" }
+ ],
+ "presences": []
+}

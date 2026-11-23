@@ -1,0 +1,16 @@
+WRITE
+partner ASTRID → account [d3394029-065c-45d2-bee3-b035c6e9b25b]
+FOUND event a25: Critical Communications World 2025 [7607351f-1690-4e6e-8a5e-f87d41a49fac] · from "Critical Communications World"
+  ADDED presence ASTRID as exhibitor · page ebe73411: "ASTRID is proud to collaborate with TCCA to bring the prestigious Critical Commu" (kept)
+  LINK person Christophe Grégoire → [4d91b17d-1a68-4b95-b24a-81741dda7cef] (already at ASTRID)
+    ADDED appearance Christophe Grégoire as panellist (kept) · "Christophe Grégoire, Director of Technology & Operations - ASTRID"
+  CREATE person Marc Jadoul → [b0ede140-c445-4319-b08d-aa9cc7359e62] @ ASTRID as "Marketing Strategist" · page f35be027
+    ADDED appearance Marc Jadoul as speaker (kept) · "Marc Jadoul, Marketing Strategist - ASTRID"
+  CREATE person Jurgen Poels → [3c8778cb-76cb-495f-a1d8-2f9658268952] @ ASTRID as "NextGenCom Product-Service Manager & Team Lead" · page f35be027
+    ADDED appearance Jurgen Poels as speaker (kept) · "Jurgen Poels, NextGenCom Product-Service Manager & Team Lead. - ASTRID"
+  CREATE person Christian Mouraux → [2a1e7b8b-1969-48ec-b8eb-16e8ce89c416] @ ASTRID as "Head of PSAP Products and Services" · page f35be027
+    ADDED appearance Christian Mouraux as speaker (kept) · "Christian Mouraux, Head of PSAP Products and Services - ASTRID"
+  CREATE person Nicolas Keukeleire → [3e7353a0-4ac4-4f78-a7eb-d3bd78cf3926] @ ASTRID as "Product Manager Blue Light Mobile" · page f35be027
+    ADDED appearance Nicolas Keukeleire as speaker (kept) · "Nicolas Keukeleire, Product Manager Blue Light Mobile - ASTRID"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Critical Communications World) · presences exhibitor 1 · people 4 new, 1 linked · appearances panellist 1, speaker 4 · contact only 0 · held 0 · skipped/failed 0 · left out 0

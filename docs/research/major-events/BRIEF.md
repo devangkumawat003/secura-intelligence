@@ -22,7 +22,7 @@ Read first: `CLAUDE.md` (true to sources, no invented labels, no em or en dashes
    - Confirm each candidate on the page. Same legal name or website; a namesake is dropped (Securitas is not Securitas Technology; a group name stays on the group account; never guess a branch).
    - Load confirmed rows:
      - Partners: `load-partner-events.mts`.
-     - Accounts: `load-events-people.mts` (`present`). Written Pending review; speakers are kept.
+     - Accounts: `load-events-people.mts` (`present`). Every quote-checked row is written kept (owner, 23 Nov 2026: "approve them also"); Undo stays on each row.
    - Priority partners are checked by name too, even if the script misses them: Genetec, Milestone Systems, Titan Protection, Walross Tech, ExoDrone, LUGN Security, Groupe Protec, DroneDivision, Martin Fablet, AISC, Adesco, Eurocash1, MSS Security, FS Systems, Fusion Integrated Solutions.
 4. **Agenda (each edition with a published programme).**
    - Record sessions on these topics, each with its title, track, date, speakers (organisation as written) and the page's words:
@@ -37,6 +37,7 @@ Read first: `CLAUDE.md` (true to sources, no invented labels, no em or en dashes
 - Set `R="npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs"`.
 - **Search:** `FIRECRAWL_BASE_URL=http://127.0.0.1:3012 $R scripts/research/web-search.mts <cc|-> "<query>" …` uses the self-hosted Firecrawl; cloud Firecrawl is out of credits. WebSearch and WebFetch may find candidates, but evidence must be a page saved in the app.
 - **Save:** `FIRECRAWL_BASE_URL=http://127.0.0.1:3012 COUNTRY=<cc> FEED=events AUTO_READ=0 $R scripts/research/save-web-picks.mts <picks.tsv>`. The TSV format is url, then an empty column, then lang, separated by tabs.
+- **Pages that save as empty shells** (Messe Frankfurt, NürnbergMesse and similar): `scripts/research/save-rendered-picks.mts` forces the Firecrawl render through the same save path (batch 2).
 - **Read:** `$R scripts/research/page-text.mts <id>`. Never use a block page or an empty shell as evidence.
 - **Load:** dry run every load first, fix every skip, then `--write`. Use full 36-character page ids, and only page words in `words`.
 - Never edit `src/` or `supabase/`.

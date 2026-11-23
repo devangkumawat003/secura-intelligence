@@ -1,0 +1,19 @@
+{
+ "events": [
+  {"key": "p24", "item": "c1686e11-2bbc-4ee0-8ee2-6a9f83341cc9", "name": "PMRExpo", "year": 2024, "city": "Cologne", "country": "DE", "start": "2024-11-26", "end": "2024-11-28"},
+  {"key": "p25", "item": "b2daa90e-ab90-4f5f-8996-0e25b5c8b411", "name": "PMRExpo", "year": 2025, "city": "Cologne", "country": "DE", "start": "2025-11-25", "end": "2025-11-27"},
+  {"key": "p26", "item": "8e78914c-7647-49de-ac9c-a0eefe75955f", "name": "PMRExpo", "year": 2026, "city": "Cologne", "country": "DE", "start": "2026-11-24", "end": "2026-11-26"},
+  {"key": "p27", "item": "165e6397-5d52-4b87-a4a1-2a7d19c43ef1", "name": "PMRExpo", "year": 2027, "city": "Cologne", "country": "DE"}
+ ],
+ "people": [
+  {"key": "bartnick", "item": "0c5b75c0-0377-40cb-9364-870bff8cbf0f", "name": "Andre Bartnick", "fullName": "Andre Bartnick", "country": "DE", "account": "Police Headquarters Bonn", "titleWords": "Chief of the Duisdorf-Bornheim Police Station", "title": "Chief of the Duisdorf-Bornheim Police Station", "verified": true},
+  {"key": "koch", "item": "489475cc-de75-4676-99d5-48448ea99437", "name": "Corinna Koch", "fullName": "Corinna Koch", "country": "DE", "account": "Police Headquarters Mainz", "titleWords": "Chief of the Worms Police Department", "title": "Chief of the Worms Police Department", "verified": true},
+  {"key": "zeidler", "item": "bb5f0cb4-d58d-4446-97bc-86cbe82f6528", "name": "Martin Zeidler", "fullName": "Martin Zeidler", "country": "DE", "account": "Federal Office of Civil Protection and Disaster Assistance", "titleWords": "Head of Alerts and Situation Management", "title": "Head of Alerts and Situation Management", "verified": true}
+ ],
+ "appearances": [
+  {"person": "bartnick", "event": "p26", "role": "speaker", "topic": "Managing the Situation as a Tabletop Exercise Focusing on Civil-Military Cooperation and Operational Communications", "item": "0c5b75c0-0377-40cb-9364-870bff8cbf0f", "words": "Managing the Situation as a Tabletop Exercise Focusing on Civil-Military Cooperation and Operational Communications Andre Bartnick Chief of the Duisdorf-Bornheim Police Station | Polizei Bonn"},
+  {"person": "koch", "event": "p26", "role": "speaker", "topic": "Police Operational Communication in the Context of Civil-Military Cooperation; Cooperation Between Law Enforcement Agencies and the German Armed Forces Regarding Critical Operational Communications", "item": "489475cc-de75-4676-99d5-48448ea99437", "words": "Corinna Koch Chief of the Worms Police Department | Mainz Police Headquarters"},
+  {"person": "zeidler", "event": "p26", "role": "speaker", "topic": "PMRExpo Summit: Resilience, Digital Sovereignty, and the Protection of Critical Infrastructure", "item": "bb5f0cb4-d58d-4446-97bc-86cbe82f6528", "words": "Martin Zeidler Head of Alerts and Situation Management Federal Office for Civil Protection and Disaster Relief (BBK)"}
+ ],
+ "presences": []
+}

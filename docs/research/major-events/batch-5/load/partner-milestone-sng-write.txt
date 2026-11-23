@@ -1,0 +1,12 @@
+WRITE
+partner Milestone Systems → account [475e953a-89be-4257-8883-2706ef89c5c3]
+FOUND event mS24: Securing New Ground 2024 [440ca566-c022-49a3-bb02-38af5c6881f9] · from "Securing New Ground"
+  ADDED presence Milestone Systems as sponsor · page 554d176a: "M.C. Dean, Milestone, Raymond James" (kept)
+FOUND event mS25: Securing New Ground 2025 [e79da05b-42b4-4506-8d38-36b1bc5321fc] · from "Securing New Ground"
+  ADDED presence Milestone Systems as sponsor · page fe1caa01: "LVT, M.C. Dean, Milestone, Motorola Solutions" (kept)
+  CREATE person Thomas Jensen → [ad74fe25-cdbd-4b05-8600-b3e4c716f346] @ Milestone Systems as "CEO" · page 2b3c5752
+    ADDED appearance Thomas Jensen as speaker (kept) · "Thomas Jensen CEO Milestone Systems"
+  LINK person Tim Palmquist → [edb46745-8b07-4766-820f-9131259b7ed6] (already at Milestone Systems)
+    ADDED appearance Tim Palmquist as speaker (kept) · "Compelling executive conversations with Ann Fandozzi, CEO of Convergin"
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: Securing New Ground) · presences sponsor 2 · people 1 new, 1 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0

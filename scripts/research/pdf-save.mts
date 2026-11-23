@@ -4,7 +4,7 @@
  *   [COUNTRY=no] npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/pdf-save.mts <slug> <url…>
  *   COUNTRY defaults to be (the research feed research:<cc>:<slug>). ACCOUNT=<account id> ties every PDF to that account,
  *   the same as `sweep.sh save … --account`. PAGES=<n> reads n pages (default 30); PDF_LANG=<code> sets the language
- *   (otherwise guessed for be/no only). AUTO_READ=0 skips the reader.
+ *   (otherwise guessed for be/no only). AUTO_READ=0 skips the reader. PDF_RAW=1 reads in text order (no -layout).
  */
 import fs from "node:fs"; import { execFileSync } from "node:child_process";
 import { jobDb, sleep } from "@/modules/collectors/server/db";
@@ -26,7 +26,8 @@ for (const url of urls) {
     if (buf.subarray(0, 4).toString() !== "%PDF") { console.log(`${url} → not a PDF`); continue; }
     // One file per run and URL: parallel runs used to share p.pdf and save each other's text (6 Nov 2026).
     const f = `${tmp}/p-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}.pdf`; fs.writeFileSync(f, buf);
-    const raw = execFileSync("pdftotext", ["-layout", "-l", process.env.PAGES ?? "30", f, "-"]).toString();
+    // PDF_RAW=1 (major events batch 12, 23 Nov 2026): reading order instead of -layout, for floor plans whose stand names span lines.
+    const raw = execFileSync("pdftotext", [...(process.env.PDF_RAW === "1" ? [] : ["-layout"]), "-l", process.env.PAGES ?? "30", f, "-"]).toString();
     fs.rmSync(f, { force: true });
     const text = raw.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
     if (text.length < 200) { console.log(`${url} → no text (scanned?)`); continue; }

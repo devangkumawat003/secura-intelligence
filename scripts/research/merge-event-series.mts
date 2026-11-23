@@ -6,11 +6,16 @@
  * mentions) move onto the keeper's edition (a row already there is the same fact and the duplicate copy is dropped),
  * then the empty edition and the empty series are removed. Every step is printed.
  *   npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/merge-event-series.mts [--write]
+ * Major events batch 11 (23 Nov 2026): `--pair <keeper id> <duplicate id> <label>` merges only that pair (the list
+ * below and the renames are skipped). Edition details, sessions, figures and agenda checks now move too (they block
+ * the edition's removal otherwise); the duplicate's cached synopsis is dropped like the why-go text.
  */
 import { jobDb } from "@/modules/collectors/server/db";
 const db = jobDb();
 const WRITE = process.argv.includes("--write");
-const PAIRS: [string, string, string][] = [
+const pairAt = process.argv.indexOf("--pair");
+const ONE: [string, string, string] | null = pairAt >= 0 ? [process.argv[pairAt + 1] ?? "", process.argv[pairAt + 2] ?? "", process.argv[pairAt + 3] ?? "pair"] : null;
+const LISTED: [string, string, string][] = [
   ["dfd9f654-3462-45ea-9943-ea35fc5f7d63", "608bf2a6-4c64-4457-a36c-45f1f7685ecd", "IACP"],
   ["dfd9f654-3462-45ea-9943-ea35fc5f7d63", "b90a0aec-0316-47fb-b608-e81c40664605", "IACP (Bosnian name)"],
   ["4d2e6bc7-fde0-482c-a769-050ed6b1cffb", "bf842895-f31d-42de-8264-9bd51fcdce6c", "INTERPOL European Regional Conference (Macedonian name)"],
@@ -25,7 +30,9 @@ const PAIRS: [string, string, string][] = [
   // Owner, 20 Nov 2026 ("do these also"): "Milipol Paris" is the same fair as "Milipol" (Paris Nord Villepinte).
   ["c728bdeb-dbfd-45f5-988e-689657eb7d05", "1d1ccc8a-fd71-4090-94db-bbc400d11953", "Milipol (Milipol Paris)"],
 ];
-const CHILD: [string, string][] = [["event_appearance", "edition_id"], ["event_presence", "edition_id"], ["event_participation", "edition_id"], ["event_meeting", "edition_id"], ["mention", "resolved_edition_id"]];
+const PAIRS: [string, string, string][] = ONE ? [ONE] : LISTED;
+const CHILD: [string, string][] = [["event_appearance", "edition_id"], ["event_presence", "edition_id"], ["event_participation", "edition_id"], ["event_meeting", "edition_id"], ["mention", "resolved_edition_id"],
+  ["event_edition_detail", "edition_id"], ["event_session", "edition_id"], ["event_edition_figure", "edition_id"], ["event_agenda_check", "edition_id"]];
 const say = (s: string) => console.log(s);
 for (const [keep, dup, label] of PAIRS) {
   const { data: ks } = await db.from("event_series").select("id, name").eq("id", keep).maybeSingle();
@@ -57,12 +64,13 @@ for (const [keep, dup, label] of PAIRS) {
     }
     // event_why_go is the AI "why go" text cached per edition (derived, rebuilt by the ai-text job): the duplicate's copy is dropped.
     if (WRITE) { const w = await db.from("event_why_go" as never).delete().eq("edition_id", e.id); if (w.error) say(`    FAIL drop why-go cache: ${w.error.message}`); }
+    if (WRITE) { const w = await db.from("event_synopsis" as never).delete().eq("edition_id", e.id); if (w.error) say(`    FAIL drop synopsis cache: ${w.error.message}`); }
     if (WRITE) { const d = await db.from("event_edition").delete().eq("id", e.id); say(d.error ? `  FAIL remove edition: ${d.error.message}` : `  removed empty edition ${e.id.slice(0, 8)}`); }
   }
   if (WRITE) { const d = await db.from("event_series").delete().eq("id", dup); say(d.error ? `  FAIL remove series: ${d.error.message}` : `  removed empty series "${ds.name}"`); }
 }
 // Owner, 18 Nov 2026: "english names i prefer" for the merged series (the official English name of the event).
-const RENAME: [string, string][] = [["4d2e6bc7-fde0-482c-a769-050ed6b1cffb", "INTERPOL European Regional Conference"]];
+const RENAME: [string, string][] = ONE ? [] : [["4d2e6bc7-fde0-482c-a769-050ed6b1cffb", "INTERPOL European Regional Conference"]];
 for (const [id, name] of RENAME) {
   const { data: cur } = await db.from("event_series").select("name").eq("id", id).maybeSingle();
   say(`rename "${cur?.name}" → "${name}"`);

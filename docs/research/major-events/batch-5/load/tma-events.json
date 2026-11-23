@@ -1,0 +1,30 @@
+{
+ "events": [
+  { "key": "tma24", "item": "2e472cd1-3c57-4fcf-b002-6875b21e3a28", "name": "TMA Annual Meeting", "year": 2024, "country": "US", "start": "2024-10-05", "end": "2024-10-09" },
+  { "key": "tma25", "item": "bb67adaa-5c3a-4cfe-bcef-a076694f34b9", "name": "TMA Annual Meeting", "year": 2025, "city": "Palm Springs", "country": "US", "start": "2025-10-04", "end": "2025-10-08" },
+  { "key": "tma26", "item": "7699dcd8-1a06-46c2-982b-6c5435d6e687", "name": "TMA Annual Meeting", "year": 2026, "city": "Cancún", "country": "MX", "start": "2026-11-07", "end": "2026-11-11" },
+  { "key": "tma27", "item": "15cdb37f-6a08-4d0f-a675-4b7150e5a19c", "name": "TMA Annual Meeting", "year": 2027, "city": "Scottsdale", "country": "US" }
+ ],
+ "people": [
+  { "key": "borgmann", "item": "8cc8af1b-805a-4ed8-acc4-6a629cdb1b14", "name": "Holly Borgmann", "fullName": "Holly Borgmann", "country": "US", "account": "ADT Inc.", "titleWords": "Vice President, Government Affairs", "title": "Vice President, Government Affairs", "verified": false },
+  { "key": "braunger", "item": "8cc8af1b-805a-4ed8-acc4-6a629cdb1b14", "name": "Jake Braunger", "fullName": "Jake Braunger", "country": "US", "account": "Vivint Smart Home", "titleWords": "Director of Government Affairs- Home Services", "title": "Director of Government Affairs, Home Services", "verified": false },
+  { "key": "charney", "item": "8cc8af1b-805a-4ed8-acc4-6a629cdb1b14", "name": "David Charney", "fullName": "David Charney", "country": "US", "account": "Everon", "titleWords": "Senior Vice President, Video", "title": "Senior Vice President, Video", "verified": false },
+  { "key": "galarza", "item": "3978a62e-9b72-4b87-a435-25d9e3961f9b", "name": "Tiffany Galarza", "fullName": "Tiffany Galarza", "country": "US", "account": "ADT Inc.", "titleWords": "VP Enterprise Digital & Technology Operations", "title": "VP Enterprise Digital & Technology Operations", "verified": false },
+  { "key": "picciola", "item": "3978a62e-9b72-4b87-a435-25d9e3961f9b", "name": "Mike Picciola", "fullName": "Mike Picciola", "country": "US", "account": "ADT Inc.", "titleWords": "VP Customer Care and Monitoring", "title": "VP Customer Care and Monitoring", "verified": false },
+  { "key": "westphal", "item": "3978a62e-9b72-4b87-a435-25d9e3961f9b", "name": "Tim Westphal", "fullName": "Tim Westphal", "country": "US", "account": "Bay Alarm Company", "titleWords": "Chief Executive Officer", "title": "Chief Executive Officer", "verified": false }
+ ],
+ "appearances": [
+  { "person": "borgmann", "event": "tma25", "role": "panellist", "topic": "Shaping Tomorrow’s Rules: 2025 Regulatory Roadmap for the Alarm Industry", "item": "8cc8af1b-805a-4ed8-acc4-6a629cdb1b14", "words": "Holly Borgmann**, Vice President, Government Affairs, ADT" },
+  { "person": "braunger", "event": "tma25", "role": "panellist", "topic": "Shaping Tomorrow’s Rules: 2025 Regulatory Roadmap for the Alarm Industry", "item": "8cc8af1b-805a-4ed8-acc4-6a629cdb1b14", "words": "Jake Braunger**, Director of Government Affairs- Home Services, Vivint Smart Home" },
+  { "person": "charney", "event": "tma25", "role": "panellist", "topic": "Next Steps in Outdoor Video Monitoring: Are you prepared?", "item": "8cc8af1b-805a-4ed8-acc4-6a629cdb1b14", "words": "Next Steps in Outdoor Video Monitoring: Are you prepared? Ritz-Carlton Ballroom · **David Charney**, Senior Vice President, Video, Everon" },
+  { "person": "charney", "event": "tma26", "role": "speaker", "topic": "TMA Annual Meeting 2026 speaker", "item": "3978a62e-9b72-4b87-a435-25d9e3961f9b", "words": "David Charney\\ \\ Senior Vice President, Video\\ \\ Everon" },
+  { "person": "galarza", "event": "tma26", "role": "speaker", "topic": "TMA Annual Meeting 2026 speaker", "item": "3978a62e-9b72-4b87-a435-25d9e3961f9b", "words": "Tiffany Galarza\\ \\ VP Enterprise Digital & Technology Operations\\ \\ ADT" },
+  { "person": "picciola", "event": "tma26", "role": "speaker", "topic": "TMA Annual Meeting 2026 speaker", "item": "3978a62e-9b72-4b87-a435-25d9e3961f9b", "words": "Mike Picciola\\ \\ VP Customer Care and Monitoring\\ \\ ADT" },
+  { "person": "westphal", "event": "tma26", "role": "speaker", "topic": "TMA Annual Meeting 2026 speaker", "item": "3978a62e-9b72-4b87-a435-25d9e3961f9b", "words": "Tim Westphal\\ \\ Chief Executive Officer\\ \\ Bay Alarm Company" }
+ ],
+ "presences": [
+  { "event": "tma25", "account": "ADT Inc.", "country": "US", "role": "sponsor", "item": "8cc8af1b-805a-4ed8-acc4-6a629cdb1b14", "words": "Opening Keynote: Gene Marks on the Economy and Tariffs Ritz-Carlton Ballroom Sponsored By: ADT" },
+  { "event": "tma25", "account": "Johnson Controls International plc", "country": "IE", "role": "sponsor", "item": "8cc8af1b-805a-4ed8-acc4-6a629cdb1b14", "words": "Sponsored By: Johnson Controls Intrusion Security Solutions" },
+  { "event": "tma26", "account": "ADT Inc.", "country": "US", "role": "sponsor", "item": "2352e315-6277-4fce-92ca-4def9f4d8234", "words": "Board and Public Safety Dinner (By Invitation Only) 6:30 PM – 9:00 PM El Café Mexicano Sponsored By: ADT" }
+ ]
+}

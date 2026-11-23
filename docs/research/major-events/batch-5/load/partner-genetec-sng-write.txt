@@ -1,0 +1,18 @@
+WRITE
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+FOUND event gS24: Securing New Ground 2024 [440ca566-c022-49a3-bb02-38af5c6881f9] · from "Securing New Ground"
+  ADDED presence Genetec as sponsor · page 554d176a: "Eagle Eye Networks, Genetec, Hanwha Vision" (kept)
+  CREATE person Pierre Racz → [e513bc85-ab57-48ae-91a6-012a42fc7554] @ Genetec as "President & CEO" · page 6d9b30eb
+    ADDED appearance Pierre Racz as speaker (kept) · "Pierre Racz President & CEO Genetec"
+FOUND event gS25: Securing New Ground 2025 [e79da05b-42b4-4506-8d38-36b1bc5321fc] · from "Securing New Ground"
+  ADDED presence Genetec as sponsor · page fe1caa01: "SNG 2025 is supported by sponsors Genetec" (kept)
+  CREATE person Christian Morin → [37b4c870-9db1-4f30-81ec-884d04ca39ce] @ Genetec as "Vice President, Product Engineering" · page 2b3c5752
+    ADDED appearance Christian Morin as speaker (kept) · "Christian Morin Vice President Product Engineering, Genetec"
+FOUND event gS26: Securing New Ground 2026 [8edda91c-f9b7-46f3-a94c-b4d1cd17f059] · from "Securing New Ground"
+  ADDED presence Genetec as sponsor · page a432fc40: "(Sponsored by Genetec)" (kept)
+  LINK person Pierre Racz → [e513bc85-ab57-48ae-91a6-012a42fc7554] (already at Genetec)
+    ADDED appearance Pierre Racz as speaker (kept) · "Pierre Racz CEO Genetec"
+  LINK person Jason de Souza → [b73f74f7-4992-4b6b-97bc-9664d1d71fbe] (already at Genetec)
+    ADDED appearance Jason de Souza as speaker (kept) · "Jason de Souza Managing Director, Latin America and the Caribbean Gene"
+
+WRITE SUMMARY: 3 editions in the file · loaded 3 (new series 0, joined an existing series 3: Securing New Ground) · presences sponsor 3 · people 2 new, 2 linked · appearances speaker 4 · contact only 0 · held 0 · skipped/failed 0 · left out 0

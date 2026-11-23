@@ -1,0 +1,14 @@
+DRY RUN
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+event gS24: "Securing New Ground" 2024 New York, US (no dates) · page 554d176a · joins series "Securing New Ground" (named in the file)
+  presence Genetec as sponsor · page 554d176a: "Eagle Eye Networks, Genetec, Hanwha Vision"
+  person Pierre Racz: NEW contact @ Genetec as "President & CEO" · appears as speaker: Securing New Ground 2024 speaker · page 6d9b30eb
+event gS25: "Securing New Ground" 2025 New York, US (no dates) · page fe1caa01 · joins series "Securing New Ground" (named in the file)
+  presence Genetec as sponsor · page fe1caa01: "SNG 2025 is supported by sponsors Genetec"
+  person Christian Morin: NEW contact @ Genetec as "Vice President, Product Engineering" · appears as speaker: Securing New Ground 2025 speaker · page 2b3c5752
+event gS26: "Securing New Ground" 2026 New York, US (no dates) · page a432fc40 · joins series "Securing New Ground" (named in the file)
+  presence Genetec as sponsor · page a432fc40: "(Sponsored by Genetec)"
+  person Pierre Racz: EXISTS at Genetec (created earlier this run, gS24) → link · appears as speaker: Securing New Ground 2026 speaker · page d4d9398f
+  person Jason de Souza: EXISTS at Genetec [b73f74f7-4992-4b6b-97bc-9664d1d71fbe] → link · appears as speaker: Securing New Ground 2026 speaker · page d4d9398f
+
+DRY RUN SUMMARY: 3 editions in the file · would load 3 (new series 0, joined an existing series 3: Securing New Ground) · presences sponsor 3 · people 2 new, 2 linked · appearances speaker 4 · contact only 0 · held 0 · skipped/failed 0 · left out 0

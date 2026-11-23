@@ -66,7 +66,8 @@ const GENERIC = new Set(["security", "protection", "services", "service", "group
 const termsFor = (name: string): string[] => {
   const full = norm(name).trim();
   const core = full.replace(LEGAL, " ").replace(/\s+/g, " ").trim();
-  return [...new Set([full, core])].filter((t) => t.length >= 4 && t.split(" ").some((w) => !GENERIC.has(w)));
+  // A 3-letter name (DJI, ADT, MSS) counts only as the whole name, as a separate word (batch 7, 23 Nov 2026: DJI was never matched).
+  return [...new Set([full, core])].filter((t) => (t.length >= 4 || (t.length === 3 && !t.includes(" "))) && t.split(" ").some((w) => !GENERIC.has(w)));
 };
 for (const t of targets.values()) t.terms = termsFor(t.name);
 for (const a of aliases) { const t = targets.get(a.account_id); if (t) t.terms.push(...termsFor(a.alias)); }

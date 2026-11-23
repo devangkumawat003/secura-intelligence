@@ -1,0 +1,36 @@
+{
+ "events": [
+  { "key": "sc24", "item": "635f0552-ba52-4a97-8b57-6a94a4dcdf3c", "name": "SICUR", "year": 2024, "city": "Madrid", "country": "ES", "start": "2024-02-27", "end": "2024-03-01" },
+  { "key": "sc26", "item": "6a50534d-fc9b-4763-b3c7-a0fea1516f2b", "name": "SICUR", "year": 2026, "city": "Madrid", "country": "ES", "start": "2026-02-24", "end": "2026-02-27" }
+ ],
+ "people": [
+  { "key": "camino", "item": "41bf9ae4-f5aa-4454-a2a9-9b84b434377a", "name": "Julio Camino", "fullName": "Julio Camino", "country": "ES", "account": "National Police", "titleWords": "Inspector, jefe del grupo de establecimientos obligados de la UCSP de Policía Nacional", "title": "Inspector, jefe del grupo de establecimientos obligados de la UCSP", "verified": true },
+  { "key": "suarez", "item": "41bf9ae4-f5aa-4454-a2a9-9b84b434377a", "name": "Antonio Suárez", "fullName": "Antonio Suárez", "country": "ES", "account": "Civil Guard", "titleWords": "Coronel jefe del SEPROSE", "title": "Coronel jefe del SEPROSE", "verified": true },
+  { "key": "gobierno", "item": "41bf9ae4-f5aa-4454-a2a9-9b84b434377a", "name": "Leandro Gobierno López", "fullName": "Leandro Gobierno López", "country": "ES", "account": "Ministry of the Interior", "titleWords": "jefe de Área de la Oficina de Coordinación de Ciberseguridad (OCC) del Ministerio del Interior", "title": "Jefe de Área de la Oficina de Coordinación de Ciberseguridad (OCC)", "verified": true }
+ ],
+ "appearances": [
+  { "person": "camino", "event": "sc26", "role": "panellist", "topic": "MESA: Horizonte normativo: La Seguridad Privada en las Trasposiciones NIS 2 y CER", "item": "41bf9ae4-f5aa-4454-a2a9-9b84b434377a", "words": "Julio Camino, Inspector, jefe del grupo de establecimientos obligados de la UCSP de Policía Nacional" },
+  { "person": "suarez", "event": "sc26", "role": "panellist", "topic": "MESA: Horizonte normativo: La Seguridad Privada en las Trasposiciones NIS 2 y CER", "item": "41bf9ae4-f5aa-4454-a2a9-9b84b434377a", "words": "Antonio Suárez, Coronel jefe del SEPROSE. Guardia Civil" },
+  { "person": "gobierno", "event": "sc26", "role": "panellist", "topic": "MESA: Horizonte normativo: La Seguridad Privada en las Trasposiciones NIS 2 y CER", "item": "41bf9ae4-f5aa-4454-a2a9-9b84b434377a", "words": "Leandro Gobierno López, jefe de Área de la Oficina de Coordinación de Ciberseguridad (OCC) del Ministerio del Interior" }
+ ],
+ "presences": [
+  { "event": "sc24", "account": "Johnson Controls International plc", "country": "IE", "role": "exhibitor", "item": "2283187f-e01d-4d0d-978b-a4bc69eb3143", "words": "Johnson Controls | Stand: 8B12, P08 | https://www.johnsoncontrols.com" },
+  { "event": "sc24", "account": "Civil Guard", "country": "ES", "role": "exhibitor", "item": "2283187f-e01d-4d0d-978b-a4bc69eb3143", "words": "GUARDIA CIVIL | Stand: 10B26, P10 | www.guardiacivil.es" },
+  { "event": "sc24", "account": "Ertzaintza (Basque police)", "country": "ES", "role": "exhibitor", "item": "2283187f-e01d-4d0d-978b-a4bc69eb3143", "words": "ERTZAINTZA | Stand: 10A22, P10" },
+  { "event": "sc24", "account": "Mossos d'Esquadra (Catalan police)", "country": "ES", "role": "exhibitor", "item": "2283187f-e01d-4d0d-978b-a4bc69eb3143", "words": "POLICIA DE LA GENERALITAT-MOSSOS D'ESQUADRA | Stand: 10A28, P10" },
+  { "event": "sc24", "account": "National Police", "country": "ES", "role": "exhibitor", "item": "2283187f-e01d-4d0d-978b-a4bc69eb3143", "words": "Policía Nacional | Stand: 10B20, P10 | www.policia.es" },
+  { "event": "sc24", "account": "Military Emergencies Unit", "country": "ES", "role": "exhibitor", "item": "2283187f-e01d-4d0d-978b-a4bc69eb3143", "words": "UME | Stand: 8F34, P08 | HTTPS://www.ume.mde.es" },
+  { "event": "sc24", "account": "Military Emergencies Unit", "country": "ES", "role": "presenter", "item": "a939e3a5-7864-4d8e-b994-29cd28c0515d", "words": "UDRUME, la unidad de drones de la UME" },
+  { "event": "sc24", "account": "Madrid 112 Security and Emergencies Agency (ASEM)", "country": "ES", "role": "exhibitor", "item": "2283187f-e01d-4d0d-978b-a4bc69eb3143", "words": "ASEM112 | Stand: 8E28, P08" },
+  { "event": "sc24", "account": "Madrid City Council", "country": "ES", "role": "exhibitor", "item": "9cb24531-8161-4f1c-a984-d7fe64d65c58", "words": "Policía Municipal, SAMUR-Protección Civil y Bomberos del Ayuntamiento de Madrid, que ofrecerán en sus stands actividades, talleres y demostraciones" },
+  { "event": "sc26", "account": "Johnson Controls International plc", "country": "IE", "role": "exhibitor", "item": "b9dfeeda-210e-4cf0-9c61-6ba9dde97b1d", "words": "Johnson Controls | Stand: 8B28, P08 | https://www.johnsoncontrols.com/" },
+  { "event": "sc26", "account": "Civil Guard", "country": "ES", "role": "exhibitor", "item": "b9dfeeda-210e-4cf0-9c61-6ba9dde97b1d", "words": "GUARDIA CIVIL | Stand: Z10B20, P10 | https://www.guardiacivil.es" },
+  { "event": "sc26", "account": "Ertzaintza (Basque police)", "country": "ES", "role": "exhibitor", "item": "b9dfeeda-210e-4cf0-9c61-6ba9dde97b1d", "words": "Ertzaintza | Stand: Z10A28, P10 | https://www.ertzaintza.net" },
+  { "event": "sc26", "account": "Mossos d'Esquadra (Catalan police)", "country": "ES", "role": "exhibitor", "item": "b9dfeeda-210e-4cf0-9c61-6ba9dde97b1d", "words": "Mossos d'Esquadra | Stand: Z10A30, P10" },
+  { "event": "sc26", "account": "National Police", "country": "ES", "role": "exhibitor", "item": "b9dfeeda-210e-4cf0-9c61-6ba9dde97b1d", "words": "POLICÍA NACIONAL | Stand: EXT03, X05C; Z10B18, P10" },
+  { "event": "sc26", "account": "National Police", "country": "ES", "role": "presenter", "item": "41bf9ae4-f5aa-4454-a2a9-9b84b434377a", "words": "VEHÍCULOS INTEGRALES DE DOCUMENTACIÓN (VIDOC) . POLICÍA NACIONAL" },
+  { "event": "sc26", "account": "Military Emergencies Unit", "country": "ES", "role": "exhibitor", "item": "b9dfeeda-210e-4cf0-9c61-6ba9dde97b1d", "words": "UME | Stand: Z8F28, P08 | https://www.ume.mde.es" },
+  { "event": "sc26", "account": "Madrid 112 Security and Emergencies Agency (ASEM)", "country": "ES", "role": "exhibitor", "item": "b9dfeeda-210e-4cf0-9c61-6ba9dde97b1d", "words": "ASEM 112 | Stand: 8E22, P08" },
+  { "event": "sc26", "account": "Madrid City Council", "country": "ES", "role": "exhibitor", "item": "b9dfeeda-210e-4cf0-9c61-6ba9dde97b1d", "words": "BOMBEROS, SAMUR Y PROTECCIÓN CIVIL_AYTO.MADRID | Stand: Z8E20_01, P08; Z8E20, P08; 10A16, P10" }
+ ]
+}

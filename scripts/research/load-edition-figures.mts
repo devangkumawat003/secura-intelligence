@@ -99,7 +99,7 @@ for (const f of figs) {
   if (!WRITE) continue;
   const { error } = await db.rpc("add_edition_figure" as never, {
     p_edition_id: editionId, p_metric: f.metric, p_value: f.value, p_bound: f.bound, p_basis: f.basis,
-    p_source_item_id: f.item, p_words: f.words, p_unit: f.unit ?? null, p_review_status: "pending",
+    p_source_item_id: f.item, p_words: f.words, p_unit: f.unit ?? null, p_review_status: "kept", // owner, 23 Nov 2026: written kept
   } as never);
   if (error) { report.push(`FAIL ${tag}: ${error.message}`); skipped++; continue; }
   written++;

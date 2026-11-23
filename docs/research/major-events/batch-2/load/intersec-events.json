@@ -1,0 +1,24 @@
+{
+ "events": [
+  {"key": "is24", "item": "90ef9b36-07e0-4094-b1f6-43f8bd13efd3", "name": "Intersec", "year": 2024, "city": "Dubai", "country": "AE"},
+  {"key": "is25", "item": "b914f504-e2c6-478a-9099-2dc106c89e20", "name": "Intersec", "year": 2025, "city": "Dubai", "country": "AE"},
+  {"key": "is26", "item": "10ffc733-6337-4caa-a285-4f55d9677527", "name": "Intersec", "year": 2026, "city": "Dubai", "country": "AE"},
+  {"key": "is27", "item": "b4056614-47fd-47ba-931f-18d0af8fe3ab", "name": "Intersec", "year": 2027, "city": "Dubai", "country": "AE"}
+ ],
+ "people": [
+  {"key": "chilton", "item": "e3108e09-b173-49ba-9e5a-22d5b1b4b76f", "name": "Scott Chilton", "fullName": "Scott Chilton", "country": "GB", "account": "Hampshire Constabulary", "titleWords": "Chief Constable", "title": "Chief Constable", "verified": false},
+  {"key": "lattanzio", "item": "e3108e09-b173-49ba-9e5a-22d5b1b4b76f", "name": "Mike Lattanzio", "fullName": "Mike Lattanzio", "country": "GB", "account": "Thames Valley Police", "titleWords": "Chief Digital and Information Officer, Thames Valley Police", "title": "Chief Digital and Information Officer", "verified": false},
+  {"key": "skard", "item": "e3108e09-b173-49ba-9e5a-22d5b1b4b76f", "name": "Olav Skard", "fullName": "Olav Skard", "country": "NO", "account": "Norwegian Police Service", "titleWords": "Head of National Cyber Crime Centre, Kripos", "title": "Head of National Cyber Crime Centre, Kripos", "verified": false}
+ ],
+ "appearances": [
+  {"person": "chilton", "event": "is25", "role": "speaker", "topic": "Intersec Policing Conference: Who wins the war on crime - A UK perspective of technology enabled law enforcement", "item": "e3108e09-b173-49ba-9e5a-22d5b1b4b76f", "words": "Chief Constable, Scott Chilton, Hampshire & Isle of Wight Constabulary"},
+  {"person": "lattanzio", "event": "is25", "role": "speaker", "topic": "Intersec Policing Conference: RPA: A force for strategic automation and better policing; panel on police innovation", "item": "e3108e09-b173-49ba-9e5a-22d5b1b4b76f", "words": "Mike Lattanzio, Chair, National Technology Board, Chief Digital and Information Officer, Thames Valley Police and Hampshire & Isle of Wight Constabulary"},
+  {"person": "skard", "event": "is25", "role": "panellist", "topic": "Intersec Policing Conference: How AI and automation are transforming police investigations; Evolving threats and the future of technologies in law enforcement", "item": "e3108e09-b173-49ba-9e5a-22d5b1b4b76f", "words": "Olav Skard, Head of National Cyber Crime Centre, Kripos - Norwegian Police Service"}
+ ],
+ "presences": [
+  {"event": "is24", "account": "Johnson Controls International plc", "country": "IE", "role": "sponsor", "item": "90ef9b36-07e0-4094-b1f6-43f8bd13efd3", "words": "Johnson Controls Limited and Motorola Solutions UK Ltd (Commercial Security)"},
+  {"event": "is25", "account": "Johnson Controls International plc", "country": "IE", "role": "presenter", "item": "13f64253-02fa-4126-b8e0-bf2cd38f2151", "words": "Join us for a series of fire suppression presentations by Johnson Controls from 14-16 January."},
+  {"event": "is26", "account": "Johnson Controls International plc", "country": "IE", "role": "exhibitor", "item": "e75bde28-38bb-4061-8bbc-b33d10d9c49a", "words": "will be available to see on stand S1, C19 at Intersec 2026"},
+  {"event": "is27", "account": "Johnson Controls International plc", "country": "IE", "role": "exhibitor", "item": "91f89376-57d1-49f8-a2ee-4f1b02689ed7", "words": "S2 BoothC24"}
+ ]
+}

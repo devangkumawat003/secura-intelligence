@@ -126,7 +126,7 @@ for (const d of dets) {
   if (!WRITE) continue;
   const { error } = await db.rpc("add_edition_detail" as never, {
     p_edition_id: editionId, p_field: d.field, p_value: d.value, p_source_item_id: d.item, p_words: d.words,
-    p_organiser_account_id: orgAccount, p_review_status: "pending",
+    p_organiser_account_id: orgAccount, p_review_status: "kept", // owner, 23 Nov 2026: written kept
   } as never);
   if (error) { report.push(`FAIL ${tag}: ${error.message}`); skipped++; continue; }
   written++;

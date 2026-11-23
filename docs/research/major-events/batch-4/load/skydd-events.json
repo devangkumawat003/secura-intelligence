@@ -1,0 +1,19 @@
+{
+ "events": [
+  { "key": "sk24", "item": "388ca3cb-6010-42ab-98ab-2bdda2f12e4b", "name": "SKYDD", "year": 2024, "city": "Stockholm", "country": "SE", "start": "2024-10-22", "end": "2024-10-24" },
+  { "key": "sk26", "item": "893f5da3-9db7-40d5-a17b-621b28abb405", "name": "SKYDD", "year": 2026, "city": "Stockholm", "country": "SE", "start": "2026-10-20", "end": "2026-10-22" },
+  { "key": "sk28", "item": "fc9c794e-4a42-46d0-8c38-14beb8f764b9", "name": "SKYDD", "year": 2028, "city": "Stockholm", "country": "SE", "start": "2028-10-24", "end": "2028-10-26" }
+ ],
+ "people": [
+  { "key": "arnevall", "item": "9af428d8-d951-44ef-b9fb-45f484cb672a", "name": "Peter Arnevall", "fullName": "Peter Arnevall", "country": "SE", "account": "Swedish Civil Defence Agency", "titleWords": "Avdelningschef för Räddningstjänstavdelningen", "title": "Avdelningschef för Räddningstjänstavdelningen", "verified": false }
+ ],
+ "appearances": [
+  { "person": "arnevall", "event": "sk26", "role": "speaker", "topic": "Brandsäkerhet för ett starkt totalförsvar", "item": "9af428d8-d951-44ef-b9fb-45f484cb672a", "words": "Detta pratar Peter Arnevall, Avdelningschef för Räddningstjänstavdelningen, samt ansvarig för beredskapssektorn räddningstjänst och skydd av civilbefolkningen, på Myndigheten för civilt försvar, MCF, om i denna programpunkt." }
+ ],
+ "presences": [
+  { "event": "sk24", "account": "Swedish Police Authority", "country": "SE", "role": "exhibitor", "item": "484234da-91af-4081-9495-b3feda490a04", "words": "Polismyndigheten (Polisens IT) | Monter: A15:30 | polisen.se" },
+  { "event": "sk26", "account": "Swedish Police Authority", "country": "SE", "role": "exhibitor", "item": "4cabf8db-4fb5-473d-9ad3-f8d14d276a36", "words": "Polismyndigheten (Polisens IT) | Monter: A25:53 | polisen.se" },
+  { "event": "sk26", "account": "Swedish Civil Defence Agency", "country": "SE", "role": "exhibitor", "item": "4cabf8db-4fb5-473d-9ad3-f8d14d276a36", "words": "Myndigheten för civilt försvar | Monter: A36:08 | www.mcf.se" },
+  { "event": "sk26", "account": "Securitas AB", "country": "SE", "role": "exhibitor", "item": "4cabf8db-4fb5-473d-9ad3-f8d14d276a36", "words": "Securitas/Securitas Technology | Monter: A12:20 | www.securitas.se" }
+ ]
+}

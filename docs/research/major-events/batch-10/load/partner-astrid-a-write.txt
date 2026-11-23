@@ -1,0 +1,12 @@
+WRITE
+partner ASTRID → account [d3394029-065c-45d2-bee3-b035c6e9b25b]
+FOUND event a24: Critical Communications World 2024 [e9f56bfa-fcd3-4a96-adc2-06c3dd3584e8] · from "Critical Communications World"
+  ADDED presence ASTRID as presenter · page 85055629: "ASTRID's New 4G/5G Radio Network in 2027" (kept)
+  CREATE person Christophe Grégoire → [4d91b17d-1a68-4b95-b24a-81741dda7cef] @ ASTRID as "Director of Technology & Operations" · page 85055629
+    ADDED appearance Christophe Grégoire as speaker (kept) · "Christophe Grégoire, Director T&O - ASTRID"
+  LINK person Daniël Haché → [0d28f9b0-20cd-477d-8073-6f4de48914e6] (already at ASTRID)
+    ADDED appearance Daniël Haché as speaker (kept) · "Daniël Haché, Deputy Director-General and Director of External Relatio"
+FOUND event a26: Critical Communications World 2026 [4bf13bf2-79df-4c76-ad6d-a5e3815a4c36] · from "Critical Communications World"
+  ADDED presence ASTRID as exhibitor (booth F10) · page 9b946f43: "ASTRID Stand: F10" (kept)
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: Critical Communications World) · presences presenter 1, exhibitor 1 · people 1 new, 1 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0

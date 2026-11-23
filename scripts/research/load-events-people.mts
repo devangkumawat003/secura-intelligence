@@ -20,7 +20,6 @@ type Ev = { key: string; item: string; name: string; join?: boolean; year?: numb
 type Pe = { key: string; item: string; name: string; fullName: string; country?: string; account?: string; titleWords?: string; title?: string; verified: boolean };
 type Ap = { person: string; event: string; role: "speaker" | "panellist" | "attendee" | "exhibitor" | "organiser"; topic?: string; item?: string; words?: string }; // item + words: S-local-63
 type Pr = { event: string; account: string; country?: string; role: "exhibitor" | "presenter" | "delegation" | "sponsor" | "organiser"; item: string; words: string }; // organiser: S-local-58
-const SPEAKER_ROLES = new Set<string>(["speaker", "panellist"]);
 const [file = "", ...flags] = process.argv.slice(2);
 const WRITE = flags.includes("--write");
 const data: { events: Ev[]; people: Pe[]; appearances: Ap[]; presences: Pr[] } = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -178,8 +177,8 @@ for (const a of data.appearances) {
   const pid = persons.get(a.person), eid = editions.get(a.event);
   if (!pid || !eid) { report.push(`SKIP appearance ${a.person} @ ${a.event}: ${!pid ? "person" : "event"} missing`); continue; }
   const { error } = await db.rpc("add_appearance", { p_person_id: pid, p_edition_id: eid, p_role: a.role, p_topic: a.topic, p_source_item_id: proof.item, p_words: proof.words, // Owner, 19 Nov 2026: scraped speaker lists are accepted as they load, no Keep step.
-    p_review_status: SPEAKER_ROLES.has(a.role) ? "kept" : "pending" });
-  report.push(error ? `FAIL appearance ${a.person} @ ${a.event}: ${error.message}` : `ADDED appearance ${a.person} @ ${a.event} as ${a.role} (pending review)${how}`);
+    p_review_status: "kept" }); // owner, 23 Nov 2026: every quote-checked appearance kept
+  report.push(error ? `FAIL appearance ${a.person} @ ${a.event}: ${error.message}` : `ADDED appearance ${a.person} @ ${a.event} as ${a.role} (kept)${how}`);
 }
 
 for (const pr of data.presences) {
@@ -190,8 +189,8 @@ for (const pr of data.presences) {
   const eid = editions.get(pr.event);
   if (!eid) { report.push(`SKIP presence ${pr.account} @ ${pr.event}: event missing`); continue; }
   // Words checked above (checkQuote); written Pending review (S-local-63).
-  const { error } = await db.rpc("add_event_presence", { p_account_id: await accountId(pr.account, pr.country), p_edition_id: eid, p_role: pr.role, p_source_item_id: id, p_words: pr.words.trim(), p_review_status: "pending" });
-  report.push(error ? `FAIL presence ${pr.account} @ ${pr.event}: ${error.message}` : `ADDED presence ${pr.account} @ ${pr.event} as ${pr.role} (pending review)`);
+  const { error } = await db.rpc("add_event_presence", { p_account_id: await accountId(pr.account, pr.country), p_edition_id: eid, p_role: pr.role, p_source_item_id: id, p_words: pr.words.trim(), p_review_status: "kept" }); // owner, 23 Nov 2026: presences written kept
+  report.push(error ? `FAIL presence ${pr.account} @ ${pr.event}: ${error.message}` : `ADDED presence ${pr.account} @ ${pr.event} as ${pr.role} (kept)`);
 }
 
 console.log((WRITE ? "WRITE" : "DRY RUN") + "\n" + report.join("\n"));
