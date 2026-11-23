@@ -19,7 +19,7 @@ Rules:
 
 ## Owner decisions that override the PRD (29 Oct 2026)
 
-These are binding. Where the PRD says otherwise, these win. **Decision 30 (23 Nov 2026) is the newest; where it clashes with an older decision, the newer one wins.**
+These are binding. Where the PRD says otherwise, these win. **Decision 31 (23 Nov 2026) is the newest; where it clashes with an older decision, the newer one wins.**
 
 1. **(Partly replaced by decision 18: Outreach screens and data are in; sending stays off.)** **Outbound is marketing intelligence that aims to create inbound, not a sales motion.** Our job is to find and qualify the right agencies and champions, then get them to reach out to Secura. Sales takes it from there. Secura Marketing Intelligence does **not** book meetings or run deals.
    - **In scope now:** everything up to and including a **Qualified lead** (rule 9.12 + the owner qualifies or disqualifies).
@@ -154,6 +154,7 @@ These are binding. Where the PRD says otherwise, these win. **Decision 30 (23 No
    - **Account record:** eight key facts (Docks, Dock, Dock stage, Tier, Primary contact, Lead, Owner, Latest source); Added automatically is one line (Review, Keep all, Undo all), its rows grouped by fact (`accounts/rules/auto-accept-groups.ts`: one Keep or Undo for every page of the same fact); Overview opens with Dock stage (rail + Sites table) and Contacts.
    - **Leads, Contacts, Signals** carry the account's dock (`DockAtAccountCell`, `getDockSummaries`); Leads names the Champion or Decision maker (`getApproachableContacts`) and drops Evidence.
    - **Every other table** (23 Nov 2026) is on the kit DataTable with a frozen first column: Review queue (Added automatically = one row per account, "N facts ▾" opens its grouped facts), Markets (Verified DJI / Maker not named / Competitor counts; "Why" left the table), Partners (Country column), Outreach (campaign counts; Dock on contacts), Settings (Research sources levels → sources as child rows, Data sources, Blocked, Imports batch, Champions, AI and Jobs tables), and the former div-row pages (Saved pages, Waivers, Bids, Briefs, Research feeds, Inbox / To do). Events keeps its hand-built tables (band rows, attendance selects) restyled to the same look in `events-v9.module.css`. Account record: event rows pending review are one line too.
+31. **SSP research entered as it is, SSP view with status (23 Nov 2026).** Owner: "just add this data and these fields for every account under SSP and don't make it go through the app pipeline, just enter it as it is". The SSP dossier's research (`docs/research/private-security/dossier-2026-11-23/`: website, LinkedIn page, drone and dock evidence, partners, parent and branches, revenue, each with its page and quote, in English) is stored per account in `account_research` (S-local-112), **not as facts**: it never sets confidence, stage, tier, score or a lead, and screens label it as research. Each account has a **Status** (Qualified / Parked / Disqualified, the owner's words; reason, notes) in `account_review_status`, set by any member, audited. Accounts › SSP shows a table with each group's child accounts underneath and opens an account in a side panel (Dock Radar pattern), with Open full record. Loader `scripts/research/load-ssp-research.mts`.
 
 ## Read first
 

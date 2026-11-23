@@ -1343,6 +1343,300 @@ export type Database = {
           },
         ]
       }
+      account_research: {
+        Row: {
+          account_id: string
+          created_at: string
+          dji_dock: string | null
+          drone_evidence: string
+          linkedin_url: string | null
+          partners: string[]
+          record: Json
+          researched_on: string
+          revenue_amount: number | null
+          revenue_basis: string | null
+          revenue_currency: string | null
+          revenue_scope: string | null
+          revenue_source_url: string | null
+          revenue_year: number | null
+          source: string
+          summary: string | null
+          updated_at: string
+          updated_by: string | null
+          uses_flytbase: boolean
+          website: string | null
+        }
+        Insert: {
+          account_id: string
+          created_at?: string
+          dji_dock?: string | null
+          drone_evidence?: string
+          linkedin_url?: string | null
+          partners?: string[]
+          record?: Json
+          researched_on: string
+          revenue_amount?: number | null
+          revenue_basis?: string | null
+          revenue_currency?: string | null
+          revenue_scope?: string | null
+          revenue_source_url?: string | null
+          revenue_year?: number | null
+          source: string
+          summary?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          uses_flytbase?: boolean
+          website?: string | null
+        }
+        Update: {
+          account_id?: string
+          created_at?: string
+          dji_dock?: string | null
+          drone_evidence?: string
+          linkedin_url?: string | null
+          partners?: string[]
+          record?: Json
+          researched_on?: string
+          revenue_amount?: number | null
+          revenue_basis?: string | null
+          revenue_currency?: string | null
+          revenue_scope?: string | null
+          revenue_source_url?: string | null
+          revenue_year?: number | null
+          source?: string
+          summary?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          uses_flytbase?: boolean
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_lead_standing"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
+          },
+          {
+            foreignKeyName: "account_research_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_research_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      account_review_status: {
+        Row: {
+          account_id: string
+          notes: string | null
+          reason: string | null
+          set_at: string
+          set_by: string | null
+          status: string | null
+        }
+        Insert: {
+          account_id: string
+          notes?: string | null
+          reason?: string | null
+          set_at?: string
+          set_by?: string | null
+          status?: string | null
+        }
+        Update: {
+          account_id?: string
+          notes?: string | null
+          reason?: string | null
+          set_at?: string
+          set_by?: string | null
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "account"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_account_coverage"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_account_research"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_contact_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_country_resellers"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_dfr_account_profile_base"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_dfr_account_profile_live"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_event_partners"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_lead_board"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_lead_standing"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_ssp_competitors"
+            referencedColumns: ["competitor_account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "v_waiver_list"
+            referencedColumns: ["account_id"]
+          },
+          {
+            foreignKeyName: "account_review_status_set_by_fkey"
+            columns: ["set_by"]
+            isOneToOne: false
+            referencedRelation: "app_user"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       account_watch: {
         Row: {
           account_id: string
@@ -17440,6 +17734,15 @@ export type Database = {
         Args: { p_account_id: string; p_parent_id: string; p_reason?: string }
         Returns: undefined
       }
+      set_account_review_status: {
+        Args: {
+          p_account_id: string
+          p_notes: string
+          p_reason: string
+          p_status: string
+        }
+        Returns: Json
+      }
       set_account_segment: {
         Args: { p_account_id: string; p_reason: string; p_segment: string }
         Returns: Json
@@ -18015,6 +18318,10 @@ export type Database = {
           p_region?: string
         }
         Returns: undefined
+      }
+      upsert_account_research: {
+        Args: { p_account_id: string; p_data: Json }
+        Returns: Json
       }
       upsert_country: {
         Args: {

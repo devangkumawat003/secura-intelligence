@@ -217,7 +217,7 @@ async function main() {
   await unset("country_fact", "ai_run_id", aiRuns);
   await del("account_brief", "account_id", accounts);
   await del("contact_summary", "person_id", persons);
-  for (const t of ["account_change", "account_derived_snapshot", "account_watch", "campaign_contact", "event_meeting"]) await del(t, "account_id", accounts);
+  for (const t of ["account_change", "account_derived_snapshot", "account_watch", "campaign_contact", "event_meeting", "account_research", "account_review_status"]) await del(t, "account_id", accounts);
   await del("campaign_contact", "person_id", persons);
   await del("event_meeting", "person_id", persons);
   await unset("campaign", "audience_account_id", accounts);

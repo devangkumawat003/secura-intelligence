@@ -395,6 +395,8 @@ export async function cleanupRun(runId: string = RUN_ID): Promise<void> {
   await deleteIn("event_edition", "id", editions);
   await deleteIn("event_series", "id", series);
   await deleteIn("account_alias", "account_id", accounts);
+  await deleteIn("account_research", "account_id", accounts); // S-local-112
+  await deleteIn("account_review_status", "account_id", accounts); // S-local-112
   await deleteIn("account_dfr_profile", "account_id", accounts);
   await deleteIn("employment", "id", employments);
   await deleteIn("person_email", "person_id", persons);

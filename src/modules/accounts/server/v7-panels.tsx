@@ -25,6 +25,7 @@ import { readOrTimeout, TIMED_OUT } from "@/shared/db-errors";
 import { AddedAutomaticallyCard } from "./auto-accept-panels";
 import { AccountScoreCard } from "./score-card";
 import { CompanyProfileCard } from "./company-profile-card";
+import { SspAccountsPanel } from "./ssp-panels";
 import { AccountPendingEventsCard } from "@/modules/events/server";
 import { AccountLeadQualificationCard } from "@/modules/leads/server";
 import { Icon } from "@/shared/shell/icons";
@@ -374,6 +375,8 @@ export async function AccountsListV7Panel({
 }: {
   searchParams: SP;
 }) {
+  // Owner decision 31: the SSP tab has its own table (groups with child accounts, Status, research) and popup.
+  if (searchParams.seg === "ssp") return <SspAccountsPanel searchParams={searchParams} />;
   const lp = listParams("/accounts", searchParams);
   const scope = await getScopeCountry();
   const raw: SP = { ...searchParams, pageSize: String(lp.pageSize) };
