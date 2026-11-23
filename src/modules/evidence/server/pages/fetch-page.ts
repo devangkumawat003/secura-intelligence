@@ -23,7 +23,7 @@ export const FETCH_LIMITS = {
   timeoutMs: 15_000,
   maxBytes: 5 * 1024 * 1024,
   maxRedirects: 5,
-  userAgent: "SecuraIntelligence/0.1 (manual research)",
+  userAgent: "SecuraMarketingIntelligence/0.1 (manual research)",
 } as const;
 
 const ALLOWED_PORTS = new Set(["", "80", "443", "8080", "8443"]);

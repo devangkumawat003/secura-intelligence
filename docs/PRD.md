@@ -1,4 +1,4 @@
-# Secura Intelligence (Secura Dock Radar): Product Requirements Document v0.3.1
+# Secura Marketing Intelligence (Secura Dock Radar): Product Requirements Document v0.3.1
 
 29 October 2026 · @Bhim
 
@@ -6,7 +6,7 @@
 
 | Field | Value |
 | --- | --- |
-| Product | Secura Intelligence (named "Secura Dock Radar" in the Secura marketing plan) |
+| Product | Secura Marketing Intelligence (named "Secura Dock Radar" in the Secura marketing plan) |
 | Program | Secura DFR (Drone as First Responder), Channel 02: Outbound and champion intelligence |
 | Owner | Author of this document |
 | Sponsor | Director, Business Development **[OPEN: confirm name]** |
@@ -107,7 +107,7 @@ The owner's job changes from typing every fact to checking what AI finds. Collec
 
 ## 1. Executive summary
 
-Secura Intelligence finds the drone champions inside public safety agencies, proves why each one matters now, and gives Secura a short list of verified people to reach. It is the intelligence layer under Secura's outbound channel, and later the data source for three other marketing channels.
+Secura Marketing Intelligence finds the drone champions inside public safety agencies, proves why each one matters now, and gives Secura a short list of verified people to reach. It is the intelligence layer under Secura's outbound channel, and later the data source for three other marketing channels.
 
 Secura sells a DFR platform to police, fire, ministries of interior and ministries of defence. It reaches agencies **through the drone champions inside them**: the people researching, evaluating or running DFR programs.
 
@@ -191,7 +191,7 @@ Secura cannot yet see which public safety agencies are moving on DFR, or who ins
 
 ### 3.3 Success metrics
 
-The north-star metric for Secura Intelligence is **leads** [v0.3]: agencies with a Confirmed DJI Dock and at least one approachable champion (9.12). The marketing plan's outcome, **pipeline entries** (interest shown, entered the left of the CRM pipeline), is tracked as the downstream result. Targets are **[OPEN]** until the dry run gives a baseline.
+The north-star metric for Secura Marketing Intelligence is **leads** [v0.3]: agencies with a Confirmed DJI Dock and at least one approachable champion (9.12). The marketing plan's outcome, **pipeline entries** (interest shown, entered the left of the CRM pipeline), is tracked as the downstream result. Targets are **[OPEN]** until the dry run gives a baseline.
 
 | Metric | Definition | Target |
 | --- | --- | --- |

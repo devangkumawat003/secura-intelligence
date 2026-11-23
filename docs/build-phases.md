@@ -1,4 +1,4 @@
-# Build phases — Secura Intelligence V1
+# Build phases — Secura Marketing Intelligence V1
 
 How we build [PRD.md](./PRD.md) V1 in phases that can each be dogfood-tested. **Work on one phase at a time.** A phase is done only when its exit gate passes **and** the owner has dogfood-tested it and the bugs found are fixed.
 

@@ -1,4 +1,4 @@
-# Secura Intelligence — Database specification
+# Secura Marketing Intelligence — Database specification
 
 > Extracted verbatim from [PRD.md](./PRD.md) v0.3.1 (Appendix G). Do not edit here without editing the PRD; the PRD is the source of truth.
 

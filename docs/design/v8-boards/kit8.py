@@ -124,7 +124,7 @@ def sidebar(active, sub_active=None):
     foot = ''.join(link(n, ic, f, cnt) for n, ic, f, cnt in FOOTER)
     mark = f'<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(145deg, {BRAND2}, {BRAND}); display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 20px; font-weight: 500">+</span>'
     return f'''<aside aria-label="Main navigation" class="nav" style="flex: 0 0 248px; max-width: 100%; box-sizing: border-box; background: {CANVAS}; padding: 24px 12px 16px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; align-items: center; gap: 8px; padding: 0 12px; font-weight: 600">{mark}<span>Secura Intelligence</span></div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 0 12px; font-weight: 600">{mark}<span>Secura Marketing Intelligence</span></div>
 <button style="display: flex; flex-direction: column; align-items: flex-start; min-height: 44px; padding: 4px 12px; border: 1px solid {LINE}; border-radius: 12px; background: #FFFFFF; font-family: inherit; color: {INK}; text-align: left; box-shadow: 0 1px 2px rgba(26,29,33,.06)"><span class="lb">Showing</span><span style="font-size: 15px">All countries</span></button>
 {groups}
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 2px">{foot}</div>

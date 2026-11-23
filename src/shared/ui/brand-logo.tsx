@@ -17,7 +17,7 @@ const SIZES = {
 export const HEADER_BAR_HEIGHT = "56px";
 
 /**
- * The app's logo: the Secura wordmark with "Intelligence" under it.
+ * The app's logo: the Secura wordmark with "Marketing Intelligence" under it.
  * Links home (To do) unless `asLink` is false.
  */
 export function BrandLogo({ size = "medium", asLink = true }: { size?: keyof typeof SIZES; asLink?: boolean }) {
@@ -27,12 +27,12 @@ export function BrandLogo({ size = "medium", asLink = true }: { size?: keyof typ
   const mark = (
     <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-start" }}>
       <Image src={WORDMARK.src} alt="Secura" width={width} height={height} priority />
-      <span style={{ fontSize: text, fontWeight: 600, color: "var(--muted)" }}>Intelligence</span>
+      <span style={{ fontSize: text, fontWeight: 600, color: "var(--muted)" }}>Marketing Intelligence</span>
     </span>
   );
 
   return asLink ? (
-    <Link href="/todo" aria-label="Secura Intelligence, go to To do" style={{ display: "inline-block", textDecoration: "none" }}>
+    <Link href="/todo" aria-label="Secura Marketing Intelligence, go to To do" style={{ display: "inline-block", textDecoration: "none" }}>
       {mark}
     </Link>
   ) : (

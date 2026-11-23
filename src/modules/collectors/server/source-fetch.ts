@@ -12,7 +12,7 @@ import { IndexError } from "./google-news";
  */
 export type SourceFetch = { text: string; costUsd: number; via: "direct" | "firecrawl" };
 
-const UA = "Mozilla/5.0 (compatible; SecuraIntelligence/0.1; research feeds)";
+const UA = "Mozilla/5.0 (compatible; SecuraMarketingIntelligence/0.1; research feeds)";
 
 async function direct(url: string, encoding: string, timeoutMs: number): Promise<{ status: number; text: string }> {
   checkIndexUrl(url);

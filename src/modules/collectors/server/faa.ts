@@ -22,7 +22,7 @@ export type FaaSearchResult = { pages: FaaPage[]; scanned: number; publicSafety:
 
 async function pdfText(url: string): Promise<string> {
   checkIndexUrl(url);
-  const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; SecuraIntelligence/0.1; research feeds)" }, signal: AbortSignal.timeout(30_000) });
+  const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; SecuraMarketingIntelligence/0.1; research feeds)" }, signal: AbortSignal.timeout(30_000) });
   if (res.status === 403 || res.status === 429) throw new IndexError(res.status, `The FAA answered HTTP ${res.status} for a certificate`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const bytes = new Uint8Array(await res.arrayBuffer());

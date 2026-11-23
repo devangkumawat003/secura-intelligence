@@ -84,7 +84,7 @@ async function checkUndoRate(db: Db, budget: { pauseAfterDays: number; pauseMinD
   const sw = await db.rpc("set_job_switch", { p_job: "auto_accept", p_enabled: false, p_reason: `Paused automatically: ${d.why} (owner decision 23)` });
   if (sw.error) throw new Error(`set_job_switch auto_accept: ${sw.error.message}`);
   await db.rpc("raise_ai_alert", { p_kind: "auto_pause", p_scope: "step", p_key: "auto_accept", p_detail: { label: "Auto-accept", why: d.why, rate: d.rate, decided: d.reviewed, approved: d.reviewed - d.undone }, p_job_run_id: runId });
-  await postSlackAlert(`Secura Intelligence paused Auto-accept: ${d.why}. An approver can switch it back on in Settings.`);
+  await postSlackAlert(`Secura Marketing Intelligence paused Auto-accept: ${d.why}. An approver can switch it back on in Settings.`);
   return `Auto-accept: ${d.why}`;
 }
 
@@ -116,7 +116,7 @@ export async function runAiQualityJob(now = new Date()): Promise<QualityJobResul
       if (sw.error) throw new Error(`set_ai_switch ${p.scope}:${p.key}: ${sw.error.message}`);
       await db.rpc("raise_ai_alert", { p_kind: "auto_pause", p_scope: p.scope, p_key: p.key, p_detail: { label: label(p.scope, p.key), why: p.why, rate: p.rate, decided: p.decided, approved: p.approved }, p_job_run_id: runId });
       paused.push(`${label(p.scope, p.key)}: ${p.why}`);
-      await postSlackAlert(`Secura Intelligence paused ${label(p.scope, p.key)}: ${p.why}. An approver can resume it in Settings › AI features.`);
+      await postSlackAlert(`Secura Marketing Intelligence paused ${label(p.scope, p.key)}: ${p.why}. An approver can resume it in Settings › AI features.`);
     }
     // Owner decision 23 (S-local-51): Auto-accept pauses itself when people undo too much.
     const undo = await checkUndoRate(db, budget, now, runId);
@@ -156,7 +156,7 @@ export async function runDriftJob(): Promise<QualityJobResult> {
     const now = storedReaderScore(score);
     if (!gate.ok) {
       await db.rpc("raise_ai_alert", { p_kind: "drift", p_scope: "step", p_key: "reader", p_detail: { label: `${live.label} scores lower than when it went live`, why: gate.why.join("; "), recorded: live.eval_score, now }, p_job_run_id: runId });
-      await postSlackAlert(`Secura Intelligence drift check: ${live.label} scores lower than its recorded score (${gate.why.join("; ")}). See Settings › AI › Monitoring.`);
+      await postSlackAlert(`Secura Marketing Intelligence drift check: ${live.label} scores lower than its recorded score (${gate.why.join("; ")}). See Settings › AI › Monitoring.`);
     }
     await finish("succeeded", gate.ok ? 0 : 1, gate.ok ? undefined : gate.why.join("; "));
     return { outcome: "succeeded", message: gate.ok ? `${live.label} still scores as recorded.` : `Drift: ${gate.why.join("; ")}`, paused: [] };

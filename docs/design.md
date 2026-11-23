@@ -1,4 +1,4 @@
-# Secura Intelligence — design system
+# Secura Marketing Intelligence — design system
 
 ## 0. V7 kit (owner decision 18, 10 Nov 2026) — current
 

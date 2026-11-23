@@ -1,4 +1,4 @@
-# Brief: V8 redesign boards for Secura Intelligence (every screen)
+# Brief: V8 redesign boards for Secura Marketing Intelligence (every screen)
 
 All paths below are under the scratchpad
 `/private/tmp/claude-501/-Users-flytbasemacbookm5-1-Git-secura-intelligence/c47d5b27-e025-40ef-8ad5-0ff48b4ba7ab/scratchpad`

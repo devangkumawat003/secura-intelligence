@@ -1,4 +1,4 @@
-# Shared shell + templates for Secura Intelligence (IA v4). Every screen is built from these.
+# Shared shell + templates for Secura Marketing Intelligence (IA v4). Every screen is built from these.
 OUT='/mnt/user-data/outputs/artifacts/4269cd5b-c14c-422e-9822-8765508df0f5/project/'
 INK='#1A1D21'; MUT='#5E646E'; LINE='#E6E6E3'; FILL='#F1F1EE'; GROUND='#FBFBFA'; ACT='#B45309'; AIC='#3B5BA9'
 H1=f'margin: 0; font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em'
@@ -31,7 +31,7 @@ def sidebar(active):
         return f'<a href="{f}.dc.html" style="display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 10px; border-radius: 6px; text-decoration: none; font-size: 14px; color: {INK}; {"background: "+FILL+"; font-weight: 600" if on else ""}">{n}{b}</a>'
     groups=''.join(f'<div style="display: flex; flex-direction: column; gap: 2px"><span style="{SMALL}; padding: 0 10px 4px">{g}</span>{"".join(item(n,f) for n,f in items)}</div>' for g,items in NAV)
     return f'''<aside aria-label="Main navigation" style="flex: 0 0 236px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid {LINE}; padding: 16px 12px; display: flex; flex-direction: column; gap: 20px">
-      <div style="display: flex; align-items: center; gap: 10px; padding: 4px 10px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; background: {INK}; display: block"></span><span style="font-weight: 600">Secura Intelligence</span></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 4px 10px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 6px; background: {INK}; display: block"></span><span style="font-weight: 600">Secura Marketing Intelligence</span></div>
       <a href="P_Territories.dc.html" style="display: flex; flex-direction: column; gap: 0; padding: 8px 10px; border: 1px solid {LINE}; border-radius: 8px; text-decoration: none; color: {INK}"><span style="{SMALL}">Territory</span><span style="font-size: 14px; font-weight: 500">Europe</span></a>
       {groups}
       <div style="margin-top: auto; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid {LINE}; padding-top: 12px">{item('Settings','P_SetAutomation') if active!='Settings' else item('Settings','P_SetAutomation')}

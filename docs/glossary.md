@@ -1,4 +1,4 @@
-# Secura Intelligence — Glossary
+# Secura Marketing Intelligence — Glossary
 
 > Extracted verbatim from [PRD.md](./PRD.md) v0.3.1 (section 5). Do not edit here without editing the PRD; the PRD is the source of truth.
 >

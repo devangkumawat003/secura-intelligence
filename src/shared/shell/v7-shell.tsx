@@ -41,7 +41,7 @@ export function V7Shell({ children, assistant }: { children: ReactNode; assistan
               <SidebarFrame>
                 <Link href="/dashboard" className={s.brand}>
                   <Image className={s.brandMark} src="/brand/secura-wordmark-charcoal.svg" alt="Secura" width={315} height={78} priority unoptimized />
-                  <span className={s.brandName}>Intelligence</span>
+                  <span className={s.brandName}>Marketing Intelligence</span>
                   <LinkPending />
                 </Link>
                 <Suspense fallback={<ScopeMenu current={null} countries={[]} />}>

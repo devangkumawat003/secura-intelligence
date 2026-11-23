@@ -20,6 +20,6 @@ export function checkIndexUrl(raw: string): URL {
 
 export async function fetchText(url: string, init: RequestInit & { timeoutMs?: number } = {}): Promise<{ status: number; text: string }> {
   checkIndexUrl(url);
-  const res = await fetch(url, { ...init, headers: { "user-agent": "Mozilla/5.0 (compatible; SecuraIntelligence/0.1; research feeds)", accept: "*/*", ...(init.headers ?? {}) }, signal: AbortSignal.timeout(init.timeoutMs ?? 20_000) });
+  const res = await fetch(url, { ...init, headers: { "user-agent": "Mozilla/5.0 (compatible; SecuraMarketingIntelligence/0.1; research feeds)", accept: "*/*", ...(init.headers ?? {}) }, signal: AbortSignal.timeout(init.timeoutMs ?? 20_000) });
   return { status: res.status, text: await res.text() };
 }

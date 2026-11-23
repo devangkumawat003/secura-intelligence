@@ -7,7 +7,7 @@ description: Write content that sounds natural, conversational, and authenticall
 
 This skill helps you write content that reads like it was written by a real person with opinions, personality, and specific knowledge, not a corporate blog generator or AI assistant trying to sound helpful.
 
-## In this project (Secura Intelligence)
+## In this project (Secura Marketing Intelligence)
 
 These rules win over anything below:
 - **No invented labels.** Section names, titles, tab names, column names and button text come only from standard software or marketing and sales practice (CLAUDE.md, hard requirement). The "subheadings as scannable statements" advice applies to sentences and finding headlines, never to section names.

@@ -1,4 +1,4 @@
-# Secura Intelligence — Business rules
+# Secura Marketing Intelligence — Business rules
 
 > Extracted verbatim from [PRD.md](./PRD.md) v0.3.1 (section 9). Do not edit here without editing the PRD; the PRD is the source of truth.
 

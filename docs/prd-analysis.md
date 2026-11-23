@@ -4,7 +4,7 @@ Analysis of [PRD.md](./PRD.md) v0.3.1 (29 October 2026). Written 29 October 2026
 
 ## 1. The product in one paragraph
 
-Secura Intelligence (marketing name "Secura Dock Radar") is an internal, **evidence-first research CRM** for Secura's public-safety DFR (Drone as First Responder) sales. It finds the drone champions inside police, fire and ministry agencies. It proves with quoted evidence why each one matters now, and it gives the BD owner a short list of verified people to reach, each with a one-page brief. Collectors fetch pages and AI proposes names, claims and quotes. **A person accepts, edits or rejects every proposal.** Nothing AI writes counts until a person accepts it, and the app works end to end with AI switched off.
+Secura Marketing Intelligence (marketing name "Secura Dock Radar") is an internal, **evidence-first research CRM** for Secura's public-safety DFR (Drone as First Responder) sales. It finds the drone champions inside police, fire and ministry agencies. It proves with quoted evidence why each one matters now, and it gives the BD owner a short list of verified people to reach, each with a one-page brief. Collectors fetch pages and AI proposes names, claims and quotes. **A person accepts, edits or rejects every proposal.** Nothing AI writes counts until a person accepts it, and the app works end to end with AI switched off.
 
 **North-star metric:** *leads*. A lead is an agency with a **Confirmed DJI Dock claim** and **at least one approachable champion** (rule 9.12). What marketing calls a "lead" is a *pipeline entry* here.
 

@@ -17,7 +17,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Secura Intelligence", template: "%s · Secura Intelligence" },
+  title: { default: "Secura Marketing Intelligence", template: "%s · Secura Marketing Intelligence" },
   description: "Evidence-first champion intelligence for Secura DFR.",
 };
 

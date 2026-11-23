@@ -1,9 +1,9 @@
 ---
 name: secura-intelligence-ui
-description: Design rules for the Secura Intelligence app (FlytBase/Secura public-safety drone-dock lead intelligence) — the dashboard that turns verified research (Kundlis, accounts, champions, events, signals) into next steps for sales, marketing and BD. Use this skill whenever designing, reviewing, critiquing or building ANY screen, mockup, artboard, component or copy for Secura Intelligence, Dock Radar, the Kundli view, the Today/signals feed, account pages, people/champion views, events, or the rules/AI control screens — and whenever the user says a design looks cluttered, ugly, or "forgot the rules". Read it before writing any UI code for this product, even for small changes.
+description: Design rules for the Secura Marketing Intelligence app (FlytBase/Secura public-safety drone-dock lead intelligence) — the dashboard that turns verified research (Kundlis, accounts, champions, events, signals) into next steps for sales, marketing and BD. Use this skill whenever designing, reviewing, critiquing or building ANY screen, mockup, artboard, component or copy for Secura Marketing Intelligence, Dock Radar, the Kundli view, the Today/signals feed, account pages, people/champion views, events, or the rules/AI control screens — and whenever the user says a design looks cluttered, ugly, or "forgot the rules". Read it before writing any UI code for this product, even for small changes.
 ---
 
-# Secura Intelligence — UI rules
+# Secura Marketing Intelligence — UI rules
 
 The app is an intelligence layer over verified research. Users are a technical owner (researcher) and non-technical sales, marketing and BD people. They must be able to open any screen, trust what they see without knowing how the data is stored, and know what to do next.
 

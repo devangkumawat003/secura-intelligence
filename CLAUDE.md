@@ -1,6 +1,6 @@
-# Secura Intelligence — agent rules
+# Secura Marketing Intelligence — agent rules
 
-Secura Intelligence ("Secura Dock Radar") is an internal, evidence-first research CRM for Secura's public-safety DFR sales. It finds drone champions inside police, fire and ministry agencies. It proves with quoted evidence why each one matters now, and it qualifies leads (DJI Dock + approachable champion) for marketing to turn into inbound interest. Sales takes over after that (see Owner decisions). Collectors fetch pages, AI **proposes**, and a **person decides**. The app must work end to end with AI switched off.
+Secura Marketing Intelligence ("Secura Dock Radar") is an internal, evidence-first research CRM for Secura's public-safety DFR sales. It finds drone champions inside police, fire and ministry agencies. It proves with quoted evidence why each one matters now, and it qualifies leads (DJI Dock + approachable champion) for marketing to turn into inbound interest. Sales takes over after that (see Owner decisions). Collectors fetch pages, AI **proposes**, and a **person decides**. The app must work end to end with AI switched off.
 
 **North star — lead:** an agency with a Confirmed DJI Dock claim and at least one approachable champion (rule 9.12). The marketing plan's "lead" is a *pipeline entry* here.
 
@@ -21,7 +21,7 @@ Rules:
 
 These are binding. Where the PRD says otherwise, these win. **Decision 30 (23 Nov 2026) is the newest; where it clashes with an older decision, the newer one wins.**
 
-1. **(Partly replaced by decision 18: Outreach screens and data are in; sending stays off.)** **Outbound is marketing intelligence that aims to create inbound, not a sales motion.** Our job is to find and qualify the right agencies and champions, then get them to reach out to Secura. Sales takes it from there. Secura Intelligence does **not** book meetings or run deals.
+1. **(Partly replaced by decision 18: Outreach screens and data are in; sending stays off.)** **Outbound is marketing intelligence that aims to create inbound, not a sales motion.** Our job is to find and qualify the right agencies and champions, then get them to reach out to Secura. Sales takes it from there. Secura Marketing Intelligence does **not** book meetings or run deals.
    - **In scope now:** everything up to and including a **Qualified lead** (rule 9.12 + the owner qualifies or disqualifies).
    - **ON HOLD, do not build until the owner reopens it:**
      - Lemlist push and the `outreach` table
