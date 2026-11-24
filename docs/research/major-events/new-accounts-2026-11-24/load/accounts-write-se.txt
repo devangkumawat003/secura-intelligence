@@ -1,0 +1,19 @@
+LINK SE group "Securitas AB" → existing [b11c2287-d2ea-467f-ad94-562fe147afd1]
+LINK DK group "ISS A/S" → existing [da901ada-7761-4b4a-8df7-563b133864fc]
+LINK SE group "Verisure Group Topholding AB" → existing [cc398866-2f7c-4864-bb07-e3cf34b0ba07]
+LINK US group "Allied Universal" → existing [e59434ec-612f-4b34-9da7-a45f3027b396]
+LINK ES group "Barcelona City Council" → existing [f1d67a25-8213-44aa-8a16-a9955865acc4]
+LINK DK group "Falck A/S" (ems) → existing [3b641265-02ca-417f-bdbe-a4b029abb2a0]
+LINK SE company "Rapid Säkerhet AB" (security_guarding) → existing [42d45e9f-8b04-46d4-9e7b-bb51fb7fcea4]
+LINK SE company "Securitas Sverige AB" (security_guarding) → existing [3d9dd766-5db5-4bfe-9223-b83eb7a6f58e]
+CREATE SE company "Securitas Technology Sverige AB" (security_integrator) → [a3efd090-086e-4cb4-ac0d-04159ada9eb4]
+
+WRITE SUMMARY (9 rows): linked 8 · created 1 · held for the owner 0 · skipped 0 · failed 0 · parents set 0 · revenue facts written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  DK group linked: 2
+  ES group linked: 1
+  SE company created: 1
+  SE company linked: 2
+  SE group linked: 2
+  US group linked: 1

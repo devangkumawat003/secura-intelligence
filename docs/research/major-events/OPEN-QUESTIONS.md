@@ -18,15 +18,15 @@ The details for each item are in the batch `notes.md` named in brackets. Nothing
 12. **Duplicate contact:** Ewa Skoog Haslum appears with and without a hyphen; merge them. (G5-10)
 13. **Jaap-Frank Ponstein:** his Rotterdam-Rijnmond job looks wrong; the congress lists him at Ambulancezorg Groningen. (G5-12)
 
-## Possible new accounts (companies we do not hold)
+## New accounts (done, 24 Nov 2026)
 
-- **Canada:** Securitas Technology Canada (at every Security Canada show).
-- **Australia:** ISS Australia (sponsored the aviation security stream at the AAA conference).
-- **Sweden:** Rapid Säkerhet AB (UAS Forum Sweden 2026); Securitas Sverige AB; Securitas Technology Sweden.
-- **Norway, Finland, Spain:** Norwegian Securitas Technology, Securitas Oy, Verisure Oy, Securitas Spain group rows.
-- **Denmark:** G4S Denmark, Falck.
-- **Thailand, Croatia:** Securitas Thailand, Securitas Hrvatska.
-- **Other agencies:** Guardia Urbana and Bombers de Barcelona (now on Barcelona City Council), ULC, PAŻP, Trøndelag brann- og redningstjeneste.
+Owner: "Add them". 15 accounts created, Securitas Spain linked to Securitas AB, 41 event rows loaded. Log: `new-accounts-2026-11-24/notes.md`. Still for the owner:
+- **No revenue found** for any of the 12 private security companies (only aggregator sites state one). They were added on the owner's word, below the usual revenue rule.
+- **Not created:** ULC and PAŻP (no public-safety agency type fits an aviation regulator or air navigation agency).
+- **Falck A/S** was added as an ambulance service (DFR), not a security firm: its own site lists no security services.
+- **Two Guàrdia Urbana contacts** still have their job on Barcelona City Council; moving a job needs a person.
+- **Bombers de Barcelona** has no rows: the only page names the council's joint fire and civil protection service.
+- **No Danish Securitas account** exists.
 
 ## Dates, cities and editions that need a person
 
@@ -54,27 +54,21 @@ The details for each item are in the batch `notes.md` named in brackets. Nothing
 - **Bosnian landslide conference:** not renamed. The organiser's page text uses the name the app already has. (G5-8)
 - **Airport Issues Conference:** add its old name as an alternative name. (G5-11)
 
-## Rows that look wrong (proof from another event or year)
+## Rows that look wrong (24 Nov 2026: partly fixed)
 
-- **TEFMA 2024:** MSS Security's row comes from a different La Trobe event; the real TEFMA24 was in Auckland. (G5-29)
-- **Two Fuerteventura appearances** cite an Aerial Cities 2026 page. (G5-20)
-- **Proof from the wrong page:**
-  - EMS 2025 cites the 2027 website.
-  - Löggæsla 2024 and 2025 cite the 2026 page.
-  - Two Slovak 2025 rows and a Finnish 2025 website cite 2026 pages.
-  - The Croatian Klanac row cites another event's page.
-  - Droniada 2024 and Bogatajevi 2024 have website details that point to later pages. (G5-9, G5-21, G5-19, G5-7)
-- **Wrong organisation or topic:**
-  - Two Almedalen 2026 speakers carry the wrong organisation.
-  - One Finnish 2024, one SPIK 2024 and one Stati Generali appearance have the wrong topic or page.
-  - The minister's 2026 attendee row at the Slovak Interior Ministry days cites another event. (G5-4, G5-5, G5-19)
-- **FETC:** 8 classroom STEM "drone" sessions count toward its drone sessions. Undo them? (G5-26)
-- **Senhive at BEDEX 2027:** loaded before batch 11, and no proof was found. (batch 11)
-- **Dirk Bekke at FireSafety & Security Congres 2025:** the page names him with Saxion, not LUGN. (priority partners, 22 Nov)
-- **Weak contact data:** an EPK 2024 contact was saved with "Prof Dr" in the name. (re-scan G5-1 to G5-6)
+Owner: "Fix them". Log: `fixes-2026-11-24/notes.md`.
+- **Fixed:** FETC's 8 classroom sessions undone; the two Almedalen 2026 speakers reloaded with their right organisations; TEFMA 2024 set to Auckland, 15 to 18 Sep 2024; Dirk Bekke checked and correct (LUGN co-founder, about page saved).
+- **Waiting for S-local-114 (proposed):** 22 rows were already kept, and the app has no way to undo a kept row, repoint its proof page or correct a person's name. They are MSS at TEFMA 2024, the two Fuerteventura speakers, the wrong-year pages (EMS 2025, Löggæsla 2024 and 2025, two Slovak 2025 rows, Finnish 2025, Klanac, Droniada 2024, Bogatajevi 2024), the SPIK, Stati Generali, Finnish 2024 and Slovak minister rows, Senhive at BEDEX 2027, the "Prof Dr" contact, and five more from G5-9 (Löggæsla x4, Kohvakka at EENA 2025). `scripts/research/fix-wrong-event-rows-2026-11-24.mts` re-runs once the RPCs exist.
+
+## Re-scan of batches 1 to 14 and G5-7 (done, 24 Nov 2026)
+
+62 rows added (20 account presences, 3 partner presences, 39 appearances; 26 new contacts). Log: `rescan-1-14-g5-7/notes.md`. Held for the owner:
+- **Jakob Jansson** (Helsingborg): a contact of the same name is at Skåne Nordväst Rescue Service; the loader would merge them.
+- **Fichet at BEDEX 2027:** the page describes the Fichet group, not Fichet Security Solutions France.
+- **Gijs Tuinman at FSS Congres 2025:** named only in a recap photo caption.
+- **Six new contacts** have no job title: their pages give none.
 
 ## Not yet done
 
-- **Re-scan against every account, any tier:** G5-7 and the 14 numbered batches (ISC, GSX, Security Essen, GPEC, INTERSCHUTZ, Milipol and others) matched only Tier 1-2 agencies. The same re-scan as G5-1 to G5-6 would catch lower-tier agencies there.
 - **Almedalen:** speakers are one presence per agency; about 120 municipal speakers were not added as contacts. (re-scan)
 - **Pages only you can add:** LinkedIn-only sightings, login-only exhibitor apps and logo-only sponsor pages are listed in `docs/research/partners/manual-sources.md`, to add by hand.

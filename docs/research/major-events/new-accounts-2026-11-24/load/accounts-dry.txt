@@ -1,0 +1,39 @@
+LINK SE group "Securitas AB" → existing [b11c2287-d2ea-467f-ad94-562fe147afd1]
+LINK DK group "ISS A/S" → existing [da901ada-7761-4b4a-8df7-563b133864fc]
+LINK SE group "Verisure Group Topholding AB" → existing [cc398866-2f7c-4864-bb07-e3cf34b0ba07]
+LINK US group "Allied Universal" → existing [e59434ec-612f-4b34-9da7-a45f3027b396]
+LINK ES group "Barcelona City Council" → existing [f1d67a25-8213-44aa-8a16-a9955865acc4]
+CREATE DK group "Falck A/S" (ems): name found on its own site as "Falck" (best existing match "ISS A/S" 0.29)
+CREATE CA company "Securitas Technology Canada Corporation" (security_integrator): name found on its own site as "Securitas Technology Canada Corporation"; parent "Securitas AB" (best existing match "RMUS Canada" 0.16)
+CREATE AU company "ISS Facility Services Australia Limited" (aviation_security): name found on abr.business.gov.au as "ISS FACILITY SERVICES AUSTRALIA LIMITED"; parent "ISS A/S" (best existing match "Industrial Drone Services" 0.22)
+CREATE SE company "Rapid Säkerhet AB" (security_guarding): name found on avropa.se as "Rapid Säkerhet AB" (best existing match "Swedish Security Service" 0.30)
+CREATE SE company "Securitas Sverige AB" (security_guarding): name found on its own site as "Securitas Sverige"; parent "Securitas AB" (best existing match "Securitas AB" 0.65)
+CREATE SE company "Securitas Technology Sverige AB" (security_integrator): name found on sbsc.se as "Securitas Technology Sverige AB"; parent "Securitas AB" (best existing match "Securitas AB" 0.42)
+CREATE NO company "Securitas Technology AS" (security_integrator): name found on virksomhet.brreg.no as "SECURITAS TECHNOLOGY AS"; parent "Securitas AB" (best existing match "American Security Force" 0.21)
+CREATE FI company "Securitas Oy" (security_guarding): name found on its own site as "Securitas Oy"; parent "Securitas AB" (best existing match "American Security Force" 0.23)
+CREATE FI company "Verisure Oy" (security_monitoring): name found on its own site as "Verisure"; parent "Verisure Group Topholding AB" (best existing match "Port of Vaasa" 0.16)
+LINK ES company "Securitas Spain" (security_guarding) → existing [a7a08a10-f762-4eaa-a0a7-2f62e5fd92c8]
+CREATE DK company "G4S Security Services A/S" (security_guarding): name found on web.archive.org as "G4S Security Services A/S"; parent "Allied Universal" (best existing match "American Security Force" 0.27)
+CREATE TH company "Securitas Thailand" (security_guarding): name found on its own site as "Securitas Thailand"; parent "Securitas AB" (best existing match "American Security Force" 0.19)
+CREATE HR company "Securitas Hrvatska" (security_guarding): name found on its own site as "Securitas Hrvatska"; parent "Securitas AB" (best existing match "Croatian Forests" 0.28)
+CREATE ES company "Guàrdia Urbana de Barcelona" (police_local): name found on ajuntament.barcelona.cat as "Guàrdia Urbana de Barcelona"; parent "Barcelona City Council" (best existing match "Port Authority of Barcelona" 0.41)
+CREATE ES company "Bombers de Barcelona" (fire): name found on ajuntament.barcelona.cat as "Bombers de Barcelona"; parent "Barcelona City Council" (best existing match "Port Authority of Barcelona" 0.52)
+
+DRY RUN SUMMARY (20 rows): linked 6 · would create 14 · held for the owner 0 · skipped 0 · failed 0 · parents set 0 · revenue facts would be written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  AU company would create: 1
+  CA company would create: 1
+  DK company would create: 1
+  DK group linked: 1
+  DK group would create: 1
+  ES company linked: 1
+  ES company would create: 2
+  ES group linked: 1
+  FI company would create: 2
+  HR company would create: 1
+  NO company would create: 1
+  SE company would create: 3
+  SE group linked: 2
+  TH company would create: 1
+  US group linked: 1

@@ -1,0 +1,603 @@
+{
+ "events": [
+  {
+   "key": "sce24",
+   "item": "fa58ef47-1201-4298-aebf-70d5c25be786",
+   "name": "Security Canada East",
+   "year": 2024,
+   "city": "Laval",
+   "country": "CA"
+  },
+  {
+   "key": "sce25",
+   "item": "c9b74b56-c57f-498d-aa8c-0db83e792967",
+   "name": "Security Canada East",
+   "year": 2025,
+   "city": "Laval",
+   "country": "CA"
+  },
+  {
+   "key": "sce26",
+   "item": "e6a0cc91-bef9-40c1-9cdd-a54938f16092",
+   "name": "Security Canada East",
+   "year": 2026,
+   "city": "Laval",
+   "country": "CA"
+  },
+  {
+   "key": "scc24",
+   "item": "22fedfd2-e4be-4188-a42d-f0bf20a65be6",
+   "name": "Security Canada Central",
+   "year": 2024,
+   "city": "Toronto",
+   "country": "CA"
+  },
+  {
+   "key": "scc25",
+   "item": "ed68a7b3-77a5-4350-b853-de440d233418",
+   "name": "Security Canada Central",
+   "year": 2025,
+   "city": "Toronto",
+   "country": "CA"
+  },
+  {
+   "key": "scc26",
+   "item": "ecbca8d1-716d-42af-a992-209f5e399f31",
+   "name": "Security Canada Central",
+   "year": 2026,
+   "city": "Toronto",
+   "country": "CA"
+  },
+  {
+   "key": "aaa24",
+   "item": "d6328891",
+   "name": "AAA National Conference",
+   "year": 2024,
+   "city": "Brisbane",
+   "country": "AU"
+  },
+  {
+   "key": "aaa25",
+   "item": "6570cb93-85cc-41da-ad2b-9077f5c7c017",
+   "name": "AAA National Conference",
+   "year": 2025,
+   "city": "Gold Coast",
+   "country": "AU"
+  },
+  {
+   "key": "aaa26",
+   "item": "cedcbd74",
+   "name": "AAA National Conference",
+   "year": 2026,
+   "city": "Melbourne",
+   "country": "AU"
+  },
+  {
+   "key": "uas26",
+   "item": "67feffb9-b970-45ae-85b9-82081c12d3ea",
+   "name": "UAS Forum Sweden",
+   "year": 2026,
+   "city": "Västervik",
+   "country": "SE",
+   "join": true
+  },
+  {
+   "key": "skd25",
+   "item": "478cdb4e-720d-4154-a9d7-05ecc515d522",
+   "name": "SäkerhetsDagen",
+   "year": 2025,
+   "city": "Stockholm",
+   "country": "SE",
+   "join": true
+  },
+  {
+   "key": "skd26",
+   "item": "d1bf6cdf-54e5-486f-9f68-013b5c6078c4",
+   "name": "SäkerhetsDagen",
+   "year": 2026,
+   "city": "Stockholm",
+   "country": "SE",
+   "join": true
+  },
+  {
+   "key": "alm24",
+   "item": "91b22bd3-c49a-4d60-ab7b-e71db8851d36",
+   "name": "Almedalen",
+   "year": 2024,
+   "city": "Visby",
+   "country": "SE"
+  },
+  {
+   "key": "alm25",
+   "item": "995ad6fa-0a15-42a6-9964-7e2febaaae12",
+   "name": "Almedalen",
+   "year": 2025,
+   "city": "Visby",
+   "country": "SE"
+  },
+  {
+   "key": "alm26",
+   "item": "6dd73825-a1fe-40d4-b13b-8f6a44a89358",
+   "name": "Almedalen",
+   "year": 2026,
+   "city": "Visby",
+   "country": "SE"
+  },
+  {
+   "key": "ssw25",
+   "item": "cee8986f-b284-4270-8181-d839926b0ae8",
+   "name": "Sectech Sweden",
+   "year": 2025,
+   "city": "Stockholm",
+   "country": "SE"
+  },
+  {
+   "key": "sno25",
+   "item": "cddb6286",
+   "name": "Sectech Norge",
+   "year": 2025,
+   "city": "Lillestrøm",
+   "country": "NO",
+   "join": true
+  },
+  {
+   "key": "sno27",
+   "item": "4eb87366",
+   "name": "Sectech Norge",
+   "year": 2027,
+   "city": "Lillestrøm",
+   "country": "NO",
+   "join": true
+  },
+  {
+   "key": "fs25",
+   "item": "3e3c9769",
+   "name": "FinnSec",
+   "year": 2025,
+   "city": "Helsinki",
+   "country": "FI"
+  },
+  {
+   "key": "dsf25",
+   "item": "6d442039",
+   "name": "Danish Security Fair",
+   "year": 2025,
+   "city": "Fredericia",
+   "country": "DK"
+  },
+  {
+   "key": "sd24",
+   "item": "f57410c3-d3bd-4a2b-a6a5-ec74365203b3",
+   "name": "Sikkerhedsdagen",
+   "year": 2024,
+   "city": "København",
+   "country": "DK"
+  },
+  {
+   "key": "bk24",
+   "item": "61351f79",
+   "name": "Beredskabskonferencen",
+   "year": 2024,
+   "city": "Aalborg",
+   "country": "DK"
+  },
+  {
+   "key": "bk25",
+   "item": "61351f79",
+   "name": "Beredskabskonferencen",
+   "year": 2025,
+   "city": "Odense",
+   "country": "DK"
+  },
+  {
+   "key": "ems25",
+   "item": "d69e475c",
+   "name": "EMS Europe Congress",
+   "year": 2025,
+   "city": "Stockholm",
+   "country": "SE"
+  },
+  {
+   "key": "stt26",
+   "item": "933c9b32-9311-4e10-ad52-9d862bfa0600",
+   "name": "Secutech Thailand",
+   "year": 2026,
+   "city": "Bangkok",
+   "country": "TH",
+   "join": true
+  },
+  {
+   "key": "czs24",
+   "item": "5eb1c1d7",
+   "name": "Civilna zaštita i sigurnost gradova",
+   "year": 2024,
+   "city": "Lovran",
+   "country": "HR"
+  },
+  {
+   "key": "ass25",
+   "item": "0e1e058b-417d-48cb-8188-90c6f97a1b2b",
+   "name": "Adria Security Summit",
+   "year": 2025,
+   "city": "Skopje",
+   "country": "MK"
+  },
+  {
+   "key": "ass26",
+   "item": "c273e017-ef09-4d2e-bbcf-317c3665a1ea",
+   "name": "Adria Security Summit",
+   "year": 2026,
+   "city": "Zagreb",
+   "country": "HR"
+  },
+  {
+   "key": "jor26",
+   "item": "3ea828c9-d4e3-4de7-a350-082dd520035a",
+   "name": "jornada especializada en el uso de las nuevas tecnologías aplicadas a los ámbitos de la seguridad y las emergencias",
+   "year": 2026,
+   "country": "ES"
+  },
+  {
+   "key": "sf24",
+   "item": "c904dd1a-cefd-4609-b478-e8da2e50fd06",
+   "name": "Security Forum",
+   "year": 2024,
+   "city": "Barcelona",
+   "country": "ES"
+  },
+  {
+   "key": "sf26",
+   "item": "fd25d4d6-07b9-42b5-807a-36fdf0d49be4",
+   "name": "Security Forum",
+   "year": 2026,
+   "city": "Barcelona",
+   "country": "ES"
+  },
+  {
+   "key": "unvex24",
+   "item": "b6323c0a-e3b8-43a7-b9c1-ade7d57a04df",
+   "name": "UNVEX",
+   "year": 2024,
+   "country": "ES"
+  },
+  {
+   "key": "brann24",
+   "item": "01ef91e4-879a-43fe-9b38-218133268068",
+   "name": "BRANNVESENKONFERANSEN",
+   "year": 2024,
+   "city": "Gardermoen",
+   "country": "NO"
+  },
+  {
+   "key": "fb24",
+   "item": "ca134e51-119f-4015-bf22-eb8c9dd2a023",
+   "name": "Fagforbundets årlige brannkonferanse",
+   "year": 2024,
+   "country": "NO"
+  }
+ ],
+ "people": [],
+ "appearances": [],
+ "presences": [
+  {
+   "event": "sce24",
+   "account": "Securitas Technology Canada Corporation",
+   "country": "CA",
+   "role": "exhibitor",
+   "item": "fa58ef47-1201-4298-aebf-70d5c25be786",
+   "words": "Securitas Technology · Booth 700 · https://www.securitastechnology.com/"
+  },
+  {
+   "event": "sce25",
+   "account": "Securitas Technology Canada Corporation",
+   "country": "CA",
+   "role": "exhibitor",
+   "item": "c9b74b56-c57f-498d-aa8c-0db83e792967",
+   "words": "Securitas Technology · Booth 213 · https://www.securitastechnology.com/"
+  },
+  {
+   "event": "sce26",
+   "account": "Securitas Technology Canada Corporation",
+   "country": "CA",
+   "role": "exhibitor",
+   "item": "e6a0cc91-bef9-40c1-9cdd-a54938f16092",
+   "words": "Securitas Technology · Booth 213 · https://www.securitastechnology.com/"
+  },
+  {
+   "event": "scc24",
+   "account": "Securitas Technology Canada Corporation",
+   "country": "CA",
+   "role": "exhibitor",
+   "item": "22fedfd2-e4be-4188-a42d-f0bf20a65be6",
+   "words": "Securitas Technology Canada Corporation · Booth 236 · https://www.securitastechnology.com/en-ca/"
+  },
+  {
+   "event": "scc25",
+   "account": "Securitas Technology Canada Corporation",
+   "country": "CA",
+   "role": "exhibitor",
+   "item": "ed68a7b3-77a5-4350-b853-de440d233418",
+   "words": "Securitas Technology · Booth 630 · https://www.securitastechnology.com/en-ca/"
+  },
+  {
+   "event": "scc26",
+   "account": "Securitas Technology Canada Corporation",
+   "country": "CA",
+   "role": "exhibitor",
+   "item": "ecbca8d1-716d-42af-a992-209f5e399f31",
+   "words": "Securitas Technology · Booth 323 · https://www.securitastechnology.com/en-ca/"
+  },
+  {
+   "event": "aaa24",
+   "account": "ISS Facility Services Australia Limited",
+   "country": "AU",
+   "role": "sponsor",
+   "item": "d6328891",
+   "words": "Aviation Security Stream Partner Welcome Phil Brezzo, Segment Director of Transport and Infrastructure, ISS Facility Services"
+  },
+  {
+   "event": "aaa24",
+   "account": "ISS Facility Services Australia Limited",
+   "country": "AU",
+   "role": "presenter",
+   "item": "d6328891",
+   "words": "Phil Brezzo, Segment Director of Transport and Infrastructure, ISS Facility Services"
+  },
+  {
+   "event": "aaa25",
+   "account": "ISS Facility Services Australia Limited",
+   "country": "AU",
+   "role": "presenter",
+   "item": "6570cb93-85cc-41da-ad2b-9077f5c7c017",
+   "words": "Phil Brezzo, Executive General Manager Aviation, ISS"
+  },
+  {
+   "event": "aaa26",
+   "account": "ISS Facility Services Australia Limited",
+   "country": "AU",
+   "role": "sponsor",
+   "item": "6570cb93-85cc-41da-ad2b-9077f5c7c017",
+   "words": "WE PROUDLY SUPPORT THE AVIATION SECURITY STREAM PARTNER AT THE 2026 AAA NATIONAL CONFERENCE AND INDUSTRY EXPO au.issworld.com"
+  },
+  {
+   "event": "aaa26",
+   "account": "ISS Facility Services Australia Limited",
+   "country": "AU",
+   "role": "presenter",
+   "item": "a15f4613",
+   "words": "Phil Brezzo Executive General Manager Aviation, ISS Facility Services Australia and New Zealand"
+  },
+  {
+   "event": "uas26",
+   "account": "Rapid Säkerhet AB",
+   "country": "SE",
+   "role": "presenter",
+   "item": "67feffb9-b970-45ae-85b9-82081c12d3ea",
+   "words": "Mats B. Adman VD och koncernchef Rapid Säkerhet AB"
+  },
+  {
+   "event": "alm24",
+   "account": "Securitas Sverige AB",
+   "country": "SE",
+   "role": "presenter",
+   "item": "91b22bd3-c49a-4d60-ab7b-e71db8851d36",
+   "words": "Medverkande: Cristina Petrescu, Securitas Sverige AB"
+  },
+  {
+   "event": "alm25",
+   "account": "Securitas Sverige AB",
+   "country": "SE",
+   "role": "presenter",
+   "item": "012bde93",
+   "words": "Cristina Petrescu, vd, Securitas Sverige"
+  },
+  {
+   "event": "alm26",
+   "account": "Securitas Sverige AB",
+   "country": "SE",
+   "role": "presenter",
+   "item": "de6b7ef1",
+   "words": "Anna Rise, Affärsenhetschef för Skydd, Securitas Sverige AB"
+  },
+  {
+   "event": "skd25",
+   "account": "Securitas Technology Sverige AB",
+   "country": "SE",
+   "role": "presenter",
+   "item": "478cdb4e-720d-4154-a9d7-05ecc515d522",
+   "words": "Anne Haaber-Bernth VD Securitas Technology"
+  },
+  {
+   "event": "skd26",
+   "account": "Securitas Technology Sverige AB",
+   "country": "SE",
+   "role": "exhibitor",
+   "item": "a286cf38-46fb-4695-85b1-c13f631e4172",
+   "words": "Några av våra utställande partners var Securitas Technology och Verifiera."
+  },
+  {
+   "event": "ssw25",
+   "account": "Securitas Technology Sverige AB",
+   "country": "SE",
+   "role": "presenter",
+   "item": "cee8986f-b284-4270-8181-d839926b0ae8",
+   "words": "Gustav Norvik, Securitas Technology"
+  },
+  {
+   "event": "ssw25",
+   "account": "Securitas Technology Sverige AB",
+   "country": "SE",
+   "role": "exhibitor",
+   "item": "fdcce804",
+   "words": "Securitas Technology +46 10-458 70 00 Adress: Box 12545 102 29 Stockholm"
+  },
+  {
+   "event": "sno25",
+   "account": "Securitas Technology AS",
+   "country": "NO",
+   "role": "exhibitor",
+   "item": "cde6b11c",
+   "words": "Securitas Technology Norge AS +47 05010 / +47 987 0510 Address: Bøkkerveien 5 0579 Oslo"
+  },
+  {
+   "event": "sno25",
+   "account": "Securitas Technology AS",
+   "country": "NO",
+   "role": "presenter",
+   "item": "3781e2ea",
+   "words": "Kim André Dalsaune, Securitas Technology"
+  },
+  {
+   "event": "sno27",
+   "account": "Securitas Technology AS",
+   "country": "NO",
+   "role": "exhibitor",
+   "item": "d385ca46",
+   "words": "Securitas Technology +47 05010 / +47 987 0510 Adress: Bøkkerveien 5 0579 Oslo"
+  },
+  {
+   "event": "fs25",
+   "account": "Securitas Oy",
+   "country": "FI",
+   "role": "exhibitor",
+   "item": "f7f08ce7",
+   "words": "Securitas Oy Booth: 6a50"
+  },
+  {
+   "event": "fs25",
+   "account": "Verisure Oy",
+   "country": "FI",
+   "role": "exhibitor",
+   "item": "f7f08ce7",
+   "words": "Verisure Oy Booth: 6b39"
+  },
+  {
+   "event": "sd24",
+   "account": "G4S Security Services A/S",
+   "country": "DK",
+   "role": "presenter",
+   "item": "f57410c3-d3bd-4a2b-a6a5-ec74365203b3",
+   "words": "Ole Knudsen, direktør i G4S og formand for SikkerhedsBranchen"
+  },
+  {
+   "event": "sd24",
+   "account": "Falck A/S",
+   "country": "DK",
+   "role": "presenter",
+   "item": "f57410c3-d3bd-4a2b-a6a5-ec74365203b3",
+   "words": "Kim Holst, Network Manager/Director i Falck A/S"
+  },
+  {
+   "event": "bk24",
+   "account": "Falck A/S",
+   "country": "DK",
+   "role": "delegation",
+   "item": "4c168f54",
+   "words": "både Beredskabsstyrelsen, Falck, Beredskabsforbundet, Rigspolitiet og mange andre beredskabsaktører også en aktiv del af Årsmødet"
+  },
+  {
+   "event": "bk25",
+   "account": "Falck A/S",
+   "country": "DK",
+   "role": "presenter",
+   "item": "2de36bd6",
+   "words": "Kim Holst (Virksomhedsberedskabet i Falck)"
+  },
+  {
+   "event": "ems25",
+   "account": "Falck A/S",
+   "country": "DK",
+   "role": "sponsor",
+   "item": "956ead53",
+   "words": "Sponsor – Gold Falck A/S falck.com"
+  },
+  {
+   "event": "dsf25",
+   "account": "Falck A/S",
+   "country": "DK",
+   "role": "exhibitor",
+   "item": "61b79249-dcea-4797-b315-5ed2b661e40d",
+   "words": "Falck Global Assistance E-4216"
+  },
+  {
+   "event": "stt26",
+   "account": "Securitas Thailand",
+   "country": "TH",
+   "role": "presenter",
+   "item": "933c9b32-9311-4e10-ad52-9d862bfa0600",
+   "words": "Freddie Eriksson, Country President, <br>Securitas Thailand"
+  },
+  {
+   "event": "czs24",
+   "account": "Securitas Hrvatska",
+   "country": "HR",
+   "role": "presenter",
+   "item": "e6a41fe4",
+   "words": "Neven Pijanović, Securitas Hrvatska: Integralna sigurnost u urbanim sredinama"
+  },
+  {
+   "event": "ass25",
+   "account": "Securitas Hrvatska",
+   "country": "HR",
+   "role": "presenter",
+   "item": "0e1e058b-417d-48cb-8188-90c6f97a1b2b",
+   "words": "Ivan Funčić · COO · Securitas Hrvatska"
+  },
+  {
+   "event": "ass26",
+   "account": "Securitas Hrvatska",
+   "country": "HR",
+   "role": "exhibitor",
+   "item": "c273e017-ef09-4d2e-bbcf-317c3665a1ea",
+   "words": "Securitas · https://www.securitas.com.hr"
+  },
+  {
+   "event": "sf24",
+   "account": "Guàrdia Urbana de Barcelona",
+   "country": "ES",
+   "role": "presenter",
+   "item": "42727e32",
+   "words": "La primera intervención al respecto fue de la mano del Sargento de la Guardia Urbana de Barcelona Iván Guerrero"
+  },
+  {
+   "event": "sf26",
+   "account": "Guàrdia Urbana de Barcelona",
+   "country": "ES",
+   "role": "presenter",
+   "item": "fd25d4d6-07b9-42b5-807a-36fdf0d49be4",
+   "words": "Guardia Urbana de Barcelona Ponente: Pedro Velázquez, Intendent Major i Cap de la Guàrdia Urbana."
+  },
+  {
+   "event": "unvex24",
+   "account": "Guàrdia Urbana de Barcelona",
+   "country": "ES",
+   "role": "presenter",
+   "item": "54ddd29c",
+   "words": "Inspector F. Xavier García Lora. Project Unit Chief. Barcelona Local Police"
+  },
+  {
+   "event": "jor26",
+   "account": "Guàrdia Urbana de Barcelona",
+   "country": "ES",
+   "role": "presenter",
+   "item": "3ea828c9-d4e3-4de7-a350-082dd520035a",
+   "words": "Intendente mayor de la Guardia Urbana de Barcelona, Josep Jordi Guerrero Nievas."
+  },
+  {
+   "event": "brann24",
+   "account": "Trøndelag brann- og redningstjeneste IKS",
+   "country": "NO",
+   "role": "presenter",
+   "item": "01ef91e4-879a-43fe-9b38-218133268068",
+   "words": "Torbjørn Mæhlumsveen, brann- og redningssjef Trøndelag brann- og redningstjeneste"
+  },
+  {
+   "event": "fb24",
+   "account": "Trøndelag brann- og redningstjeneste IKS",
+   "country": "NO",
+   "role": "presenter",
+   "item": "75aefde1",
+   "words": "Kenneth Madsø, øvelsesmester, Trøndelag brann og"
+  }
+ ]
+}

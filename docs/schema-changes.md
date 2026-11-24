@@ -1294,3 +1294,13 @@
   - Permission `evidence.write`; a person only (refused for the Auto-accept user); a reason is required; the organiser's saved page may be given as proof.
   - The old name is appended to `event_series.aliases`, so name matching and search still find it. The rename is audited (field `name`, old and new values, the reason, the page).
 - **Not in this change:** a screen button (the event page's Edit details can call it later); merging series (`merge-event-series.mts` exists).
+
+### S-local-114: undo or correct an event row that was already kept (proposed, 24 Nov 2026)
+
+- **Status:** **proposed**, waiting for the owner. Asked for by the owner's "Fix them" (24 Nov 2026) on the wrong rows in `docs/research/major-events/OPEN-QUESTIONS.md`. Details per row: `docs/research/major-events/fixes-2026-11-24/notes.md`.
+- **Why:** `undo_event_rows` and `undo_edition_details` (S-local-63, S-local-93) change only rows still Pending review, and a Keep is final. About 27 kept event rows cite a page from another event or year, carry the wrong topic, or (one contact) carry a title in the name. Most of these Keeps were the delegated approver's bulk Keep (`keep-event-presences.mts`, owner 23 Nov: "approve them also"), not a person reading each row. No RPC can fix them, and an undone row cannot be added again for the same person, edition and role.
+- **Change:**
+  - RPC `undo_kept_event_rows(p_appearance_ids uuid[], p_presence_ids uuid[], p_detail_ids uuid[], p_reason text)`: approver or admin only (refused for the Auto-accept user), a reason is required; sets the rows to `undone` and writes `write_audit` per row (old status kept, the reason).
+  - RPC `correct_event_row_proof(p_kind text, p_row_id uuid, p_source_item_id uuid, p_words text, p_reason text)`: approver or admin; the new words must be on the new page (the same quote check as the loaders); repoints the row's proof and audits the old and new page.
+  - RPC `correct_person_name(p_person_id uuid, p_name text, p_reason text)`: approver or admin; the old name goes to the person's aliases; audited.
+- **Not in this change:** any screen button; undoing rows a named person (not the delegated approver or the Auto-accept user) kept, which stays final unless the owner says otherwise.

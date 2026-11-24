@@ -35,16 +35,23 @@ const ONLY_LEVEL = arg("--level");
  * "Securitas Security Services", or sister companies of one group).
  */
 const CREATE_NEAR = new Set((arg("--create-near") ?? "").split("|").map((x) => x.trim().toLowerCase()).filter(Boolean));
-const LOAD_FILE = "docs/research/private-security/load/ssp-accounts.json";
-const REASON = "S-local-107 (owner, 20 Nov 2026): SSP top 30 load";
+/**
+ * `--file <json>` / `--reason "<text>"` / `--log <path>`: the same intake for another list (24 Nov 2026: the companies
+ * and agencies seen at events that we did not hold, owner: "Add them"). Defaults are the SSP top-30 load.
+ */
+const LOAD_FILE = arg("--file") ?? "docs/research/private-security/load/ssp-accounts.json";
+const REASON = arg("--reason") ?? "S-local-107 (owner, 20 Nov 2026): SSP top 30 load";
+const LOG_FILE = arg("--log");
 
-const TYPES = ["security_guarding", "security_monitoring", "security_integrator", "drone_security_operator", "aviation_security", "close_protection", "fire_and_security"] as const;
+const { AGENCY_TYPES } = await import("@/modules/accounts");
+const TYPES = AGENCY_TYPES;
 const rowSchema = z.object({
   key: z.string().min(1),
   level: z.enum(["group", "company", "branch"]),
   country: z.string().regex(/^[A-Z]{2}$/),
   name: z.string().trim().min(1),
-  kind: z.enum(["parent_body", "enterprise"]),
+  // An agency row (kind agency) takes a public-safety type; set_dfr_profile refuses a type that does not fit the kind.
+  kind: z.enum(["parent_body", "enterprise", "agency"]),
   agencyType: z.enum(TYPES).nullable(),
   parentKey: z.string().nullable(),
   website: z.string().nullable(),
@@ -399,7 +406,7 @@ say(summary);
 say(`\nBY COUNTRY AND LEVEL:\n${[...per.entries()].sort().map(([k, v]) => `  ${k}: ${v}`).join("\n")}`);
 if (held.length) say(`\nHELD FOR THE OWNER (never linked or created automatically):\n${held.join("\n")}`);
 mkdirSync("docs/research/private-security/load", { recursive: true });
-const logFile = `docs/research/private-security/load/load-${new Date().toISOString().slice(0, 10)}-${WRITE ? "write" : "dry"}${ONLY_COUNTRY ? `-${ONLY_COUNTRY}` : ""}.txt`;
+const logFile = LOG_FILE ?? `docs/research/private-security/load/load-${new Date().toISOString().slice(0, 10)}-${WRITE ? "write" : "dry"}${ONLY_COUNTRY ? `-${ONLY_COUNTRY}` : ""}.txt`;
 writeFileSync(logFile, out.join("\n") + "\n");
 console.log(`\nLog: ${logFile}`);
 process.exit(0);

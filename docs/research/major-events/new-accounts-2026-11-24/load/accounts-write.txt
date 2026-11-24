@@ -1,0 +1,44 @@
+LINK SE group "Securitas AB" → existing [b11c2287-d2ea-467f-ad94-562fe147afd1]
+LINK DK group "ISS A/S" → existing [da901ada-7761-4b4a-8df7-563b133864fc]
+LINK SE group "Verisure Group Topholding AB" → existing [cc398866-2f7c-4864-bb07-e3cf34b0ba07]
+LINK US group "Allied Universal" → existing [e59434ec-612f-4b34-9da7-a45f3027b396]
+LINK ES group "Barcelona City Council" → existing [f1d67a25-8213-44aa-8a16-a9955865acc4]
+CREATE DK group "Falck A/S" (ems) → [3b641265-02ca-417f-bdbe-a4b029abb2a0]
+CREATE CA company "Securitas Technology Canada Corporation" (security_integrator) → [2a787bf6-f526-4648-90c4-5d9f8ef7fa8b]
+CREATE AU company "ISS Facility Services Australia Limited" (aviation_security) → [8cfc2eca-852e-40d0-b958-85a61eef9b18]
+CREATE SE company "Rapid Säkerhet AB" (security_guarding) → [42d45e9f-8b04-46d4-9e7b-bb51fb7fcea4]
+CREATE SE company "Securitas Sverige AB" (security_guarding) → [3d9dd766-5db5-4bfe-9223-b83eb7a6f58e]
+HOLD SE company "Securitas Technology Sverige AB" (security_integrator): similar existing account "Securitas Sverige AB" [3d9dd766-5db5-4bfe-9223-b83eb7a6f58e] score 0.65
+CREATE NO company "Securitas Technology AS" (security_integrator) → [890521cd-7846-40ba-b223-cf740d526cb4]
+CREATE FI company "Securitas Oy" (security_guarding) → [8e24aa6d-b4d9-4e61-9c91-45872ddb2d06]
+CREATE FI company "Verisure Oy" (security_monitoring) → [171eb81c-3d23-4cdf-a894-6314334b61a8]
+LINK ES company "Securitas Spain" (security_guarding) → existing [a7a08a10-f762-4eaa-a0a7-2f62e5fd92c8]
+  PARENT set → Securitas AB
+CREATE DK company "G4S Security Services A/S" (security_guarding) → [a30ea9b9-1c36-47d9-bb91-e758dcfad70f]
+CREATE TH company "Securitas Thailand" (security_guarding) → [5f3853b9-152e-451e-aac8-548f02ef9f5e]
+CREATE HR company "Securitas Hrvatska" (security_guarding) → [7d091eb1-4929-4fcb-8cb4-2206a1f577ca]
+CREATE ES company "Guàrdia Urbana de Barcelona" (police_local) → [6d77871a-213d-4712-9298-b221f0178773]
+CREATE ES company "Bombers de Barcelona" (fire) → [090e8b9a-f893-4e3b-9928-85fd5317bbf6]
+
+WRITE SUMMARY (20 rows): linked 6 · created 13 · held for the owner 1 · skipped 0 · failed 0 · parents set 1 · revenue facts written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  AU company created: 1
+  CA company created: 1
+  DK company created: 1
+  DK group created: 1
+  DK group linked: 1
+  ES company created: 2
+  ES company linked: 1
+  ES group linked: 1
+  FI company created: 2
+  HR company created: 1
+  NO company created: 1
+  SE company created: 2
+  SE company held: 1
+  SE group linked: 2
+  TH company created: 1
+  US group linked: 1
+
+HELD FOR THE OWNER (never linked or created automatically):
+HOLD SE company "Securitas Technology Sverige AB" (security_integrator): similar existing account "Securitas Sverige AB" [3d9dd766-5db5-4bfe-9223-b83eb7a6f58e] score 0.65
