@@ -10,7 +10,7 @@
  *   npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/fix-wrong-event-rows-2026-11-24.mts [--write]
  */
 import { createHash } from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { jobDb } from "@/modules/collectors/server/db";
 
 type Kind = "session" | "appearance" | "presence" | "detail";
@@ -62,14 +62,14 @@ const TARGETS: Target[] = [
 ];
 
 const WRITE = process.argv.includes("--write");
-const read = jobDb();
+// The table name is chosen at run time (TABLE[kind]), which the generated client types cannot follow; read-only checks.
+const read = jobDb() as unknown as SupabaseClient;
 const password = `${createHash("sha256").update("secura-p3-db-tests:approver").digest("hex").slice(0, 24)}Aa1!`;
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false } });
 const { error: signErr } = await db.auth.signInWithPassword({ email: "p3-test-approver@flytbase.com", password });
 if (signErr) throw signErr;
 
-// Literal table names (not Record<Kind, string>) so the typed client accepts them.
-const TABLE = { session: "event_session", appearance: "event_appearance", presence: "event_presence", detail: "event_edition_detail" } as const;
+const TABLE: Record<Kind, string> = { session: "event_session", appearance: "event_appearance", presence: "event_presence", detail: "event_edition_detail" };
 const tally = { undone: 0, would: 0, already: 0, left: 0, failed: 0 };
 console.log(WRITE ? "WRITE" : "DRY RUN");
 for (const t of TARGETS) {
