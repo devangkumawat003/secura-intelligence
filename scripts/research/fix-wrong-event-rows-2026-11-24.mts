@@ -68,7 +68,8 @@ const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_
 const { error: signErr } = await db.auth.signInWithPassword({ email: "p3-test-approver@flytbase.com", password });
 if (signErr) throw signErr;
 
-const TABLE: Record<Kind, string> = { session: "event_session", appearance: "event_appearance", presence: "event_presence", detail: "event_edition_detail" };
+// Literal table names (not Record<Kind, string>) so the typed client accepts them.
+const TABLE = { session: "event_session", appearance: "event_appearance", presence: "event_presence", detail: "event_edition_detail" } as const;
 const tally = { undone: 0, would: 0, already: 0, left: 0, failed: 0 };
 console.log(WRITE ? "WRITE" : "DRY RUN");
 for (const t of TARGETS) {
