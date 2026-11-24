@@ -2217,6 +2217,9 @@ export const SSP_ACCOUNT_WORDS = {
   statuses: { qualified: "Qualified", parked: "Parked", disqualified: "Disqualified" } as Record<string, string>,
   noStatus: "No status",
   noStatusYet: "No status yet",
+  // Owner (24 Nov 2026): reach tag on Qualified accounts (rules/ssp-reach.ts).
+  reach: "Reach",
+  reachHint: { L1: "Has drones: reach out directly", L2: "No drones of its own, but competitors in its country use them: reach out through them", L3: "How to reach out: to be decided" } as Record<string, string>,
   clearStatus: "Click again to clear the status",
   saving: "Saving…",
   addNotes: "Add notes",
@@ -2233,6 +2236,7 @@ export const SSP_ACCOUNT_WORDS = {
   columns: {
     account: "Account",
     status: "Status",
+    reach: "Reach",
     type: "Company type",
     country: "Country",
     revenue: "Annual revenue",

@@ -23,6 +23,7 @@ import {
 import { COMPANY_PROFILE_WORDS as CW, CONFIDENCE_WORDS, SSP_ACCOUNT_WORDS as W } from "@/shared/ui/words";
 import { contactStatusWord, isContactStatus } from "@/modules/champions";
 import { buildTree, countNodes, descendants, filterTree, type TreeNode } from "../rules/ssp-tree";
+import { reachTierOf } from "../rules/ssp-reach";
 import { AGENCY_TYPE_LABELS } from "../ui/labels";
 import { SspPopup } from "../ui/ssp-popup";
 import { SspNotesField, SspStatusControl, SspStatusSmall } from "../ui/ssp-status";
@@ -88,6 +89,7 @@ export async function SspAccountsPanel({ searchParams }: { searchParams: SP }) {
     (!evidence || r.evidence === evidence);
   const filtered = Boolean(q || country || status || evidence);
   const tree = filtered ? filterTree(buildTree(rows), match) : buildTree(rows);
+  const reachOf = (r: SspRow) => reachTierOf(r, rows);
   const order = tree.flatMap((n) => [n.row, ...descendants(n).map((d) => d.row)]);
   const top = tree.slice(lp.offset, lp.offset + lp.pageSize);
 
@@ -103,6 +105,7 @@ export async function SspAccountsPanel({ searchParams }: { searchParams: SP }) {
 
   const cells = (r: SspRow, nested: number): Partial<Record<string, ReactNode>> => ({
     status: <SspStatusControl accountId={r.id} name={r.name} status={r.status ?? ""} reason={r.reason ?? ""} notes={r.notes ?? ""} />,
+    reach: reachOf(r) ? <Tag tone="settings">{reachOf(r)}</Tag> : <Muted>{"–"}</Muted>,
     type: typeWord(r) ? <Tag tone="settings">{typeWord(r)}</Tag> : <Muted>{W.notFound}</Muted>,
     country: r.countryName ?? <Muted>{W.notFound}</Muted>,
     revenue: r.revenue ? (
@@ -152,12 +155,12 @@ export async function SspAccountsPanel({ searchParams }: { searchParams: SP }) {
         );
       },
     },
-    ...(["evidence", "partners", "status", "revenue", "type", "country", "linkedin", "website"] as const).map(
+    ...(["evidence", "partners", "status", "reach", "revenue", "type", "country", "linkedin", "website"] as const).map(
       (key): Column<Node> => ({
         key,
         header: W.columns[key],
         align: key === "revenue" ? "right" : undefined,
-        width: key === "status" ? "220px" : undefined,
+        width: key === "status" ? "220px" : key === "reach" ? "80px" : undefined,
         cell: (n) => cells(n.row, 0)[key],
       }),
     ),
@@ -272,7 +275,9 @@ async function SspAccountPopup({ id, order, lp }: { id: string; order: string[];
   };
 
   const dockWhat = (x: Dock) => `${x.maker && x.maker !== "Unknown" ? `${x.maker} ` : ""}${x.model || ""}`.replace(/\s+/g, " ").trim() || "Maker not named";
+  const reach = reachTierOf(r, (await listSspRows()));
   const props: [string, ReactNode][] = [
+    ...(reach ? [[W.reach, <span key="rc" title={W.reachHint[reach]}>{reach}</span>] as [string, ReactNode]] : []),
     [W.columns.evidence, <span key="ev" className={css.evLine}><i className={css.dot} data-lv={r.evidence} aria-hidden="true" />{W.evidence[r.evidence] ?? r.evidence}</span>],
     [W.drawer.docks, docks.length ? <span key="dk">{docks.length} <span className={css.mut}>{list([...new Set(docks.map(dockWhat))].slice(0, 2))}</span></span> : <span className={css.mut}>{W.notFound}</span>],
     [W.drawer.software, software.length ? list([...new Set(software.map((x) => x.name))]) : r.usesFlytbase ? "FlytBase" : <span className={css.mut}>{W.notFound}</span>],
