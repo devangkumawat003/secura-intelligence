@@ -266,7 +266,7 @@ export const EVENTS_V9_WORDS = {
   },
   search: {
     label: "Search events and partners",
-    placeholder: "Event, city or partner",
+    placeholder: "Event, city, country or partner",
     button: "Search",
     partners: "Partners",
     results: (q: string) => `Results for \u201c${q}\u201d`,

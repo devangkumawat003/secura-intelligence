@@ -4,6 +4,7 @@ import { z } from "zod";
 import { EVENTS_V9_WORDS } from "@/shared/ui/words-v8-events";
 import { inChunks, selectIn } from "@/shared/paging";
 import { requireUser } from "@/shared/auth/session";
+import { countryName } from "@/shared/shell/scope";
 import { DRONE_WORDS } from "@/shared/drone-words";
 import { loadRuleParams } from "@/shared/rule-params";
 import { createClient } from "@/shared/supabase/server";
@@ -376,28 +377,39 @@ export async function buildEventsBoard(supabase: Supabase, scope: string | null)
   return { today, rows, undatedRows, closedRows, undated, seriesIndex, params };
 }
 
+/**
+ * A search word matches when it is in the text, or when it is exactly the
+ * two-letter country code ("be" finds Belgium, but "be" alone does not match
+ * every title that contains those letters).
+ */
+function wordMatches(word: string, hay: string, countryCode: string | null | undefined): boolean {
+  if (hay.includes(word)) return true;
+  return countryCode ? word === countryCode.toLowerCase() : false;
+}
+
 /** Segment and search filters, applied after the shared read. */
 export function filterRows(rows: EventRow[], f: BoardFilters): EventRow[] {
   return rows.filter((r) => {
     if (f.segment && !r.segments.includes(f.segment)) return false;
     if (f.q) {
       // Owner, 19 Nov 2026: search an event or a partner (partner names attending count too).
-      const hay = norm(`${r.title} ${r.seriesNameOriginal ?? ""} ${r.city ?? ""} ${r.partners.map((p) => p.name).join(" ")}`);
-      if (!norm(f.q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w))) return false;
+      // Owner, 24 Nov 2026: also the country (name, or its code), not only the city.
+      const hay = norm(`${r.title} ${r.seriesNameOriginal ?? ""} ${r.city ?? ""} ${countryName(r.countryCode)} ${r.partners.map((p) => p.name).join(" ")}`);
+      if (!norm(f.q).split(/\s+/).filter(Boolean).every((w) => wordMatches(w, hay, r.countryCode))) return false;
     }
     return true;
   });
 }
 
-/** Search over every series (name, saved name, city), for series the dated and undated lists do not show. */
+/** Search over every series (name, saved name, city, country), for series the dated and undated lists do not show. */
 export function searchSeries(index: SeriesHit[], q: string, shown: ReadonlySet<string>, segment: EventSegment | null): SeriesHit[] {
   const words = norm(q).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   return index
     .filter((s) => !shown.has(s.seriesId) && (!segment || s.segments.includes(segment)))
     .filter((s) => {
-      const hay = norm(`${s.name} ${s.nameOriginal ?? ""} ${s.city ?? ""}`);
-      return words.every((w) => hay.includes(w));
+      const hay = norm(`${s.name} ${s.nameOriginal ?? ""} ${s.city ?? ""} ${countryName(s.countryCode)}`);
+      return words.every((w) => wordMatches(w, hay, s.countryCode));
     })
     .sort((a, b) => a.name.localeCompare(b.name));
 }
