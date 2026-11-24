@@ -1,0 +1,1012 @@
+=== 3283210e-a915-43aa-8e51-934d8820554f
+url: https://enasis.fr/pluginfile.php/80846/mod_folder/content/0/Pr%C3%A9sentations%20journ%C3%A9es%20utilisateurs/JourneeCrimson_2025_DiffusionVALABRE.pdf
+title: Journées utilisateurs (PDF)
+published: not stated
+
+Journées utilisateurs
+
+Tactic
+du 17 et 18 septembre 2025
+Programme 17 matin
+
+• 9h30 – Introduction
+• 9h40 – Bilan 2024 - 2025
+• 10h30 – NexSIS
+• 11h00 – Pause
+• 11h30 – Échanges & questions
+• 12h00 – Présentation ateliers &
+séances plénières
+• 12h30 – Pause déjeuner
+Introduction
+Bilan et actualités
+2025
+Implantation
+Implantation V8
+Déploiement :
+
+Points positifs :
+* Très bons retours des départements beta
+testeurs (qualité des infos)
+* Détection des dysfonctionnements efficace
+* Réactivité dans les corrections de CS
+* Une version Web qui facilite le déploiement en
+formation
+* Des fonctionnalités nouvelles
+Implantation V8
+Déploiement :
+
+Points Négatifs :
+* Trop de dysfonctionnements après le retour
+validation CS initial
+* Trop de retrobugs qui obligent à un allongement
+des durées de controle version avant mise en production
+* Débordement sur le délai de mise à disposition pour
+mise à jour avant été
+* Une version Apk arrive tardivement et moins
+efficace
+Implantation V8
+Conséquences :
+* Réorganisation du service validation CS
+* Amélioration du suivi version et utilisateurs par
+Valabre
+* Mise en oeuvre d’un Marché public
+* Changement de calendrier versioning
+* Gros travail 2025/2026 d’épuration et simplification
+ergonomique
+Marché public
+• Marché public national attribué depuis mai 2025
+
+• 100 % des conventions à rééditer
+• Mise en œuvre complète à compter de janvier 2026
+
+• Contenu :
+• Maintien des prix sur 4 ans
+• Une seule facturation au niveau de Valabre
+• Mise en place du MCO
+• Simplification de la gestion
+Marché public
+• Marché public national attribué depuis mai 2025
+
+• Conséquences :
+• Organisation au niveau 1 de Valabre d’une astreinte métier et assistance
+utilisateur H24 / 365 :
+06 20 66 27 73
+• Organisation d’une astreinte niveau 2 par Valabre au sein du Pole
+Innovation et Nouvelles Technologies.
+• Organisation et Prise en charge par Valabre d’une astreinte industrielle
+H24 (38k€) déclenchable par Valabre.
+ACTUALITES
+• Renforcement de la Team CRIMSON :
+
+• Recrutement d’Ernest WERENFRID (SIS33)
+• Recrutement de Claire MULATERI
+Objectifs : Prise en charge, suivi et gestion des utilisateurs et de la
+solution renforcés et améliorés
+
+• Formation VirtuaGéo :
+
+• Disponibilité et organisation auprès de Carole MULLER
+
+Objectifs : Autonomisation des SIS dans la gestion des scènes pour
+ceux qui en ont la possibilité
+Serveur Local
+• Actions menées :
+• Mise à disposition d’une version test en mi mai 2025
+• Distribution pour évaluation à des départements pilote
+
+• Actions à mener :
+• Retour des départements pilotes
+• Evolutions correctives
+• Mise en place d’une documentation
+• Validation du service régulier
+• Mise en production et distribution officielle
+Les actions de Valabre 2026
+• Une action pro active :
+« Anticiper vos difficultés ! »
+
+• Une nouvelle offre de formation :
+Formation de nouveaux référents
+Formation de maintien des acquis
+Modules d’E-learning et parcours numériques sur ENASIS
+complétés
+Webinaires sur les nouveautés ou actualités
+
+• Anticipation :
+Augmentation du nombre d’agents en astreinte
+Activation de l’astreinte par anticipation
+Questions
+&
+Échanges
+Programme 17 après-midi
+• Ateliers :
+• A) Intelligence artificielle dans CRIMSON
+Salle de cours ENSOSP
+• B) Exercice de commandement et CRIMSON
+Simu ENSOSP v1 + v2
+
+• Amphithéâtre :
+• 14h00 : Drones, images, caméras
++ Localisation indoor
+• 15h00 : Mobile tracking
+• 15h30 : Pause
+• 16h00 : CEA Cadarache
+• 16h30 : Orano Tricastin
+
+• 17h00 : Conclusion journée en amphi.
+Localisation indoor
+Présenté par le SDMIS 69
+J o u r n é e s C R I M S O N – Va l a b r e - 1 7 / 0 9 / 2 0 2 5
+Développement d’une solution permettant
+la localisation In/Out door
+des personnels engagés sur une opération en milieu clos,
+en superstructure et à l’air libre, ainsi que la localisation des
+victimes ou impliqués, et des objets pré-identifiés
+Localisation In/ Outdoor
+
+19 2025-07-07-LA MINE BLEUE-Localisation indoor-SDMIS
+Technologies mises en œuvre
+Global Navigation Satellite Systems
+
+Récepteur d’un signal satellite :
+- Mesure de la durée de déplacement du signal depuis
+chaque satellite visible,
+- Calcul de la distance entre le satellite et le récepteur en
+utilisant la trilatération.
+=> Minimum 4 satellites = Positionnement précis et Épaisseur et composition de la croûte
+synchronisation temporelle du récepteur terrestre = barrière, empêchant les signaux
+=> GNSS : Intègre les constellations satellites, dont Galileo d’atteindre efficacement les zones
+souterraines.
+20
+Technologies mises en œuvre
+Global Navigation Satellite Systems
+
+Solution « milieu clos »
+SYNTONY - SubWAVE
+
+- Simule les signaux des satellites en milieu clos,
+- Étend la couverture GNSS sous terre,
+- Assure un positionnement continu de haute précision là où les
+signaux GNSS faiblissent naturellement.
+
+21
+Technologies mises en œuvre
+Global Navigation Satellite Systems
+
+Couverture Outdoor
+SYNTONY
+
+- 2 modes de localisation hybrides :
+- Signaux GNSS quand ils sont disponibles,
+- A défaut 3 pseudolites (pseudo satellites) fixes ou positionnés sur les véhicules,
+utilisant les fréquences des satellites, ou sur une gamme de fréquence autre que
+celle des satellites
+- Fonctionnement assuré si antibrouillage
+22
+- Récepteurs bi fréquences si besoin
+Effets recherchés
+Approche globale
+
+Localisation en milieu clos, en Station de métro Saint Jean - Lyon
+
+superstructure et à l’air libre :
+- des intervenants et de leurs cheminements
+- des victimes ou impliqués*
+- (des travailleurs isolés)*
+- des objets « métier », locaux techniques,
+- des mouvements anormaux d’un objet...
+
+23
+Briques technologiques attendues
+Fonctionnalités recherchées
+Report imagerie, guidage et Câble rayonnant existant ou
+consignes antennes préinstallées
+dans masque / casque opérateur Usage en
+superstructure et
+à l’air libre
+Modélisation 3D
+en temps réel
+et/ou récupération
+de plans existants
+
+Tablette commandement
+ou utilisateur avec Relai MeSH
+discrimination des embarquable sur un robot ou mis
+en place par un opérateur
+intervenants engagés
+
+Ligne guide intégrant
+une fibre optique
+Usage en
+24
+milieu clos
+Report de la localisation sur Crimson
+Présentation par CS Group de l’interfaçage à développer dans le cadre du projet
+
+25
+Drones, images,
+caméras
+Présenté par le SDMIS 69 et UAVIA
+DRONES AUTOMATIQUES SUPERVISÉS
+À DISTANCE (drones autonomes)
+Enjeux et mise en œuvre expérimentale
+DRONES SUPERVISÉS À DISTANCE / ENJEUX ET MISE EN OEUVRE EXPÉRIMENTALE
+
+Enjeux
+
+Preuve de concept et mise en œuvre
+OBJECTIFS À ATTEINDRE
+
+PARTENARIATS OPÉRATIONNELS ET FINANCIERS
+
+PERSPECTIVES
+DRONES SUPERVISÉS À DISTANCE / ENJEUX ET MISE EN OEUVRE EXPÉRIMENTALE
+
+Enjeux
+Amélioration de la réponse opérationnelle
+
+Réduire les décès liés aux Larguer un défibrillateur en cas d’arrêt
+baignades, accidents ou cardio respiratoire
+tentatives de suicide À destination des primo intervenants
+Localiser les personnes en détresse
+Suivre les opérations de recherche
+et de secours depuis CTA/CODIS
+Larguer des bouées de sauvetage
+
+Recueillir de l’imagerie augmentée et/ou
+des données techniques afin de mieux
+anticiper et caractériser la zone
+Réduire les expositions aux d’intervention
+risques pour la population
+Au CTA/CODIS afin d’adapter au plus tôt
+Mise en place de réseaux de prélèvements et de la réponse opérationnelle.
+mesures (toxicité des fumées, radioactivité...)
+Pour le COS, pendant son transit, en vue de
+Diffusion de messages vocaux (conduite à tenir) faciliter la compréhension de l’environnement
+de l’intervention et les reconnaissances
+DRONES SUPERVISÉS À DISTANCE / ENJEUX ET MISE EN OEUVRE EXPÉRIMENTALE
+
+Preuve de concept et mise en œuvre / OBJECTIFS À ATTEINDRE
+
+Vol en autonomie Sécurité Souveraineté et sécurisation
+en milieu urbain des vols des données
+
+Gestion de différents types de Intégration du parc de drones
+drones à distance réellement existant tout en garantissant
+autonomes et donc sans télépilote ergonomie et performance
+
+Mise en œuvre simplifiée et Traitement, stockage et partage
+Gestion et contrôle
+évolutive d’usages innovants et à des données en temps-réel et de
+des espaces de vols
+forte valeur ajoutée (détection manière sécurisée
+automatique, mesures de
+polluants...)
+Apport de l’Intelligence Artificielle
+
+Autres sujets d’ouverture
+
+Gestion et usages inter- Élargissement du champ d’actions
+services d’une flotte de (détection des feux de forêt, identification
+drones de fissures sur ouvrages...)
+DRONES SUPERVISÉS À DISTANCE / ENJEUX ET MISE EN OEUVRE EXPÉRIMENTALE
+
+Preuve de concept et mise en œuvre / PARTENARIATS OPÉRATIONNELS ET FINANCIERS
+Étude prospective
+1 DURÉE APPROXIMATIVE : 1 AN 2 Déploiement sur une durée de 3 ans
+
+Partenariat technique et financier.
+
+Partenariat financier. Partenariat financier.
+Dans le cadre de l'accord cadre
+Soutien de la raffinerie de Feyzin au
+EMIZ / CNR existant et de la
+projet de supervision du Rhône.
+convention CNR induite.
+
+Approche métier et opérationnelle
+SERVICE DÉPARTEMENTAL-MÉTROPOLITAIN D’INCENDIE ET DE SECOURS
+17 rue Rabelais - 69421 LYON CEDEX 03 -
+FRANCE
+
+www.sdmis.fr
+Mobile tracking
+Présenté par le SDIS 29
+Nos besoins
+
+- Localisation en temps réel des équipes CYN sur un
+événement
+
+- Pouvoir transmettre des données sur la version Mobile
+
+- Avoir un retour du parcours effectué dans une zone définie
+par le COS
+Fonctionnement opérationnel avant le module tracking
+Post-intervention
+- Import de la trace GPX ou KML dans l’événement Crimson
+Depuis le portail Web de « outdoor active »
+En glisse/dépose vers la Station
+Retour Test V8 01/2025
+Tracking V8
+Bilan depuis la Mise en service Version 8
+• Géolocalisation instable et non précise
+
+• Mise en veille de l’icône lorsque nous sommes immobile au bout de
+quelques secondes.
+
+• Ex : vert Ok – Orange Immobile – Rouge pas de réseau
+
+• Trace avec fermeture automatique non adapté à nos besoins ( rend la carte
+complétement illisible).
+
+• Pas d’information sur les données de la trace ( distance – durée )
+Bugs d’affichage entre la station et mobile
+Proposition DEV – Simplification interface
+Proposition DEV – Simplification interface
+Surveillance de sites
+Présentée par CEA Cadarache
+JOURNEES UTILISATEURS CRIMSON 2025
+Retour d’expérience du Centre CEA - CADARACHE
+Nicolas REALES
+Adjoint au Chef FLS
+
+Formation Locale de Sécurité
+Centre CEA - Cadarache
+CONTEXTE
+■ Retour d’expérience des situations de crise réelles ou simulées : besoin de renforcer le partage
+d’informations entre les intervenants de terrain et les différentes structures de crise (PCS, PCDL,
+renforts externes...)
+■ Redondance d’informations : délais accrus, perte / déformation...
+■ Optimiser les ressources notamment utilisées pour gérer l’information
+■ Plusieurs voies de remontée : informations contradictoires et non consolidées...
+■ Besoin de renforcer la structuration de l’information
+
+Renforcer l’organisation (ex : exercices « terrain » avec multi-composantes)
+
+Renforcer les outils et méthodes
+EXEMPLE : ECHANGES TERRAIN / PCDL
+SITAC
+OCT
+Moyens déployés PCDL CADARACHE
+Victimes
+Malveillants
+...
+
+SITAC
+Moyens déployés
+Victimes
+Terrain Malveillants
+SITAC ... PCDL – Cellule Direction
+OCT
+Moyens déployés
+Victimes
+Malveillants
+...
+
+PCM (COI)
+
+PC
+P CII
+LES OUTILS
+
+EN INTERNE CEA
+
+• AIGLE : main courante partagé (FLS en lecture seule à CAD)
+
+• TIGRE : main courante partagée (ciblée FLS mais non opérationnelle à CAD)
+
+• MIRAGE : représentation des mesures / plumes / ZSV
+
+• DONUT : tableau de bord partagé (en cours déploiement à CAD)
+
+CRIMSON : pour quel apport ?
+Application dédiée à la gestion opérationnelle
+• dresser et partager rapidement, entre différents acteurs, une vision commune de la situation tactique (SITAC), du bilan des
+victimes, des moyens déployés
+• fournir un ensemble d’outils pour la mise en place de la Gestion Opérationnelle et du Commandement (GOC) et le pilotage
+des opérations (OCT, main courante, tableau de bord, suivi GPS des intervenants et des engins...)
+
+Solution informatique développée par la société CS GROUP
+• un nombre d’utilisateurs croissant (Sécurité Civile, Bases militaires...) : pérennité, robustesse
+• utilisée par le SDIS 13 notamment : méthode et langage commun avec nos renforts extérieurs
+• un seul outil pour des domaines d’intervention multiples : incendie, secours, protection physique
+
+Démarche de modernisation des moyens opérationnels :
+• Test pendant 6 mois + location sur 1 an (jusqu’à fin 2025)
+• Paramétrage « CEA » de l’outil (simplification, symbologie CEA...) et intégration dans l’organisation CEA
+PRINCIPES DE L’OUTIL
+
+Intervenants sur PC de Crise
+le terrain local
+
+SITAC
+OCT PC de Crise
+PC Moyens déployés national
+Commandement Bilan des victimes
+Malveillants
+...
+....
+...
+
+Partage de l’information sans étapes intermédiaires => rapidité, diminution des erreurs de retranscription...
+Des droits d’accès différents selon les acteurs (lecture / écriture...), traçabilité des modifications
+Mobilité / Agilité : information accessible en différents endroits
+LA SITAC (SITUATION TACTIQUE)
+INTÉGRATION DES
+DONNÉES CEA
+
+Données cartographiques
+fournies par le STL CAD
+Ex : poteaux incendie, bassins,
+limites installations...)
+
+Données « métier »
+(travail réalisé en lien
+avec le CEA Marcoule)
+Ex : Symbologie des moyens
+d’intervention CEA
+
+- Autres données :
+Test d’import des calculs CERES
+(ancienne version)
+7
+TABLEAU DES VICTIMES ET DES OTAGES
+Adaptation du tableau du SDIS pour les besoins CEA
+TABLEAU DES MALVEILLANTS
+Tableau intégré à la demande du CEA sur la base d’un module existant
+ORDRE COMPLÉMENTAIRE DE TRANSMISSION
+OCT
+MAIN-COURANTE PARTAGEE
+▪ Adaptation de la main
+courante initiale sur la base
+du REX de la main courante
+actuelle du CEA
+
+▪ Travail sur la méthode de
+partage d’information en
+s’appuyant sur la main-
+courante
+AUTRES FONCTIONS UTILES
+
+REPLAY
+Toutes les informations / actions sont enregistrées et
+horodatées
+Possibilité de rejouer l’événement (REX)
+
+GENERATEUR
+DE RAPPORT
+AUTRES FONCTIONS UTILES A VENIR
+CRIMSON Mobile => objectif 2026 CRIMSON
+• Partage, en temps réel, de la position GPS des intervenants ou Mobile
+moyens d’intervention => suivi en temps réel sur la SITAC
+• Remontée d’information directement sur le serveur CRIMSON via
+l’application (message écrits et audio)
+• Partage de photos / vidéos prises, depuis les téléphones portables
+des intervenants de terrain, sur la SITAC ou dans la main-courante
+
+Enjeux : articulation avec l’installation de CRIMSON dans un environnement DR
+Prérequis : bulle 4G (jalon 2026 sur Cadarache)
+
+Plusieurs nouveaux modules de la version 8 (à suivre) :
+• Tableau de bord, outil de planification opérationnelle, hyperviseur...
+DECLINAISON SUR CADARACHE
+(travail réalisé courant 2024 / début 2025)
+PCDL CADARACHE
+
+Terrain
+
+PCDL – Cellule Direction
+SITAC
+OCT
+Moyens déployés
+Victimes
+Malveillants
+...
+PCM (COI)
+
+Objectif :
+• Renforcer le partage d’information entre le PCM et le Box FLS
+
+Réorganisation des moyens entre PCM / Box FLS
+DECLINAISON SUR CADARACHE
+(travail engagé en 2025)
+PCS CBR / COOP PCDL CADARACHE
+
+Terrain
+
+PCDL – Cellule Direction
+
+SITAC
+OCT
+Moyens déployés
+Victimes
+PCM (COI) Malveillants
+...
+
+Objectifs complémentaires :
+• Utiliser CRIMSON au plus tôt pour partager et centraliser
+l’information : enregistrement (texte, message audio) des
+informations par le PCS, le CBR/COOP, le Box FLS puis le PCM
+• Permettre au CBR et au PCS de suivre la gestion de l’événement
+une fois le PCM et le Box FLS activés
+Surveillance de sites
+Présentée par ORANO Tricastin
+PRESENTATION CRIMSON
+ORANO-UPMS
+L’innovation au service de la surveillance et de la protection
+
+17 septembre 2025
+Présentation de la Plateforme
+ORANO Tricastin
+Experte dans la transformation, purification,
+Quelques chiffres :
+enrichissement de l’uranium • Superficie de la plateforme : 650 ha
+& la chimie du fluor • Protégé par 12 km de clôture
+• Exploité par plus de 5000
+collaborateurs
+Présentation de l’Unité de Protection de la
+Matière et de Site
+Chef de L’UPMS
+
+Effectif de l’UPMS
+152 personnes + 250
+astreintes gestion de
+crise
+
+LUTTE CONTRE
+CHEF SOUTIEN PROTECTION
+L’INCENDIE/RT/SAV METHODE
+D’EXPLOITATION EXPLOITATION. PHYSIQUE
+/FOR
+
+Brigade A Brigade B
+
+Brigade C Brigade D
+
+CHARGE
+D’AFFAIRE
+Présentation de l’Unité de Protection de la
+Matière et de Site
+
+INC RT SAV DIVERS Statistiques INC/PP
+3 tri- VIRT 3 Berce soutien
+extincteur Berce VSAV Berce inondation 2023 2024
+RT 2 camionCO2
+DA
+Poste de commandement (PCA
+2226 1865
+UPMS)
+Engins Protection Physique
+
+Poste de commandement et de sécurité UPMS
+Caméra/ régie vidéo/clôture instrumentés/réception alarme DAI et
+DI/Réseau radio...
+NOS BESOINS
+Système de Gestion Opérationnelle (SGO) Système de Gestion de Crise (SGC)
+✓ Planification du planning opérationnel journalier Gestion d’un événement :
+(Feuille de garde)
+✓ Réalisation et partage en quasi-temps réel de la
+✓ Suivi et planification des formations métier et
+SITAC (situation tactique), des moyens engagés, du
+prérequis (habilitations métiers) avant gréement d’un
+tableau des victimes, des messages... entre les
+engin
+différents postes de commandement (terrain, PCA-
+✓ Suivi du maintien des compétences OPS en UPMS, PCD-L)
+INC/RT/SAV/PP
+✓ Prise de photos/vidéos et partage entre les
+✓ Gestion des ressources/planification des activités différents PC (PCS, PCA-UPMS, PCD-L)
+journalières (dont main courante)
+✓ Formaliser la main courante d'intervention
+✓ Gestion des rondes (messages, appels des secours, moyens
+enclenchés et types d’intervention engagées,... )
+✓ Formalisation des CR d’activités
+depuis l’alerte (et partagée)
+✓ Gestion événementielle :
+✓ CR d’intervention
+- Réception et prise en compte d'un appel ou alerte/d'un événement,
+- Déclenchement des moyens d'intervention sur alerte ✓ REJEU
+- Suivi de la disponibilité des moyens engagés et priorisation,
+- Mise à disposition de la documentation opérationnelle (Fiches réflexes,...),
+- CR d’intervention
+
+✓ Indicateurs de l’activité opérationnelle (sûreté, REX
+de l’activité, performance,...)
+64
+L’utilisation de CRIMSON au quotidien
+
+Gestion du planning opérationnel (feuille de garde)
+
+Suivi des compétences (permis, habilitations...)
+
+Suivi du maintien des compétences opérationnelles (manœuvres, FMPA, visites installations,
+rejeu événements et exercices passés...)
+
+Fiche bilan informatisée (SAP)
+
+Déclenchement des moyens d’intervention
+
+La main courante opérationnelle
+
+Ronde de sécurité et de sûreté
+
+Suivi et gestion des anomalies
+
+Indicateurs (départ de feu, disponibilité opérationnelle, maintenance des véhicules...)
+
+65
+La feuille de garde
+
+66
+Le suivi des compétences
+Suivi des activités opérationnelles
+L’OCT
+Fiche bilan sanitaire
+Gestion et suivi des rondes
+Suivi des anomalies
+L’utilisation de CRIMSON en crise Situation : Cellule SP du PC de crise
+Moyen : PC Crimson station
+PCD-L Mission : consultation plans, SITAC, messages de
+compte-rendu, création des synthèses pour
+astreinte DIR...
+
+Situation : VL chef de groupe /
+PCA UPMS
+Situation : PCSécurité UPMS Moyen : Tablette Crimson web +
+Moyen : PC Crimson station PC Crimson station
+Mission : déclenchement de
+PCS ROI / PCA
+Mission : consultation plans,
+l’alerte, supervision des UPMS UPMS création OCT, SITAC, tableaux
+ressources opérationnelles des moyens, tableaux des
+victimes, messages de compte-
+Situation : sur le lieu d’intervention rendu...
+Moyen : Tablette Crimson web
+Mission : consultation OCT, plans Chef
+d’intervention, SITAC, rédaction fiches bilan d’agrès
+sanitaire (VSAV), transmission d’informations
+Situation : PCA UPMS / point
+sur l’intervention... Renforts de transit
+extérieurs Moyen : Tablette Crimson web
+Mission : consultation SITAC
+Situation : sur le lieu d’intervention Orano, plans, OCT, FDS...
+Moyen : Smartphone Crimson
+Agents
+mobile
+Mission : remontée de photos / UPMS Quelle interface entre
+vidéos et prise en compte des CRIMSON Orano et
+73 alertes
+CRIMSON SDIS ?
+Conclusion de la
+journée
+Programme 18 matin
+• Ateliers :
+• C) Utilisation PICS – gestion de crises
+Simu. ENSOSP v4
+• D) Utilisation à l’échelle nationale
+Simu. ENSOSP v1
+
+• Amphithéâtre :
+• 9h30 : Déploiement CRIMSON
+• 10h00 : Version web et données carto.
+• 10h30 : Pause
+• 11h00 : CRIMSON Feuille de route
+
+• 12h30 : Clôture de l’évènement à
+l’amphithéâtre
+Tactic
+Présenté par CS-Sopra
+Journée utilisateur
+Crimson
+Feuille de route CRIMSON
+
+*Le monde est tel que nous le façonnons
+
+78 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Roadmap : vue globale 2025-2026
+
+Crimson 8.0 Crimson 8 .1 Crimson 8 .2 Crimson 9.0
+Amélioration gestion des Déclinaison « PICS » Augmenter la vidéosurveillance par l’IA
+Client Web : conduite des opérations incidents Amélioration gestion des activités L’aide à la décision par l’IA
+Vers l’hypervision multi-niveaux Gestion des rondes Hypervision multi-niveaux
+Gestion du quotidien et des ressources Amélioration gestion des équipements
+Annuaire / Organigramme de crise
+
+2025 T1 2025 T2 2025 T3 2025 T4 2026 T1 2026 T2 2026 T3 2026 T4
+
+8.0.0 : 10 Mars 2025 1. : 04 Juillet 2025 8.2.0 : 18 Novembre 2025 9.0 : Octobre 2026
+1. : 07 Avril 2025 2. : 29 Août 2025
+2. : 12 Mai 2025
+
+79 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Crimson 8.2 : Vue d’ensemble
+
+• Cette version met un accent particulier sur la correction et l’amélioration des fonctionnalités
+existantes, en réponse aux nombreux retours des SDIS.
+• Mobilité (robustesse de la géolocalisation, refonte de la fonction de "tracking" de front de feu)
+• Robustesse de la fonction "Lier" (investiguer crash remonté durant la saison des feux)
+• Support des cartes graphiques Intel récentes
+• Corrections sur la gestion des caméras
+• Partage des moyens entre les évènements
+• Etc.
+• Nouvelles fonctionnalités incluses (Web, PICS, cartographique, etc.)
+• Détaillé dans les slides suivants
+
+80 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Crimson 8.2 : Nouveautés
+
+• Intégration des couches cartographiques des SDIS dans la
+version Web
+• Import de vos données (projet VGeo) directement dans la version
+Web
+• Ajout d'une nouvelle déclinaison dite "PICS" à destination des
+collectivités, entièrement inter-opérables avec la version des
+SDIS
+• Partage de la situation tactique et des moyens de crise
+• Meilleure affichage des données cartographiques (points
+d’eau, labels, textes...)
+• Au travers du support du format flatgeobuffer
+
+81 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Crimson 8.2 : Autres nouveautés
+• De évolutions sont aussi présentes, pas nécessairement utiles pour les SDIS ou GOC/COZ, plutôt
+orienté « Protection des sites »
+• Etude à faire pour voir si l’usage peut s’appliquer.
+• Nouvelles fonctionnalités
+• Amélioration sur la gestion des activités/incidents
+• Gestion multi-groupe
+• Annotations liées à un incident
+• Assignation de moyens et utilisateurs à un incident/activité
+• Vue calendaire sur les activités
+• Export avancé pour les incidents/activités
+
+• Gestion des rondes (et suivi par tag NFC)
+• Annuaire de crise
+• Organigramme de crise
+• Gestion des documents
+5 • Journée Utilisateur Crimson 17 et 18 Septembre 2025
+1. Intégration des couches cartographiques des
+SDIS dans la version Web
+• Démo !
+
+83 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+2. Version « PICS »
+
+• Démo !
+
+84 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+3. Amélioration affichage des données
+cartographiques
+• Démo !
+
+85 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+4. Autres nouveautés
+
+• Démo !
+
+86 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Déploiement 8.2.0
+
+• Version 8.2.0
+• Livraison fin novembre
+• Versions correctives à prévoir en fonction des retours non détectés par notre validation
+• Retour d’expérience sur les versions précédentes
+• Version 8.2.1 prévu pour Janvier
+
+• Déploiement pour COZ/COGIC : prévu en Janvier
+• Déploiement pour GOC : prévu en Janvier / Février
+
+• Déploiement Mobilité
+• Déploiement sur playstore privé
+• Procédure d’intégration fourni
+
+87 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+02
+
+Roadmap v9 &
+Innovation
+
+88 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Roadmap 9.0
+Evolutions majeurs prévues pour la version de octobre 2026
+
+Amélioration
+Intégration de L’IA au support des
+ergonomie et
+services tiers opérateurs
+hypervision
+Centraliser les informations Améliorer l’ergonome pour Intégration de LLM pour
+provenant de différents l’usage opérationnel optimiser les saisies
+systèmes d’information.
+Avoir une vue globale de
+la situation d’un point de Intégrer les travaux de
+vue nationale recherches en cours dans
+l’outil opérationnel
+
+89 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Intégration de service tiers
+
+• Visualiser / exploiter les informations provenant d’un service tiers directement dans Crimson
+• Nécessite un abonnement existant auprès du service tiers
+• Inclut sans coût supplémentaire dans Crimson à la suite d'accord avec le service tiers
+• Intérêt : accélérer la prise en compte de l’information venant de ces systèmes et l’aide à la décision, centraliser
+les informations
+
+• Différents contacts / intérêt exprimé sur des sujets très variés
+• Drones, prédiction, géolocalisation, etc.
+• Voir slides suivants sur les contacts
+
+• Quels sont vos priorités opérationnelles pour l’intégration de systèmes tiers ?
+
+90 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Intégration de service tiers
+
+• Intégration Drone • Environnement • Wiki-predict
+• Midgard • Météo & Vent • Prédiction propagation feux
+• Shark Robotics • Windy de forêt
+• FireCaster
+• UAVIA • Suivi des moyens aériens
+• DJI Entrepise • Helitracking • Simulation
+• Flying Eye • ADSB • CRISE
+
+• Géolocalisation indoor • Intégration des plans ETARE
+• SYNTONY AUTRE ?
+• PreviLink
+• Détection des feux de forêts • Prévision des risques
+• Midgard / FireGuard • FloodCare
+• Paratronic • KINEIS
+• EGIS
+
+91 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Intégration Midgard
+
+• Remontée des informations de Sitgard dans Crimson
+• Flux vidéo en live
+• Pas géolocalisé
+• Où intégrer cette information dans Crimson ?
+
+• Médias non géolocalisés (photo / vidéo)
+• Existe une nouvelle fenêtre « Documents » pour l’affichage
+
+• Médias géolocalisés (photo / vidéo)
+• Visible directement sur la situation tactique
+
+• Modélisation 2D / 3D
+• 2D : affichage direct sur la situation tactique, nécessite des travaux côté Midgard/Crimson pour faciliter l’intégration
+• 3D : nécessite des travaux côté Midgard (support format standard 3DTiles)
+
+92 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Amélioration ergonomie
+
+• Améliorer l’ergonomie de Crimson sur des points clés d’utilisation avec retour opérationnel
+• Points relevés
+• Regrouper les moyens d’un secteur en fonction du zoom et pouvoir facilement les déplacer par l’officier de
+renseignement
+• Fournir une vue synthétique des moyens et des risques
+• Simplifier l’affectation des moyens aux secteurs
+• Idée : utiliser l’OCT et assigner par glisser-déposer un moyen aux secteurs
+
+• Nommer automatiquement les annotations dessinées sur la carte
+• Simplifier le déplacement d’un symbole sur la carte
+• Ne pas avoir juste un point pour déplacer
+
+• Simplifier le mode « rejeu »
+• Choisir le niveau d’apparition des couches
+• Uniformiser l’usage du clic droit dans l’application
+93 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Hypervision multi-niveaux
+
+• Amélioration de l’affichage des informations des SDIS au niveau
+COZ/COGIC
+• Ajouter une capacité dans Crimson pour « filtrer» et « regrouper » les
+informations avant affichage à plus haut niveau
+
+• Exemple de cas d’usage
+• Afficher uniquement la quantité de moyen/personnel engagés par SDIS
+sur un évènement, sans avoir le détail de chaque moyen
+• Information consultable depuis la cartographie ou depuis un tableau de bords
+dédié
+
+• Afficher dans un tableau la superficie brulée et son évolution
+
+• Quels sont vos cas d’usage ?
+
+94 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Intégration LLM
+
+• Donner la possibilité de configurer un accès à un LLM (Copilot, ChatGPT, MISTRAL) dans Crimson
+• Nécessite d’avoir un compte sur ces solutions
+• Le compte est associé au compte utilisateur de Crimson
+• Interfacer le LLM « Sécurité civile » sur vos serveurs et IA Lab
+• Ou utilisation d’environnement sécurisé pour l’utilisation de données sensibles via une plateforme de confiance
+
+• Permet d’accéder aux fonctions suivantes :
+• Sur les incidents interrogation d’une doctrine opérationnelle en fonction de son type, pour permettre de
+synthétiser la conduite à tenir
+• Reformuler/corriger les entrées textuelles, et les formatter pour un usage opérationnel
+• Générer un bilan de la situation à partir des informations textuelles contenues dans Crimson (main courante,
+discussions)
+
+95 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Aide à la décision
+Intégrer une doctrine opérationnelle, afin de résumer la conduite à
+adopter en fonction du contexte actuel des opérations à gérer.
+
+19 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Améliorer les rapports (1/2)
+Reformuler/corriger les entrées textuelles et les formater afin
+d'homogénéiser les commentaires des opérateurs.
+
+20 Journée
+CS Utilisateur
+GROUP Crimson 17 et 18 Septembre 2025
+présentation
+Améliorer le reporting (2/2)
+Générer automatiquement un rapport de situation à partir des
+informations centralisées dans Crimson
+
+21 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+Les 6 domaines d’innovation engagés
+
+6
+
+5 Adapter CRIMSON
+1
+aux évolutions des
+besoins, des Plus de capacité
+données disponibles
+d’analyse & d’IA pour
+& des évolutions
+technologiques aider à la décision
+4 2
+
+3
+
+11 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+2
+Rappel et avancement des innovations retenues
+
+Besoins
+Accès information Météo / Vent / Humidité Atelier métier à planifier avec SDIS volontaires
+Intégration Midgard en cours
+Etude intégration traitement Orthophoto réalisée
+Orthophoto issue de capture drone
+Attentes de données opérationnelles pour tester les
+solutions
+Intégration réalisée & déployée
+Interopérabilité NexSIS
+Feuille de route d’enrichissement en cours
+Intégration Floodcare innondation réalisée
+Visualisation données satellites
+Structuration
+Accès des flux video depuis portable Atelier métier à planifier avec SDIS volontaires
+Interopérabilité SINUS Atelier avec DGSCGC à planifier
+Simulation des comportements Atelier avec porteurs des modèles à mener
+(feu, innondations...) à base d’IA
+Intégration / qualification RRF Crimson labelisé RRF – processus se poursuit
+Intégration du flux de la sécurité civile En attente des flux pour intégration
+aéronautique
+23 &Crimson
+Journée Utilisateur flux 17 et
+routier
+18 Septembre 2025
+Cas d'utilisation à venir issus de notre R&D
+
+Structurer le socle Coordination Gestion des risques
+des données robotique
+Fournir des services de
+Structurer les données Mettre en place une veille et d’analyse de
+issues des événements capacité de coordination risque multi dimensions
+collectées dans Crimson des moyens robotiques (feu de forêt, innondation,
+pour mettre à disposition depuis le C2 (passage NRBC, mouvement de
+des données à vocation d’ordre, adaptation à la terrain...) en intégrant la
+d’entrainement situation...) fusion de données & des
+simulations d’évolution
+
+11 Journée Utilisateur Crimson 17 et 18 Septembre 2025
+4
+Conclusion des journées
+utilisateurs
+
+Tactic
+
+2025

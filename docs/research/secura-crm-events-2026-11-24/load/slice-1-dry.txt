@@ -1,0 +1,26 @@
+LINK NL group "Safety Region Twente" → existing [be6aecca-0b89-4b8f-86c0-0e4181478554]
+LINK NL group "Custodial Institutions Agency (DJI)" → existing [f787f2a4-b26d-445b-a69a-15edbe1f981e]
+CREATE ZA company "24/7 Drone Force" (drone_security_operator): name found on its own site as "24/7 Drone Force" (best existing match "Dedrone" 0.25)
+CREATE ZA company "Blue Security" (security_monitoring): name found on its own site as "Blue Security" (best existing match "American Security Force" 0.31)
+CREATE US company "DSI Security Services" (security_guarding): name found on its own site as "DSI Security Services" (best existing match "St. Moritz Security Services" 0.57)
+CREATE NL company "Drone Security" (drone_security_operator): name found on its own site as "Drone Security" (best existing match "D&B Security" 0.56)
+HOLD NL company "Dienst Vervoer en Ondersteuning (DV&O)" (corrections): similar existing account "Transport and Support Service (DV&O)" [815c17c2-6a94-4d8d-817c-438fce098ca3] score 0.91
+CREATE NL company "Brandweer Glanerbrug" (fire): name found on zoek.officielebekendmakingen.nl as "Brandweer Glanerbrug"; parent "Safety Region Twente" (best existing match "Municipality of Landsmeer" 0.15)
+CREATE US company "Chula Vista Police Department" (police_local): name found on westerncity.com as "Chula Vista Police Department" (best existing match "Vivint Smart Home" 0.09)
+CREATE US company "City of Bedford Heights" (municipality): name found on web.archive.org as "City of Bedford Heights" (best existing match "Head of Security" 0.21)
+CREATE PT company "Escola Nacional de Bombeiros" (fire): name found on its own site as "Escola Nacional de Bombeiros" (best existing match "Azores Regional Civil Protection and Fire Service" 0.26)
+CREATE PE company "APM Terminals Callao" (port_authority): name found on its own site as "APM Terminals Callao" (best existing match "TerraDrone" 0.10)
+
+DRY RUN SUMMARY (12 rows): linked 2 · would create 9 · held for the owner 1 · skipped 0 · failed 0 · parents set 0 · revenue facts would be written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  NL company held: 1
+  NL company would create: 2
+  NL group linked: 2
+  PE company would create: 1
+  PT company would create: 1
+  US company would create: 3
+  ZA company would create: 2
+
+HELD FOR THE OWNER (never linked or created automatically):
+HOLD NL company "Dienst Vervoer en Ondersteuning (DV&O)" (corrections): similar existing account "Transport and Support Service (DV&O)" [815c17c2-6a94-4d8d-817c-438fce098ca3] score 0.91

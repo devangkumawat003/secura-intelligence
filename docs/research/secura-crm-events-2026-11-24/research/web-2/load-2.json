@@ -1,0 +1,19 @@
+{
+  "events": [
+    { "key": "semar26", "item": "c9b99b83-925a-4288-bb50-0b64c41e3fbd", "name": "Simposio SEMAR de Inteligencia Artificial y Seguridad Nacional", "year": 2026, "city": "Ciudad de México", "country": "MX" },
+    { "key": "ndc26", "item": "99582f12-c4a5-45a5-b179-63c27e69d563", "name": "Nationaal Douanecongres", "year": 2026, "city": "Rotterdam", "country": "NL", "start": "2026-10-08", "end": "2026-10-08" },
+    { "key": "rrl26", "item": "65665d79-569a-4409-bfda-ef31afd5e5ea", "name": "Retail Risk Leicester", "year": 2026, "city": "Leicester", "country": "GB" },
+    { "key": "wspd26", "item": "48ea07d4-7008-46b2-8d9c-1113511a6c87", "name": "World Suicide Prevention Day Conference", "year": 2026, "city": "London", "country": "GB" }
+  ],
+  "people": [
+    { "key": "adelerhof", "item": "4ba9879e-7ab5-4dbe-b7e4-ae895d83fb9c", "name": "Piet Adelerhof", "fullName": "Piet Adelerhof", "country": "NL", "account": "Netherlands Customs (Directorate-General)", "title": "Manager team Portfolio en Ketensamenwerking, directie Strategie, Beleid en Internationaal", "titleWords": "manager van het team Portfolio en Ketensamenwerking bij de directie Strategie, Beleid en Internationaal bij de DG Douane", "verified": false }
+  ],
+  "appearances": [
+    { "person": "adelerhof", "event": "ndc26", "role": "speaker", "topic": "Modernisering toezicht", "item": "476064dc-95d9-41f2-9dd0-11874e5b4b20", "words": "Piet Adelerhof | Douane Nederland" }
+  ],
+  "presences": [
+    { "event": "semar26", "account": "Secretaría de Marina", "country": "MX", "role": "organiser", "item": "c9b99b83-925a-4288-bb50-0b64c41e3fbd", "words": "la Secretaría de Marina-Armada de México llevó a cabo el “Primer Simposio SEMAR de Inteligencia Artificial y Seguridad Nacional" },
+    { "event": "rrl26", "account": "Kingdom Services Group Ltd", "country": "GB", "role": "exhibitor", "item": "65665d79-569a-4409-bfda-ef31afd5e5ea", "words": "The Kingdom One Concept Stand attracted plenty of attention throughout the day" },
+    { "event": "wspd26", "account": "Kingdom Services Group Ltd", "country": "GB", "role": "sponsor", "item": "48ea07d4-7008-46b2-8d9c-1113511a6c87", "words": "Kingdom is proud to be sponsoring the World Suicide Prevention Day Conference on 10th September at Lloyd's of London" }
+  ]
+}

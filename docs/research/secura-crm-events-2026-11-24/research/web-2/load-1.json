@@ -1,0 +1,36 @@
+{
+  "events": [
+    { "key": "mq24", "item": "4869ab1d-0f60-4789-b177-d92eb3667a19", "name": "Milipol Qatar", "year": 2024, "city": "Doha", "country": "QA" },
+    { "key": "mq26", "item": "d421d64e-5d74-4fcd-8c69-d2e6366e95d7", "name": "Milipol Qatar", "year": 2026, "city": "Doha", "country": "QA" },
+    { "key": "esm26", "item": "ccf2b825-9127-4fc0-b42f-ca2b4c5736d0", "name": "Expo Seguridad México", "year": 2026, "city": "Ciudad de México", "country": "MX" },
+    { "key": "iscx25", "item": "e2e9765a-1c79-4661-998c-f305ad557927", "name": "Industry Supply Chain Expo", "year": 2025, "city": "Puebla", "country": "MX" },
+    { "key": "nena25", "item": "0ecadc49-1654-4af7-a523-5b97932a1822", "name": "NENA Congress", "year": 2025, "city": "Cancún", "country": "MX" },
+    { "key": "tapa24", "item": "29d9c34f-b352-41bf-997e-e1e8b020fd87", "name": "TAPA T1 National Cargo Theft Summit", "year": 2024, "country": "US", "start": "2024-05-07", "end": "2024-05-08" },
+    { "key": "tapa25", "item": "52e651c9-5941-4547-bee8-d513f53d84ec", "name": "TAPA T1 National Cargo Theft Summit", "year": 2025, "city": "Louisville", "country": "US", "start": "2025-05-06", "end": "2025-05-07" },
+    { "key": "defea25", "item": "1f068aa9-729e-4470-8eaa-585face8b6c0", "name": "DEFEA", "year": 2025, "city": "Αθήνα", "country": "GR" },
+    { "key": "dtls25", "item": "d729beab-f9e9-4f96-9907-b32b0484acaf", "name": "Drone Thought Leadership Summit", "year": 2025, "city": "Falls Church", "country": "US", "start": "2025-08-25", "end": "2025-08-26" },
+    { "key": "aeac24", "item": "8117fc1e-1476-4e33-9500-72476d9eba23", "name": "Aerial Evolution Association of Canada's Annual Conference & Exhibition", "year": 2024, "city": "Ottawa", "country": "CA", "start": "2024-11-05", "end": "2024-11-08" },
+    { "key": "prado24", "item": "a5152df2-6273-4bfc-8420-8a577e583208", "name": "Expo Prado", "year": 2024, "city": "Montevideo", "country": "UY" }
+  ],
+  "people": [
+    { "key": "salazar", "item": "cf7b5a64-5100-4d08-b6b7-e7917b7db443", "name": "Sgt. Manuel Salazar", "fullName": "Manuel Salazar", "country": "US", "account": "Chula Vista Police Department", "title": "Sergeant, UAS Team supervisor", "titleWords": "currently as the UAS Team supervisor", "verified": false },
+    { "key": "english", "item": "d729beab-f9e9-4f96-9907-b32b0484acaf", "name": "John English", "fullName": "John English", "country": "US", "account": "Chula Vista Police Department", "title": "Captain, Community Engagement Division", "titleWords": "currently leads the Community Engagement Division", "verified": false }
+  ],
+  "appearances": [
+    { "person": "salazar", "event": "aeac24", "role": "speaker", "item": "cf7b5a64-5100-4d08-b6b7-e7917b7db443", "words": "Sgt. Manuel Salazar Chula Vista Police Dept." },
+    { "person": "english", "event": "dtls25", "role": "speaker", "item": "d729beab-f9e9-4f96-9907-b32b0484acaf", "words": "Conference Speaker - John English" }
+  ],
+  "presences": [
+    { "event": "mq24", "account": "Ministry of Interior", "country": "QA", "role": "exhibitor", "item": "4869ab1d-0f60-4789-b177-d92eb3667a19", "words": "The Ministry of Interior is participating in Milipol Qatar 2024 exhibition with a pavilion that includes its various departments" },
+    { "event": "mq24", "account": "Ministry of Interior", "country": "QA", "role": "organiser", "item": "b4ff59f5-1cfe-475d-8438-1bc7c0495bad", "words": "Milipol Qatar 2024 was organized by the Ministry of Interior in partnership with Paris-based international event organizer Comexposium" },
+    { "event": "mq26", "account": "Ministry of Interior", "country": "QA", "role": "organiser", "item": "d421d64e-5d74-4fcd-8c69-d2e6366e95d7", "words": "The three-day exhibition, organised by the Ministry of Interior, will run until October 22 at the Doha Exhibition and Convention Centre" },
+    { "event": "mq26", "account": "Ministry of Interior", "country": "QA", "role": "exhibitor", "item": "d421d64e-5d74-4fcd-8c69-d2e6366e95d7", "words": "An outdoor display area will showcase the Ministry of Interior’s vehicle fleet" },
+    { "event": "esm26", "account": "Seguritech", "country": "MX", "role": "exhibitor", "item": "ccf2b825-9127-4fc0-b42f-ca2b4c5736d0", "words": "At Expo Seguridad México, Seguritech will spotlight its latest innovations" },
+    { "event": "iscx25", "account": "Seguritech", "country": "MX", "role": "delegation", "item": "e2e9765a-1c79-4661-998c-f305ad557927", "words": "today announced its attendance at Mexico's Industry Supply Chain Expo, at Puebla Exhibition Center" },
+    { "event": "nena25", "account": "Seguritech", "country": "MX", "role": "delegation", "item": "0ecadc49-1654-4af7-a523-5b97932a1822", "words": "today announced its participation at the 18th Annual National Emergency Number Association" },
+    { "event": "tapa24", "account": "Georgia Ports Authority", "country": "US", "role": "presenter", "item": "29d9c34f-b352-41bf-997e-e1e8b020fd87", "words": "9:45 AM - 10:30 AM Georgia Port Police" },
+    { "event": "tapa25", "account": "Georgia Ports Authority", "country": "US", "role": "presenter", "item": "f9c3cd88-dec8-473b-a8b7-1d4e897d6067", "words": "Georgia Port Authority Police" },
+    { "event": "defea25", "account": "Hellenic Police", "country": "GR", "role": "exhibitor", "item": "1f068aa9-729e-4470-8eaa-585face8b6c0", "words": "The Hellenic Police will participate in the DEFEA 2025 Exhibition" },
+    { "event": "prado24", "account": "Ministerio del Interior", "country": "UY", "role": "exhibitor", "item": "5907067d-84bb-42ce-b2fb-68ecfb797764", "words": "Se realizó la inauguración del estand en la 119a. Expo Prado" }
+  ]
+}

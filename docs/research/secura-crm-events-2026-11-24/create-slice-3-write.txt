@@ -1,0 +1,23 @@
+LINK SE group "Securitas AB" → existing [b11c2287-d2ea-467f-ad94-562fe147afd1]
+CREATE US company "Ryent Security" (drone_security_operator) → [ec079130-3252-4a34-a860-984e024b8b81]
+CREATE AU company "Security Vision Networks" (security_integrator) → [594dbb74-3d3d-4ce4-b75d-b273268d0bba]
+CREATE MX company "Seguritech" (security_integrator) → [2f315c4f-2f94-4bfc-bf7d-454839d9f6c3]
+CREATE DE company "Securitas Deutschland" (security_guarding) → [10ac51c8-7d21-4b6f-b1fc-4ef46355cca0]
+CREATE NL company "Trigion" (security_guarding) → [9ec8217a-991e-42eb-8a62-03e805356931]
+CREATE BE company "Varel Security" (security_integrator) → [43af1db1-436e-4473-a85c-8a93fa55f1fc]
+CREATE ZW company "SOS Alarmtech Security (Pvt) Ltd" (security_integrator) → [9313c28d-4b42-44a3-b960-238acf2daf36]
+CREATE TH company "Royal Thai Police" (police_national) → [5e2b84e7-9e31-40f8-a5f0-0abfeec55808]
+CREATE US company "Oswego County" (regional_government) → [2b8803ac-91f4-4324-86c1-55e859c1905d]
+
+WRITE SUMMARY (10 rows): linked 1 · created 9 · held for the owner 0 · skipped 0 · failed 0 · parents set 0 · revenue facts written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  AU company created: 1
+  BE company created: 1
+  DE company created: 1
+  MX company created: 1
+  NL company created: 1
+  SE group linked: 1
+  TH company created: 1
+  US company created: 2
+  ZW company created: 1

@@ -1,0 +1,20 @@
+LINK NL group "Safety Region Twente" → existing [be6aecca-0b89-4b8f-86c0-0e4181478554]
+CREATE ZA company "24/7 Drone Force" (drone_security_operator) → [76abf6e1-f87a-4e89-a444-1cfe266665bc]
+CREATE ZA company "Blue Security" (security_monitoring) → [f9622e82-bc78-4f6d-8fee-6f291930c150]
+CREATE US company "DSI Security Services" (security_guarding) → [455bf129-4e4d-4248-84ff-b0fb92c1dadb]
+CREATE NL company "Drone Security" (drone_security_operator) → [e204eb6c-4ef5-4931-bfca-0597946c52de]
+CREATE NL company "Brandweer Glanerbrug" (fire) → [23963e82-2f0d-4b58-9f1a-37519be76612]
+CREATE US company "Chula Vista Police Department" (police_local) → [67d085e6-6a61-43cd-9c83-ae99d328b0df]
+CREATE US company "City of Bedford Heights" (municipality) → [bea91728-2e1d-486e-83a8-c896a8b9ee29]
+CREATE PT company "Escola Nacional de Bombeiros" (fire) → [8ceea947-c787-4956-ab3f-df506dbfe150]
+CREATE PE company "APM Terminals Callao" (port_authority) → [700d2dcd-6d2e-462e-8c43-2eb8dd959803]
+
+WRITE SUMMARY (10 rows): linked 1 · created 9 · held for the owner 0 · skipped 0 · failed 0 · parents set 0 · revenue facts written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  NL company created: 2
+  NL group linked: 1
+  PE company created: 1
+  PT company created: 1
+  US company created: 3
+  ZA company created: 2

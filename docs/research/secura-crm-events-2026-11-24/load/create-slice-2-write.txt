@@ -1,0 +1,23 @@
+LINK US group "Allied Universal" → existing [e59434ec-612f-4b34-9da7-a45f3027b396]
+CREATE CL company "G4S Chile" (security_guarding) → [5f03415f-7a21-4442-ad9b-0de977ed316c]
+CREATE US company "Georgia Ports Authority" (port_authority) → [3b8c6bb7-7ccf-4b87-a4f6-965fa24a8155]
+CREATE GR company "Karakitsos Security" (security_monitoring) → [e18d6c99-962f-4394-b744-99d44f6db1c4]
+CREATE GB company "Kingdom Services Group Ltd" (security_guarding) → [8904fbfd-b904-4aaf-9d57-df9497902c10]
+CREATE US company "Odin Systems Inc." (security_integrator) → [c30a1aa7-c9c8-49e8-8771-29c992c3d957]
+CREATE US company "Per Mar Security Services" (security_monitoring) → [82003b9d-2647-4f4d-b723-ab79865df74c]
+CREATE MX company "Secretaría de Marina" (ministry_of_defence) → [ee5afdcb-d2a3-40cb-a7a6-b21a5850f470]
+CREATE QA company "Ministry of Interior" (ministry_of_interior) → [3fe53d74-71b2-4ba0-a255-597bf8b18d0d]
+CREATE UY company "Ministerio del Interior" (ministry_of_interior) → [75a38b95-69bc-4af5-b424-2490a6235c90]
+CREATE US company "La Plata County" (regional_government) → [f95cf5ff-ddc0-45e4-8866-2c820973e871]
+
+WRITE SUMMARY (11 rows): linked 1 · created 10 · held for the owner 0 · skipped 0 · failed 0 · parents set 0 · revenue facts written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  CL company created: 1
+  GB company created: 1
+  GR company created: 1
+  MX company created: 1
+  QA company created: 1
+  US company created: 4
+  US group linked: 1
+  UY company created: 1

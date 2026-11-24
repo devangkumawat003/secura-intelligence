@@ -1,0 +1,8 @@
+LINK SE group "Securitas AB" → existing [b11c2287-d2ea-467f-ad94-562fe147afd1]
+CREATE AU company "Security Vision Networks" (security_integrator): name found on its own site as "Security Vision Networks" (best existing match "MSS Security" 0.31)
+
+DRY RUN SUMMARY (2 rows): linked 1 · would create 1 · held for the owner 0 · skipped 0 · failed 0 · parents set 0 · revenue facts would be written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  AU company would create: 1
+  SE group linked: 1

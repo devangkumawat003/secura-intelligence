@@ -1,0 +1,342 @@
+=== fef1f736-3763-4621-85bd-8650b1b18dfa
+url: secura://pasted_text/dbf4dcaaf45dd4e5571818c738fb48a433939f76fb1e62019754e9f8234ed827
+title: Enforce Tac | Securiton Deutschland (text of the organiser's page)
+published: not stated
+
+Enforce Tac | Securiton Deutschland
+https://web.archive.org/web/20241004094015/https://www.enforcetac.com/en/exhibitors-products/s/securiton-deutschland
+
+Enforce Tac | Securiton Deutschland
+star
+star_outline
+Bookmarks
+Contact
+Book your stand
+English
+Deutsch
+English
+LAW ENFORCEMENT AND DEFENCE
+24 - 26 February 2025
+search
+All about the exhibition
+Finding your way around the venue
+Floorplan
+Barrier-free access
+Travel & Hotel
+Downloads
+Enforce Tac Magazine
+Enforce Tac Show Daily
+Patron & Partner
+Patron of Enforce Tac
+Partner
+Sustainability
+Exhibitors & Products
+Find exhibitors
+Find products
+Exhibit
+Book your stand
+Plan your stand
+Exhibitor area
+Stand construction
+Room request
+Trade fair logistics
+Technical regulations, legal information and warning notices
+ServicePartners
+Promote your trade show appearance
+Participate as start-up
+Visit
+Press
+Press releases
+Subscribe to press news
+Media Download
+Accreditation & services
+All about the exhibition
+Finding your way around the venue
+Floorplan
+Barrier-free access
+Travel & Hotel
+Downloads
+Enforce Tac Magazine
+Enforce Tac Show Daily
+Patron & Partner
+Patron of Enforce Tac
+Partner
+Sustainability
+Exhibitors & Products
+Find exhibitors
+Find products
+Exhibit
+Book your stand
+Plan your stand
+Exhibitor area
+Stand construction
+Room request
+Trade fair logistics
+Technical regulations, legal information and warning notices
+ServicePartners
+Promote your trade show appearance
+Participate as start-up
+Visit
+Press
+Press releases
+Subscribe to press news
+Media Download
+Accreditation & services
+search
+Search
+Search
+Polpular search terms:
+Plan stand
+Book stand
+Supporting programme
+Facts and figures
+Press area
+Home
+>
+Exhibitors & Products
+>
+Securiton Deutschland
+>
+My Bookmarks
+Companies
+Products
+Sessions
+Articles
+Press Releases
+print
+Print
+save_alt
+Save
+Your bookmark list is empty. Use the star feature to add content such as companies oder products.
+{{#each this}}
+{{#ifEquals (getType Template) "company"}}
+{{#if IsPassive}}
+{{else if Image}}
+{{else}}
+{{/if}}
+{{#unless IsPassive}}
+{{#if IsExhibitor}}
+Exhibitor
+{{/if}}
+{{/unless}}
+{{#unless IsPassive}}
+{{#if BoothNumber}}
+{{#each (getBooths HallNumber BoothNumber '|')}}
+Hall {{this.hall}} / Booth Number {{this.booth}}
+{{/each}}
+{{/if}}
+{{/unless}}
+{{#if Title}}
+{{Title}}
+{{/if}}
+{{#unless IsPassive}}
+{{#if Type}}
+{{Type}}
+{{/if}}
+{{#if CountryName}}
+{{CountryName}}
+{{/if}}
+{{/unless}}
+{{/ifEquals}}
+{{#ifEquals (getType Template) "product"}}
+{{#if IsPassive}}
+{{else if Image}}
+{{else}}
+{{/if}}
+{{#unless IsPassive}}
+{{#if IsNew}}
+New
+{{/if}}
+{{/unless}}
+{{#unless IsPassive}}
+{{#if BoothNumber}}
+{{#each (getBooths HallNumber BoothNumber '|')}}
+Hall {{this.hall}} / Booth Number {{this.booth}}
+{{/each}}
+{{/if}}
+{{/unless}}
+{{#if Title}}
+{{Title}}
+{{/if}}
+{{#if CompanyName}}
+{{CompanyName}}
+{{/if}}
+{{#unless IsPassive}}
+{{#if CountryName}}
+{{CountryName}}
+{{/if}}
+{{/unless}}
+{{/ifEquals}}
+{{#ifEquals (getType Template) "session"}}
+{{#if Image}}
+{{else}}
+{{/if}}
+{{#if (and Datetime (checkIfPastDateTime (getXSplitItem Datetime '#' 1)))}}
+Past
+{{else if (or Datetime Location)}}
+{{#if Datetime}}
+{{getFirstSplitItem Datetime ' '}}
+{{getActionTime Datetime}}
+{{/if}}
+{{#if Location}}
+{{Location}}
+{{/if}}
+{{/if}}
+{{#if Title}}
+{{Title}}
+{{/if}}
+{{#if (and Contact Contact.[0].Name)}}
+{{Contact.[0].Name}}{{#if Contact.[0].Company}} ({{Contact.[0].Company}}){{/if}}{{#greaterThan Contact.length 1}} & more{{/greaterThan}}
+{{/if}}
+{{#if Topic}}
+{{#each Topic}}
+{{this}}{{#unless @last}}, {{/unless}}
+{{/each}}
+{{/if}}
+{{#if Type}}
+{{Type}}
+{{/if}}
+{{#if Event}}
+{{Event}}
+{{/if}}
+{{#if ActionStream}}
+{{ActionStream}}
+{{/if}}
+{{#if Language}}
+{{Language}}
+{{/if}}
+{{/ifEquals}}
+{{#ifEquals (getType Template) "article"}}
+{{#if Image}}
+{{else}}
+{{/if}}
+{{#if Title}}
+{{Title}}
+{{/if}}
+{{#if Datetime}}
+{{getFirstSplitItem Datetime ' '}}
+{{/if}}
+{{#if (and Contact Contact.[0].Name)}}
+{{#each Contact}}
+{{this.Name}}{{#unless @last}}, {{/unless}}
+{{/each}}
+{{/if}}
+{{#if Topic}}
+{{#each Topic}}
+{{this}}{{#unless @last}}, {{/unless}}
+{{/each}}
+{{/if}}
+{{#if Type}}
+{{Type}}
+{{/if}}
+{{#if Event}}
+{{Event}}
+{{/if}}
+{{#if Text}}
+{{Text}} ...
+{{/if}}
+{{/ifEquals}}
+{{#ifEquals (getType Template) "press-release"}}
+{{#if Image}}
+{{else}}
+{{/if}}
+{{#if Title}}
+{{Title}}
+{{/if}}
+{{#if Datetime}}
+{{getFirstSplitItem Datetime ' '}}
+{{/if}}
+Press Release
+{{#if Event}}
+{{Event}}
+{{/if}}
+{{#if Text}}
+{{Text}} ...
+{{/if}}
+{{/ifEquals}}
+close
+Remove
+{{/each}}
+Exhibitor
+Hall 7 / Booth Number 7-527
+Securiton Deutschland
+Manufacturer
+The passion for security, the joy of success.
+About us
+south_east
+Products
+south_east
+Employees
+south_east
+Articles
+south_east
+Sessions
+south_east
+We offer
+Other observation equipment
+UAV/UAS
+Show More
+Contact Information
+Von-Drais-Straße 33
+77855
+Achern
+Germany
+www.securiton.de
+Send email
+Tel.: +49 7841 6223-0
+YouTube
+LinkedIn
+Facebook
+Instagram
+About us
+Securiton Germany is the most resourceful application specialist for security and offers comprehensive intelligent security technology for fire protection as well as object and perimeter protection. While fire protection is primarily dedicated to early fire detection and the associated alarm system, object and perimeter protection provides all-round protection for air and ground security. Securiton calls this "Dome Security". The focus here is on world-leading video analysis and video management systems, reliable drone detection with controlled defense and comprehensive alarm management, as well as fence detection, robotic security, access control and hazard detection systems.
+In line with the "one-stop shop" principle, Securiton's experts provide support with all the necessary security services, from analysis and evaluation to design, detailed planning, assembly and turnkey installation through to maintenance and servicing. This results in customized security and special solutions 'made in Germany'.
+SECURITON - Extra. Safe.
+...
+read more
+Products
+star_outline
+star
+SecuriDrone
+To the product
+Employees
+Gerd Kupferer
+Send email
+Articles
+Sessions
+Keywords
+robotics | robotics security | mission drone | mission robot | drones | drone security | drone detection | drone defence | drone defense
+Remember
+Remove
+local_post_office
+enforcetac@nuernbergmesse.de
+phone
++49 9 11 86 06-80 22
+place
+NürnbergMesse GmbH
+Messezentrum 1
+90471 Nürnberg, Germany
+FAQ
+Imprint
+Data Protection
+Opening times
+Monday, 24 February 2025: 09:00 - 18:00
+Tuesday 25 February 2025: 09:00 - 18:00
+Wednesday 26 February 2025: 09:00 - 16:00
+YouTube
+LinkedIn
+Facebook
+Instagram
+Copyright © 2023 NürnbergMesse GmbH
+Image sources:
+You are using an old browser.
+This website isn't optimized for IE11 and older. We recommend to use a newer browser like Chrome, Firefox, Edge.
+Ok, got it
+{{#if Text}}
+{{{Text}}}
+{{/if}}
+{{#if Link}}
+{{Link.Text}}
+{{/if}}
+{{#if Image}}
+{{/if}}

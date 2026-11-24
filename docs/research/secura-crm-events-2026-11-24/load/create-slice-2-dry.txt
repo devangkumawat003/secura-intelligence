@@ -1,0 +1,23 @@
+LINK US group "Allied Universal" → existing [e59434ec-612f-4b34-9da7-a45f3027b396]
+CREATE CL company "G4S Chile" (security_guarding): name found on web.archive.org as "G4S Chile"; parent "Allied Universal" (best existing match "Dronestore Chile" 0.29)
+CREATE US company "Georgia Ports Authority" (port_authority): name found on web.archive.org as "Georgia Ports Authority" (best existing match "Advance Pro Security" 0.13)
+CREATE GR company "Karakitsos Security" (security_monitoring): name found on its own site as "Karakitsos" (best existing match "American Security Force" 0.26)
+CREATE GB company "Kingdom Services Group Ltd" (security_guarding): name found on its own site as "Kingdom Services Group Ltd" (best existing match "Carlisle Support Services Group Limited" 0.32)
+CREATE US company "Odin Systems Inc." (security_integrator): name found on its own site as "Odin Systems" (best existing match "Kastle Systems International" 0.33)
+CREATE US company "Per Mar Security Services" (security_monitoring): name found on its own site as "Per Mar" (best existing match "DSI Security Services" 0.57)
+CREATE MX company "Secretaría de Marina" (ministry_of_defence): name found on gob.mx as "Secretaría de Marina" (best existing match "Senstar" 0.12)
+CREATE QA company "Ministry of Interior" (ministry_of_interior): name found on portal.moi.gov.qa as "Ministry of Interior" (best existing match "Integrated Aerosystems" 0.10)
+CREATE UY company "Ministerio del Interior" (ministry_of_interior): name found on gub.uy as "Ministerio del Interior" (best existing match "Integrated Aerosystems" 0.13)
+CREATE US company "La Plata County" (regional_government): name found on web.archive.org as "La Plata County" (best existing match "Oswego County" 0.30)
+
+DRY RUN SUMMARY (11 rows): linked 1 · would create 10 · held for the owner 0 · skipped 0 · failed 0 · parents set 0 · revenue facts would be written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  CL company would create: 1
+  GB company would create: 1
+  GR company would create: 1
+  MX company would create: 1
+  QA company would create: 1
+  US company would create: 4
+  US group linked: 1
+  UY company would create: 1

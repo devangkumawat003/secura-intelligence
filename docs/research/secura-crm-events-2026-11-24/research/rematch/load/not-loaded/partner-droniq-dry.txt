@@ -1,0 +1,11 @@
+DRY RUN
+partner Droniq → account [7c545200-6038-4d4f-a61a-630c7ab6be88]
+event se24: "Security Essen" 2024 DE (no dates) · page 67c8e964 · joins "Security Essen"
+  person Alexander Tummes: EXISTS at Droniq [dfba00eb-3451-4b2d-9763-8700996d86c4] → link · appears as speaker · page 67c8e964
+  person Jan-Eric Putze: EXISTS at Droniq [832a3bd9-b728-439e-bd72-db64863ae19e] → link · appears as speaker · page 67c8e964
+event se26: "Security Essen" 2026 DE (no dates) · page 3bcdf599 · joins "Security Essen"
+  person Alexander Tummes: EXISTS at Droniq [dfba00eb-3451-4b2d-9763-8700996d86c4] → link · appears as speaker · page 3bcdf599
+event husum25: "HUSUM WIND" 2025 DE (no dates) · page 936cc344 · joins "HUSUM WIND"
+  SKIP presence husum25: words not on the page or its second pages
+
+DRY RUN SUMMARY: 3 editions in the file · would load 3 (new series 0, joined an existing series 3: Security Essen; HUSUM WIND) · presences 0 · people 0 new, 3 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0

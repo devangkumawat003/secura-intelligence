@@ -1,0 +1,23 @@
+LINK SE group "Securitas AB" → existing [b11c2287-d2ea-467f-ad94-562fe147afd1]
+CREATE US company "Ryent Security" (drone_security_operator): name found on its own site as "RYENT" (best existing match "Security 101" 0.47)
+SKIP AU company "Security Vision Networks Pty Ltd" (security_integrator): secvision.com.au: render: the words are not on the page; secvision.com.au: render: the words are not on the page
+CREATE MX company "Seguritech" (security_integrator): name found on its own site as "Seguritech" (best existing match "Walross Tech" 0.14)
+CREATE DE company "Securitas Deutschland" (security_guarding): name found on its own site as "Securitas Deutschland"; parent "Securitas AB" (best existing match "Workers' Samaritan Federation Germany" 0.32)
+CREATE NL company "Trigion" (security_guarding): name found on its own site as "Trigion" (best existing match "Safety Region Twente" 0.16)
+CREATE BE company "Varel Security" (security_integrator): name found on its own site as "Varel Security" (best existing match "TND Security" 0.47)
+CREATE ZW company "SOS Alarmtech Security (Pvt) Ltd" (security_integrator): name found on sosalarmtech.odoo.com as "SOS Alarmtech Security (Pvt) Ltd" (best existing match "American Security Force" 0.23)
+CREATE TH company "Royal Thai Police" (police_national): name found on its own site as "Royal Thai Police" (best existing match "Securitas Thailand" 0.12)
+CREATE US company "Oswego County" (regional_government): name found on nysac.org as "Oswego County" (best existing match "Inter-Con Security Systems" 0.09)
+
+DRY RUN SUMMARY (10 rows): linked 1 · would create 8 · held for the owner 0 · skipped 1 · failed 0 · parents set 0 · revenue facts would be written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  AU company name not found: 1
+  BE company would create: 1
+  DE company would create: 1
+  MX company would create: 1
+  NL company would create: 1
+  SE group linked: 1
+  TH company would create: 1
+  US company would create: 2
+  ZW company would create: 1
