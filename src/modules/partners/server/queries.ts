@@ -234,7 +234,7 @@ export async function getEditionPartners(editionId: string): Promise<EditionPart
 }
 
 
-export type PriorityPartnerSummary = { id: string; name: string; events: number; last: PartnerEdition | null; /** Every series it is recorded at, any edition. */ seriesIds: string[] };
+export type PriorityPartnerSummary = { id: string; name: string; events: number; last: PartnerEdition | null; /** Every series it is recorded at, any edition. */ seriesIds: string[]; /** S-local-115: linked to a FlytForce company tagged Secura. */ securaCrm: boolean };
 
 /**
  * Events › By partner: every partner on the priority list (merged accounts left out), with how many editions it is
@@ -266,12 +266,27 @@ export async function listPriorityPartners(): Promise<PriorityPartnerSummary[]> 
     set.add(r.series_id);
     series.set(r.account_id, set);
   }
+  // S-local-115 (owner, 24 Nov 2026): partners linked to a FlytForce company tagged Secura carry the same mark as accounts.
+  const securaRows = await inChunks(rows.map((p) => p.account_id), async (part) => {
+    const { data: cd, error: ce } = await supabase
+      .from("crm_link")
+      .select("account_id")
+      .in("account_id", part)
+      .eq("crm_system", "flytforce")
+      .neq("kind", "contact")
+      .ilike("pod", "secura")
+      .is("gone_at", null)
+      .limit(MAX);
+    if (ce) throw new Error(`priority partner CRM links: ${ce.message}`);
+    return z.array(z.object({ account_id: z.uuid() })).parse(cd ?? []);
+  });
+  const secura = new Set(securaRows.map((r) => r.account_id));
   const now = today();
   return rows
     .map((p) => {
       const eds = groupByEdition(events.filter((e) => e.accountId === p.account_id));
       const last = eds.find((e) => (e.startDate ?? (e.year ? `${e.year}-01-01` : "9999")) <= now) ?? null;
-      return { id: p.id, name: p.account?.canonical_name ?? "", events: eds.length, last, seriesIds: [...(series.get(p.account_id) ?? [])] };
+      return { id: p.id, name: p.account?.canonical_name ?? "", events: eds.length, last, seriesIds: [...(series.get(p.account_id) ?? [])], securaCrm: secura.has(p.account_id) };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
 }

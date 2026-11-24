@@ -14251,6 +14251,7 @@ export type Database = {
           has_open_lead: boolean | null
           is_champion: boolean | null
           is_customer: boolean | null
+          is_secura_crm: boolean | null
           pending: boolean | null
           person_id: string | null
           person_name: string | null
@@ -17494,6 +17495,15 @@ export type Database = {
       }
       remove_evidence: {
         Args: { p_evidence_id: string; p_reason: string }
+        Returns: undefined
+      }
+      rename_event_series: {
+        Args: {
+          p_name: string
+          p_reason: string
+          p_series_id: string
+          p_source_item_id?: string
+        }
         Returns: undefined
       }
       repoint_parked_answers: {

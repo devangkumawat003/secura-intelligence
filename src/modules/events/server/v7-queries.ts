@@ -176,9 +176,11 @@ const accountAtSchema = z.object({
   has_open_deal: z.boolean(),
   /** S-local-63: from an appearance or presence pending review (undone rows are not in the view). */
   pending: z.boolean(),
+  /** S-local-115: linked to a FlytForce company tagged Secura (customer, partner or prospect). */
+  is_secura_crm: z.boolean(),
 });
 export type AccountAt = z.infer<typeof accountAtSchema>;
-const ACCOUNT_AT_COLUMNS = "edition_id, account_id, account_name, via, role, person_id, person_name, tier, is_champion, has_open_lead, is_customer, has_open_deal, pending";
+const ACCOUNT_AT_COLUMNS = "edition_id, account_id, account_name, via, role, person_id, person_name, tier, is_champion, has_open_lead, is_customer, has_open_deal, pending, is_secura_crm";
 
 export type OwnerOption = { id: string; name: string };
 

@@ -1,7 +1,7 @@
 /**
  * Read-only (owner, 23 Nov 2026, plan ~/.claude/plans/major-events-coverage.md, Phase 3): find which of our accounts and
  * partners are named on saved event pages (exhibitor lists, sponsor pages, speaker lists, programmes). It checks every SSP
- * account, every partner (priority first) and the Tier 1–2 DFR accounts, by name, alias and website domain, and prints
+ * account, every partner (priority first) and the Tier 1–2 DFR accounts (--all: every tier; --secura-crm: only the accounts linked to a FlytForce company tagged Secura), by name, alias and website domain, and prints
  * CANDIDATES only, with the words around each hit. A researcher confirms each one against the page (same legal name or
  * website; a namesake is dropped) before anything is loaded. Writes nothing to the database.
  *   npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/match-event-lists.mts <page id…> [--ids file] [--json out.json]
@@ -15,6 +15,8 @@ const idsFile = flag("--ids");
 const jsonOut = flag("--json");
 // --all: every DFR account, any tier (owner, 18 Nov 2026: events count all our accounts, the tier list keeps changing).
 const ALL_DFR = args.includes("--all");
+// --secura-crm (owner, 24 Nov 2026, S-local-115): check only the accounts linked to a FlytForce company tagged Secura, any segment.
+const SECURA_CRM = args.includes("--secura-crm");
 const ids = [
   ...args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--ids" && args[i - 1] !== "--json"),
   ...(idsFile ? fs.readFileSync(idsFile, "utf8").split(/\s+/).filter((x) => /^[0-9a-f-]{36}$/.test(x)) : []),
@@ -24,7 +26,7 @@ if (!ids.length) { console.error("give saved page ids"); process.exit(1); }
 const db = jobDb();
 const { readSnapshot } = await import("@/modules/extraction/server");
 
-type Target = { accountId: string; name: string; group: "ssp" | "partner" | "priority partner" | "dfr"; country: string | null; domain: string | null; terms: string[] };
+type Target = { accountId: string; name: string; group: "ssp" | "partner" | "priority partner" | "dfr" | "flytforce secura"; country: string | null; domain: string | null; terms: string[] };
 
 async function all<T>(q: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {
   const out: T[] = [];
@@ -55,6 +57,18 @@ for (const p of partners) if (p.account && !p.account.merged_into_id && !/^(flyt
   add(p.account_id, p.account.canonical_name, p.is_priority ? "priority partner" : "partner", p.account.country_code, p.account.domain);
 for (const a of ssp) add(a.id, a.canonical_name, "ssp", a.country_code, a.domain);
 for (const a of dfr) add(a.account_id, a.canonical_name, "dfr", a.country_code, a.domain);
+if (SECURA_CRM) {
+  const links = await all<{ account_id: string }>((f, t) =>
+    db.from("crm_link").select("account_id").eq("crm_system", "flytforce").neq("kind", "contact").ilike("pod", "secura").is("gone_at", null).not("account_id", "is", null).order("id").range(f, t) as never);
+  const keep = new Set(links.map((l) => l.account_id));
+  const missing = [...keep].filter((id) => !targets.has(id));
+  for (let i = 0; i < missing.length; i += 200) {
+    const { data, error } = await db.from("account").select("id, canonical_name, country_code, domain, merged_into_id").in("id", missing.slice(i, i + 200));
+    if (error) throw new Error(error.message);
+    for (const a of data ?? []) if (!a.merged_into_id) add(a.id, a.canonical_name, "flytforce secura", a.country_code, a.domain);
+  }
+  for (const id of [...targets.keys()]) if (!keep.has(id)) targets.delete(id);
+}
 
 // The alias table is read in chunks (the id list is long).
 const aliases: Array<{ account_id: string; alias: string }> = [];
@@ -103,9 +117,9 @@ for (const id of ids) {
   }
   console.log(`=== ${id} ${it.url ?? ""} · ${raw.length} chars · ${n} candidates`);
 }
-const order = { "priority partner": 0, ssp: 1, partner: 2, "dfr": 3 } as Record<string, number>;
+const order = { "priority partner": 0, ssp: 1, partner: 2, "dfr": 3, "flytforce secura": 4 } as Record<string, number>;
 hits.sort((a, b) => a.page.localeCompare(b.page) || (order[a.group] ?? 9) - (order[b.group] ?? 9) || a.name.localeCompare(b.name));
 for (const h of hits) console.log(`${h.page.slice(0, 8)} [${h.group}] ${h.name}${h.country ? ` (${h.country})` : ""} ← "${h.matched}" (${h.via}) … ${h.words}`);
-console.log(`\n${targets.size} accounts checked (${ssp.length} SSP, ${partners.length} partner rows, ${dfr.length} DFR, ${ALL_DFR ? "every tier" : "Tier 1-2"}) · ${hits.length} candidates on ${ids.length} pages. Candidates only: confirm each on the page before loading.`);
+console.log(`\n${targets.size} accounts checked (${ssp.length} SSP, ${partners.length} partner rows, ${dfr.length} DFR, ${ALL_DFR ? "every tier" : "Tier 1-2"}${SECURA_CRM ? ", only FlytForce accounts tagged Secura" : ""}) · ${hits.length} candidates on ${ids.length} pages. Candidates only: confirm each on the page before loading.`);
 if (jsonOut) fs.writeFileSync(jsonOut, JSON.stringify(hits, null, 1));
 process.exit(0);

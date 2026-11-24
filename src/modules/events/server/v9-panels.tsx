@@ -1,7 +1,7 @@
 import "server-only";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FilterBar, formatDay, LinkButton, listParams, PageHeader, Tabs } from "@/shared/kit";
+import { FilterBar, formatDay, LinkButton, listParams, PageHeader, Tabs, Tag } from "@/shared/kit";
 import { countryName, getScopeCountry } from "@/shared/shell/scope";
 import { EVENTS_V8_WORDS, EVENTS_V9_WORDS as W } from "@/shared/ui/words-v8-events";
 import { ATTENDANCE_RANK } from "../rules/attendance";
@@ -273,10 +273,13 @@ function AllEventsView({
         const fromLast = !r.accounts && !!r.lastEdition?.accounts;
         const tier = fromLast ? (r.lastEdition?.targetAccounts ?? 0) : r.targetAccounts;
         const all = fromLast ? (r.lastEdition?.accounts ?? 0) : r.accounts;
+        const secura = fromLast ? (r.lastEdition?.securaCrm ?? 0) : r.securaCrm;
         return (
           <td className={`${st.bigNum}${tier ? "" : ` ${st.zero}`}`}>
             {tier}
             {all > tier ? <div className={st.small}>{W.allPage.accountsInAll(all)}</div> : null}
+            {/* S-local-115 (owner, 24 Nov 2026): our FlytForce accounts tagged Secura among them. */}
+            {secura ? <div className={st.small}>{W.allPage.securaCrm(secura)}</div> : null}
             {fromLast ? (
               <div className={st.small}>{W.allPage.fromEdition(r.lastEdition?.year ?? null)}</div>
             ) : r.lastEdition ? (
@@ -543,7 +546,7 @@ function ByPartnerView({ board, rows, priorityList }: { board: EventsBoard; rows
   }));
   const withUpcoming = priorityCards
     .filter((c) => c.events.length)
-    .map((c) => ({ partnerId: c.p.id, name: c.p.name, isPriority: true, events: c.events }));
+    .map((c) => ({ partnerId: c.p.id, name: c.p.name, isPriority: true, events: c.events, securaCrm: c.p.securaCrm }));
   // Their next edition beyond the 12-month lists (e.g. a 2028 edition), from the series index.
   const laterOf = (ids: string[]) =>
     board.seriesIndex
@@ -627,6 +630,7 @@ function ByPartnerView({ board, rows, priorityList }: { board: EventsBoard; rows
                     <Link className={st.pcName} href={`/partners/${p.partnerId}`}>
                       {p.name}
                     </Link>
+                    {p.securaCrm ? <Tag>{W.page.securaCrmTag}</Tag> : null}
                   </div>
                   <div className={st.pcStats}>
                     <div>
@@ -667,6 +671,7 @@ function ByPartnerView({ board, rows, priorityList }: { board: EventsBoard; rows
                   <Link className={st.pcName} href={`/partners/${p.id}`}>
                     {p.name}
                   </Link>
+                  {p.securaCrm ? <Tag>{W.page.securaCrmTag}</Tag> : null}
                 </div>
                 <div className={st.pcStats}>
                   <div>

@@ -47,6 +47,8 @@ export type EventRow = {
   accounts: number;
   /** Of those, target accounts (Tier 1 or 2). */
   targetAccounts: number;
+  /** S-local-115: of those, accounts linked to a FlytForce company tagged Secura. */
+  securaCrm: number;
   /** S-local-94: the series is closed to companies. */
   closedToCompanies: boolean;
   /** Our accounts attending, most useful first (customers, open deals, MQLs, champions, then by name). */
@@ -63,7 +65,7 @@ export type EventRow = {
 };
 
 /** The edition before an upcoming one (owner, 20 Nov 2026: "did they attend last year also"; "date of the last and the next edition"). */
-export type LastEdition = { id: string; start: string; end: string; year: number | null; partners: EditionPartnerRow[]; priorityPartners: string[]; accounts: number; targetAccounts: number; droneSessions: number };
+export type LastEdition = { id: string; start: string; end: string; year: number | null; partners: EditionPartnerRow[]; priorityPartners: string[]; accounts: number; targetAccounts: number; securaCrm: number; droneSessions: number };
 
 export type EventsBoard = {
   today: string;
@@ -268,15 +270,19 @@ export async function buildEventsBoard(supabase: Supabase, scope: string | null)
   for (const s of englishRows) series.set(s.id, s);
   const speakers = new Map<string, Set<string>>();
   for (const s of speakerRows) speakers.set(s.edition_id, (speakers.get(s.edition_id) ?? new Set()).add(s.person_id));
-  const accounts = new Map<string, Map<string, { id: string; name: string; rank: number; target: boolean; tier: number | null }>>();
+  const accounts = new Map<string, Map<string, { id: string; name: string; rank: number; target: boolean; tier: number | null; securaCrm: boolean }>>();
   for (const a of at) {
     const m = accounts.get(a.edition_id) ?? new Map();
     const rank = a.is_customer ? 0 : a.has_open_deal ? 1 : a.has_open_lead ? 2 : a.is_champion ? 3 : 4;
     const prev = m.get(a.account_id);
     // Target account = Tier 1 or 2 (owner decision 14's target accounts).
     const target = a.tier === 1 || a.tier === 2 || Boolean(prev?.target);
-    if (!prev || rank < prev.rank) m.set(a.account_id, { id: a.account_id, name: a.account_name, rank, target, tier: a.tier ?? prev?.tier ?? null });
-    else if (target && !prev.target) prev.target = true;
+    const securaCrm = a.is_secura_crm || Boolean(prev?.securaCrm);
+    if (!prev || rank < prev.rank) m.set(a.account_id, { id: a.account_id, name: a.account_name, rank, target, tier: a.tier ?? prev?.tier ?? null, securaCrm });
+    else {
+      if (target && !prev.target) prev.target = true;
+      if (securaCrm) prev.securaCrm = true;
+    }
     accounts.set(a.edition_id, m);
   }
 
@@ -293,6 +299,7 @@ export async function buildEventsBoard(supabase: Supabase, scope: string | null)
       priorityPartners: (partners.get(p.id) ?? []).filter((x) => x.isPriority).map((x) => x.name),
       accounts: accs.length,
       targetAccounts: accs.filter((a) => a.target).length,
+      securaCrm: accs.filter((a) => a.securaCrm).length,
       droneSessions: sessions.get(p.id) ?? 0,
     };
   };
@@ -326,6 +333,7 @@ export async function buildEventsBoard(supabase: Supabase, scope: string | null)
       partners: ps,
       accounts: accs.length,
       targetAccounts: accs.filter((a) => a.target).length,
+      securaCrm: accs.filter((a) => a.securaCrm).length,
       closedToCompanies: s.closedToCompanies,
       accountNames: accs.map(({ id, name }) => ({ id, name })),
       speakers: speakers.get(e.id)?.size ?? 0,
@@ -403,7 +411,7 @@ export type EditionV9 = {
   priority: EventPriority;
   reason: EventPriorityReason;
   partners: EditionPartnerRow[];
-  accounts: Array<{ id: string; name: string; countryCode: string | null; pending: boolean; tier: number | null }>;
+  accounts: Array<{ id: string; name: string; countryCode: string | null; pending: boolean; tier: number | null; securaCrm: boolean }>;
   speakers: EditionSpeaker[];
   speakersTotal: number;
   /** Every speaker on the programme, before the key-speaker filter. */
@@ -495,10 +503,10 @@ export async function getEditionV9(editionId: string, seriesId: string, segments
     programmeUrl = data?.url && /^https?:\/\//.test(data.url) ? data.url : null;
   }
 
-  const accMap = new Map<string, { id: string; name: string; countryCode: string | null; pending: boolean; tier: number | null }>();
+  const accMap = new Map<string, { id: string; name: string; countryCode: string | null; pending: boolean; tier: number | null; securaCrm: boolean }>();
   for (const a of at) {
     const prev = accMap.get(a.account_id);
-    accMap.set(a.account_id, { id: a.account_id, name: a.account_name, countryCode: null, pending: prev ? prev.pending && a.pending : a.pending, tier: a.tier ?? prev?.tier ?? null });
+    accMap.set(a.account_id, { id: a.account_id, name: a.account_name, countryCode: null, pending: prev ? prev.pending && a.pending : a.pending, tier: a.tier ?? prev?.tier ?? null, securaCrm: a.is_secura_crm || Boolean(prev?.securaCrm) });
   }
   const accIds = [...accMap.keys()];
   for (let i = 0; i < accIds.length; i += 150) {

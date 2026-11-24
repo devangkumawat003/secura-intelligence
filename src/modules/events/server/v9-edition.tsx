@@ -1,7 +1,7 @@
 import "server-only";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CountryFlag, formatDay, kitStyles } from "@/shared/kit";
+import { CountryFlag, formatDay, kitStyles, Tag } from "@/shared/kit";
 import { requireUser } from "@/shared/auth/session";
 import { countryName } from "@/shared/shell/scope";
 import { getEventSynopses, WriteNowButton } from "@/modules/extraction/server";
@@ -295,6 +295,7 @@ export async function EditionPageV9({ header, tabs }: { header: EditionHeader; t
               {W.page.accounts}
               <span className={st.count}>{v.accounts.length}</span>
             </h2>
+            {v.accounts.some((a) => a.securaCrm) ? <span className={st.small}>{W.page.securaCrmCount(v.accounts.filter((a) => a.securaCrm).length)}</span> : null}
             {v.accounts.length ? (
               <>
                 {/* Owner, 19 Nov 2026: the accounts attending split by tier (Tier 1, 2, 3; accounts not scored yet last). */}
@@ -314,6 +315,7 @@ export async function EditionPageV9({ header, tabs }: { header: EditionHeader; t
                             <Link className={st.link} href={`/accounts/${a.id}`}>
                               {a.name}
                             </Link>
+                            {a.securaCrm ? <Tag>{W.page.securaCrmTag}</Tag> : null}
                           </span>
                         ))}
                       </div>

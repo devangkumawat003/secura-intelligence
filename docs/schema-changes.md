@@ -1304,3 +1304,10 @@
   - RPC `correct_event_row_proof(p_kind text, p_row_id uuid, p_source_item_id uuid, p_words text, p_reason text)`: approver or admin; the new words must be on the new page (the same quote check as the loaders); repoints the row's proof and audits the old and new page.
   - RPC `correct_person_name(p_person_id uuid, p_name text, p_reason text)`: approver or admin; the old name goes to the person's aliases; audited.
 - **Not in this change:** any screen button; undoing rows a named person (not the delegated approver or the Auto-accept user) kept, which stays final unless the owner says otherwise.
+
+### S-local-115: FlytForce accounts tagged Secura at events (owner, 24 Nov 2026)
+
+- **Status:** **approved and applied to dev** (owner approved the plan, 24 Nov 2026: "In the events we have to track our FlytForce accounts also that are tagged Secura … it shows in the total accounts count in events, and inside a specific event page it shows as FlytForce account (tagged Secura)"). Migration `20261124020000_s_local_115_secura_crm_at_events.sql`; test `tests/db/s-local-115-secura-crm-events.test.ts`.
+- **Change:** `v_event_accounts` gains `is_secura_crm`: the account (or its merge winner) has an un-gone FlytForce `crm_link` of a company kind (customer, partner, prospect; never a contact) whose `pod` is Secura. Appended as the last column; the view is otherwise unchanged.
+- **Display only:** no priority, tier, lead or score reads it. CRM data still never reaches an AI prompt.
+- **Screens:** All events counts them under the accounts attending; the event page tags each one "FlytForce account (Secura)" and can filter to them.

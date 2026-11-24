@@ -226,6 +226,8 @@ export const EVENTS_V9_WORDS = {
   allPage: {
     accountsTier: (n: number) => `${n} Tier 1–2 ${n === 1 ? "account" : "accounts"}`,
     accountsInAll: (n: number) => `${n} in all`,
+    /** S-local-115 (owner, 24 Nov 2026): accounts linked to a FlytForce company tagged Secura. */
+    securaCrm: (n: number) => `${n} FlytForce account${n === 1 ? "" : "s"} (Secura)`,
     targetAccounts: (n: number) => `${n} target ${n === 1 ? "account" : "accounts"}`,
     datesNotFound: (y: number) => `${y} · dates not found`,
     seriesCount: (n: number) => `${n} series`,
@@ -325,6 +327,9 @@ export const EVENTS_V9_WORDS = {
     accountsHelp: "Through their people on the programme or as exhibitors.",
     accountsPending: "Through their people on the programme, pending review.",
     accountsEmpty: "No account is listed for this edition yet.",
+    /** S-local-115 (owner, 24 Nov 2026: "show as FlytForce account (tagged Secura)"). */
+    securaCrmTag: "FlytForce account (Secura)",
+    securaCrmCount: (n: number) => `${n} FlytForce account${n === 1 ? "" : "s"} (Secura)`,
     speakers: "Key speakers",
     speakersOf: (n: number, total: number) => `${n} of ${total}`,
     speakersEmpty: "Speakers not published yet.",
