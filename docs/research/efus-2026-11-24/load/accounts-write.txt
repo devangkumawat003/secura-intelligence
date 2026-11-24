@@ -1,0 +1,18 @@
+LINK ES group "València City Council" → existing [7ba4e805-acc4-45f2-b00c-be03587ca83f]
+CREATE FR company "Ville de Nice" (municipality) → [6da4477d-f8d4-4a4b-b78a-d3df8df88c2e]
+CREATE FR company "Ville de Bordeaux" (municipality) → [6e386b7c-fac1-413d-803f-dc4277b6cd3e]
+CREATE FR company "Toulouse Métropole" (municipality) → [5accea8f-adbd-40a0-8097-8a7182867efa]
+CREATE BE company "Ville de Liège" (municipality) → [80e4b4c5-5ae9-4e2e-9804-f55673d51ecd]
+CREATE BE company "Stad Mechelen" (municipality) → [f1daecd8-079d-44f5-8d92-f591718f2100]
+CREATE BE company "Ville de Bruxelles" (municipality) → [b788a67d-11a1-484c-b22f-f45fe74dfd7a]
+CREATE ES company "Policía Local de Valencia" (police_local) → [c95e1e55-b916-4743-b99f-b3343b4e290f]
+CREATE CA company "Service de police de la Ville de Montréal" (police_local) → [afe9db47-6aa8-4b32-9e7b-b01084be6c3e]
+
+WRITE SUMMARY (9 rows): linked 1 · created 8 · held for the owner 0 · skipped 0 · failed 0 · parents set 0 · revenue facts written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  BE company created: 3
+  CA company created: 1
+  ES company created: 1
+  ES group linked: 1
+  FR company created: 3

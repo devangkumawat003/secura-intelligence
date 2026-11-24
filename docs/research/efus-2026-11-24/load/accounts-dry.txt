@@ -1,0 +1,21 @@
+LINK ES group "Madrid City Council" → existing [dc7b35da-1e69-4061-8ac7-8b674c7f24bc]
+LINK ES group "València City Council" → existing [7ba4e805-acc4-45f2-b00c-be03587ca83f]
+CREATE FR company "Ville de Nice" (municipality): name found on its own site as "Ville de Nice" (best existing match "City of Paris" 0.45)
+CREATE FR company "Ville de Bordeaux" (municipality): name found on its own site as "Ville de Bordeaux" (best existing match "City of Paris" 0.38)
+CREATE FR company "Toulouse Métropole" (municipality): name found on its own site as "Toulouse Métropole" (best existing match "Lyon Metropolis" 0.37)
+CREATE BE company "Ville de Liège" (municipality): name found on its own site as "Ville de Liège" (best existing match "Police zone Police de Liège (5277)" 0.41)
+CREATE BE company "Stad Mechelen" (municipality): name found on its own site as "Stad Mechelen" (best existing match "Ghent" 0.26)
+CREATE BE company "Ville de Bruxelles" (municipality): name found on its own site as "VILLE DE BRUXELLES" (best existing match "Police zone Brussel HOOFDSTAD Elsene (5339)" 0.34)
+SKIP ES company "Policía Municipal de Madrid" (police_local): web.archive.org: render: the words are not on the page
+CREATE ES company "Policía Local de Valencia" (police_local): name found on valencia.es as "Policía Local de Valencia"; parent "València City Council" (best existing match "Port Authority of Valencia" 0.34)
+CREATE CA company "Service de police de la Ville de Montréal" (police_local): name found on web.archive.org as "Service de police de la Ville de Montréal" (best existing match "Industrial Drone Services" 0.18)
+
+DRY RUN SUMMARY (11 rows): linked 2 · would create 8 · held for the owner 0 · skipped 1 · failed 0 · parents set 0 · revenue facts would be written 0, not 0
+
+BY COUNTRY AND LEVEL:
+  BE company would create: 3
+  CA company would create: 1
+  ES company name not found: 1
+  ES company would create: 1
+  ES group linked: 2
+  FR company would create: 3

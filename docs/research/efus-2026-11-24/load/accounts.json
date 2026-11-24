@@ -1,0 +1,121 @@
+{
+ "rows": [
+  {
+   "key": "g-valencia",
+   "level": "group",
+   "country": "ES",
+   "name": "València City Council",
+   "kind": "agency",
+   "agencyType": null,
+   "parentKey": null,
+   "website": null,
+   "nameSourceUrl": null,
+   "revenue": null,
+   "notes": "existing parent"
+  },
+  {
+   "key": "fr-nice",
+   "level": "company",
+   "country": "FR",
+   "name": "Ville de Nice",
+   "kind": "agency",
+   "agencyType": "municipality",
+   "parentKey": null,
+   "website": "https://www.nice.fr",
+   "nameSourceUrl": "https://www.nice.fr/",
+   "revenue": null,
+   "notes": null
+  },
+  {
+   "key": "fr-bdx",
+   "level": "company",
+   "country": "FR",
+   "name": "Ville de Bordeaux",
+   "kind": "agency",
+   "agencyType": "municipality",
+   "parentKey": null,
+   "website": "https://www.bordeaux.fr",
+   "nameSourceUrl": "https://www.bordeaux.fr/",
+   "revenue": null,
+   "notes": null
+  },
+  {
+   "key": "fr-tlse",
+   "level": "company",
+   "country": "FR",
+   "name": "Toulouse Métropole",
+   "kind": "agency",
+   "agencyType": "municipality",
+   "parentKey": null,
+   "website": "https://metropole.toulouse.fr",
+   "nameSourceUrl": "https://metropole.toulouse.fr/mentions-legales",
+   "revenue": null,
+   "notes": null
+  },
+  {
+   "key": "be-liege",
+   "level": "company",
+   "country": "BE",
+   "name": "Ville de Liège",
+   "kind": "agency",
+   "agencyType": "municipality",
+   "parentKey": null,
+   "website": "https://www.liege.be",
+   "nameSourceUrl": "https://www.liege.be/",
+   "revenue": null,
+   "notes": null
+  },
+  {
+   "key": "be-mech",
+   "level": "company",
+   "country": "BE",
+   "name": "Stad Mechelen",
+   "kind": "agency",
+   "agencyType": "municipality",
+   "parentKey": null,
+   "website": "https://www.mechelen.be",
+   "nameSourceUrl": "https://www.mechelen.be/",
+   "revenue": null,
+   "notes": null
+  },
+  {
+   "key": "be-bxl",
+   "level": "company",
+   "country": "BE",
+   "name": "Ville de Bruxelles",
+   "kind": "agency",
+   "agencyType": "municipality",
+   "parentKey": null,
+   "website": "https://www.bruxelles.be",
+   "nameSourceUrl": "https://www.bruxelles.be/",
+   "revenue": null,
+   "notes": null
+  },
+  {
+   "key": "es-plv",
+   "level": "company",
+   "country": "ES",
+   "name": "Policía Local de Valencia",
+   "kind": "agency",
+   "agencyType": "police_local",
+   "parentKey": "g-valencia",
+   "website": null,
+   "nameSourceUrl": "https://www.valencia.es/es/-/la-polic%C3%ADa-local",
+   "revenue": null,
+   "notes": "no website domain set: valencia.es is the whole council"
+  },
+  {
+   "key": "ca-spvm",
+   "level": "company",
+   "country": "CA",
+   "name": "Service de police de la Ville de Montréal",
+   "kind": "agency",
+   "agencyType": "police_local",
+   "parentKey": null,
+   "website": "https://spvm.qc.ca",
+   "nameSourceUrl": "https://web.archive.org/web/20261110231927/https://spvm.qc.ca/fr",
+   "revenue": null,
+   "notes": "Wayback copy (10 Nov 2026) of its own home page; spvm.qc.ca refuses fetches"
+  }
+ ]
+}
