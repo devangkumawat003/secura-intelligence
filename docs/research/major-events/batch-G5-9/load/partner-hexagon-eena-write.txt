@@ -1,0 +1,12 @@
+WRITE
+partner Hexagon → account [943bf911-a360-429b-8c52-c5b23ca6386d]
+FOUND event hx24: EENA Conference & Exhibition 2024 [26d4bca5-79dd-4844-b3b5-4c8f55ab846f] · from "EENA"
+  ADDED presence Hexagon as exhibitor (booth 30) · page 9504cdb2: "30 - Hexagon" (kept)
+FOUND event hx25: EENA Conference & Exhibition 2025 [77b24365-4e40-4f3d-8586-8ba9419e7259] · from "EENA"
+  ADDED presence Hexagon as exhibitor (booth 5) · page f629ae6c: "Hexagon is the global leader in digital reality solutions" (kept)
+FOUND event hx25s: EENA Conference & Exhibition 2025 [77b24365-4e40-4f3d-8586-8ba9419e7259] · from "EENA"
+  ADDED presence Hexagon as presenter · page 210919ad: "Martin Holleufer-Sorensen, Consultant, Hexagon" (kept)
+  CREATE person Martin Holleufer-Sorensen → [341a4931-4a76-43d6-8a1e-47b5ec44898e] @ Hexagon as "Consultant" · page 210919ad
+    ADDED appearance Martin Holleufer-Sorensen as speaker (kept) · "Martin Holleufer-Sorensen, Consultant, Hexagon"
+
+WRITE SUMMARY: 3 editions in the file · loaded 3 (new series 0, joined an existing series 3: EENA Conference & Exhibition) · presences exhibitor 2, presenter 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0

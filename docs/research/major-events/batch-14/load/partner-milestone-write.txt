@@ -1,0 +1,17 @@
+WRITE
+partner Milestone Systems → account [475e953a-89be-4257-8883-2706ef89c5c3]
+FOUND event a25: 2025 [586bb171-1740-4617-962c-91c1d4b05a99] · from "Adria Security Summit"
+  ADDED presence Milestone Systems as exhibitor · page 977cd757: "Milestone Systems · https://www.milestonesys.com/" (kept)
+  CREATE person Simeon Petrov → [8eb12c8a-167b-4532-985f-dd5b0b64a888] @ Milestone Systems as "Solution Engineer at Milestone Systems" · page 0e1e058b
+    ADDED appearance Simeon Petrov as panellist (kept) · "Simeon Petrov · Solution Engineer at Milestone Systems · Milestone"
+FOUND event a26: 2026 [accc6ac1-d35a-4a88-a8c4-75b5e5567509] · from "Adria Security Summit"
+  ADDED presence Milestone Systems as exhibitor · page c273e017: "Milestone Systems · https://www.milestonesys.com/" (kept)
+FOUND event b26: 2026 [84d893c4-8e77-43c7-9d1e-03769ba29d93] · from "Bulgarian Security Summit"
+  ADDED presence Milestone Systems as sponsor · page eed4eab9: "Milestone Systems · https://www.milestonesys.com/" (kept)
+  CREATE person Georgi Krastev → [105b20f5-ae19-48e7-912b-26f481c7c9f6] @ Milestone Systems as "Senior Channel Business Manager" · page b57afc3c
+    ADDED appearance Georgi Krastev as panellist (kept) · "Georgi Krastev · Senior Channel Business Manager | Milestone Systems"
+FOUND event r25: 2025 [99bad8e9-7207-4560-bdb5-5a6bbff6d94f] · from "Romanian Security Summit"
+  CREATE person Malin Malinov → [4e8e4c16-522b-45a4-b9c1-acad7a976eb2] @ Milestone Systems as "Solution Engineer" · page 0e1399fe
+    ADDED appearance Malin Malinov as panellist (kept) · "Malin Malinov · Solution Engineer · Milestone Systems"
+
+WRITE SUMMARY: 4 editions in the file · loaded 4 (new series 0, joined an existing series 4: Adria Security Summit; Bulgarian Security Summit; Romanian Security Summit) · presences exhibitor 2, sponsor 1 · people 3 new, 0 linked · appearances panellist 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0

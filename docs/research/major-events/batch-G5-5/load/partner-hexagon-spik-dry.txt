@@ -1,0 +1,16 @@
+DRY RUN
+partner Hexagon → account [943bf911-a360-429b-8c52-c5b23ca6386d]
+event hx24e: "SPIK" 2024 CH (no dates) · page a1760298 · joins series "SPIK" (named in the file)
+  presence Hexagon as exhibitor · page ec108d14: "Hexagon ist einer der führenden internationalen Anbietern von Einsatzleitsysteme"
+event hx24s: "SPIK" 2024 CH (no dates) · page a1760298 · joins series "SPIK" (named in the file)
+  presence Hexagon as presenter · page a1760298: "Fabian Zwimpfer (HxGN Schweiz AG)"
+  person Fabian Zwimpfer: EXISTS at Hexagon [235e6ef1-c935-4eb4-a816-a7039c23e0cd] → link · appears as speaker: Nicht einfach eine ELS-Migration · page a1760298
+event hx25s: "SPIK" 2025 CH (no dates) · page 4a587d45 · joins series "SPIK" (named in the file)
+  presence Hexagon as presenter · page 4a587d45: "Fabian Zwimpfer (HEXAGON Schweiz AG)"
+  person Fabian Zwimpfer: EXISTS at Hexagon [235e6ef1-c935-4eb4-a816-a7039c23e0cd] → link · appears as speaker: Künstliche Intelligenz im Einsatzleitsystem - ein Praxisbeispiel · page 4a587d45
+event hx26e: "SPIK" 2026 CH (no dates) · page 3ecb3fc4 · joins series "SPIK" (named in the file)
+  presence Hexagon as exhibitor · page 19b3d5d8: "Hexagon ist einer der führenden internationalen Anbietern von Einsatzleitsysteme"
+event hx26s: "SPIK" 2026 CH (no dates) · page 3ecb3fc4 · joins series "SPIK" (named in the file)
+  presence Hexagon as presenter · page 3ecb3fc4: "Fabian Zwimpfer Hexagon Schweiz AG"
+
+DRY RUN SUMMARY: 5 editions in the file · would load 5 (new series 0, joined an existing series 5: SPIK) · presences exhibitor 2, presenter 3 · people 0 new, 2 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0

@@ -1,0 +1,15 @@
+DRY RUN
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+event i24: "IPMI PARKING & MOBILITY CONFERENCE & EXPO" 2024 Columbus, US 2024-06-09→2024-06-12 · page 8793d0eb · joins series "IPMI Conference & Expo" (named in the file)
+  presence Genetec as exhibitor (booth 1424) · page 452731a5: "1424 Genetec"
+event i25: "IPMI Parking & Mobility Conference & Expo" 2025 Louisville, US 2025-06-08→2025-06-11 · page 8d43345f · joins series "IPMI Conference & Expo" (named in the file)
+  presence Genetec as exhibitor (booth 111) · page e1eda37b: "111 Genetec"
+event i26: "IPMI Conference & Expo 2026" 2026 Milwaukee, US (no dates) · page 4310e8b1 · joins series "IPMI Conference & Expo" (named in the file)
+  presence Genetec as exhibitor (booth 1404) · page fe668238: "1404 Genetec"
+event i26p: "IPMI Parking & Mobility Conference & Expo" 2026 Milwaukee, US (no dates) · page 9d882dc2 · joins series "IPMI Conference & Expo" (named in the file)
+  presence Genetec as presenter · page 9d882dc2: "Matthew Willenbrink, Account Executive - Parking - North America, Genetec"
+  person Matthew Willenbrink: NEW contact @ Genetec as "Account Executive - Parking - North America" · appears as speaker: IPMI 2026: Sponsored Learning Lab: Smarter Cities Start with Connected Parking: How to Build a Future-Ready Ecosystem · page 9d882dc2
+event i27: "IPMI Conference & Expo 2027" 2027 Orlando, US (no dates) · page 30b12688 · joins series "IPMI Conference & Expo" (named in the file)
+  presence Genetec as exhibitor (booth 1006) · page 0e1388c0: "1006 Genetec"
+
+DRY RUN SUMMARY: 5 editions in the file · would load 5 (new series 0, joined an existing series 5: IPMI Conference & Expo) · presences exhibitor 4, presenter 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0

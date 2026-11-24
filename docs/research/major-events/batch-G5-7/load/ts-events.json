@@ -1,0 +1,34 @@
+{ "events": [
+  { "key": "t24", "item": "07a3608d-3c5a-4a76-a3a9-03b11d69e525", "name": "Trygg & Säker", "year": 2024, "city": "Göteborg", "country": "SE", "start": "2024-12-03", "end": "2024-12-04" },
+  { "key": "t25", "item": "f1dd1121-b8ee-49ce-8378-6d0dbd73b038", "name": "Trygg & Säker", "year": 2025, "city": "Helsingborg", "country": "SE" }
+ ],
+ "people": [
+  { "key": "salsborn", "item": "bce2f1b3-4ac4-4656-8164-5be8bffaa6fe", "name": "Andreas Salsborn", "fullName": "Andreas Salsborn", "country": "SE", "account": "Police Region Väst", "titleWords": "Andreas Salsborn, Redexsamordnare, Polisregion Väst", "title": "Redexsamordnare", "verified": false },
+  { "key": "sjoberg", "item": "bce2f1b3-4ac4-4656-8164-5be8bffaa6fe", "name": "Jonathan Sjöberg", "fullName": "Jonathan Sjöberg", "country": "SE", "account": "SOS Alarm", "titleWords": "Jonathan Sjöberg, avtalsansvarig, SOS Alarm", "title": "avtalsansvarig", "verified": false },
+  { "key": "hjonsson", "item": "bce2f1b3-4ac4-4656-8164-5be8bffaa6fe", "name": "Henrik Jonsson", "fullName": "Henrik Jonsson", "country": "SE", "account": "Swedish Coast Guard", "titleWords": "Henrik Jonsson, Överdirektör, Kustbevakningen", "title": "Överdirektör", "verified": false },
+  { "key": "angell", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "name": "David Ångell", "fullName": "David Ångell", "country": "SE", "account": "SOS Alarm", "titleWords": "David Ångell, Chef Tjänsteutveckling, SOS Alarm.", "title": "Chef Tjänsteutveckling", "verified": true },
+  { "key": "gave", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "name": "Christine Gave", "fullName": "Christine Gave", "country": "SE", "account": "SOS Alarm", "titleWords": "Christine Gave, Beredskapsplanerare, SOS Alarm.", "title": "Beredskapsplanerare", "verified": true },
+  { "key": "tryggvesson", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "name": "Lina Tryggvesson", "fullName": "Lina Tryggvesson", "country": "SE", "account": "Swedish Police Authority", "titleWords": "Lina Tryggvesson, Gruppchef Områdespolis/NIGS, Polismyndigheten.", "title": "Gruppchef Områdespolis/NIGS", "verified": true },
+  { "key": "kjonsson", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "name": "Kristin Jönsson", "fullName": "Kristin Jönsson", "country": "SE", "account": "Swedish Police Authority", "titleWords": "Kristin Jönsson, HR-partner, Polismyndigheten.", "title": "HR-partner", "verified": true },
+  { "key": "sigfridsson", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "name": "Mattias Sigfridsson", "fullName": "Mattias Sigfridsson", "country": "SE", "verified": true }
+ ],
+ "appearances": [
+  { "person": "hjonsson", "event": "t24", "role": "speaker", "topic": "Krisberedskap och civilt försvar - så bör du resonera!", "item": "bce2f1b3-4ac4-4656-8164-5be8bffaa6fe", "words": "Henrik Jonsson, Överdirektör, Kustbevakningen" },
+  { "person": "salsborn", "event": "t24", "role": "speaker", "topic": "Från varning till handling - när den gemensamma lägesbilden räddar liv", "item": "bce2f1b3-4ac4-4656-8164-5be8bffaa6fe", "words": "Andreas Salsborn, Redexsamordnare, Polisregion Väst" },
+  { "person": "sjoberg", "event": "t24", "role": "speaker", "topic": "112 bakom kulisserna", "item": "bce2f1b3-4ac4-4656-8164-5be8bffaa6fe", "words": "Jonathan Sjöberg, avtalsansvarig SOS Alarm" },
+  { "person": "angell", "event": "t25", "role": "speaker", "topic": "Bygga för bråkdelen av sekunder – tänka för årtionden", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "words": "David Ångell, Chef Tjänsteutveckling, SOS Alarm." },
+  { "person": "gave", "event": "t25", "role": "speaker", "topic": "Bygga för bråkdelen av sekunder – tänka för årtionden", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "words": "Christine Gave, Beredskapsplanerare, SOS Alarm." },
+  { "person": "tryggvesson", "event": "t25", "role": "speaker", "topic": "Från ord till handling – så byggs trygghet på riktigt", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "words": "Lina Tryggvesson, Gruppchef Områdespolis/NIGS, Polismyndigheten." },
+  { "person": "kjonsson", "event": "t25", "role": "speaker", "topic": "Övning Hjärta – för att öka försvarsvilja och den mentala förberedelsen i organisationen", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "words": "Kristin Jönsson, HR-partner, Polismyndigheten." },
+  { "person": "sigfridsson", "event": "t25", "role": "speaker", "topic": "Hur bygger vi trygghet och resiliens i vårt samhälle?; Övning Hjärta", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "words": "Mattias Sigfridsson, Chef Polisområde Nordvästra Skåne, Polismyndigheten" }
+ ],
+ "presences": [
+  { "event": "t24", "account": "Swedish Coast Guard", "country": "SE", "role": "presenter", "item": "bce2f1b3-4ac4-4656-8164-5be8bffaa6fe", "words": "Henrik Jonsson, Överdirektör, Kustbevakningen" },
+  { "event": "t24", "account": "Police Region Väst", "country": "SE", "role": "presenter", "item": "bce2f1b3-4ac4-4656-8164-5be8bffaa6fe", "words": "Andreas Salsborn, Redexsamordnare, Polisregion Väst" },
+  { "event": "t24", "account": "SOS Alarm", "country": "SE", "role": "presenter", "item": "bce2f1b3-4ac4-4656-8164-5be8bffaa6fe", "words": "Jonathan Sjöberg, avtalsansvarig SOS Alarm" },
+  { "event": "t25", "account": "SOS Alarm", "country": "SE", "role": "presenter", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "words": "David Ångell, Chef Tjänsteutveckling, SOS Alarm." },
+  { "event": "t25", "account": "Swedish Police Authority", "country": "SE", "role": "presenter", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "words": "Lina Tryggvesson, Gruppchef Områdespolis/NIGS, Polismyndigheten." },
+  { "event": "t25", "account": "Police Region Syd", "country": "SE", "role": "presenter", "item": "42d24305-e69c-43eb-886b-df0958764601", "words": "Mattias Sigfridsson Polismästare, Chef Polisområde Nordvästra Skåne, Polisregion Syd" },
+  { "event": "t25", "account": "Swedish Armed Forces", "country": "SE", "role": "presenter", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "words": "Generalmajor Laura Swaan Wrede, Rikshemvärnschef, Försvarsmakten." },
+  { "event": "t25", "account": "Swedish Coast Guard", "country": "SE", "role": "exhibitor", "item": "28c504c8-2a6c-429a-9778-f6ddf5059cfe", "words": "passa på att besöka Kustbevakningens fartyg KBV034 på kajen utanför Sea U" }
+ ] }

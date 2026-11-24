@@ -1,0 +1,19 @@
+{ "events": [
+  { "key": "b24", "item": "200ae5ee-7f96-4062-a91b-7f4857f20001", "name": "Netzwerk Symposium BergRettung 2024", "year": 2024, "city": "Semmering", "country": "AT" },
+  { "key": "b26", "item": "5370bf06-f8d3-4a41-b40b-ff3cde7a6885", "name": "Netzwerk Symposium BergRETTUNG", "year": 2026, "city": "Semmering", "country": "AT" }
+ ],
+ "people": [
+  { "key": "ruf", "item": "de9d7026-2d8f-4370-813e-b0db136de988", "name": "Dr. Franz Ruf", "fullName": "Franz Ruf", "country": "AT", "account": "Federal Ministry of the Interior", "titleWords": "Dr. Franz Ruf, M.A., Generaldirektor für die öffentliche Sicherheit", "title": "Generaldirektor für die öffentliche Sicherheit", "verified": false }
+ ],
+ "appearances": [
+  { "person": "ruf", "event": "b24", "role": "speaker", "topic": "Eröffnung", "item": "de9d7026-2d8f-4370-813e-b0db136de988", "words": "so Dr. Franz Ruf, M.A., Generaldirektor für die öffentliche Sicherheit, der die Veranstaltung eröffnete." }
+ ],
+ "presences": [
+  { "event": "b24", "account": "Austrian Mountain Rescue", "country": "AT", "role": "organiser", "item": "200ae5ee-7f96-4062-a91b-7f4857f20001", "words": "Die jährliche Veranstaltung findet auf Initiative des Österreichischen Bergrettungsdienstes Bundesverband statt" },
+  { "event": "b24", "account": "Federal Ministry of the Interior", "country": "AT", "role": "presenter", "item": "de9d7026-2d8f-4370-813e-b0db136de988", "words": "so Dr. Franz Ruf, M.A., Generaldirektor für die öffentliche Sicherheit, der die Veranstaltung eröffnete." },
+  { "event": "b24", "account": "Federal Ministry of Defence", "country": "AT", "role": "delegation", "item": "de9d7026-2d8f-4370-813e-b0db136de988", "words": "Gesehen wurden u.a. Höhlenrettung, Flugrettung, Feuerwehr, Alpenverein, Alpinpolizei, das ÖKAS, das Österreichische Bundesheer" },
+  { "event": "b26", "account": "Austrian Mountain Rescue", "country": "AT", "role": "organiser", "item": "def262a4-cd99-4074-824d-7f6f68201323", "words": "Bei der vom Österreichischen Bergrettungsdienst in Zusammenarbeit mit dem Österreichischen Kuratorium für Alpine Sicherheit (ÖKAS) und dem Kuratorium für Verkehrssicherheit (KFV) organisierte Veranstaltung" },
+  { "event": "b26", "account": "Federal Ministry of the Interior", "country": "AT", "role": "delegation", "item": "5370bf06-f8d3-4a41-b40b-ff3cde7a6885", "words": "führte zahlreiche Fachgespräche mit Partnerorganisationen wie dem Bundesministerium für Inneres" },
+  { "event": "b26", "account": "Austrian Fire Brigades Association", "country": "AT", "role": "delegation", "item": "5370bf06-f8d3-4a41-b40b-ff3cde7a6885", "words": "dem Österreichischen Bundesfeuerwehrverband, dem Bundesheer sowie weiteren relevanten Akteurinnen und Akteuren" },
+  { "event": "b26", "account": "Federal Ministry of Defence", "country": "AT", "role": "delegation", "item": "5370bf06-f8d3-4a41-b40b-ff3cde7a6885", "words": "dem Österreichischen Bundesfeuerwehrverband, dem Bundesheer sowie weiteren relevanten Akteurinnen und Akteuren" }
+ ] }

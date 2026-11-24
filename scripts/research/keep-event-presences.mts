@@ -33,4 +33,19 @@ for (let i = 0; i < ids.length; i += 500) {
   kept += Number(data ?? 0);
 }
 console.log(`kept ${kept}`);
+// Appearances of every role still Pending review (attendees, exhibitors…; speakers are kept on load).
+const pendingAppearances: string[] = [];
+for (let from = 0; ; from += 1000) {
+  const { data, error } = await db.from("event_appearance").select("id").eq("review_status", "pending").order("id").range(from, from + 999);
+  if (error) throw new Error(`pending appearances: ${error.message}`);
+  pendingAppearances.push(...(data ?? []).map((r) => r.id));
+  if ((data ?? []).length < 1000) break;
+}
+let keptA = 0;
+for (let i = 0; i < pendingAppearances.length; i += 500) {
+  const { data, error } = await db.rpc("keep_event_rows", { p_appearance_ids: pendingAppearances.slice(i, i + 500), p_presence_ids: [] });
+  if (error) throw new Error(`keep appearances ${i}: ${error.message}`);
+  keptA += Number(data ?? 0);
+}
+console.log(`appearances pending ${pendingAppearances.length}, kept ${keptA}`);
 process.exit(0);

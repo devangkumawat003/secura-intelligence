@@ -1,0 +1,18 @@
+{
+ "events": [
+  { "key": "sd24", "item": "f57410c3-d3bd-4a2b-a6a5-ec74365203b3", "name": "Sikkerhedsdagen", "year": 2024, "city": "København", "country": "DK", "start": "2024-11-13", "end": "2024-11-13" },
+  { "key": "sd25", "item": "f23ab2d3-2a82-4d26-9e9c-e4e2416bcde7", "name": "Sikkerhedsdagen", "year": 2025, "city": "København", "country": "DK", "start": "2025-11-04", "end": "2025-11-04" },
+  { "key": "sd26", "item": "c6c07ac9-87e2-420e-b34e-b5e528280ad1", "name": "Sikkerhedsdagen", "year": 2026, "city": "København", "country": "DK", "start": "2026-11-10", "end": "2026-11-10" }
+ ],
+ "people": [
+  { "key": "vedsted", "item": "f57410c3-d3bd-4a2b-a6a5-ec74365203b3", "name": "Jacob Vedsted Andersen", "fullName": "Jacob Vedsted Andersen", "country": "DK", "account": "Greater Copenhagen Fire Department", "titleWords": "beredskabsdirektør i Hovedstadens Beredskab", "title": "Beredskabsdirektør (Fire Chief)", "verified": false },
+  { "key": "ppedersen", "item": "c6c07ac9-87e2-420e-b34e-b5e528280ad1", "name": "Poul Pedersen", "fullName": "Poul Pedersen", "country": "DK", "account": "Port of Aarhus", "titleWords": "Port Security Manager", "title": "Port Security Manager", "verified": true }
+ ],
+ "appearances": [
+  { "person": "vedsted", "event": "sd24", "role": "speaker", "topic": "Hvordan beredskaberne arbejder og hvordan beredskabernes rolle ser ud i fremtiden", "item": "f57410c3-d3bd-4a2b-a6a5-ec74365203b3", "words": "10.20-11.10: Jacob Vedsted Andersen, beredskabsdirektør i Hovedstadens Beredskab, fortæller om hvordan beredskaberne arbejder og hvordan beredskabernes rolle ser ud i fremtiden." },
+  { "person": "ppedersen", "event": "sd26", "role": "panellist", "topic": "Behov og udfordringer for de kritiske enheder", "item": "c6c07ac9-87e2-420e-b34e-b5e528280ad1", "words": "Kl. 12.15-13.20 Behov og udfordringer for de kritiske enheder: /Aarhus Havn: Poul Pedersen, Port Security Manager" }
+ ],
+ "presences": [
+  { "event": "sd25", "account": "Danish Agency for Civil Security", "country": "DK", "role": "presenter", "item": "f23ab2d3-2a82-4d26-9e9c-e4e2416bcde7", "words": "Christian Niebuhr fra Styrelsen for Samfundssikkerhed" }
+ ]
+}

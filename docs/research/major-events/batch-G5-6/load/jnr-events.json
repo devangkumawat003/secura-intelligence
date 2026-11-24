@@ -1,0 +1,21 @@
+{ "events": [ { "key": "j25", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "name": "JOURNÉE NATIONALE DE LA RÉSILIENCE", "join": true, "year": 2025, "country": "LU" },
+              { "key": "j26", "item": "d36d0017-ad04-4b87-bc74-7424d669bad7", "name": "Journées nationales de la résilience", "year": 2026, "country": "LU" } ],
+  "people": [
+    { "key": "becker", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "name": "Alain Becker", "fullName": "Alain Becker", "country": "LU", "account": "Ministry of Internal Affairs", "titleWords": "Alain Becker, Directeur général de la sécurité civile du ministère des Affaires intérieures", "title": "Directeur général de la sécurité civile", "verified": false },
+    { "key": "massard", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "name": "Laurent Massard", "fullName": "Laurent Massard", "country": "LU", "account": "Grand Ducal Fire and Rescue Corps (CGDIS)", "titleWords": "Laurent Massard, Chef du département prévention du Corps grand-ducal d’incendie et de secours (CGDIS)", "title": "Chef du département prévention", "verified": false },
+    { "key": "heirendt", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "name": "Myriam Heirendt", "fullName": "Myriam Heirendt", "country": "LU", "account": "High Commission for National Protection (HCPN)", "titleWords": "Myriam Heirendt, Cheffe du département prévention, anticipation et gestion de crise", "title": "Cheffe du département prévention, anticipation et gestion de crise", "verified": false },
+    { "key": "adehm", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "name": "Diane Adehm", "fullName": "Diane Adehm", "country": "LU", "account": "Municipality of Hesperange", "titleWords": "Diane Adehm, Bourgmestre de la commune de Hesperange", "title": "Bourgmestre", "verified": false }
+  ],
+  "appearances": [
+    { "person": "becker", "event": "j25", "role": "speaker", "topic": "Mots de bienvenue", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "words": "Alain Becker, Directeur général de la sécurité civile du ministère des Affaires intérieures" },
+    { "person": "adehm", "event": "j25", "role": "speaker", "topic": "Mots de bienvenue", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "words": "Diane Adehm, Bourgmestre de la commune de Hesperange" },
+    { "person": "heirendt", "event": "j25", "role": "speaker", "topic": "Présentation des grandes lignes de la stratégie nationale de résilience", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "words": "Myriam Heirendt, Cheffe du département prévention, anticipation et gestion de crise" },
+    { "person": "massard", "event": "j25", "role": "speaker", "topic": "Présentation du guide d’aménagement pour l’accès des services de secours", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "words": "Laurent Massard, Chef du département prévention du Corps grand-ducal d’incendie et de secours (CGDIS)" }
+  ],
+  "presences": [
+    { "event": "j25", "account": "Ministry of Internal Affairs", "country": "LU", "role": "organiser", "item": "d36d0017-ad04-4b87-bc74-7424d669bad7", "words": "continuité des actions menées par le ministère des Affaires intérieures, notamment l’organisation des Journées de la résilience en octobre 2025" },
+    { "event": "j25", "account": "Grand Ducal Fire and Rescue Corps (CGDIS)", "country": "LU", "role": "presenter", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "words": "Laurent Massard, Chef du département prévention du Corps grand-ducal d’incendie et de secours (CGDIS)" },
+    { "event": "j25", "account": "High Commission for National Protection (HCPN)", "country": "LU", "role": "presenter", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "words": "Myriam Heirendt, Cheffe du département prévention, anticipation et gestion de crise" },
+    { "event": "j25", "account": "Municipality of Hesperange", "country": "LU", "role": "presenter", "item": "a9bc4d14-66bc-4569-9617-1c9ba21d1254", "words": "Diane Adehm, Bourgmestre de la commune de Hesperange" },
+    { "event": "j26", "account": "Ministry of Internal Affairs", "country": "LU", "role": "organiser", "item": "d36d0017-ad04-4b87-bc74-7424d669bad7", "words": "le ministère des Affaires intérieures, en concertation avec le Haut-Commissariat à la Protection nationale, lance la deuxième édition des Journées nationales de la résilience" }
+  ] }

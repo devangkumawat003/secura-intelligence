@@ -1,0 +1,33 @@
+{ "events": [
+  { "key": "t24", "item": "9e63e0c5-cfcb-4da0-a8b4-b0a2874efb03", "name": "Pelastustoimen tutkimuspäivät", "year": 2024, "country": "FI" },
+  { "key": "t25", "item": "124b793c-ebbe-4855-8a99-3c2a063216ab", "name": "Pelastustoimen tutkimuspäivät", "year": 2025, "country": "FI" },
+  { "key": "t26", "item": "7e7e820a-552f-4806-89fc-756116812c58", "name": "Pelastustoimen tutkimuspäivät", "year": 2026, "country": "FI" }
+ ],
+ "people": [
+  { "key": "lepisto", "item": "86944768-bae0-4ff2-a508-d7292b5bf641", "name": "Jari Lepistö", "fullName": "Jari Lepistö", "country": "FI", "account": "Ministry of the Interior", "titleWords": "Jari Lepistö, sisäministeriö", "verified": false },
+  { "key": "taponen", "item": "86944768-bae0-4ff2-a508-d7292b5bf641", "name": "Jari Taponen", "fullName": "Jari Taponen", "country": "FI", "account": "Police University College", "titleWords": "Jari Taponen, Poliisiammattikorkeakoulu", "verified": false },
+  { "key": "hanhikoski", "item": "b10c0621-40b6-4ac2-859a-affc4309ce6f", "name": "Taina Hanhikoski", "fullName": "Taina Hanhikoski", "country": "FI", "account": "Ministry of the Interior", "titleWords": "Taina Hanhikoski, sisäministeriö", "verified": false },
+  { "key": "tissari", "item": "52477fc3-b9ee-45d6-9266-d742f8549427", "name": "Arto Tissari", "fullName": "Arto Tissari", "country": "FI", "account": "Ministry of the Interior", "titleWords": "Arto Tissari, sisäministeriö", "verified": true },
+  { "key": "pedersen", "item": "52477fc3-b9ee-45d6-9266-d742f8549427", "name": "Jon Pedersen", "fullName": "Jon Pedersen", "country": "NO", "account": "Norwegian Directorate for Civil Protection (DSB)", "titleWords": "Jon Pedersen, The Norwegian Directorate for Civil Protection DSB", "verified": true },
+  { "key": "rasmussen", "item": "52477fc3-b9ee-45d6-9266-d742f8549427", "name": "Jan-Erik Rasmussen", "fullName": "Jan-Erik Rasmussen", "country": "DK", "account": "Danish Emergency Management Agency", "titleWords": "Jan-Erik Rasmussen, Danish Emergency Agency", "verified": true }
+ ],
+ "appearances": [
+  { "person": "lepisto", "event": "t24", "role": "speaker", "topic": "Kuinka muodostaa pelastusalan vaikuttavuustavoitteita? Case: Onnettomuuksien ehkäisyn toimintaohjelma", "item": "86944768-bae0-4ff2-a508-d7292b5bf641", "words": "Jari Lepistö, sisäministeriö" },
+  { "person": "taponen", "event": "t24", "role": "speaker", "topic": "Poliisin toimenpiteiden vaikutukset rikollisuuteen ja turvallisuuteen", "item": "86944768-bae0-4ff2-a508-d7292b5bf641", "words": "Jari Taponen, Poliisiammattikorkeakoulu" },
+  { "person": "hanhikoski", "event": "t25", "role": "speaker", "topic": "CREXDATA & TEMA", "item": "b10c0621-40b6-4ac2-859a-affc4309ce6f", "words": "Taina Hanhikoski, sisäministeriö" },
+  { "person": "tissari", "event": "t26", "role": "speaker", "topic": "Esiselvityshanke Suomen kansallisesta avaruusresilienssisolmusta (SRN-FI)", "item": "52477fc3-b9ee-45d6-9266-d742f8549427", "words": "Arto Tissari, sisäministeriö" },
+  { "person": "pedersen", "event": "t26", "role": "speaker", "topic": "Norway: Simulation-Based Learning in Norwegian Fire and Rescue Education", "item": "52477fc3-b9ee-45d6-9266-d742f8549427", "words": "Jon Pedersen, The Norwegian Directorate for Civil Protection DSB" },
+  { "person": "rasmussen", "event": "t26", "role": "speaker", "topic": "Denmark: Community Development and Educational Development", "item": "52477fc3-b9ee-45d6-9266-d742f8549427", "words": "Jan-Erik Rasmussen, Danish Emergency Agency" }
+ ],
+ "presences": [
+  { "event": "t24", "account": "Ministry of the Interior", "country": "FI", "role": "presenter", "item": "86944768-bae0-4ff2-a508-d7292b5bf641", "words": "Jari Lepistö, sisäministeriö" },
+  { "event": "t24", "account": "Finnish Border Guard", "country": "FI", "role": "presenter", "item": "86944768-bae0-4ff2-a508-d7292b5bf641", "words": "Mika Kiiskinen, Rajavartiolaitos" },
+  { "event": "t24", "account": "Pirkanmaa Rescue Department", "country": "FI", "role": "presenter", "item": "86944768-bae0-4ff2-a508-d7292b5bf641", "words": "Matti Syrjä, Pirkanmaan pelastuslaitos" },
+  { "event": "t24", "account": "Police University College", "country": "FI", "role": "presenter", "item": "86944768-bae0-4ff2-a508-d7292b5bf641", "words": "Jari Taponen, Poliisiammattikorkeakoulu" },
+  { "event": "t25", "account": "Ministry of the Interior", "country": "FI", "role": "presenter", "item": "b10c0621-40b6-4ac2-859a-affc4309ce6f", "words": "Taina Hanhikoski, sisäministeriö" },
+  { "event": "t25", "account": "Pirkanmaa Rescue Department", "country": "FI", "role": "presenter", "item": "f127d8c0-ffed-4e75-8a2e-ed4651d949b9", "words": "Oona Englund, Pirkanmaan pelastuslaitos" },
+  { "event": "t25", "account": "South Karelia Rescue Department", "country": "FI", "role": "presenter", "item": "f127d8c0-ffed-4e75-8a2e-ed4651d949b9", "words": "Heidi Huuskonen, Etelä-Karjalan pelastuslaitos" },
+  { "event": "t26", "account": "Ministry of the Interior", "country": "FI", "role": "presenter", "item": "52477fc3-b9ee-45d6-9266-d742f8549427", "words": "Arto Tissari, sisäministeriö" },
+  { "event": "t26", "account": "Norwegian Directorate for Civil Protection (DSB)", "country": "NO", "role": "presenter", "item": "52477fc3-b9ee-45d6-9266-d742f8549427", "words": "Jon Pedersen, The Norwegian Directorate for Civil Protection DSB" },
+  { "event": "t26", "account": "Danish Emergency Management Agency", "country": "DK", "role": "presenter", "item": "52477fc3-b9ee-45d6-9266-d742f8549427", "words": "Jan-Erik Rasmussen, Danish Emergency Agency" }
+ ] }

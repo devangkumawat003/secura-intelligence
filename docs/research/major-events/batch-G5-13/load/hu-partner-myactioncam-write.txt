@@ -1,0 +1,10 @@
+WRITE
+partner MyActionCam → account [f8671a81-10f9-45f3-a22d-39739d502447]
+FOUND event m26: BELÜGYI INNOVÁCIÓS KÉPESSÉGEK SZAKMAI BEMUTATÓ 2026 [a6cd65c8-4f13-4e9d-b382-e7d38ae61e9c] · from "II. Belügyi Innovációs Nap"
+  ADDED presence MyActionCam as presenter · page abcd73e5: "MyActionCam Kft. – Drone2B / 100 kg kapacitású szállítódrón, dróndetektálás, dró" (kept)
+  CREATE person Damak Ferenc → [377f3581-e752-4b4d-a2be-51fe940c731a] @ MyActionCam as "ügyvezető" · page abcd73e5
+    ADDED appearance Damak Ferenc as panellist (kept) · "Damak Ferenc, MyActionCam Magyarország Kft.- DRONE2B, ügyvezető"
+  CREATE person Pataki András → [b50bd264-ef98-4701-b886-2ec2fe2d0f17] @ MyActionCam as "szolgáltatási vezetője" · page abcd73e5
+    ADDED appearance Pataki András as speaker (kept) · "előad: Pataki András, a MyActionCam Kft. szolgáltatási vezetője"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: BELÜGYI INNOVÁCIÓS KÉPESSÉGEK SZAKMAI BEMUTATÓ) · presences presenter 1 · people 2 new, 0 linked · appearances panellist 1, speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0

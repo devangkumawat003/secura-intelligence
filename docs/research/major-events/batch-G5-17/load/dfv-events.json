@@ -1,0 +1,22 @@
+{ "events": [
+  { "key": "b24", "item": "b6a8715e-c322-499d-88b8-13680b723887", "name": "12. Bundesfachkongress", "join": true, "year": 2024, "city": "Berlin", "country": "DE" },
+  { "key": "b25", "item": "19c1e807-0ae4-4863-9dfb-5f07594defe5", "name": "13. Bundesfachkongress", "year": 2025, "city": "Berlin", "country": "DE" },
+  { "key": "b26", "item": "76da9cf1-6b6e-4170-837c-cc13a83fbab7", "name": "14. Bundesfachkongress", "join": true, "year": 2026, "city": "Berlin", "country": "DE" },
+  { "key": "b27", "item": "76da9cf1-6b6e-4170-837c-cc13a83fbab7", "name": "15. Bundesfachkongress", "join": true, "year": 2027, "city": "Berlin", "country": "DE" }
+ ],
+ "people": [
+  { "key": "schuh", "item": "b6a8715e-c322-499d-88b8-13680b723887", "name": "Axel Schuh", "fullName": "Axel Schuh", "country": "DE", "account": "Leipzig Fire Department (Berufsfeuerwehr)", "titleWords": "Axel Schuh | Leiter der Branddirektion Leipzig und Vorsitzender der AGBF Sachsen", "title": "Leiter der Branddirektion Leipzig", "verified": false },
+  { "key": "lackner", "item": "76da9cf1-6b6e-4170-837c-cc13a83fbab7", "name": "Sabine Lackner", "fullName": "Sabine Lackner", "country": "DE", "account": "Federal Agency for Technical Relief (THW)", "titleWords": "Sabine Lackner | Präsidentin des Technischen Hilfswerks", "title": "Präsidentin des Technischen Hilfswerks", "verified": true }
+ ],
+ "appearances": [
+  { "person": "schuh", "event": "b24", "role": "speaker", "topic": "Fähigkeitsmanagement - Der Weg zur länderübergreifenden Anforderung von Kräften und Mitteln", "item": "b6a8715e-c322-499d-88b8-13680b723887", "words": "Axel Schuh | Vorsitzender der AGBF Sachsen" },
+  { "person": "lackner", "event": "b26", "role": "panellist", "topic": "Diskussion über den Pakt für den Bevölkerungsschutz: Was bedeutet das für die Feuerwehr?", "item": "76da9cf1-6b6e-4170-837c-cc13a83fbab7", "words": "Sabine Lackner | Präsidentin des Technischen Hilfswerks" }
+ ],
+ "presences": [
+  { "event": "b24", "account": "Leipzig Fire Department (Berufsfeuerwehr)", "country": "DE", "role": "presenter", "item": "b6a8715e-c322-499d-88b8-13680b723887", "words": "Axel Schuh | Leiter der Branddirektion Leipzig und Vorsitzender der AGBF Sachsen" },
+  { "event": "b25", "account": "Berlin Fire Department (Berufsfeuerwehr)", "country": "DE", "role": "presenter", "item": "19c1e807-0ae4-4863-9dfb-5f07594defe5", "words": "Dr. Rolf-Dieter Erbe | Berliner Feuerwehr" },
+  { "event": "b25", "account": "Hamburg Fire Department (Berufsfeuerwehr)", "country": "DE", "role": "presenter", "item": "19c1e807-0ae4-4863-9dfb-5f07594defe5", "words": "Akademieleiter, Feuerwehr Hamburg" },
+  { "event": "b26", "account": "Federal Office of Civil Protection and Disaster Assistance", "country": "DE", "role": "presenter", "item": "76da9cf1-6b6e-4170-837c-cc13a83fbab7", "words": "Grit Tüngler | Präsidentin des Bundesamtes für Bevölkerungsschutz und Katastrophenhilfe" },
+  { "event": "b26", "account": "Reutlingen Fire Department (Berufsfeuerwehr)", "country": "DE", "role": "presenter", "item": "76da9cf1-6b6e-4170-837c-cc13a83fbab7", "words": "Stefan Hermann | Feuerwehrkommandant Reutlingen" },
+  { "event": "b26", "account": "Federal Agency for Technical Relief (THW)", "country": "DE", "role": "presenter", "item": "76da9cf1-6b6e-4170-837c-cc13a83fbab7", "words": "Sabine Lackner | Präsidentin des Technischen Hilfswerks" }
+ ] }

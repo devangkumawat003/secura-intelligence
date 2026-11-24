@@ -1284,3 +1284,13 @@
   - `merge_account` names both tables: the winner's row stands, the loser's stays on the loser with a `merge_kept_on_loser` note (like `account_dfr_profile`).
 - **Not facts:** the research record is not a claim. It never sets confidence, stage, tier, score or a lead, and it is shown as research ("Research, 23 Nov 2026") beside the app's facts. Loading it as AI suggestions stays possible later.
 - **Screens:** Accounts › SSP shows the SSP table (group rows with "N child accounts ▾", Status, Company type, Annual revenue, Drone evidence, Partners, LinkedIn, Website); a name opens a side panel (`?account=<id>`) with the research and the status, and "Open full record".
+
+### S-local-113: rename an event series (owner, 24 Nov 2026)
+
+- **Status:** **approved and applied to dev** (owner, 24 Nov 2026: "change the name of CANASA to Security Canada Central as that is the name of the event, CANASA is the organiser … check and do it accurately"). Migration `20261124010000_s_local_113_rename_event_series.sql`; test `tests/db/s-local-113-rename-series.test.ts`.
+- **Why:** no app action renamed an event series. Research batches found several series stored under an organiser's name, a theme or an edition number (for example "Canasa Central" for Security Canada Central, "13. Bundesfachkongress" for the DFV-Bundesfachkongress), and listed them for the owner.
+- **Change:**
+  - RPC `rename_event_series(p_series_id, p_name, p_reason, p_source_item_id default null)`.
+  - Permission `evidence.write`; a person only (refused for the Auto-accept user); a reason is required; the organiser's saved page may be given as proof.
+  - The old name is appended to `event_series.aliases`, so name matching and search still find it. The rename is audited (field `name`, old and new values, the reason, the page).
+- **Not in this change:** a screen button (the event page's Edit details can call it later); merging series (`merge-event-series.mts` exists).

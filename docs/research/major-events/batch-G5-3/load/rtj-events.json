@@ -1,0 +1,33 @@
+{
+ "events": [
+  { "key": "r25", "item": "4b5d8330-32d8-4e9a-bfca-8c22e01ad786", "name": "Räddningstjänst 2025", "join": true, "year": 2025, "city": "Helsingborg", "country": "SE" },
+  { "key": "r26", "item": "198831cb-3eed-4913-85d9-40f43fd74f7d", "name": "Räddningstjänst 2026", "join": true, "year": 2026, "city": "Södertälje", "country": "SE" }
+ ],
+ "people": [
+  { "key": "martinsson", "item": "4b5d8330-32d8-4e9a-bfca-8c22e01ad786", "name": "Sofia Martinsson", "fullName": "Sofia Martinsson", "country": "SE", "account": "Sörmland Coast Rescue Service", "titleWords": "Sofia Martinsson är räddningschef vid Sörmlandskustens räddningstjänst", "title": "räddningschef", "verified": false },
+  { "key": "nordwall", "item": "4b5d8330-32d8-4e9a-bfca-8c22e01ad786", "name": "Emma Nordwall", "fullName": "Emma Nordwall", "country": "SE", "account": "Skåne Nordväst Rescue Service", "titleWords": "Emma Nordwall är Förbundsdirektör på Räddningstjänsten Skåne Nordväst", "title": "Förbundsdirektör", "verified": false },
+  { "key": "jansson", "item": "1eebba98-b07b-4a12-9a7d-c38594f73efd", "name": "Jakob Jansson", "fullName": "Jakob Jansson", "country": "SE", "account": "Skåne Nordväst Rescue Service", "titleWords": "Jakob Jansson är säkerhetschef på Räddningstjänsten Skåne Nordväst", "title": "säkerhetschef", "verified": false },
+  { "key": "uneram", "item": "1eebba98-b07b-4a12-9a7d-c38594f73efd", "name": "Cecilia Uneram", "fullName": "Cecilia Uneram", "country": "SE", "account": "Södertörns brandförsvarsförbund", "titleWords": "Cecilia Uneram är Förbundsdirektör på Södertörns Brandförsvarsförbund", "title": "Förbundsdirektör", "verified": false },
+  { "key": "arnevall", "item": "db360ab4-47ed-4c99-8755-44909e618f7a", "name": "Peter Arnevall", "fullName": "Peter Arnevall", "country": "SE", "account": "Storstockholms brandförsvar", "titleWords": "Peter Arnevall är förbundsdirektör samt räddningschef för Storstockholms brandförsvar", "title": "förbundsdirektör samt räddningschef", "verified": false }
+ ],
+ "appearances": [
+  { "person": "martinsson", "event": "r25", "role": "speaker", "topic": "listed among the Räddningstjänst 2025 speakers", "item": "4b5d8330-32d8-4e9a-bfca-8c22e01ad786", "words": "Föreläsare på Räddningstjänst 2025! Lyssna bland annat till: Sofia Martinsson är räddningschef vid Sörmlandskustens räddningstjänst" },
+  { "person": "nordwall", "event": "r25", "role": "speaker", "topic": "listed among the Räddningstjänst 2025 speakers", "item": "db360ab4-47ed-4c99-8755-44909e618f7a", "words": "Emma Nordwall är Förbundsdirektör på Räddningstjänsten Skåne Nordväst." },
+  { "person": "jansson", "event": "r25", "role": "speaker", "topic": "Vad kommunerna behöver göra för att utveckla beredskapen i den snabba omvärldsförändringen", "item": "1eebba98-b07b-4a12-9a7d-c38594f73efd", "words": "Jakob Jansson är säkerhetschef på Räddningstjänsten Skåne Nordväst. På Räddningstjänst 2025 kommer Jakob att prata om Vad kommunerna behöver göra för att utveckla beredskapen i den snabba omvärldsförändringen." },
+  { "person": "uneram", "event": "r25", "role": "speaker", "topic": "listed among the Räddningstjänst 2025 speakers (programme group)", "item": "1eebba98-b07b-4a12-9a7d-c38594f73efd", "words": "Cecilia Uneram är Förbundsdirektör på Södertörns Brandförsvarsförbund. Cecilia som sitter med i programgruppen kommer också att medverka i programmmet." },
+  { "person": "arnevall", "event": "r25", "role": "speaker", "topic": "listed among the Räddningstjänst 2025 speakers", "item": "db360ab4-47ed-4c99-8755-44909e618f7a", "words": "Peter Arnevall är förbundsdirektör samt räddningschef för Storstockholms brandförsvar" }
+ ],
+ "presences": [
+  { "event": "r25", "account": "Sörmland Coast Rescue Service", "country": "SE", "role": "presenter", "item": "4b5d8330-32d8-4e9a-bfca-8c22e01ad786", "words": "Sofia Martinsson är räddningschef vid Sörmlandskustens räddningstjänst" },
+  { "event": "r25", "account": "Skåne Nordväst Rescue Service", "country": "SE", "role": "presenter", "item": "1eebba98-b07b-4a12-9a7d-c38594f73efd", "words": "Jakob Jansson är säkerhetschef på Räddningstjänsten Skåne Nordväst. På Räddningstjänst 2025 kommer Jakob att prata om" },
+  { "event": "r25", "account": "Södertörns brandförsvarsförbund", "country": "SE", "role": "presenter", "item": "1eebba98-b07b-4a12-9a7d-c38594f73efd", "words": "Cecilia Uneram är Förbundsdirektör på Södertörns Brandförsvarsförbund." },
+  { "event": "r25", "account": "Storstockholms brandförsvar", "country": "SE", "role": "presenter", "item": "db360ab4-47ed-4c99-8755-44909e618f7a", "words": "Peter Arnevall är förbundsdirektör samt räddningschef för Storstockholms brandförsvar" },
+  { "event": "r25", "account": "Securitas AB", "country": "SE", "role": "exhibitor", "item": "a01282c3-3ed8-49c3-982f-b91064ff2e60", "words": "Securitas Som en helhetsleverantör inom brand och räddning tar vi ansvar för allt inom brandskydd." },
+  { "event": "r26", "account": "Securitas AB", "country": "SE", "role": "exhibitor", "item": "bb0fdf31-8443-408f-880c-3783daccb570", "words": "Securitas Tillsammans med omkring 100 000 kunder arbetar vi progressivt med att förbättra och utveckla dagens säkerhetslösningar" },
+  { "event": "r26", "account": "Skåne Nordväst Rescue Service", "country": "SE", "role": "presenter", "item": "198831cb-3eed-4913-85d9-40f43fd74f7d", "words": "Jonas Nylén - Räddningstjänsten Skåne Nordväst" },
+  { "event": "r26", "account": "Södertörns brandförsvarsförbund", "country": "SE", "role": "presenter", "item": "198831cb-3eed-4913-85d9-40f43fd74f7d", "words": "Cecilia Uneram - Södertörns Brandförsvarsförbund" },
+  { "event": "r26", "account": "Storgöteborg Rescue Service", "country": "SE", "role": "presenter", "item": "198831cb-3eed-4913-85d9-40f43fd74f7d", "words": "Robert Karlsson - Räddningstjänsten Storgöteborg" },
+  { "event": "r26", "account": "Jämtland Rescue Service", "country": "SE", "role": "presenter", "item": "198831cb-3eed-4913-85d9-40f43fd74f7d", "words": "Mats Sundbom - Räddningstjänsten Jämtland" },
+  { "event": "r26", "account": "Södertälje Municipality", "country": "SE", "role": "presenter", "item": "198831cb-3eed-4913-85d9-40f43fd74f7d", "words": "Emir Gazibegovic - Södertälje kommun" }
+ ]
+}

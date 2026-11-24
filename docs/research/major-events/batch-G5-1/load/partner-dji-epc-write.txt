@@ -1,0 +1,12 @@
+WRITE
+partner DJI → account [09ce7228-7697-48b5-b90c-e183cec47e09]
+FOUND event d24: 2024 [e873a5b7-179a-4f6b-9016-2fb0796ab8f3] · from "European Police Congress"
+  ADDED presence DJI as presenter · page fac5da37: "Freda Peng, Global Solutions Engineering Director, DJI" (kept)
+  CREATE person Freda Peng → [a9676d4a-342f-4a00-a730-41812eba0e0f] @ DJI as "Global Solutions Engineering Director" · page fac5da37
+    ADDED appearance Freda Peng as speaker (kept) · "Elevating Safety and Efficiency: Integrating Drone Technology in Law E"
+  CREATE person Sergey Georgiev → [fac7cb1d-278c-44a5-ae3a-21eec3ecfa0e] @ DJI as "Legal and Program Manager" · page fac5da37
+    ADDED appearance Sergey Georgiev as speaker (kept) · "Sergey Georgiev, Legal and Program Manager, DJI"
+FOUND event d24x: 2024 [e873a5b7-179a-4f6b-9016-2fb0796ab8f3] · from "European Police Congress"
+  ADDED presence DJI as exhibitor (booth No. 160) · page 50c5cd03: "No. 160 16m2 DJI" (kept)
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: European Police Congress) · presences presenter 1, exhibitor 1 · people 2 new, 0 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0

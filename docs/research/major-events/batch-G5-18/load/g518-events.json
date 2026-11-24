@@ -1,0 +1,712 @@
+{
+ "events": [
+  {
+   "key": "ads26",
+   "item": "91632e2c-d053-45c9-8c50-0b63e53d4656",
+   "name": "Athens Defence Summit",
+   "year": 2026,
+   "city": "Athens",
+   "country": "GR"
+  },
+  {
+   "key": "bsr24",
+   "item": "c9f701d7-6073-42f0-b7e0-84ecb5cd6222",
+   "name": "Baltic Sea Region Border Control Cooperation",
+   "year": 2024,
+   "city": "Helsinki",
+   "country": "FI"
+  },
+  {
+   "key": "bsr25",
+   "item": "eb238f48-dca6-4fe5-ae7c-bcf27cf9fc22",
+   "name": "Baltic Sea Region Border Control Cooperation",
+   "year": 2025,
+   "country": "EE"
+  },
+  {
+   "key": "bwe24",
+   "item": "0efb5705-9003-4ddd-8e43-b9a1404be189",
+   "name": "Brandweerevent",
+   "year": 2024,
+   "city": "Nijkerk",
+   "country": "NL"
+  },
+  {
+   "key": "bwe25",
+   "item": "05fef759-98f5-4896-9214-3f309504c341",
+   "name": "Brandweerevent",
+   "year": 2025,
+   "city": "Maastricht",
+   "country": "NL"
+  },
+  {
+   "key": "bwe26",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "name": "Brandweerevent",
+   "year": 2026,
+   "city": "'s-Hertogenbosch",
+   "country": "NL"
+  },
+  {
+   "key": "cdp24",
+   "item": "b366a611-d345-4338-bb1e-bba6cb3ac975",
+   "name": "Conference of Directors of Prison and Probation Services",
+   "year": 2024,
+   "city": "Sofia",
+   "country": "BG"
+  },
+  {
+   "key": "cdp25",
+   "item": "92420d30-975e-4df5-bebd-454d127b67c1",
+   "name": "Conference of Directors of Prison and Probation Services",
+   "year": 2025,
+   "city": "Kraków",
+   "country": "PL"
+  },
+  {
+   "key": "dzg24",
+   "item": "670c8d70-a06c-47cd-926f-b76038299344",
+   "name": "Dan z gasilci",
+   "year": 2024,
+   "city": "Ljubljana",
+   "country": "SI"
+  },
+  {
+   "key": "dku24",
+   "item": "c53d02f1-c5ba-48e8-873b-7976cb353a8f",
+   "name": "Dani kriznog upravljanja",
+   "year": 2024,
+   "city": "Tuhelj",
+   "country": "HR"
+  },
+  {
+   "key": "dku25",
+   "item": "cf34f16e-2e00-44fd-ad37-371e943a3f49",
+   "name": "Dani kriznog upravljanja",
+   "year": 2025,
+   "city": "Opatija",
+   "country": "HR"
+  },
+  {
+   "key": "dku26",
+   "item": "4972bd8a-986b-4614-8d58-7ba93a33997b",
+   "name": "Dani kriznog upravljanja",
+   "year": 2026,
+   "city": "Velika Gorica",
+   "country": "HR"
+  }
+ ],
+ "people": [
+  {
+   "key": "magdalenic",
+   "item": "932957ed-a0cb-4698-9ff9-438dc4eaa97c",
+   "name": "Igor Magdalenić",
+   "fullName": "Igor Magdalenić",
+   "country": "HR",
+   "account": "Croatian Firefighting Association",
+   "titleWords": "Professional Associate for Programme Activities and Intersectoral Cooperation",
+   "title": "Professional Associate for Programme Activities and Intersectoral Cooperation",
+   "verified": true
+  },
+  {
+   "key": "golem",
+   "item": "932957ed-a0cb-4698-9ff9-438dc4eaa97c",
+   "name": "Mario Golem",
+   "fullName": "Mario Golem",
+   "country": "HR",
+   "verified": true
+  },
+  {
+   "key": "bozinovic",
+   "item": "c53d02f1-c5ba-48e8-873b-7976cb353a8f",
+   "name": "Davor Božinović",
+   "fullName": "Davor Božinović",
+   "country": "HR",
+   "account": "Ministry of the Interior",
+   "titleWords": "ministar unutarnjih poslova",
+   "title": "ministar unutarnjih poslova",
+   "verified": false
+  },
+  {
+   "key": "gramigna",
+   "item": "92420d30-975e-4df5-bebd-454d127b67c1",
+   "name": "Ronald GRAMIGNA",
+   "fullName": "Ronald Gramigna",
+   "country": "CH",
+   "account": "Federal Department of Justice and Police (FDJP)",
+   "titleWords": "Head of the Execution of Sentences and Measures Unit",
+   "title": "Head of the Execution of Sentences and Measures Unit",
+   "verified": true
+  },
+  {
+   "key": "skoglund",
+   "item": "9d1f2326-9d9f-49a4-9c1f-5e8210d55e4f",
+   "name": "Josefin SKOGLUND",
+   "fullName": "Josefin Skoglund",
+   "country": "SE",
+   "account": "Swedish Prison and Probation Service",
+   "verified": false,
+   "titleWords": "Acting head of Intelligence- Security Department",
+   "title": "Acting head of Intelligence- Security Department"
+  },
+  {
+   "key": "siegersma",
+   "item": "92420d30-975e-4df5-bebd-454d127b67c1",
+   "name": "Christopher SIEGERSMA",
+   "fullName": "Christopher Siegersma",
+   "country": "MT",
+   "account": "Correctional Services Agency",
+   "titleWords": "CEO, Prison, Correctional Services Agency",
+   "title": "CEO, Prison",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "magdalenic",
+   "event": "dku26",
+   "role": "panellist",
+   "topic": "Panel discussion: Applying Digital Innovations and New Technologies in Crisis Management",
+   "item": "932957ed-a0cb-4698-9ff9-438dc4eaa97c",
+   "words": "Igor Magdalenić, Professional Associate for Programme Activities and Intersectoral Cooperation"
+  },
+  {
+   "person": "golem",
+   "event": "dku26",
+   "role": "panellist",
+   "topic": "Panel discussion: Applying Digital Innovations and New Technologies in Crisis Management",
+   "item": "932957ed-a0cb-4698-9ff9-438dc4eaa97c",
+   "words": "Mario Golem, Croatian Mountain Rescue Service (HGSS)"
+  },
+  {
+   "person": "bozinovic",
+   "event": "dku24",
+   "role": "speaker",
+   "topic": "Opening of the conference",
+   "item": "c53d02f1-c5ba-48e8-873b-7976cb353a8f",
+   "words": "otvorit će ministar unutarnjih poslova Davor Božinović"
+  },
+  {
+   "person": "gramigna",
+   "event": "cdp25",
+   "role": "speaker",
+   "topic": "Workshop 1: Use of data and risk assessment tools to reform penal policies",
+   "item": "92420d30-975e-4df5-bebd-454d127b67c1",
+   "words": "Ronald GRAMIGNA (Presentation 1 - Presentation 2), Head of the Execution of Sentences and Measures Unit"
+  },
+  {
+   "person": "siegersma",
+   "event": "cdp25",
+   "role": "speaker",
+   "topic": "Closing plenary session (chair)",
+   "item": "92420d30-975e-4df5-bebd-454d127b67c1",
+   "words": "Chair: Christopher SIEGERSMA, CEO, Prison, Correctional Services Agency, Malta"
+  },
+  {
+   "person": "skoglund",
+   "event": "cdp24",
+   "role": "speaker",
+   "topic": "Speaker or moderator (CV published by the organiser)",
+   "item": "9d1f2326-9d9f-49a4-9c1f-5e8210d55e4f",
+   "words": "Josefin SKOGLUND"
+  }
+ ],
+ "presences": [
+  {
+   "event": "ads26",
+   "account": "Ministry of National Defence",
+   "country": "GR",
+   "role": "presenter",
+   "item": "91632e2c-d053-45c9-8c50-0b63e53d4656",
+   "words": "The Honourable Nikos Dendias, Minister of National Defence of the Hellenic Republic"
+  },
+  {
+   "event": "ads26",
+   "account": "Region of Attica",
+   "country": "GR",
+   "role": "presenter",
+   "item": "91632e2c-d053-45c9-8c50-0b63e53d4656",
+   "words": "Nikos Hardalias, Governor of the Region of Attica"
+  },
+  {
+   "event": "bsr24",
+   "account": "Finnish Border Guard",
+   "country": "FI",
+   "role": "organiser",
+   "item": "c9f701d7-6073-42f0-b7e0-84ecb5cd6222",
+   "words": "In 2024, the Finnish Border Guard served as the chair of the Baltic Sea Region Border Control Cooperation (BSRBCC)"
+  },
+  {
+   "event": "bsr25",
+   "account": "Police and Border Guard Board",
+   "country": "EE",
+   "role": "organiser",
+   "item": "cc517b5f-c1f1-462d-afe9-03a66784ae24",
+   "words": "co-organized by the Police and Border Guard Board and the Estonian Navy"
+  },
+  {
+   "event": "cdp24",
+   "account": "Swedish Prison and Probation Service",
+   "country": "SE",
+   "role": "presenter",
+   "item": "9d1f2326-9d9f-49a4-9c1f-5e8210d55e4f",
+   "words": "Organisation: Swedish Prison and Probation Service (SPPS)"
+  },
+  {
+   "event": "cdp24",
+   "account": "Federal Department of Justice and Police (FDJP)",
+   "country": "CH",
+   "role": "presenter",
+   "item": "9d1f2326-9d9f-49a4-9c1f-5e8210d55e4f",
+   "words": "06/2015 - today Federal department of Justice and Police, Federal Office of Justice; Unit for Execution of"
+  },
+  {
+   "event": "cdp25",
+   "account": "Correctional Services Agency",
+   "country": "MT",
+   "role": "presenter",
+   "item": "92420d30-975e-4df5-bebd-454d127b67c1",
+   "words": "Chair: Christopher SIEGERSMA, CEO, Prison, Correctional Services Agency, Malta"
+  },
+  {
+   "event": "cdp25",
+   "account": "Federal Department of Justice and Police (FDJP)",
+   "country": "CH",
+   "role": "presenter",
+   "item": "92420d30-975e-4df5-bebd-454d127b67c1",
+   "words": "Head of the Execution of Sentences and Measures Unit, Federal Department of Justice and Police FDJP"
+  },
+  {
+   "event": "dzg24",
+   "account": "Fire Association Ljubljana",
+   "country": "SI",
+   "role": "presenter",
+   "item": "670c8d70-a06c-47cd-926f-b76038299344",
+   "words": "Na dogodku so z nami aktivno sodelovali: Gasilska zveza Ljubljana"
+  },
+  {
+   "event": "dzg24",
+   "account": "Ljubljana Police Directorate",
+   "country": "SI",
+   "role": "presenter",
+   "item": "670c8d70-a06c-47cd-926f-b76038299344",
+   "words": "Svet za preventivo in vzgojo v cestnem prometu MOL ter Policijska uprava Ljubljana"
+  },
+  {
+   "event": "dku24",
+   "account": "Ministry of the Interior",
+   "country": "HR",
+   "role": "presenter",
+   "item": "c53d02f1-c5ba-48e8-873b-7976cb353a8f",
+   "words": "otvorit će ministar unutarnjih poslova Davor Božinović"
+  },
+  {
+   "event": "dku24",
+   "account": "Zagreb County",
+   "country": "HR",
+   "role": "sponsor",
+   "item": "c53d02f1-c5ba-48e8-873b-7976cb353a8f",
+   "words": "Udruge gradova, Zagrebačke županije"
+  },
+  {
+   "event": "dku25",
+   "account": "Ministry of the Interior",
+   "country": "HR",
+   "role": "sponsor",
+   "item": "e7a48572-8801-484b-ada6-33037196aff4",
+   "words": "The conference is held under the patronage of the Ministry of the Interior, Zagreb County, and the City of Velika Gorica"
+  },
+  {
+   "event": "dku25",
+   "account": "Zagreb County",
+   "country": "HR",
+   "role": "sponsor",
+   "item": "e7a48572-8801-484b-ada6-33037196aff4",
+   "words": "The conference is held under the patronage of the Ministry of the Interior, Zagreb County, and the City of Velika Gorica"
+  },
+  {
+   "event": "dku25",
+   "account": "City of Velika Gorica",
+   "country": "HR",
+   "role": "sponsor",
+   "item": "e7a48572-8801-484b-ada6-33037196aff4",
+   "words": "The conference is held under the patronage of the Ministry of the Interior, Zagreb County, and the City of Velika Gorica"
+  },
+  {
+   "event": "dku26",
+   "account": "Civil Protection Directorate",
+   "country": "HR",
+   "role": "presenter",
+   "item": "932957ed-a0cb-4698-9ff9-438dc4eaa97c",
+   "words": "Igor Detelj, Head of the NICS Project for Croatia, Civil Protection Directorate"
+  },
+  {
+   "event": "dku26",
+   "account": "Croatian Firefighting Association",
+   "country": "HR",
+   "role": "presenter",
+   "item": "932957ed-a0cb-4698-9ff9-438dc4eaa97c",
+   "words": "Intersectoral Cooperation, Croatian Firefighting Association"
+  },
+  {
+   "event": "dku26",
+   "account": "Croatian Mountain Rescue Service",
+   "country": "HR",
+   "role": "presenter",
+   "item": "932957ed-a0cb-4698-9ff9-438dc4eaa97c",
+   "words": "Mario Golem, Croatian Mountain Rescue Service (HGSS)"
+  },
+  {
+   "event": "bwe24",
+   "account": "Bedfordshire Fire and Rescue Service",
+   "country": "GB",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "James Clarke, Station Manager, Bedfordshire Fire and Rescue Service"
+  },
+  {
+   "event": "bwe24",
+   "account": "Lifesaving Netherlands (Reddingsbrigade Nederland)",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Jur van Lieshout, Landelijk coördinator, Nationale Reddingsvloot (NRV), Reddingsbrigade Nederland"
+  },
+  {
+   "event": "bwe24",
+   "account": "Ministry of Defence",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Han Bouwmeester, Hoogleraar Operationeel-Militaire Studies, Nederlandse Defensie Academie (NLDA)"
+  },
+  {
+   "event": "bwe24",
+   "account": "Municipality of Alkmaar",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Anja Schouten, Burgemeester, Gemeente Alkmaar"
+  },
+  {
+   "event": "bwe24",
+   "account": "Safety Region Amsterdam-Amstelland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Tijs van Lieshout, Commandant Brandweer/Directeur Veiligheidsregio Amsterdam-Amstelland/Voorzitter Brandweer Nederland, Brandweer Nederland"
+  },
+  {
+   "event": "bwe24",
+   "account": "Safety Region Flevoland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Hans Twigt, Adviseur Crisisbeheersing en HOvD, Veiligheidsregio Flevoland"
+  },
+  {
+   "event": "bwe24",
+   "account": "Safety Region Gelderland-Zuid",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Arie van Dooijeweert, Teamleider Vakbekwaamheid en Teamleider STH, Veiligheidsregio Gelderland-Zuid"
+  },
+  {
+   "event": "bwe24",
+   "account": "Safety Region Gooi en Vechtstreek",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Hendrik Kramer, Senior medewerker risicobeheersing en HOvD, Veiligheidsregio Gooi en Vechtstreek"
+  },
+  {
+   "event": "bwe24",
+   "account": "Safety Region IJsselland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Miranda van Bijsteren, HRM Adviseur, Veiligheidsregio IJsselland"
+  },
+  {
+   "event": "bwe24",
+   "account": "Safety Region Noord-Holland Noord",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Karin Ton, Teammanager Bedrijfsvoering en Stafbureau bestuur & directie, Veiligheidsregio Noord-Holland Noord"
+  },
+  {
+   "event": "bwe24",
+   "account": "Safety Region Rotterdam-Rijnmond",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Robbert Heinecke, Landelijk Coördinator Team Digitale Verkenning (NIPV) /Programmamanager Innovatie & Ontwikkeling, Veiligheidsregio Rotterdam-Rijnmond"
+  },
+  {
+   "event": "bwe24",
+   "account": "Safety Region Zaanstreek-Waterland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Frank Kuntz, Afdelingshoofd brandweerzorg / Plv. Commandant Brandweer, Veiligheidsregio Zaanstreek-Waterland"
+  },
+  {
+   "event": "bwe26",
+   "account": "Municipality of Eindhoven",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Ron Nohlmans, Projectmanager OV-knoop Eindhoven, Gemeente Eindhoven"
+  },
+  {
+   "event": "bwe26",
+   "account": "Safety Region Brabant-Noord",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Stijn Mickers, Adviseur Industriële Veiligheid, Veiligheidsregio Brabant-Noord"
+  },
+  {
+   "event": "bwe26",
+   "account": "Safety Region Brabant-Zuidoost",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Koen van Dijk, Specialist Brandveiligheid Milieu, Veiligheidsregio Brabant-Zuidoost"
+  },
+  {
+   "event": "bwe26",
+   "account": "Safety Region Midden- en West-Brabant",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Maiquel Nonnekes, Veiligheidsregio Midden-en West-Brabant"
+  },
+  {
+   "event": "bwe26",
+   "account": "Safety Region Rotterdam-Rijnmond",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Robert du Pree, Hoofd Meldkamer Brandweer, Veiligheidsregio Rotterdam-Rijnmond"
+  },
+  {
+   "event": "bwe26",
+   "account": "Safety Region Utrecht",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Robert Jan Schouwerwou MPH, Hoofd GHOR, Veiligheidsregio Utrecht"
+  },
+  {
+   "event": "bwe26",
+   "account": "Safety Region Zaanstreek-Waterland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "José Onderdenwijngaard, Beleidsmedewerker risico- en crisiscommunicatie, Veiligheidsregio Zaanstreek-Waterland"
+  },
+  {
+   "event": "bwe26",
+   "account": "Safety Region Zuid-Holland Zuid",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Kenneth van Veen, Adviseur Kennisregie, Veiligheidsregio Zuid-Holland Zuid"
+  },
+  {
+   "event": "bwe26",
+   "account": "Safety Region Zuid-Limburg",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Ricardo Knarren, Teamleider Meldkamer Brandweer & Calamiteiten coördinatoren, Veiligheidsregio Zuid-Limburg"
+  },
+  {
+   "event": "bwe25",
+   "account": "Brussels Fire Brigade",
+   "country": "BE",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Brandweer Brussel beschikt sinds 1 maart 2025 over de optie om real-time toegang tot de camera"
+  },
+  {
+   "event": "bwe25",
+   "account": "Rijkswaterstaat (Directorate-General for Public Works and Water Management)",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Kimm Rovers, Calamiteitencoördinator, Rijkswaterstaat"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety and Health Region Gelderland-Midden",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Jan van Ginkel, Teammanager Risicobeheersing, taakveld informatievoorziening, Veiligheids-en Gezondheidsregio Gelderland-Midden"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Amsterdam-Amstelland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "André Siebeling, Dagvoorzitter, Veiligheidsregio Amsterdam Amstelland"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Brabant-Noord",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Maarten Zijp, Voorzitter vakgroep inkoop, Veiligheidsregio Brabant-Noord"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Brabant-Zuidoost",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Kim Snoeijen, Humanistisch geestelijk verzorger, Veiligheidsregio Brabant-Zuidoost"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Flevoland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Onno Hensen, Plaatsvervangend directeur bedrijfsvoering, Veiligheidsregio Flevoland en Gooi en Vechtstreek"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Groningen",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Mariska Burema, Vakinhoudelijk medewerker Brandweerzorg Industrie en Zeehavens, Veiligheidsregio Groningen"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Haaglanden",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Arwin van de Zande, HOvD-taakcommandant/Leider COPI, Veiligheidsregio Haaglanden"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Kennemerland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Simon Stenneberg, Beleidsmedewerker Vakbekwaamheid, Veiligheidsregio Kennemerland"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Noord-Holland Noord",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Michel Borst, Senior allrounder brandweerzorg, coördinator vakbekwaamheid, Veiligheidsregio Noord Holland-Noord"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Rotterdam-Rijnmond",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Wim van de Wal, Beleidsadviseur Brandweer / Strategisch team, afdeling Operationele Informatie, Veiligheidsregio Rotterdam-Rijnmond"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Twente",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Ymko Attema, Sectorhoofd Vakbekwaamheid, Veiligheidsregio Twente"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Utrecht",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Leon Bal, Pionier Geestelijke Verzorging, Veiligheidsregio Utrecht"
+  },
+  {
+   "event": "bwe25",
+   "account": "Water board Limburg",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Paul Steegemans, Ontwikkelaar Centrale regiekamer, Waterschap Limburg"
+  },
+  {
+   "event": "bwe24",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Maarten de Groot, Decaan risicomanagement, NIPV"
+  },
+  {
+   "event": "bwe26",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Jelmer Dam, Landelijk Vakregisseur Natuurbrandbeheersing, Nederlands Instituut Publieke Veiligheid"
+  },
+  {
+   "event": "bwe25",
+   "account": "Netherlands Institute for Public Safety (NIPV)",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Lieuwe de Witte, Lector brandveiligheid, Nederlands Instituut Publieke Veiligheid"
+  },
+  {
+   "event": "bwe24",
+   "account": "Safety Region Midden- en West-Brabant",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Daan van Eeden, Adviseur Crisisbeheersing & Evenementen, Veiligheidsregio Midden- en West-Brabant"
+  },
+  {
+   "event": "bwe24",
+   "account": "Safety Region Noord- en Oost-Gelderland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "192a9ead-9ec2-4aad-95b3-f2f8d61ecee9",
+   "words": "Carla Kats, Hoofd risico en crisisbeheersing, Veiligheidsregio Noord- en Oost-Gelderland (VNOG)"
+  },
+  {
+   "event": "bwe26",
+   "account": "Safety and Health Region Gelderland-Midden",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Anton Slofstra, Portefeuillehouder natuurbrandbeheersing in de RCDV en directeur, Veiligheids- en Gezondheidsregio Gelderland Midden"
+  },
+  {
+   "event": "bwe26",
+   "account": "Safety Region Noord- en Oost-Gelderland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "bfdc0387-c206-43ff-8878-818457f3293b",
+   "words": "Sandra McEwan-Verver, Informatiemanager, programmamanager Informatie Gestuurd Werken, Veiligheidsregio Noord- en Oost-Gelderland"
+  },
+  {
+   "event": "bwe25",
+   "account": "Safety Region Noord- en Oost-Gelderland",
+   "country": "NL",
+   "role": "presenter",
+   "item": "fa98f241-9aaf-4161-b098-58dd9b5ae4f1",
+   "words": "Remco ten Raa, Aanjager van SIR Achterhoek en OvD, Veiligheidsregio Noord- en Oost Gelderland"
+  }
+ ]
+}

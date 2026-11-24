@@ -1,0 +1,210 @@
+{
+ "events": [
+  {
+   "key": "h24",
+   "item": "6bc415f7-2bfa-408e-85bc-2f34c19b6e28",
+   "name": "Harjumaa IV Omavalitsuspäev",
+   "join": true,
+   "year": 2024,
+   "city": "Kiili",
+   "country": "EE"
+  },
+  {
+   "key": "h25",
+   "item": "64dace9f-76a0-4fb8-9820-40485c2204c6",
+   "name": "Harjumaa V Omavalitsuspäev",
+   "join": true,
+   "year": 2025,
+   "country": "EE"
+  },
+  {
+   "key": "h26",
+   "item": "c320cbd7-1862-4aa2-910e-989fe555c37b",
+   "name": "Harjumaa VI Omavalitsuspäev",
+   "join": true,
+   "year": 2026,
+   "country": "EE"
+  }
+ ],
+ "people": [
+  {
+   "key": "liiva",
+   "item": "3d40780f-ebc9-44ea-a61b-e7286d88dc64",
+   "name": "Aimur Liiva",
+   "fullName": "Aimur Liiva",
+   "country": "EE",
+   "account": "Kiili Rural Municipality",
+   "title": "Kiili vallavanem",
+   "titleWords": "Aimur Liiva, Kiili vallavanem",
+   "verified": false
+  },
+  {
+   "key": "jarvan",
+   "item": "3d40780f-ebc9-44ea-a61b-e7286d88dc64",
+   "name": "Kristjan Järvan",
+   "fullName": "Kristjan Järvan",
+   "country": "EE",
+   "account": "Tallinn City",
+   "title": "Tallinna abilinnapea",
+   "titleWords": "Kristjan Järvan, Tallinna abilinnapea",
+   "verified": false
+  },
+  {
+   "key": "janno",
+   "item": "8ae05884-9f03-4382-b528-fe41628de235",
+   "name": "Priit Janno",
+   "fullName": "Priit Janno",
+   "country": "EE",
+   "account": "Estonian Rescue Board",
+   "title": "Põhja päästekeskuse kriisibüroo juhataja",
+   "titleWords": "Priit Janno, Põhja päästekeskuse kriisibüroo juhataja",
+   "verified": true
+  },
+  {
+   "key": "suurkivi",
+   "item": "8ae05884-9f03-4382-b528-fe41628de235",
+   "name": "Tauno Suurkivi",
+   "fullName": "Tauno Suurkivi",
+   "country": "EE",
+   "account": "Estonian Academy of Security Sciences",
+   "title": "Sisekaitseakadeemia elanikkonnakaitse teadus-ja arenduskeskuse juhataja",
+   "titleWords": "Tauno Suurkivi, Sisekaitseakadeemia elanikkonnakaitse teadus-ja arenduskeskuse juhataja",
+   "verified": true
+  },
+  {
+   "key": "solman",
+   "item": "940ad0cc-a90f-4926-8ff1-9a1c86830af6",
+   "name": "Riina Solman",
+   "fullName": "Riina Solman",
+   "country": "EE",
+   "account": "Tallinn City",
+   "title": "Tallinna abilinnapea",
+   "titleWords": "Tallinna abilinnapea Riina Solman",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "liiva",
+   "event": "h24",
+   "role": "speaker",
+   "topic": "Asustuse planeerimine ja transpordialased väljakutsed KOV vaates",
+   "item": "3d40780f-ebc9-44ea-a61b-e7286d88dc64",
+   "words": "10:30 Aimur Liiva, Kiili vallavanem: Asustuse planeerimine ja transpordialased väljakutsed KOV vaates"
+  },
+  {
+   "person": "jarvan",
+   "event": "h24",
+   "role": "speaker",
+   "topic": "Autostumisega seonduvad väljakutsed",
+   "item": "3d40780f-ebc9-44ea-a61b-e7286d88dc64",
+   "words": "11:15 Kristjan Järvan, Tallinna abilinnapea: Autostumisega seonduvad väljakutsed"
+  },
+  {
+   "person": "janno",
+   "event": "h25",
+   "role": "speaker",
+   "topic": "II töötuba: Kogukonna ja kohaliku omavalitsuse vaade kriisivalmidusele (sissejuhatav sõnavõtt)",
+   "item": "8ae05884-9f03-4382-b528-fe41628de235",
+   "words": "Priit Janno, Põhja päästekeskuse kriisibüroo juhataja"
+  },
+  {
+   "person": "suurkivi",
+   "event": "h25",
+   "role": "speaker",
+   "topic": "II töötuba: Kogukonna ja kohaliku omavalitsuse vaade kriisivalmidusele (sissejuhatav sõnavõtt)",
+   "item": "8ae05884-9f03-4382-b528-fe41628de235",
+   "words": "Tauno Suurkivi, Sisekaitseakadeemia elanikkonnakaitse teadus-ja arenduskeskuse juhataja"
+  },
+  {
+   "person": "solman",
+   "event": "h26",
+   "role": "panellist",
+   "topic": "Paneeldiskussioon (tervisedendus)",
+   "item": "940ad0cc-a90f-4926-8ff1-9a1c86830af6",
+   "words": "Paneeldiskussioonis osalesid Maardu linnapea Aurika Sin-Kerra; Riigikogu sotsiaalkomisjoni esimees Signe Riisalo; Tallinna abilinnapea Riina Solman"
+  }
+ ],
+ "presences": [
+  {
+   "event": "h24",
+   "account": "Kiili Rural Municipality",
+   "country": "EE",
+   "role": "presenter",
+   "item": "3d40780f-ebc9-44ea-a61b-e7286d88dc64",
+   "words": "10:30 Aimur Liiva, Kiili vallavanem: Asustuse planeerimine ja transpordialased väljakutsed KOV vaates"
+  },
+  {
+   "event": "h24",
+   "account": "Tallinn City",
+   "country": "EE",
+   "role": "presenter",
+   "item": "3d40780f-ebc9-44ea-a61b-e7286d88dc64",
+   "words": "11:15 Kristjan Järvan, Tallinna abilinnapea: Autostumisega seonduvad väljakutsed"
+  },
+  {
+   "event": "h25",
+   "account": "Anija Rural Municipality",
+   "country": "EE",
+   "role": "presenter",
+   "item": "8ae05884-9f03-4382-b528-fe41628de235",
+   "words": "Kriisivalmidus ja väljakutsed Anija vallas – koostöö valla institutsioonidega"
+  },
+  {
+   "event": "h25",
+   "account": "Tallinn Municipal Police Department",
+   "country": "EE",
+   "role": "presenter",
+   "item": "8ae05884-9f03-4382-b528-fe41628de235",
+   "words": "11:00 Margo Irve, Tallinna Munitsipaalpolitsei Ameti elanikkonnakaitse osakonna juhataja"
+  },
+  {
+   "event": "h25",
+   "account": "Ministry of the Interior of Estonia",
+   "country": "EE",
+   "role": "presenter",
+   "item": "8ae05884-9f03-4382-b528-fe41628de235",
+   "words": "11:15 Igor Taro, siseminister"
+  },
+  {
+   "event": "h25",
+   "account": "Estonian Rescue Board",
+   "country": "EE",
+   "role": "presenter",
+   "item": "8ae05884-9f03-4382-b528-fe41628de235",
+   "words": "11.30 Marko Rüü, Päästeameti Põhja päästekeskuse juht"
+  },
+  {
+   "event": "h25",
+   "account": "Estonian Academy of Security Sciences",
+   "country": "EE",
+   "role": "presenter",
+   "item": "8ae05884-9f03-4382-b528-fe41628de235",
+   "words": "Tauno Suurkivi, Sisekaitseakadeemia elanikkonnakaitse teadus-ja arenduskeskuse juhataja"
+  },
+  {
+   "event": "h26",
+   "account": "Maardu City",
+   "country": "EE",
+   "role": "organiser",
+   "item": "db04f8a3-0ffc-4c8d-8d7e-0951ed2d31cc",
+   "words": "Sündmuse ettevalmistamisse panustavad Maardu linn, Harjumaa Omavalitsuste Liit"
+  },
+  {
+   "event": "h26",
+   "account": "Maardu City",
+   "country": "EE",
+   "role": "presenter",
+   "item": "940ad0cc-a90f-4926-8ff1-9a1c86830af6",
+   "words": "Maardu linnapea Aurika Sin-Kerra sõnas"
+  },
+  {
+   "event": "h26",
+   "account": "Tallinn City",
+   "country": "EE",
+   "role": "presenter",
+   "item": "940ad0cc-a90f-4926-8ff1-9a1c86830af6",
+   "words": "Tallinna abilinnapea Riina Solman rõhutas"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{ "events": [ { "key": "m26", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "name": "ODBORNÁ KONFERENCIA MESTSKÝCH A OBECNÝCH POLÍCIÍ SLOVENSKEJ REPUBLIKY", "year": 2026, "city": "Bratislava", "country": "SK" } ],
+ "people": [
+  { "key": "ranusa", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "name": "Ivan Ranuša", "fullName": "Ivan Ranuša", "country": "SK", "account": "Trnava", "titleWords": "Ivan Ranuša\nNáčelník mestskej polície Trnava", "title": "Náčelník mestskej polície", "verified": true },
+  { "key": "kladnicek", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "name": "Milan Kladníček", "fullName": "Milan Kladníček", "country": "CZ", "account": "Zlín", "titleWords": "Riaditeľ Mestskej polície Zlín", "title": "Riaditeľ Mestskej polície Zlín", "verified": true },
+  { "key": "rybacek", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "name": "Michal Rybáček", "fullName": "Michal Rybáček", "country": "CZ", "account": "Plzeň", "titleWords": "Michal Rybáček\nMestská polícia Plzeň\nZástupca veliteľa pre výkon služby", "title": "Zástupca veliteľa pre výkon služby, Mestská polícia Plzeň", "verified": true }
+ ],
+ "appearances": [
+  { "person": "ranusa", "event": "m26", "role": "panellist", "topic": "Akú budúcnosť majú mestské a obecné polície na Slovensku", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "words": "Akú budúcnosť majú mestské a obecné polície na Slovensku\nIvan Ranuša\nNáčelník mestskej polície Trnava" },
+  { "person": "kladnicek", "event": "m26", "role": "speaker", "topic": "Stav mestských a obecných polícií v Česku", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "words": "9:30 - 9:45Stav mestských a obecných polícií v Česku\nMilan Kladníček\nRiaditeľ Mestskej polície Zlín" },
+  { "person": "rybacek", "event": "m26", "role": "speaker", "topic": "Využitie moderných technológií pri dohľade nad verejným poriadkom", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "words": "11:05 - 11:20Využitie moderných technológií pri dohľade nad verejným poriadkom\nMichal Rybáček\nMestská polícia Plzeň" }
+ ],
+ "presences": [
+  { "event": "m26", "account": "Trnava", "country": "SK", "role": "presenter", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "words": "Ivan Ranuša\nNáčelník mestskej polície Trnava" },
+  { "event": "m26", "account": "Zlín", "country": "CZ", "role": "presenter", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "words": "Milan Kladníček\nRiaditeľ Mestskej polície Zlín" },
+  { "event": "m26", "account": "Plzeň", "country": "CZ", "role": "presenter", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "words": "Michal Rybáček\nMestská polícia Plzeň" },
+  { "event": "m26", "account": "Liptovský Hrádok", "country": "SK", "role": "presenter", "item": "fd160fca-d204-4253-98d6-0c7ef3064037", "words": "Branislav Tréger\nPrimátor mesta Liptovský Hrádok" }
+ ] }

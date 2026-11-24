@@ -113,9 +113,59 @@ Agenda (checks set for all four editions):
 
 Competitors: no Skydio, BRINC, Flock Safety, Axon, DJI or DJI reseller on the 2024 or 2026 lists. Drone-related exhibitors: Qntrol (2024, "Drohnen, Sicherheitssoftware für Drohnen"), Sonderfahrzeugbau Henkel (2024, "Drohnen-Einsatzfahrzeug"), a drone landing pad maker (2026); MINTMASTERS (2025, demo).
 
-Loader results: 1 new series, 4 editions; 19 account presences; 2 new contacts with 2 appearances; 1 session with 1 speaker; 5 details; 2 date sets; cadence 1; agenda checks 4. Dry-run skip fixed: cadence basis.
+Loader results: 1 new series, 4 editions; 16 account presences; 2 new contacts with 2 appearances; 1 session with 1 speaker; 5 details; 2 date sets; cadence 1; agenda checks 4. Dry-run skip fixed: cadence basis.
+
+## 5. World Police Summit (Dubai Police), series "World Police Summit" `8490051a` (annual)
+
+| Edition | Dates | Venue | Pages |
+| --- | --- | --- | --- |
+| 2024 (new) | 5 to 7 Mar 2024 | Dubai World Trade Centre | post show report PDF `ecd50e7c` ("the third edition", "held from 5th to 7th March 2024"); Drones Conference agenda (Wayback, 17 Jan 2025, "06 Mar 2024") `9e1ac526` |
+| 2025 | 13 to 15 May 2025 (in app) | Dubai World Trade Centre | post show report PDF `b36ea3a6`; organiser news `e0cc4646` ("the fourth edition") |
+| 2026 | 16 to 18 Nov 2026 (in app) | Dubai World Trade Centre | `2c4839f1` ("the fifth edition ... from 16th to 18th November 2026"); Agenda at a Glance PDF `77881317`; news `9339a602`, `ba11e7ee` |
+
+- No next edition announced on the organiser's site after 2026 (checked the 2026 recap posts and the agenda; nothing says 2027).
+- The organiser's WordPress feeds (posts, PDF media) gave the dated news and the post show reports. Details for 2024: venue and organiser (Dubai Police), Pending review.
+
+Our accounts and partners (new rows, written kept):
+- 2025: delegations Carabinieri ("H.E. General Salvatore Luongo, Commander of the Italian Carabinieri"; Dubai Police and the Carabinieri signed an MoU at the summit) and Police General Headquarters (PL) ("H.E. Marek Boro, Chief of the Polish Police"). Already in the app: Belgian Federal Police delegation, Eric Snoeck panellist, partner Aeronex.
+- 2026: delegations Police General Headquarters (PL) ("Major General Marek Boroń, Commander-in-Chief of the Polish Police", MoU signed 18 Nov) and Police and Border Guard Board (EE) (Egert Belitšev, met the Dubai Police chief); sponsor Convergint Technologies ("supported by ... Convergint"; the agenda speaker is "Convergint, United Arab Emirates", the same company's UAE office, loaded on our Convergint account and noted here). Already in the app: partners DJI ("DJI Enterprise") and Genetec as exhibitors, 31 speakers (Bedfordshire, BTP, Lancashire, Carabinieri, Gendarmerie, Swedish Police, Belgian Federal Police and others).
+- Not loaded: "UK National Crime Agency delegation at the fifth World Police Summit" (`502ae469`, the post is an Instagram embed; the saved text has no words); Danish National Police (Lasse Boje met the Dubai Police chief; not a Tier 1-2 account); Spanish Ministry of Interior speaker in 2024 (no Spanish ministry account of ours matched); the 2024 and 2025 sponsors (logos only in the reports, no text).
+- Exhibitor lists 2024 to 2026: not on the organiser's current site (the old `/exhibitors/` pages answer "Page Not Found"), and the Wayback Machine was offline when checked. Not proven.
+
+Agenda (sessions kept):
+- 2024 Drones Conference, 6 Mar 2024, Theater A (10 sessions, check set): drones, public_safety_drones "Leadership Keynote | How Drones are Enhancing Police Operations" (Madison PD); drones, dfr, public_safety_drones "Fireside Discussion | Drones as First Responder" (UAS Norway, Chula Vista PD); drones, public_safety_drones Royal Malaysia Police drone unit keynote; counter_drone "A Systematic Approach to Use C-UAS For Public Safety" (DHS) and the SLTT threats keynote (Virginia State Police); counter_drone, perimeter_critical_infrastructure "Innovative Solutions to Protect Critical Infrastructure Such as Airports From the Wrong Use of UAS" (Spanish Ministry of Interior, AVIAN); counter_drone red-teaming keynote (INTERPOL, Blue Lights Digital); drones, public_safety_drones "The Art of UAS Operations Comms" (Texas DPS); drones, dfr "Next Generation DFR" (Mohammed Almuhairi, Dubai Police); drones, counter_drone, perimeter_critical_infrastructure INTERPOL keynote. The other 2024 conferences were not read session by session.
+- 2025: not proven (the report lists a Drones topic in the Aviation Security track but no session titles; the agenda pages were not reachable). No check set.
+- 2026 (check set; 10 drone sessions were already in the app): added ai_video_analytics "Leveraging AI & Surveillance in Transport Security" (17 Nov); perimeter_critical_infrastructure "AI & Cyber Security for Critical Transport Infrastructure" (Issam Shibany, Convergint); ai_video_analytics, remote_monitoring "From Camera to Command Centre: Securing the AloT Foundation of Future Policing" (Rob Janssens, Hikvision, 18 Nov); perimeter_critical_infrastructure "Fire Risk in a Changing World: Climate, Wildland Fire and Critical Infrastructure" (16 Nov).
+
+Competitors: Axon (2026: Rick Smith, Axon Enterprise, keynote speaker; Dubai's Crown Prince met him; AXON on the agenda's sponsor page). DJI Enterprise (our partner) exhibited in 2026. Counter-drone and drone firms: AVIAN Counter Threat Solutions, UAS Norway (2024). Hikvision, Dahua, Nuctech and Vitronic sponsored 2026.
+
+Loader results: 1 new edition (2024) with dates; 5 presences; 14 sessions with 15 speakers (1 linked to our Convergint account); 2 details; 2 agenda checks. 0 skips.
+
+## Priority partners
+
+Checked by name on every saved list and programme: Genetec (eRIC 2026, already in the app) and Milestone Systems (eRIC 2026, loaded), LUGN Security (eRIC 2026, already in the app; stand Meldkamerplein E331). Titan Protection, Walross Tech, ExoDrone, Groupe Protec, DroneDivision, Martin Fablet, AISC, Adesco, Eurocash1, MSS Security, FS Systems, Fusion Integrated Solutions: none found. DJI checked by hand: no DJI stand at eRIC, BEDEX, RETTmobil or Dronevision; DJI Enterprise at World Police Summit 2026 was already in the app.
+
+## Pages saved that are not evidence
+
+- `fde9e109` (eRIC exhibitor list, plain save: menu only); `577e2895`, `3f8591cc`, `d6143ba5`, `9173380d`, `7af41843`, `4153aadb`, `102a1035`, `64089979` (eRIC plain saves that lost the speaker or stand block; the page-text saves replace them).
+- `502ae469` (World Police Summit NCA post: Instagram embed, no text).
+
+## Searches
+
+Local Firecrawl web search: `search-01.txt`, `search-02.txt`, 8 queries. No WebSearch. Organiser data used directly: the exporic.nl sitemap and the exhibitor list's embedded data, the bedex.brussels sitemaps, the RETTmobil and World Police Summit WordPress feeds (posts, PDF media), the Wayback Machine capture index (offline for part of the session).
+
+## Loader totals (all dry runs clean before writing; 0 skips on write)
+
+- Series: 1 merged (eRIC), 1 new (RETTmobil International).
+- Editions: 6 new (eRIC 2024; RETTmobil International 2024 to 2027; World Police Summit 2024); dates set on all of them.
+- Account presences: 34 (eRIC 6, BEDEX 3, Dronevision 4, RETTmobil 16, World Police Summit 5). SSP: Johnson Controls, Dronebotics, Securitas Technology BV, Fichet Security Solutions Belgium, Convergint Technologies.
+- Partner presences: 7 (Milestone Systems and Hexagon at eRIC; Droneland, Hexagon and Senhive at BEDEX; Citymesh and Skeydrone at Dronevision).
+- People: 2 new contacts (Arne Conrad, German Federal Police; Peter Hornburger, München Fire Department), 2 appearances.
+- Sessions: 21 with 20 speakers (eRIC 6, RETTmobil 1, World Police Summit 14).
+- Details: 9 (Pending review). Cadence: 1. Agenda checks: 10.
 
 ## Progress log
 
 - Batch started; app state read.
 - eRIC done (merge, 2024 edition, 2026 list, sessions).
+- BEDEX, Dronevision, RETTmobil International, World Police Summit done.

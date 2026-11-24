@@ -1,0 +1,11 @@
+DRY RUN
+partner Hexagon → account [943bf911-a360-429b-8c52-c5b23ca6386d]
+event hx24: "EENA" 2024 ES (no dates) · page 9504cdb2 · joins series "EENA Conference & Exhibition" (named in the file)
+  presence Hexagon as exhibitor (booth 30) · page 9504cdb2: "30 - Hexagon"
+event hx25: "EENA" 2025 FI (no dates) · page 210919ad · joins series "EENA Conference & Exhibition" (named in the file)
+  presence Hexagon as exhibitor (booth 5) · page f629ae6c: "Hexagon is the global leader in digital reality solutions"
+event hx25s: "EENA" 2025 FI (no dates) · page 210919ad · joins series "EENA Conference & Exhibition" (named in the file)
+  presence Hexagon as presenter · page 210919ad: "Martin Holleufer-Sorensen, Consultant, Hexagon"
+  person Martin Holleufer-Sorensen: NEW contact @ Hexagon as "Consultant" · appears as speaker · page 210919ad
+
+DRY RUN SUMMARY: 3 editions in the file · would load 3 (new series 0, joined an existing series 3: EENA Conference & Exhibition) · presences exhibitor 2, presenter 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0

@@ -269,3 +269,222 @@ Sources we could not save as evidence (LinkedIn, Facebook, Instagram, pages behi
 | (exhibitors) | Emergency Services Show / The Emergency Tech Show 2024 to 2026 | Full exhibitor lists | emergencyuk.com/exhibitors, emergencytechshow.com/exhibitors | Only page 1 archived; profiles were screened by address, so exhibitors with unclear addresses may be missing. |
 | Home Office | The Emergency Tech Show 2024 | "Home Office Emergency Services Network" profile | Wayback copy of emergencytechshow.com/exhibitors/home-office-emergency-services-network (26 May 2024) | Wayback answered HTTP 429 on every try. |
 | (agenda) | Emergency Services Show 2025 | "Drone hour" session | emergencyuk.com/ess-2025-content-programme/drone-hour | Not archived. |
+
+### Major events batch 12 of 23 Nov 2026 (Milipol Qatar, MTX (Milipol TechX), Milipol India, Sikringskonferansen, Sikkerhedsdagen)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (exhibitors) | Milipol Qatar 2024 | Exhibitor list with stands | milipolqatar.com/en/visit/search (2024 catalogue) | The 2024 catalogue is not archived; only the floor plan PDF (`79a6f8eb`) was saved, and its text does not tie stand numbers to names. |
+| (exhibitors, agenda) | MTX (Milipol TechX) 2026 | Exhibitor listing (about 260), associated-event and lightning-talk agendas | mtx.sg/exhibitors-listing, mtx.sg/ae-agenda, mtx.sg/lightning-talk-agenda | Loaded from the Gevme platform; the live listing is unpublished and the Wayback copies hold the page shell only. |
+| (exhibitors) | Milipol Asia-Pacific & TechX Summit 2024 | Exhibitor list (307 exhibitors) | not found on milipolasiapacific.com or mtx.sg | No archived list. |
+| (agenda) | Doha International Conference on AI & Security 2026 (Milipol Qatar) | Agenda with speakers | dohaais.com/agenda | Speakers listed without talk titles next to template text ("Sam Altman, CEO of OpenAI"); not used. |
+| (edition) | Sikringskonferansen 2024 | "22.-23. oktober" 2024, Oslo | Forsvarsbygg LinkedIn posts (activity-7248992083833671680, activity-7232301125016723456) | LinkedIn is not collected; the organiser's 2024 page is not on the live site or the Wayback Machine. The owner may add the programme as pasted text. |
+| G4S (DK) | Sikkerhedsdagen 2024 | "Ole Knudsen, direktør i G4S og formand for SikkerhedsBranchen" | `f57410c3` | We hold G4S companies in BE and GB only; the Danish company is not an account. |
+| Falck A/S | Sikkerhedsdagen 2024 | "Kim Holst, Network Manager/Director i Falck A/S", speaker | `f57410c3` | Falck A/S is not an account we hold. |
+
+### Major events batch 13 of 23 Nov 2026 (Intersec Buenos Aires, Intersec Shanghai, Secutech India, Secutech Vietnam, Secutech Thailand)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (exhibitors) | Intersec Buenos Aires 2024 | Exhibitor catalogue | intersec-buenos-aires.ar.messefrankfurt.com/buenos-aires/es/buscador-expositores.html | Script page; the Wayback Machine holds one 2024 exhibitor profile only. |
+| (agenda) | Intersec Buenos Aires 2026 | Activities schedule, 35 activities over 3 days | /buenos-aires/en/programme-events/event-calendar.html | The rendered page shows day 1 only (`5d88df34`); days 2 and 3 load from Messe Frankfurt's events service. |
+| (exhibitors) | Intersec Shanghai 2026 | Exhibitor list (about 300 firms, updated 2 Apr 2026) | ISSH26_ExhList0408.jpg on the exhibitor page | An image only, no page text; read by eye: no account or partner of ours. |
+| (edition) | Secutech India 2024 to 2026 | Calendar sites list April or May editions in Mumbai | tradefest.io, boothsquare.com, eventalways.com | Not proof. The organiser's site (secutechexpo.com) still shows September 2021; Messe Frankfurt India's page shows 19 to 21 May 2022 with registration closed. |
+| Securitas (Thailand) | Secutech Thailand 2026 | "Securitas Thailand", "Freddie Eriksson, Country President, Securitas Thailand", Tech Stage 18 Nov 2026 | `933c9b32` | Securitas Thailand is not an account we hold (Securitas AB is the group). The owner may add the Thai company with the group as parent. |
+| (exhibitors) | Secutech Vietnam 2024, 2025; Secutech Thailand 2024, 2025 | Full exhibitor lists | secutechvietnam.com and secutechthailand.com exhi_list.aspx | The lists now show 2026 only; the Wayback Machine holds the first page of each. |
+
+## Major events batch G5-3 (23 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (edition city) | Palopäällystöpäivät 2024 | "pidetään 9.-11.4. Jyväskylässä" | SPPL Facebook and LinkedIn posts (#ppp2024); sply.fi recap; Millog's own news (Paviljonki) | Social posts and other sites; the SPPL brochure (`9ff3f692`) names no city, so the 2024 edition shows the series city Tampere. The owner may set Jyväskylä by hand. |
+| (exhibitors) | Palopäällystöpäivät 2024 to 2026 | Product exhibition ("tuote-esittelyalue", "tapahtumakumppanit") | sppl.fi brochures | No company list published. |
+| (exhibitors) | SeguCITY 2025 | Commercial exhibition that "ayudó a patrocinar el evento" | segucitydigital.com recap `84bba38b` | No company named. |
+| (partners) | Congresul Primarilor 2025, 2026; KBP Rzeszów 2025 | Partner and sponsor logos | congresulprimarilor.ro/parteneri.html; bezpieczenstwopolskie.pl/partnerzy (Wayback, 25 Jun 2025) | Logos only, no names in the text. |
+| (edition) | SeguCITY VII, 2023 (Albacete) | YouTube and LinkedIn recaps | youtube.com, linkedin.com | Before scope; social only. |
+
+## Major events batch G5-2 (23 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| Swiss Alpine Rescue | ICAR Congress 2026 | Speakers "Andrea Dotta/ARS", "Evelien Cools/ARS", "Meier Marcel/ARS" | ICAR 2026 programme `5b5d5b75` | Loaded only through the talk "Swiss alpine rescue – A key link in the rescue chain"; the abbreviation ARS is expanded on ICAR's partners page (`0d5d4504`), not on the programme. |
+| Financial Guard (SAGF), Mountain Rescue England and Wales (MREW) | ICAR Congress 2025 (SAGF), 2026 (MREW) | "Allesandor Alberioli / SAGF"; "Harling/MREW", "Jon White/MREW" | ICAR schedules `f52ac2cf`, `5b5d5b75` | Abbreviations only on those editions' pages. |
+| (2024 recap) | congres Veerkrachtige crisisbeheersing 2024 | Recap "'t Spant in Bussum zat bomvol" | crisismanager.nl | Site returns HTTP 403 to our fetch; venue for 2024 not loaded. |
+| (2026 talks) | III. Belügyi Drón Kupa 2026 | Innovation day talks on drones held alongside the cup | bm-tt.hu programme PDF (program_II.-Belugyi-Innovacios-Nap) | Belongs to the separate series "BELÜGYI INNOVÁCIÓS KÉPESSÉGEK SZAKMAI BEMUTATÓ" (batch G5-13). |
+| (exhibitors) | Verde.Tec 2026 (host fair of Κλιματική Κρίση και Πολιτική Προστασία) | Fair exhibitors | verdetec.gr | Not checked: the series is the KEDE conference, not the fair. |
+
+## Major events batch G5-4 (23 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (exhibitors) | Chief Fire Officers’ Association Annual Conference 2024 to 2026 | "Fire Technology Exhibition" floor plans with stand numbers and Sold/Unsold only | cfoa.ie conference pages (floor plan PDFs) | No company names published. Exhibitors' own posts (Concept Smoke Systems 2024 and 2025, Phoenix STS and Flexmanager 2026, Argos Fire and Safety on Facebook) name none of our accounts or partners. |
+| (edition) | CFOA conference 2027 | No host county or date | cfoa.ie (read 23 Nov 2026) | Not announced yet. |
+| (exhibitors) | BRANNVESENKONFERANSEN 2024 | Stand area ("besøk av stand", "stand-område") | DSB 2024 programme `01ef91e4` | No company list published. DSB's 2024 posts on LinkedIn and Facebook (12 and 13 March 2024) not collected. |
+| (edition) | BRANNVESENKONFERANSEN 2027 | Edition in the app without dates | dsb.no/kurs-og-konferanser (read 23 Nov 2026) | DSB lists no 2027 page yet. |
+| (edition) | conferencia anual del FEPSU 2026 | Programme dated 12 and 13 Nov 2026, page and brochure cover 14 and 15 Dec 2026 | `2a042d02`, `26c39961`, `63923590` | Conflicting organiser pages; the app keeps 14 to 15 Dec. |
+| Securitas Sverige AB | Almedalen 2024, 2025, 2026 | Speaker (2024, 2026), arranger of two seminars (2025, 2026) | `91b22bd3`, `012bde93`, `de6b7ef1`, `6dd73825` | The Swedish company, not the Securitas AB group account. The owner may add the Swedish company with the group as parent. |
+
+## Major events batch G5-6 (23 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (edition) | Conférence nationale des Chefs de corps 2024 | "Conférence des Chefs de corps 2024 à #Eupen ce 17/10" | LinkedIn posts by Belgian police chiefs (search-06.txt) | LinkedIn is not collected; the CPPL news list on police.be has no 2024 item. |
+| (exhibitors) | Björgun 2026 | Floor plan with stands: Dronefly ehf, DJI Reykjavik, Advania Ísland, Hansen Protection and others | rescue.is/asset/7132/harpa-bjorgun-2026-1.pdf.png (image on the EXPO map page) | Image only, not saved as proof; no account or partner on it. DJI Reykjavik is a distributor (competitor note). |
+| (exhibitors) | Fagforbundets årlige brannkonferanse 2024 to 2026 | "presentasjon av utstillerne" in each programme | Fagforbundet programme PDFs | No exhibitor list published. |
+
+## Major events batch G5-8 (23 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| Ministry of Security of Bosnia and Herzegovina | Konferencija o smanjenju rizika od katastrofa 2025 | The Ministry's own announcement and report of the 13 to 14 Oct 2025 conference | msb.gov.ba/bs/portal/objava/konferencija-o-smanjenju-rizika-od-katastrofa-638956878540000000 and …-zajednicki-odgovor-na-prijetnje-od-klizista-i-drugih-nesreca-638959651890000000 | msb.gov.ba refuses connections from this network (timeout, ECONNREFUSED) and has no Wayback copy. The owner may save the pages by hand as pasted text. |
+| (edition) | Ministry of Security conference for the International Day for Disaster Risk Reduction, 13 Oct 2026 ("Uloga obrazovanja u zaštiti i osnaživanju mladih za budućnost bez katastrofa", Parliamentary Assembly) | Conference hosted by the Ministry; also an international conference "Mreža znanja" with CEPS | Ministry and IOM Facebook posts, X (@MSBosnia), news sites (search-ba-2.txt, search-ba-3.txt in batch-G5-8) | Facebook and X are not collected and msb.gov.ba is unreachable; whether it is the same Platform conference is not stated. |
+| (sponsors) | Celostátní odborná konference ředitelů a zástupců městské a obecní policie 2026 | Magnus Regio's 2026 report | magnusregio.cz/reportaze/reportaz-celostatni-odborna-konference-reditelu-a-zastupcu-mestske-a-obecni-policie-2026/ | 403 to plain fetches, Firecrawl empty, no Wayback copy; the same report in Magnus Regio's magazine was used (`8c0b3895`). |
+| (exhibitors) | UNVEX 2024 | "PREVIOUS EXHIBITORS 24" list incl. "DJI ARS MADRID" (`d477624e`) | unvex.es/previous-exhibitors-24/ (Wayback, 7 Oct 2024) | The list does not say which edition each company exhibited at; not used as the 2024 exhibitor list. No 2024 exhibitor catalogue in the archived pages (the archived "catálogo" and "sponsors" pages are the 2021 edition's). |
+
+## Major events batch G5-12 (23 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| Muğla Provincial Disaster and Emergency Directorate (if held) | İHA Destekli Arama-Kurtarma Yarışması 2026 | Muğla AFAD team 4th; the page also says the 2026 Samsun competition (17 to 21 Aug 2026) was the second of the drone search competition first held in Kırşehir | mugla.afad.gov.tr/iha-ile-arazide-kayip-arama-yarismasinda-4luk (search-tr-2.txt) | The site's certificate chain does not verify, so the save failed; no Wayback copy. The owner may save it by hand as pasted text. |
+| Disaster and Emergency Management Presidency, Kırşehir Provincial Disaster and Emergency Directorate, Kırşehir Governorship | İHA Destekli Arama-Kurtarma Yarışması 2025 (then "İnsansız Hava Aracı (Drone) ile Arazide Kayıp Arama Yarışması", Kırşehir) | Organiser, host directorate and governor | `202c776e`, `a8959e10` | Saved, but the people/presence loader reaches an edition only through the series name, which the 2025 pages do not use; presences not loaded. The owner may add them by hand, or add the 2025 name as a series alias. |
+| (programme) | Robežu drošība un pārvaldība 2026 | RTU Rēzekne calendar entry ("5. novembrī no plkst. 8.30") | rtu.lv calendar page (search-lv-1.txt) | 403 to plain fetches, Firecrawl failed, no Wayback copy; no programme on any saved page. |
+| (exhibitors) | V&VN Congres Ambulancezorg 2024, 2026 | "Expositie" / "Sponsors, Mede mogelijk gemaakt door:" | ambulancezorgcongres.nl, programme booklets | Logos only, no company names in the text. |
+
+## Major events batch G5-13 (23 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (dates, venue) | Civil Defence Officers Association Conference 2025 | "on the 5th & 6th November 2025, at the Salthill…" (Argos Fire & Safety); SafeShel's own page names the Salthill Hotel | Argos Facebook post; safeshel.com (`85b53e15`) | The association has no website; Facebook is not collected, and an exhibitor page is not the organiser's site, so the 2025 edition has no dates or venue in the app. |
+| (venue, exhibitors) | Civil Defence Officers Association Conference 2026 | Knightsbrook Hotel, Trim; exhibitors Phoenix STS (`18e0675a`), JR Auto Solutions, Esmark Finch ("3 to 5 November"), Rescue Organisation Ireland, Flashpoint Systems, Munster Drone Services ("Wednesday 4th & Thursday 5th November") | LinkedIn, Facebook, Instagram posts (search-ie-2.txt in batch-G5-13); phoenixsts.ie | Social posts are not collected; exhibitor pages do not count for venue or dates. None of these companies is an account or partner. Munster Drone Services is a drone service company (check whether it resells a dock brand). |
+| (abstracts) | 20 rokov s vami 2025 (III. odborná konferencia OS ZZS SR) | Speaker organisations in the abstracts book pages 15 to 64 | 155.sk PDF (`5540baf9`, first 15 of 64 pages saved) | Only the programme pages were saved; the speakers' organisations (for example Prague and Plzeň EMS) are not on the saved text. |
+
+## Major events batch G5-14 (23 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (dates, edition) | Defence24 Days IX edition | "IX Edition ... November 25–26, 2026 ... AirPort Okęcie Hotel, Warsaw" on today's site; older copies say the 9th edition is 28 to 29 Apr 2027 at PGE Narodowy | defence24days.pl (`f04dbb94`; older `d41f4bb3`, `5bfba6c4`) | Saved, but the loaders find editions by year and 2026 already holds the May VIII edition; the owner decides how to record the Nov 2026 edition and whether the Apr 2027 row stays. |
+| (programme) | Defence24 Days 2024 | Agenda of the 6th edition | defence24days.pl/6-edycja/agenda (Wayback copies) | The programme was filled by script from the old site's data feed, which is gone after the site moved to Gridaly; the saved copies hold only the page frame. |
+| (series) | Droni e aeromobilità: ENEA Brasimone (2026) and DRONI, RICERCA AVANZATA E IMPRESE (2025) | "Dronitaly è tornato al Centro Ricerche ENEA del Brasimone" | dronitaly.it Brasimone-2026 (`8770a46c`) | Two series in the app for one recurring Dronitaly day at Brasimone; merge needs the owner (no direct table fixes). |
+| (edition) | Collaris Network Sweden webinar 2 | "Webbinarium 2, Tid: 2 december 12:30-13:30" | his.se Collaris Network Sweden (`f9bed418`) | No year on the page. |
+| (programme) | Drony ve službách IZS 2025 | Faculty PDF "Drony ve službách IZS .pdf" (uploaded 2026-03) | fbmi.cvut.cz/sites/default/files/2026-03/ | PDF save failed (no Firecrawl PDF engine, no Wayback copy). The owner may add it as a file. |
+
+## Major events batch G5-15 (23 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (sponsors) | Fireforum Congres 2024, 2026 | Gold, Silver and Bronze partners (2024 post: "We welcome both TROX Belgium and NBN as bronze partners", "Golden partner: AF …"); BEMAC as Bronze Partner 2026 | LinkedIn posts by Fireforum (search-ffc-1.txt); bemac.be news | The organiser's pages show the partners as logos only; LinkedIn is not collected. None of the named companies is an account or partner. |
+| (dates) | Führungsseminar des ÖBFV 2024 | "29.02.-01.03.24 an der OÖLFS" | ooelfv.at Lehrveranstaltungsplan 2023/2024 (3.5.003 AID) | 404 to plain fetches and Firecrawl, no Wayback copy; the 2024 edition was not added. |
+| (exhibitors) | Intertraffic Amsterdam 2026 | 900+ exhibitors | intertraffic.com/amsterdam/exhibitors (now the 2028 list) | The 2026 list is no longer online and the Wayback Machine was offline during the batch; partner and SSP check for 2026 exhibitors not done. |
+
+## Major events batch G5-16 (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (dates) | Netzwerk Symposium BergRETTUNG 2026 | "Rückblick: Netzwerksymposium Bergrettung 2026, Semmering" (17 Jun 2026) | bergrettung.at/news/rueckblick-…-netzwerksymposium-bergrettung-2026-semmering/ | Timed out, then refused connections from this network; no Wayback copy. The 2026 edition has the year only. |
+| (exhibitors) | Security Forum 2024, 2025, 2026 (Barcelona) | "Estas son las marcas que nos acompañan este 2026" (Descubre las marcas); Genetec named in the 2026 programme | securityforum.es | The site now answers with a Cloudflare block (403) to plain fetches, WebFetch and Firecrawl; cuadernosdeseguridad.com also refuses plain fetches. Exhibitor and sponsor lists not checked. |
+| (programme) | Security Forum 2025 | Congreso and Expert Panel programme, 4 Jun 2025 | cuadernosdeseguridad.com news on Security Forum 2025 | Organiser site refuses fetches and the Wayback Machine was offline during the batch; only the Mossos d'Esquadra report was saved. |
+| (organiser) | Sicherheitstag Liechtenstein 2026 | "Unser Einsatzleitfahrzeug bildet gemeinsam mit der Landespolizei …" (a fire brigade's post) | bodensee-feuerwehrbund.com event listing (`7bf1e1ed`) | The post does not name the brigade, and no page names the event's organiser. |
+
+## Major events batch G5-18 (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (dates) | Conference of Directors of Prison and Probation Services 2027 | "The 32nd Council of Europe Annual Conference of Directors of Prison and Probation Services will take place in Dublin, Ireland, on 2 and 3 June 2027" (search snippet) | coe.int/en/web/prison/dublin-2-3-june-2027 | coe.int and rm.coe.int answer 403 to plain fetches and Firecrawl, no Wayback copy; the 2027 edition was not added. The 2026 programme PDF (rm.coe.int) was also refused. |
+| (sponsors) | Athens Defence Summit 2026 | Strategic Partner, Grand Sponsor, Sponsor, Media, Airline and Legal partner headings | athensdefencesummit.org/sponsors/ | Logos only, no names in the text. The 2026 venue (InterContinental Athenaeum) is only on a sponsor's news page (kanell.gr), not on the organiser's site. |
+| (city) | Baltic Sea Region Border Control Cooperation 2025 | "The last leaders’ seminar of the presidency, held on November 18-20" | bsrbcc.org Estonia 2025 page (`cc517b5f`) | The page names no city; the edition keeps the series' stored city (Ventspils), which is wrong. Needs the owner or a page that names the city. |
+| (dates) | Dani kriznog upravljanja 2027 | none | dku.hr | No 2027 date announced on the organiser's site yet. |
+
+## Major events batch G5-20 (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (dates, programme) | Mezinárodní konference městských policií 2026 (III.) | The city's site map lists a "Mezinárodní konference městských policií 2026" page; press says it opened on Wednesday 30 September and ran to Friday 2 October 2026 | tesin.cz (organiser: Městská policie Český Těšín) | tesin.cz refuses connections from this network (plain fetch, WebFetch and Firecrawl), and the Wayback Machine holds no copy of the 2026 page. The 2026 edition has the year only; dates are only in press pages (deník). The 2025 and 2026 programmes and partner lists are not saved (the 2025 partner list is logos only). |
+| (patrons) | Ochrana obyvatelstva 2027 | "Zasity OOB2027.pdf" linked from the organiser's page | spbi.cz/documents/1OOB/OOB2027/ | The save path refused this PDF ("PDFs can't be saved yet"); the 2027 invitation (saved) already names the patrons. |
+| (venue, organiser) | Národné fórum o C-UAS, obrane a ochrane štátnych hraníc 2026 | Venue "Účelové zariadenie Kancelárie Národnej rady SR Častá-Papiernička"; ZVJS says the Police Academy organised it under the Minister of Defence's patronage, the Ministry of the Interior says the Ministry of Defence organises it | zvjs.sk (`032dc24b`), teraz.sk (`a24794f6`), minv.sk (`1995fb42`) | The venue is only on participant and press pages, and the two ministries' pages disagree on the organiser; no programme or organiser page found (mosr.sk not in search results). |
+| (2027) | Fuerteventura Drone Summit | "edición piloto" (2026) | fuerteventuradronesummit.com | No next edition announced. |
+
+## Canada events pass: Security Canada and ITS Canada (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (sponsors) | Security Canada Central 2024 | "Thank You To Our 2024 Sponsors" over a logo image (SCC-Sponsors-EN-2024-08.png) | securitycanada.com/attend/central/ (Wayback, Sep and Dec 2024) | Logos only, no names in the text; no recap sentence for 2024 was found. GardaWorld is proven only as a 2024 exhibitor. |
+| (exhibitors, sponsors) | ITS Canada Annual Conference & Expo 2024 (Vancouver) | Cvent event site itscanada2024.ca | itscanada2024.ca (now "Archived Event") | The live site shows only "Archived Event"; the Wayback copies are JavaScript shells that time out in Firecrawl. No 2024 exhibitor, sponsor or speaker list saved. |
+| (end date, programme) | ITS Canada Annual Conference & Expo 2025 (Ottawa) | End date 23 May 2025 appears only in the Cvent page's hidden data; the conference programme page renders empty | itscanada2025.ca | The organiser's calendar gives "May 21, 2025" only, so the edition has a start date only. |
+| GardaWorld | ITS Canada 2027 Annual Conference & Expo | Owner's note: "Joint booth in ITS Canada 2027 Annual Conference & Expo (June 1–3, 2027 \| Montreal)" | team note `35ecbc9a` | A plan for a joint booth, not a sighting: GardaWorld is on no ITS Canada exhibitor or sponsor list (2025, 2026), so no presence was loaded. |
+
+## Major events batch G5-21 (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (programme) | Odborná konferencia mestských a obecných polícií SR 2025 (I.) | The ZNOMPS invitation points to a preliminary programme on msp.bratislava.sk/konferencia | msp.bratislava.sk | The page now shows the 2026 conference; the Wayback Machine was offline, so the 2025 programme is not saved. |
+| (dates, programme) | Pelastustoimen ajankohtaispäivät 2024 (Helsinki) and 2025 (Mikkeli) | Award press releases give 27.8.2024 (Helsinki) and 17.9.2025 (Mikkeli) | valtioneuvosto.fi (Wayback copies saved) | The host rescue departments' pages on pelastustoimi.fi answer 403; no 2024 programme or date range found, so 2024 has the year only. |
+| (exhibitors, programme) | Salon des maires 2025 | /liste-des-exposants-2025/ and /programme-2025/ | salondesmaires.com | Both now redirect to the 2026 pages; Wayback offline. |
+| Milestone Systems | POLSECURE 2024, 2026 | "Milestone Reprezentowane przez: ELMARK AUTOMATYKA" and "Milestone Systems Reprezentowane przez: "Uniforce"" | targikielce.pl exhibitor lists (saved) | A brand on distributors' stands, not Milestone's own stand. |
+
+## Major events batch G5-22 (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (2027) | Samfunnssikkerhetskonferansen (UiS, Stavanger) | No 2027 page | uis.no (live pages answer 403; Wayback holds 2024 to 2026 only) | No next edition announced on a page we could save. |
+| (whole event) | DSB's own Samfunnssikkerhetskonferansen (Oslo; 20 to 21 Nov 2023; 9 Feb 2026, closing "velkommen til Samfunnssikkerhetskonferansen 2027") | Programme PDFs program_samsik2026_02.pdf and samsik26-0602.pdf | dsb.no | A different conference with the same name (organiser DSB, Oslo), not the UiS series in the app. dsb.no answered 502 to every save; only the 2023 news page (`9864de3c`) is saved. Owner to decide whether it becomes its own series. |
+| (2024 edition) | Skogsbrand 2024, "den andra nationella skogsbrandskonferensen", Frösön, 20 to 21 Mar 2024 | Organiser Räddningstjänsten i Jämtland with MSB | svt.se (`f6889435`); dates from an SLU publication record | A different organiser from the app's Skogsbrand (Informationsbolaget's webinar). No organiser page saved; not loaded. |
+| (2024, 2025 editions) | Skogsbrand (Informationsbolaget) | Past webinars page lists Skogsbrand 2020 and 2021 only | informationsbolaget.se/tidigare-webbinarium/ (saved `66445177`, text does not show the list) | No 2024 or 2025 Informationsbolaget edition found. |
+| Securitas Technology | SäkerhetsDagen 2026 | "Några av våra utställande partners var Securitas Technology och Verifiera." Anne Haaber-Bernth, "VD Securitas Technology", on the 2025 panel | sakerhetsbranschen.se (`a286cf38`), confetti 2025 page (`478cdb4e`) | The Swedish Securitas Technology company is not one of our accounts (we hold the US and BE companies and Securitas AB, a different company). |
+| (programme) | SäkerhetsDagen 2024 | Speaker news only (Magnus Hjort, Jonas Trolle, Carl Heath, Freddy Jönsson Hanberg, Joakim Paasikivi) | sakerhetsbranschen.se (Wayback) | The full 2024 programme (säkerhetsdagen.nu) is not saved; none of the 2024 speakers' bodies is one of our accounts. |
+| (2024 edition) | UAS Forum Sweden 2024 | Aug 2024 home page: "2024 ”drar vi av plåstret” för att fullt ut satsa på 2025"; a "2024" speaker page lists five speakers | uasforumsweden.se (Wayback `115b68fa`, `bd3c5fd7`) | No date or place for a 2024 forum; the 2023 forum was 5 to 6 Sep 2023 and 2025 moved to May. No 2024 edition added. |
+| (exhibitors, partners) | UAS Forum Sweden 2025, 2026 | Exhibitor and partner pages are logos or booking forms | uasforumsweden.se/utstallare, /partners | Only Scandinavian Astor Group and SAAB Barracuda are named (2025 partners); not ours. |
+| (2024 edition) | Viranomaispäivät 2024 | A search result titled "Viranomaispäivät 2024 - Medidyne.fi" | medidyne.fi (page answers 404) | No organiser page for a 2024 edition found; Professio's page in the Wayback Machine starts in Jan 2025. |
+| (dates) | Taktiskais pārspēks 2025 (the first State Police drone competition) | The 2025 date is "October 9" on the State Police page; the year is on the LSM report (9 Oct 2025) and the State Police's 2025 review | vp.gov.lv (`abd02e2d`), lsm.lv (`7fac7d41`), lvportals.lv (`a50347c8`) | Set from these pages; the 2025 pages do not use the name "Taktiskais pārspēks" (the 2026 page calls 2026 the second competition). |
+
+## Major events batch G5-23 (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (2024 edition) | XCity 2024 (predecessor of XCity Balkans), Plovdiv | The organiser page names "XCity 2024" in Plovdiv; its 2024 PDF is a scanned image | xcity.bg (`e15254ef`, `3887c49f`), xcity.bg/wp-content/uploads/2026/02/xcity-2024.pdf | Year and city only; no dates. The edition loader would give it the series' usual city (Боровец), so it was not added. |
+| (exhibitors, programme) | Congrès national des sapeurs-pompiers 2024 (Mâcon) and 2025 (Le Mans) | About 350 (2024) and 450 (2025) exhibitors; 2024 official programme PDF | congres2024.pompiers.fr (offline; Wayback holds no exhibitor page; the programme PDF copy is truncated), congres2025.pompiers.fr/participer/ (sign-up only) | No exhibitor list saved for 2024 or 2025, so our accounts at those shows could not be checked. |
+| (programme) | Červený kohout 2025 | HZS brochure "brozura-2025-pdf.aspx" | archiv.hzscr.gov.cz (timed out) | Only the report (`6eb3a0fe`) is saved; no agenda check set for 2025. |
+| ISS (Australian company) | AAA National Conference 2024 (ISS Facility Services, Aviation Security Stream partner welcome) and 2026 (Aviation Security Stream partner, au.issworld.com) | Sponsor of the aviation security stream | airports.asn.au (`d6328891`, `dbb686ed`, `6570cb93`) | We hold ISS A/S (DK) and ISS Facility Services Limited (GB), not the Australian company. Owner to decide whether ISS Australia becomes an SSP account. |
+
+## Major events batch G5-26 (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (dates, 2026 edition) | FS Systems Client & Supplier Event 2024, 2025, 2026 | The posts give the venue (2024 Kapstadt Brauhaus V&A Waterfront) but no date; no 2026 post yet on fs-systems.co.za/news | fs-systems.co.za/news (live list read 24 Nov 2026) | Dates and the 2026 edition need FS Systems' own invitation or post. |
+| (sponsors) | Client & Supplier Event 2025 | "a special thank you to our suppliers" with no names | fs-systems.co.za (`131f9502`, `340a907d`) | The 2025 sponsors are in photos only. |
+| (programme) | Energia.tec Forum 2026 | Programme PDF ENERGIA.TEC-FORUM-v47.pdf | energia-tec.gr (saved `e07e450b`) | The PDF's text layer is scrambled (embedded fonts); no agenda check set for 2026. |
+| (exhibitors) | EIT Urban Mobility North Summit 2024 to 2026 | Invitation-only summit; no exhibitor or sponsor list beyond "sponsored by CROSS" (2026 dinner) | eiturbanmobility.eu | Not an exhibition. 2027 edition not announced. |
+| (programme) | FETC 2024, 2025 | Full programme (fetc.org/2025-programme, Wayback Sep 2024) and 2024 programme | fetc.org | Not read session by session; no agenda checks set for 2024 and 2025. |
+| (session) | FETC 2026 "TABLE23: The Dance of Drones: Choreographing with Code" | Drone coding workshop, 11 Jan 2026 | fetc.org (Wayback, saved `6cc33451`, `0ad3816a`) | The saved text has no session title (the render saved a login frame); not loaded. |
+
+## Major events batch G5-24 (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (attendees) | AI in Critical Infrastructure 2026 | "2026 Registrant List" | get.knect365.com/ai-in-critical-infrastructure-registrant-list/ | Behind a sign-up form (name, email, phone); not collected. |
+| (sponsors, exhibitors) | APCO Canada Annual Conference 2024, 2025, 2026 | "Thank you to our 2025 Sponsors" and a 2026 Sponsors & Exhibitors page | evoque.swoogo.com/apco2025 (Wayback), evoque.swoogo.com/apcocanada2026/Sponsorsexhibitors | Logos only, no names in the page text. Genetec 2026 (booth #601) comes from Genetec's own events page. |
+| (exhibitors, programme) | AfricaCom 2025 (Africa Tech Festival) | Sponsor and exhibitor list and the AfricaCom agenda | africatechfestival.com (the agenda is a Swapcard planning app; the 2025 list page is gone) | No 2025 list saved, so FS Systems and our accounts could not be checked for 2025. The 2026 sponsors page (`d7995003`) names none of ours. |
+| (exhibitors) | CITE 2024 (San Diego) | cite.org/2024-exhibitor-list | saved `784be74e` | The page says "exhibitors registered for the 2023 CITE Conference"; not used for 2024. No partner or account on it either way. |
+| (exhibitors) | ACA Winter Conference 2027 (Phoenix) | Exhibitor list is sent to booked exhibitors only | aca.org | Genetec booth #1312 is from Genetec's events page (already in the app). |
+
+## Major events batch G5-28 (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| Everon (SSP) | RILA Retail Asset Protection Conference 2026 | Silver sponsor; Platinum sponsors Axon and Flock Safety (competitors), Axis Communications, Motorola Solutions | rila.org/retail-asset-protection-conference/sponsors-and-partners (saved `2b40b7e1`, `75c5cbf5`) | Logos only: the saved text names only the title sponsor Auror. Everon is loaded for 2027 (exhibitor list). |
+| (exhibitors) | RILA Retail Asset Protection Conference 2024, 2025, 2026 | MapYourShow exhibitor galleries rap2024 to rap2026 | rap2024.mapyourshow.com … rap2026.mapyourshow.com | Past galleries redirect to rila.org; the Wayback copies are script shells without names. Only Protos Security 2026 (its own page) is proven. |
+| (programme) | RILA Retail Asset Protection Conference 2024, 2025 | "2024 Agenda", 2025 programme | rila.org (Wayback) | Not archived as page text; no agenda checks set. |
+| (exhibitors) | National Sports Safety and Security Conference & Exhibition 2024 to 2026 | "70 exhibitors", "full exhibit hall" | ncs4.usm.edu, past Cvent sites | No exhibitor list published; past Cvent pages are gone ("no longer available"); NCS4 newsletters on Adobe Express do not render. |
+| Netherlands Police (DFR) | Police Summit 2025 | "Learn from Marc Knoop of the Dutch Police how Milestone software revolutionized their operations" | milestonesys.com (saved `7dbbaaa7`) | He is in the event highlights but not on the final agenda; not loaded as presenter. |
+| (exhibitors, sessions) | Open Dag van Securitas Technology 2025 and 2026 | "30 partners", "tien partnerbedrijven", "veertien interactieve sessies" | securitastechnology.com/nl (saved `1096b2e8`) | No names or titles in the text; securitastechnology.com now answers with a bot check. The first edition (2025, "vorig jaar") has no page of its own, so no 2025 edition was added. |
+| (exhibitors) | PDAC Convention 2024 to 2026 | Exhibitor directory (about 1,100 exhibitors, paged and filtered) | pdac.ca/convention-<year>/exhibits-<year>/exhibitor-directory-<year> | pdac.ca answers with a bot check; the Wayback copies hold only single exhibitor pages and the first 30 rows. The full lists exist as PDFs (cdn7.pdac.ca/web/files/PDAC-2026-Exhibitor-Listings-and-Floor-Plans.pdf, PDAC-2026-Schedule-at-a-Glance.pdf; 2024 and 2025 likewise) but answer 403 to plain fetches and Firecrawl and are not on the Wayback index. Not checked against our accounts; the owner can add the PDFs as files. |
+
+## Major events batch G5-29 (24 Nov 2026)
+
+| Partner or account | Event | What we saw | Where | Why it is not evidence yet |
+| --- | --- | --- | --- | --- |
+| (exhibitors) | SCEWC 2025 and 2026 | Full exhibitor catalogue (Fira de Barcelona e-catalogue, "EXHIBITOR LIST 2026") | ecatalogue.firabarcelona.com/smartcityexpo2026 | Script-only catalogue; only the organiser's partial list ("some of the exhibitors confirmed") was saved for 2026, and no 2025 list was archived. 2025 exhibitors are only those named in the organiser's highlights and press release. |
+| (exhibitors) | SCEWC 2024 | "PORTO" in the 2024 exhibitor list | Wayback copy of smartcityexpo.com/exhibitor-list-2024 (saved `61103fbd`) | The name alone does not say it is the Municipality of Porto; not loaded. |
+| Genetec, Milestone and others | TACUPA Annual Conference 2024 to 2026 | Diamond, Platinum, Gold and Silver sponsor blocks | tacupa.org/annualconference (Wayback copies saved `d0d4c02a`, `672e4d1e`, `f8343abf`) | Logos only (Wix); the agenda and speaker pages render no text even through Firecrawl. |
+| (sponsors) | World Game Protection Conference 2024 to 2027 | "2024/2025/2026/2027 Sponsors and Exhibitors" sections | worldgameprotection.com (saved `db4a648b`, `56881b4c`, `00e11238`, `e2ac1e51`) | Logos only. Genetec (2027, delegation) is from Genetec's own events page. |
+| (programme) | World Defense Show 2026 | "Content Theater Agenda" and speaker pages | worlddefenseshow.com/en/speakers-agenda | The agenda loads by script; no session text could be saved, so no agenda check was set. |
+| MSS Security | TEFMA conference 2024 | "TEFMA conference hosted at LaTrobe University Bundoora campus", theme "Meeting future challenges through enhanced service quality and technology integration" (post of 22 Feb 2024) | msssecurity.com.au (saved `a3f6af2d`) | The organiser's TEFMA24 conference was in Auckland, 15 to 18 Sep 2024, theme "The Fellowship of Ideas" (`6d110b3a`, `226c8f38`). The MSS post looks like another TEFMA event at La Trobe; the 2024 edition was left as it was for the owner. |

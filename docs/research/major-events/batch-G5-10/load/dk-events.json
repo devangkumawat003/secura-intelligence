@@ -1,0 +1,338 @@
+{
+ "events": [
+  {
+   "key": "d24",
+   "item": "61351f79-0afb-4e99-98a3-0659a1013900",
+   "name": "Beredskabskonferencen",
+   "year": 2024,
+   "city": "Aalborg",
+   "country": "DK"
+  },
+  {
+   "key": "d25",
+   "item": "61351f79-0afb-4e99-98a3-0659a1013900",
+   "name": "Beredskabskonferencen",
+   "year": 2025,
+   "city": "Odense",
+   "country": "DK"
+  },
+  {
+   "key": "d26",
+   "item": "61351f79-0afb-4e99-98a3-0659a1013900",
+   "name": "Beredskabskonferencen",
+   "year": 2026,
+   "city": "Odense",
+   "country": "DK"
+  }
+ ],
+ "people": [
+  {
+   "key": "engel",
+   "item": "0e3e5e87-1552-4b56-aa3a-272538965195",
+   "name": "Christine Engel Christensen",
+   "fullName": "Christine Engel Christensen",
+   "country": "DK",
+   "account": "Danish Emergency Management Agency",
+   "title": "direktør",
+   "verified": false
+  },
+  {
+   "key": "lundsfryd",
+   "item": "0e3e5e87-1552-4b56-aa3a-272538965195",
+   "name": "Johannes Lundsfryd Jensen",
+   "fullName": "Johannes Lundsfryd Jensen",
+   "country": "DK",
+   "account": "Middelfart Municipality",
+   "title": "borgmester",
+   "verified": false
+  },
+  {
+   "key": "jva",
+   "item": "2de36bd6-939f-4b19-b09a-a909335076f2",
+   "name": "Jakob Vedsted Andersen",
+   "fullName": "Jakob Vedsted Andersen",
+   "country": "DK",
+   "account": "Greater Copenhagen Fire Department",
+   "title": "Beredskabsdirektør",
+   "verified": false
+  },
+  {
+   "key": "storgaard",
+   "item": "fe1106a5-78b7-4b0b-96b0-ef75c69ee51e",
+   "name": "Rasmus Storgaard",
+   "fullName": "Rasmus Storgaard",
+   "country": "DK",
+   "account": "Beredskab Øst",
+   "title": "beredskabsdirektør",
+   "verified": false
+  },
+  {
+   "key": "kibsgaard",
+   "item": "c525fa5b-439d-4be0-8d48-d69ea2bcbd79",
+   "name": "Lone Kibsgaard",
+   "fullName": "Lone Kibsgaard",
+   "country": "DK",
+   "account": "Aarhus Municipality",
+   "title": "beredskabskonsulent",
+   "verified": false
+  },
+  {
+   "key": "bech",
+   "item": "5964a547-53c0-4b7c-bf65-8391a580d6aa",
+   "name": "Lisbeth Bech-Nielsen",
+   "fullName": "Lisbeth Bech-Nielsen",
+   "country": "DK",
+   "account": "Ministry of Civil Protection and Emergency Management",
+   "title": "Minister for samfundssikkerhed og beredskab",
+   "verified": false
+  },
+  {
+   "key": "kleist",
+   "item": "5cba3eca-1162-4e48-8ca3-fa7a647b82b9",
+   "name": "Per Kleist",
+   "fullName": "Per Kleist",
+   "country": "DE",
+   "account": "Berlin Fire Department (Berufsfeuerwehr)",
+   "title": "branddirektør",
+   "verified": false
+  },
+  {
+   "key": "wergeland",
+   "item": "c142c63c-3027-4a8c-bda7-6a65b3300d1d",
+   "name": "Inge Harald Wergeland",
+   "fullName": "Inge Harald Wergeland",
+   "country": "NO",
+   "account": "Drammensregionens Brannvesen IKS",
+   "title": "afdelingschef",
+   "verified": false
+  }
+ ],
+ "appearances": [
+  {
+   "person": "engel",
+   "event": "d25",
+   "role": "panellist",
+   "topic": "Debate on the state of civil preparedness",
+   "item": "0e3e5e87-1552-4b56-aa3a-272538965195",
+   "words": "direktør for Beredskabsstyrelsen, Christine Engel Christensen"
+  },
+  {
+   "person": "lundsfryd",
+   "event": "d25",
+   "role": "panellist",
+   "topic": "Debate on the state of civil preparedness",
+   "item": "0e3e5e87-1552-4b56-aa3a-272538965195",
+   "words": "Johannes Lundsfryd Jensen, borgmester i Middelfart Kommune"
+  },
+  {
+   "person": "jva",
+   "event": "d25",
+   "role": "panellist",
+   "topic": "Panel on volunteers and civil security",
+   "item": "2de36bd6-939f-4b19-b09a-a909335076f2",
+   "words": "Jakob Vedsted Andersen, (Hovedstadens beredskab)"
+  },
+  {
+   "person": "storgaard",
+   "event": "d25",
+   "role": "speaker",
+   "topic": "Hvad parkeringskælderen gemte… (fire in a car park)",
+   "item": "fe1106a5-78b7-4b0b-96b0-ef75c69ee51e",
+   "words": "beredskabsdirektør i Beredskab Øst, Rasmus Storgaard, tirsdag eftermiddag holdt oplæg om brand i parkeringsanlæg"
+  },
+  {
+   "person": "kibsgaard",
+   "event": "d26",
+   "role": "speaker",
+   "topic": "Fra den første alarm til nødstrøm på plejehjemmet",
+   "item": "c525fa5b-439d-4be0-8d48-d69ea2bcbd79",
+   "words": "sagde Lone Kibsgaard, beredskabskonsulent i Aarhus Kommune"
+  },
+  {
+   "person": "bech",
+   "event": "d26",
+   "role": "speaker",
+   "topic": "Speech on Totalberedskab",
+   "item": "5964a547-53c0-4b7c-bf65-8391a580d6aa",
+   "words": "lød det fra ministeren for samfundssikkerhed og beredskab, Lisbeth Bech-Nielsen i sin tale til beredskabskonferencens deltagere"
+  },
+  {
+   "person": "storgaard",
+   "event": "d26",
+   "role": "speaker",
+   "topic": "Talk on fire safety after the Swiss nightclub fire",
+   "item": "eedab7ac-f435-49f4-8f75-5d271894e9b3",
+   "words": "lød det fra oplægsholderen Rasmus Storgaard, beredskabsdirektør i Beredskab Øst"
+  },
+  {
+   "person": "kleist",
+   "event": "d26",
+   "role": "speaker",
+   "topic": "Berlin uden strøm og varme",
+   "item": "5cba3eca-1162-4e48-8ca3-fa7a647b82b9",
+   "words": "På Beredskabskonferencen i Odense fortalte branddirektør Per Kleist fra Berliner Feuerwehr"
+  },
+  {
+   "person": "wergeland",
+   "event": "d26",
+   "role": "speaker",
+   "topic": "Da forstaden stod i flammer (Krokstadelva fire)",
+   "item": "c142c63c-3027-4a8c-bda7-6a65b3300d1d",
+   "words": "På Beredskabskonferencen i Odense fortalte afdelingschef Inge Harald Wergeland fra Drammensregionens Brannvesen"
+  }
+ ],
+ "presences": [
+  {
+   "event": "d24",
+   "account": "Ministry of Civil Protection and Emergency Management",
+   "country": "DK",
+   "role": "presenter",
+   "item": "b7feb44c-d685-414f-8bc7-8f3ee3a4af69",
+   "words": "Beredskabets nye minister Torsten Schack Pedersen (V) holder festtalen"
+  },
+  {
+   "event": "d24",
+   "account": "Danish Emergency Management Agency",
+   "country": "DK",
+   "role": "delegation",
+   "item": "4c168f54-ec36-4d36-8f12-67f69942d7f2",
+   "words": "så er både Beredskabsstyrelsen, Falck, Beredskabsforbundet, Rigspolitiet og mange andre beredskabsaktører også en aktiv del af Årsmødet, både som udstillere, oplægsholdere og med mange deltagere"
+  },
+  {
+   "event": "d24",
+   "account": "Danish National Police",
+   "country": "DK",
+   "role": "delegation",
+   "item": "4c168f54-ec36-4d36-8f12-67f69942d7f2",
+   "words": "så er både Beredskabsstyrelsen, Falck, Beredskabsforbundet, Rigspolitiet og mange andre beredskabsaktører også en aktiv del af Årsmødet, både som udstillere, oplægsholdere og med mange deltagere"
+  },
+  {
+   "event": "d25",
+   "account": "Ministry of Civil Protection and Emergency Management",
+   "country": "DK",
+   "role": "presenter",
+   "item": "0e3e5e87-1552-4b56-aa3a-272538965195",
+   "words": "mellem Torsten Schack Pedersen, Ministeriet for Samfundssikkerhed og Beredskab"
+  },
+  {
+   "event": "d25",
+   "account": "Danish Emergency Management Agency",
+   "country": "DK",
+   "role": "presenter",
+   "item": "0e3e5e87-1552-4b56-aa3a-272538965195",
+   "words": "direktør for Beredskabsstyrelsen, Christine Engel Christensen"
+  },
+  {
+   "event": "d25",
+   "account": "Middelfart Municipality",
+   "country": "DK",
+   "role": "presenter",
+   "item": "0e3e5e87-1552-4b56-aa3a-272538965195",
+   "words": "Johannes Lundsfryd Jensen, borgmester i Middelfart Kommune"
+  },
+  {
+   "event": "d25",
+   "account": "Greater Copenhagen Fire Department",
+   "country": "DK",
+   "role": "presenter",
+   "item": "2de36bd6-939f-4b19-b09a-a909335076f2",
+   "words": "Jakob Vedsted Andersen, (Hovedstadens beredskab)"
+  },
+  {
+   "event": "d25",
+   "account": "Beredskab Øst",
+   "country": "DK",
+   "role": "presenter",
+   "item": "fe1106a5-78b7-4b0b-96b0-ef75c69ee51e",
+   "words": "beredskabsdirektør i Beredskab Øst, Rasmus Storgaard, tirsdag eftermiddag holdt oplæg om brand i parkeringsanlæg til Danske Beredskabers årsmøde"
+  },
+  {
+   "event": "d26",
+   "account": "Danish Emergency Management Agency",
+   "country": "DK",
+   "role": "presenter",
+   "item": "5b2ad905-60d0-432c-8a03-d826ca0628ce",
+   "words": "Per Teglgaard fra Beredskabsstyrelsen"
+  },
+  {
+   "event": "d26",
+   "account": "East Jutland Fire Service",
+   "country": "DK",
+   "role": "presenter",
+   "item": "5b2ad905-60d0-432c-8a03-d826ca0628ce",
+   "words": "Sune Andersen fra Østjyllands Brandvæsen"
+  },
+  {
+   "event": "d26",
+   "account": "Frederiksborg Fire & Rescue",
+   "country": "DK",
+   "role": "presenter",
+   "item": "5b2ad905-60d0-432c-8a03-d826ca0628ce",
+   "words": "beredskabsdirektør Rikke Sønderiis, Frederiksborg Brand & Redning"
+  },
+  {
+   "event": "d26",
+   "account": "Vejle Municipality",
+   "country": "DK",
+   "role": "presenter",
+   "item": "5b2ad905-60d0-432c-8a03-d826ca0628ce",
+   "words": "beredskabsdirektør i Vejle Kommune, Thomas Dietz"
+  },
+  {
+   "event": "d26",
+   "account": "Copenhagen Municipality",
+   "country": "DK",
+   "role": "presenter",
+   "item": "5b2ad905-60d0-432c-8a03-d826ca0628ce",
+   "words": "samt repræsentant fra Københavns kommune"
+  },
+  {
+   "event": "d26",
+   "account": "Aarhus Municipality",
+   "country": "DK",
+   "role": "presenter",
+   "item": "c525fa5b-439d-4be0-8d48-d69ea2bcbd79",
+   "words": "På Beredskabskonferencen i Odense gav repræsentanter fra Aarhus Kommune, Østjyllands Brandvæsen og foreningen Virksomhedsberedskabet et indblik"
+  },
+  {
+   "event": "d26",
+   "account": "Bornholm Regional Municipality",
+   "country": "DK",
+   "role": "presenter",
+   "item": "9b26f1d6-310b-4e6f-ac83-8d8f295d2a3e",
+   "words": "Louise Lyng Bojesen, beredskabs- og miljøchef i Bornholms Regionskommune, da hun på Beredskabskonferencen i Odense fortalte"
+  },
+  {
+   "event": "d26",
+   "account": "Ministry of Civil Protection and Emergency Management",
+   "country": "DK",
+   "role": "presenter",
+   "item": "5964a547-53c0-4b7c-bf65-8391a580d6aa",
+   "words": "lød det fra ministeren for samfundssikkerhed og beredskab, Lisbeth Bech-Nielsen i sin tale til beredskabskonferencens deltagere"
+  },
+  {
+   "event": "d26",
+   "account": "Beredskab Øst",
+   "country": "DK",
+   "role": "presenter",
+   "item": "eedab7ac-f435-49f4-8f75-5d271894e9b3",
+   "words": "lød det fra oplægsholderen Rasmus Storgaard, beredskabsdirektør i Beredskab Øst"
+  },
+  {
+   "event": "d26",
+   "account": "Berlin Fire Department (Berufsfeuerwehr)",
+   "country": "DE",
+   "role": "presenter",
+   "item": "5cba3eca-1162-4e48-8ca3-fa7a647b82b9",
+   "words": "På Beredskabskonferencen i Odense fortalte branddirektør Per Kleist fra Berliner Feuerwehr"
+  },
+  {
+   "event": "d26",
+   "account": "Drammensregionens Brannvesen IKS",
+   "country": "NO",
+   "role": "presenter",
+   "item": "c142c63c-3027-4a8c-bda7-6a65b3300d1d",
+   "words": "På Beredskabskonferencen i Odense fortalte afdelingschef Inge Harald Wergeland fra Drammensregionens Brannvesen"
+  }
+ ]
+}

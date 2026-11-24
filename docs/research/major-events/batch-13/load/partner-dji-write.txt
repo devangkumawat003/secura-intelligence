@@ -1,0 +1,11 @@
+WRITE
+partner DJI → account [09ce7228-7697-48b5-b90c-e183cec47e09]
+FOUND event dSTTH26: Secutech Thailand 2026 [4d992cb3-1d7e-4da0-a08d-cabe3e684a57] · from "Secutech Thailand"
+  LEFT OUT role dSTTH26: "presenter" (not a role the app stores)
+  CREATE person Peerada Lertjullajitt → [9ba60e5c-01f5-4271-af82-e9e85c1aa287] @ DJI · page 933c9b32
+    ADDED appearance Peerada Lertjullajitt as speaker (kept) · "DJI Enterprise | Smarter Security Patrol: Automated Monitoring with DJ"
+
+WRITE SUMMARY: 1 editions in the file · loaded 1 (new series 0, joined an existing series 1: Secutech Thailand) · presences 0 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 1
+
+LEFT OUT (listed, not loaded):
+dSTTH26 "Secutech Thailand": LEFT OUT role dSTTH26: "presenter" (not a role the app stores)

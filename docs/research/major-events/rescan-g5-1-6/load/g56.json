@@ -1,0 +1,139 @@
+{
+ "events": [
+  {
+   "key": "b26",
+   "item": "bb779389-6a13-498d-99bb-e86d22f5cbce",
+   "name": "Björgun",
+   "year": 2026,
+   "country": "IS"
+  },
+  {
+   "key": "p24",
+   "item": "4cc0b6c5-3845-4f71-9e1f-c471724c15a3",
+   "name": "PELASTUSPALVELUSEMINAARI 32",
+   "year": 2024,
+   "country": "FI",
+   "join": true
+  },
+  {
+   "key": "f24",
+   "item": "ca134e51-119f-4015-bf22-eb8c9dd2a023",
+   "name": "Fagforbundets årlige brannkonferanse",
+   "year": 2024,
+   "country": "NO"
+  }
+ ],
+ "people": [
+  {
+   "key": "b26-1",
+   "item": "1f1e871f-5047-4879-8b60-111732ac3dd8",
+   "name": "Peter Hwan Lajgaard",
+   "fullName": "Peter Hwan Lajgaard",
+   "country": "DK",
+   "account": "Danish Emergency Management Agency",
+   "titleWords": "commissioned officer (captain)",
+   "title": "commissioned officer (captain)",
+   "verified": true
+  },
+  {
+   "key": "b26-2",
+   "item": "1f1e871f-5047-4879-8b60-111732ac3dd8",
+   "name": "Seamus Bradley",
+   "fullName": "Seamus Bradley",
+   "country": "IE",
+   "account": "Donegal Mountain Rescue Team",
+   "titleWords": "team leader",
+   "title": "team leader",
+   "verified": true
+  },
+  {
+   "key": "b26-3",
+   "item": "1f1e871f-5047-4879-8b60-111732ac3dd8",
+   "name": "Keir Rutherford",
+   "fullName": "Keir Rutherford",
+   "country": "GB",
+   "account": "London Ambulance Service NHS Trust",
+   "titleWords": "Advanced Paramedic Practitioner in Critical Care",
+   "title": "Advanced Paramedic Practitioner in Critical Care",
+   "verified": true
+  },
+  {
+   "key": "p24-5",
+   "item": "4cc0b6c5-3845-4f71-9e1f-c471724c15a3",
+   "name": "Jani Kareinen",
+   "fullName": "Jani Kareinen",
+   "country": "FI",
+   "account": "Etelä-Karjalan hyvinvointialue",
+   "titleWords": "Pelastusjohtaja",
+   "title": "Pelastusjohtaja",
+   "verified": false
+  },
+  {
+   "key": "p24-6",
+   "item": "4cc0b6c5-3845-4f71-9e1f-c471724c15a3",
+   "name": "Antte Lauhamaa",
+   "fullName": "Antte Lauhamaa",
+   "country": "FI",
+   "account": "Lapland Police Department",
+   "titleWords": "Vanhempi konstaapeli",
+   "title": "Vanhempi konstaapeli",
+   "verified": false
+  },
+  {
+   "key": "f24-10",
+   "item": "75aefde1-5378-414d-aa88-f43c314288a9",
+   "name": "Stine Ohrvik",
+   "fullName": "Stine Ohrvik",
+   "country": "NO",
+   "account": "Årdal brannvesen",
+   "titleWords": "innsatsleder",
+   "title": "innsatsleder",
+   "verified": false
+  }
+ ],
+ "appearances": [
+  {
+   "person": "b26-1",
+   "event": "b26",
+   "role": "speaker",
+   "item": "1f1e871f-5047-4879-8b60-111732ac3dd8",
+   "words": "Peter Hwan Lajgaard 53y old commissioned officer (captain) at DEMA Danish Emergency Management Agency"
+  },
+  {
+   "person": "b26-2",
+   "event": "b26",
+   "role": "speaker",
+   "item": "1f1e871f-5047-4879-8b60-111732ac3dd8",
+   "words": "Seamus Bradley Seamus Bradley has actively involved in Mountain Rescue in Ireland since 1993. Operationally he has been the team leader of the North West Mountain Rescue Team and the Donegal Mountain Rescue Team"
+  },
+  {
+   "person": "b26-3",
+   "event": "b26",
+   "role": "speaker",
+   "item": "1f1e871f-5047-4879-8b60-111732ac3dd8",
+   "words": "Keir Rutherford I have worked in the ambulance service since 2004 and for the last 11 years I have worked as an Advanced Paramedic Practitioner in Critical Care with the London Ambulance Service NHS Trust"
+  },
+  {
+   "person": "p24-5",
+   "event": "p24",
+   "role": "speaker",
+   "item": "4cc0b6c5-3845-4f71-9e1f-c471724c15a3",
+   "words": "Pelastusjohtaja Jani Kareinen"
+  },
+  {
+   "person": "p24-6",
+   "event": "p24",
+   "role": "speaker",
+   "item": "4cc0b6c5-3845-4f71-9e1f-c471724c15a3",
+   "words": "Antte Lauhamaa, Lapin poliisilaitos"
+  },
+  {
+   "person": "f24-10",
+   "event": "f24",
+   "role": "speaker",
+   "item": "75aefde1-5378-414d-aa88-f43c314288a9",
+   "words": "Stine Ohrvik, innsatsleder, Årdal Brannvesen"
+  }
+ ],
+ "presences": []
+}

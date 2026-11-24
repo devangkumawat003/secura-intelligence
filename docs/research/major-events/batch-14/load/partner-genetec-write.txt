@@ -1,0 +1,11 @@
+WRITE
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+FOUND event r25: 2025 [99bad8e9-7207-4560-bdb5-5a6bbff6d94f] · from "Romanian Security Summit"
+  ADDED presence Genetec as exhibitor · page a8ed7a66: "Genetec · https://www.genetec.com/" (kept)
+  CREATE person Bogdan Gavril → [c921d6a8-6dce-4e64-9ed1-c9e27698bd72] @ Genetec as "Account Executive" · page 0e1399fe
+    ADDED appearance Bogdan Gavril as panellist (kept) · "Bogdan Gavril · Account Executive · Genetec"
+FOUND event b26: 2026 [84d893c4-8e77-43c7-9d1e-03769ba29d93] · from "Bulgarian Security Summit"
+  LINK person Bogdan Gavril → [c921d6a8-6dce-4e64-9ed1-c9e27698bd72] (already at Genetec)
+    ADDED appearance Bogdan Gavril as speaker (kept) · "Bogdan Gavril · Account Executive | Genetec · Genetec"
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: Romanian Security Summit; Bulgarian Security Summit) · presences exhibitor 1 · people 1 new, 1 linked · appearances panellist 1, speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0

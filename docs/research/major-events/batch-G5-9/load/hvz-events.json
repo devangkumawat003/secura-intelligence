@@ -1,0 +1,39 @@
+{
+ "events": [
+  { "key": "h24", "item": "31937de8-26ef-460b-9c7c-43012e630bd8", "name": "jesenski stručni skup Hrvatske vatrogasne zajednice", "year": 2024, "city": "Vučevica", "country": "HR" },
+  { "key": "h25", "item": "70f3b23f-1153-4632-86bf-733a7eaebf4d", "name": "jesenski stručni skup Hrvatske vatrogasne zajednice", "year": 2025, "city": "Vučevica", "country": "HR" },
+  { "key": "h26", "item": "cf350e1a-befd-4898-8ed2-7da8fa74a5de", "name": "jesenski stručni skup Hrvatske vatrogasne zajednice", "year": 2026, "city": "Vučevica", "country": "HR" },
+  { "key": "h27", "item": "f4efdd84-b88f-47fa-b8ff-2c9789b2901e", "name": "jesenski stručni skup Hrvatske vatrogasne zajednice", "year": 2027, "country": "HR" }
+ ],
+ "people": [
+  { "key": "petkovicek", "item": "b339d20d-3f29-4d80-ba0c-35939745e7ce", "name": "Siniša Petkoviček", "fullName": "Siniša Petkoviček", "country": "HR", "account": "Croatian Firefighting Association", "verified": false },
+  { "key": "kecman", "item": "b339d20d-3f29-4d80-ba0c-35939745e7ce", "name": "Petar Kecman", "fullName": "Petar Kecman", "country": "HR", "account": "Zagreb Public Fire Brigade", "verified": false },
+  { "key": "radunic", "item": "b339d20d-3f29-4d80-ba0c-35939745e7ce", "name": "Zoran Radunić", "fullName": "Zoran Radunić", "country": "HR", "account": "Split Public Fire Brigade", "title": "regionalni i županijski koordinator UAS", "titleWords": "Zoran Radunić – JVP Grada Split (regionalni i županijski koordinator UAS", "verified": false },
+  { "key": "molc", "item": "7749f0d1-475e-44e9-bf6f-c1b91861d164", "name": "Jasna Molc", "fullName": "Jasna Molc", "country": "HR", "account": "Croatian Forests", "title": "Rukovoditeljica Službe za ekologiju i zaštitu šuma", "titleWords": "Jasna Molc; Rukovoditeljica Službe za ekologiju i zaštitu šuma, Hrvatske šume d.o.o.", "verified": false },
+  { "key": "tropp", "item": "5de670f2-b82a-4888-9cad-2bc023a78ddb", "name": "Mateo Tropp", "fullName": "Mateo Tropp", "country": "HR", "account": "Karlovac Public Fire Brigade", "verified": false }
+ ],
+ "appearances": [
+  { "person": "petkovicek", "event": "h24", "role": "speaker", "topic": "Dronovi u vatrogastvu", "item": "b339d20d-3f29-4d80-ba0c-35939745e7ce", "words": "Siniša Petkoviček – HVZ" },
+  { "person": "kecman", "event": "h24", "role": "speaker", "topic": "Dronovi u vatrogastvu", "item": "b339d20d-3f29-4d80-ba0c-35939745e7ce", "words": "Petar Kecman – JVP Grada Zagreba (državni koordinator UAS)" },
+  { "person": "radunic", "event": "h24", "role": "speaker", "topic": "Dronovi u vatrogastvu", "item": "b339d20d-3f29-4d80-ba0c-35939745e7ce", "words": "Zoran Radunić – JVP Grada Split (regionalni i županijski koordinator UAS" },
+  { "person": "molc", "event": "h24", "role": "speaker", "topic": "Razvoj sustava video nadzora", "item": "7749f0d1-475e-44e9-bf6f-c1b91861d164", "words": "Jasna Molc; Rukovoditeljica Službe za ekologiju i zaštitu šuma, Hrvatske šume d.o.o." },
+  { "person": "tropp", "event": "h25", "role": "speaker", "topic": "Odbor za spašavanje i nove tehnologije CTIF-a", "item": "5de670f2-b82a-4888-9cad-2bc023a78ddb", "words": "Mateo Tropp- JVP Karlovac" }
+ ],
+ "presences": [
+  { "event": "h24", "account": "Croatian Firefighting Association", "country": "HR", "role": "organiser", "item": "31937de8-26ef-460b-9c7c-43012e630bd8", "words": "Hrvatska vatrogasna zajednica organizira u partnerstvu s Vatrogasnom zajednicom Slovenije 14. jesenski stručni skup Hrvatske vatrogasne zajednice" },
+  { "event": "h24", "account": "Firefighting Association of Slovenia", "country": "SI", "role": "organiser", "item": "31937de8-26ef-460b-9c7c-43012e630bd8", "words": "a u partnerstvu s Vatrogasnom zajednicom Slovenije, organizira 14. jesenski stručni skup Hrvatske vatrogasne zajednice" },
+  { "event": "h24", "account": "Firefighting Association of Slovenia", "country": "SI", "role": "presenter", "item": "0f574df4-bdfb-4e99-b824-4a5d214d2f56", "words": "Demonstracija rada i opasnosti rada s motornom pilom- Gasilska zveza Slovenije (GZS) i Uprava Republike Slovenije za zaščito in reševanje (URSZR)" },
+  { "event": "h24", "account": "Administration for Civil Protection and Disaster Relief", "country": "SI", "role": "presenter", "item": "0f574df4-bdfb-4e99-b824-4a5d214d2f56", "words": "Demonstracija rada i opasnosti rada s motornom pilom- Gasilska zveza Slovenije (GZS) i Uprava Republike Slovenije za zaščito in reševanje (URSZR)" },
+  { "event": "h24", "account": "Croatian Firefighting Association", "country": "HR", "role": "presenter", "item": "b339d20d-3f29-4d80-ba0c-35939745e7ce", "words": "Siniša Petkoviček – HVZ" },
+  { "event": "h24", "account": "Zagreb Public Fire Brigade", "country": "HR", "role": "presenter", "item": "b339d20d-3f29-4d80-ba0c-35939745e7ce", "words": "Petar Kecman – JVP Grada Zagreba (državni koordinator UAS)" },
+  { "event": "h24", "account": "Split Public Fire Brigade", "country": "HR", "role": "presenter", "item": "b339d20d-3f29-4d80-ba0c-35939745e7ce", "words": "Zoran Radunić – JVP Grada Split (regionalni i županijski koordinator UAS" },
+  { "event": "h24", "account": "Croatian Forests", "country": "HR", "role": "presenter", "item": "7749f0d1-475e-44e9-bf6f-c1b91861d164", "words": "Jasna Molc; Rukovoditeljica Službe za ekologiju i zaštitu šuma, Hrvatske šume d.o.o." },
+  { "event": "h24", "account": "Split-Dalmatia County", "country": "HR", "role": "delegation", "item": "a352dcfb-433f-4238-9626-90ad58c2222d", "words": "župan Splitsko-dalmatinske županije Blaženko Boban" },
+  { "event": "h25", "account": "Split Public Fire Brigade", "country": "HR", "role": "presenter", "item": "5de670f2-b82a-4888-9cad-2bc023a78ddb", "words": "Demonstracija gašenja šumskog požara- vatrogasna vježba sa zračnim snagama | HVZ, JVP Split" },
+  { "event": "h25", "account": "Karlovac Public Fire Brigade", "country": "HR", "role": "presenter", "item": "5de670f2-b82a-4888-9cad-2bc023a78ddb", "words": "Mateo Tropp- JVP Karlovac" },
+  { "event": "h26", "account": "Split-Dalmatia County", "country": "HR", "role": "organiser", "item": "f4efdd84-b88f-47fa-b8ff-2c9789b2901e", "words": "Skup je održan u organizaciji Hrvatske vatrogasne zajednice, Splitsko-dalmatinske županije" },
+  { "event": "h26", "account": "Austrian Fire Brigades Association", "country": "AT", "role": "organiser", "item": "cf350e1a-befd-4898-8ed2-7da8fa74a5de", "words": "Partner ovogodišnjeg stručnog skupa je Vatrogasna zajednica Austrije - Österreichischer Bundesfeuerwehrverband (ÖBFV)." },
+  { "event": "h26", "account": "Croatian Mountain Rescue Service", "country": "HR", "role": "presenter", "item": "c48cec2a-54c4-4e8c-87d4-022fddd5b3ba", "words": "Organizacija potrage za nestalim osobama u HGSS-u Dalibor Bjelić / Jurica Čatipović" },
+  { "event": "h26", "account": "Trogir Public Fire Brigade", "country": "HR", "role": "presenter", "item": "c48cec2a-54c4-4e8c-87d4-022fddd5b3ba", "words": "primjeru suradnje JVP Trogir i Muzeja grada Trogira Marin Buble / Joško Bašić" }
+ ]
+}

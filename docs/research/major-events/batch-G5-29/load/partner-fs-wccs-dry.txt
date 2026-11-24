@@ -1,0 +1,11 @@
+DRY RUN
+partner FS Systems → account [4dcdb2f2-10e9-44bb-b375-8e03f77999bb]
+event f25: "Western Cape Cluster Seminar" 2025 ZA (no dates) · page 546400ef · joins series "Western Cape Cluster Seminar" (named in the file)
+  presence FS Systems as presenter · page 546400ef: "Mr. Witbooi from FS Systems presented the latest developments in drone applicati"
+  person Alistair Witbooi: EXISTS at FS Systems [faab4b57-a480-4c84-8a1b-2d5a87f04be9] → link · appears as speaker: Drone Technology · page 546400ef
+event f26: "WESTERN CAPE CAMPROSA CLUSTER MEETING" 2026 ZA (no dates) · page 0b386cb0 · joins series "Western Cape Cluster Seminar" (named in the file)
+  presence FS Systems as presenter · page 0b386cb0: "FS Systems – Alistair Witbooi &amp; Robert Peacock"
+  person Alistair Witbooi: EXISTS at FS Systems [faab4b57-a480-4c84-8a1b-2d5a87f04be9] → link · appears as speaker: Drone technology and operational functionality. · page 0b386cb0
+  person Robert Peacock: EXISTS at FS Systems [68375e55-bc67-4872-9a6f-aa16463040c8] → link · appears as speaker: Drone technology and operational functionality. · page 0b386cb0
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: Western Cape Cluster Seminar) · presences presenter 2 · people 0 new, 3 linked · appearances speaker 3 · contact only 0 · held 0 · skipped/failed 0 · left out 0

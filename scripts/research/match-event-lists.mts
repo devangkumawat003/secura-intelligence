@@ -13,6 +13,8 @@ const args = process.argv.slice(2);
 const flag = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
 const idsFile = flag("--ids");
 const jsonOut = flag("--json");
+// --all: every DFR account, any tier (owner, 18 Nov 2026: events count all our accounts, the tier list keeps changing).
+const ALL_DFR = args.includes("--all");
 const ids = [
   ...args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--ids" && args[i - 1] !== "--json"),
   ...(idsFile ? fs.readFileSync(idsFile, "utf8").split(/\s+/).filter((x) => /^[0-9a-f-]{36}$/.test(x)) : []),
@@ -22,7 +24,7 @@ if (!ids.length) { console.error("give saved page ids"); process.exit(1); }
 const db = jobDb();
 const { readSnapshot } = await import("@/modules/extraction/server");
 
-type Target = { accountId: string; name: string; group: "ssp" | "partner" | "priority partner" | "dfr tier 1-2"; country: string | null; domain: string | null; terms: string[] };
+type Target = { accountId: string; name: string; group: "ssp" | "partner" | "priority partner" | "dfr"; country: string | null; domain: string | null; terms: string[] };
 
 async function all<T>(q: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {
   const out: T[] = [];
@@ -40,7 +42,10 @@ const ssp = await all<{ id: string; canonical_name: string; country_code: string
 const partners = await all<{ account_id: string; is_priority: boolean; account: { canonical_name: string; country_code: string | null; domain: string | null; merged_into_id: string | null } | null }>((f, t) =>
   db.from("partner").select("account_id, is_priority, account:account_id(canonical_name, country_code, domain, merged_into_id)").range(f, t) as never);
 const dfr = await all<{ account_id: string; canonical_name: string; country_code: string | null; domain: string | null }>((f, t) =>
-  db.from("v_dfr_account_profile").select("account_id, canonical_name, country_code, domain").in("tier", [1, 2]).range(f, t) as never);
+  (ALL_DFR
+    ? db.from("v_dfr_account_profile").select("account_id, canonical_name, country_code, domain").not("account_id", "is", null) // any tier, unscored too
+    : db.from("v_dfr_account_profile").select("account_id, canonical_name, country_code, domain").in("tier", [1, 2])
+  ).order("account_id").range(f, t) as never);
 
 const targets = new Map<string, Target>();
 const add = (accountId: string, name: string, group: Target["group"], country: string | null, domain: string | null) => {
@@ -49,7 +54,7 @@ const add = (accountId: string, name: string, group: Target["group"], country: s
 for (const p of partners) if (p.account && !p.account.merged_into_id && !/^(flytbase|unassigned)/i.test(p.account.canonical_name))
   add(p.account_id, p.account.canonical_name, p.is_priority ? "priority partner" : "partner", p.account.country_code, p.account.domain);
 for (const a of ssp) add(a.id, a.canonical_name, "ssp", a.country_code, a.domain);
-for (const a of dfr) add(a.account_id, a.canonical_name, "dfr tier 1-2", a.country_code, a.domain);
+for (const a of dfr) add(a.account_id, a.canonical_name, "dfr", a.country_code, a.domain);
 
 // The alias table is read in chunks (the id list is long).
 const aliases: Array<{ account_id: string; alias: string }> = [];
@@ -98,9 +103,9 @@ for (const id of ids) {
   }
   console.log(`=== ${id} ${it.url ?? ""} · ${raw.length} chars · ${n} candidates`);
 }
-const order = { "priority partner": 0, ssp: 1, partner: 2, "dfr tier 1-2": 3 } as Record<string, number>;
+const order = { "priority partner": 0, ssp: 1, partner: 2, "dfr": 3 } as Record<string, number>;
 hits.sort((a, b) => a.page.localeCompare(b.page) || (order[a.group] ?? 9) - (order[b.group] ?? 9) || a.name.localeCompare(b.name));
 for (const h of hits) console.log(`${h.page.slice(0, 8)} [${h.group}] ${h.name}${h.country ? ` (${h.country})` : ""} ← "${h.matched}" (${h.via}) … ${h.words}`);
-console.log(`\n${targets.size} accounts checked (${ssp.length} SSP, ${partners.length} partner rows, ${dfr.length} Tier 1-2 DFR) · ${hits.length} candidates on ${ids.length} pages. Candidates only: confirm each on the page before loading.`);
+console.log(`\n${targets.size} accounts checked (${ssp.length} SSP, ${partners.length} partner rows, ${dfr.length} DFR, ${ALL_DFR ? "every tier" : "Tier 1-2"}) · ${hits.length} candidates on ${ids.length} pages. Candidates only: confirm each on the page before loading.`);
 if (jsonOut) fs.writeFileSync(jsonOut, JSON.stringify(hits, null, 1));
 process.exit(0);

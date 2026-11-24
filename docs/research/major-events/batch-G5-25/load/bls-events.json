@@ -1,0 +1,22 @@
+{ "events": [
+  { "key": "b24", "item": "604e0cef-137a-426b-aaf9-f6278d5c1871", "name": "Brightlands Symposium", "year": 2024, "city": "Maastricht", "country": "NL" },
+  { "key": "b25", "item": "84e916b7-1cac-46d2-9a4d-754b3a7bb5db", "name": "Brightlands Symposium", "year": 2025, "city": "Maastricht", "country": "NL" },
+  { "key": "b26", "item": "83ff1da5-46e2-47b5-80a2-beb987d8acc4", "name": "Brightlands Symposium", "year": 2026, "city": "Born", "country": "NL" }
+ ],
+ "people": [
+  { "key": "gosen", "item": "83ff1da5-46e2-47b5-80a2-beb987d8acc4", "name": "Bart Gosen", "fullName": "Bart Gosen", "country": "NL", "account": "Netherlands Police", "titleWords": "Bart Gosen, Directeur strategie en innovatie, Politie, Staf Korpsleiding Den Haag", "title": "Directeur strategie en innovatie, Staf Korpsleiding", "verified": true },
+  { "key": "boswijk", "item": "83ff1da5-46e2-47b5-80a2-beb987d8acc4", "name": "Derk Boswijk", "fullName": "Derk Boswijk", "country": "NL", "account": "Ministry of Defence", "titleWords": "Derk Boswijk, Staatssecretaris van Defensie", "title": "Staatssecretaris van Defensie", "verified": true },
+  { "key": "satijn", "item": "84e916b7-1cac-46d2-9a4d-754b3a7bb5db", "name": "Stephan Satijn", "fullName": "Stephan Satijn", "country": "NL", "account": "Province of Limburg", "titleWords": "Stephan Satijn, Gedeputeerde Provincie Limburg", "title": "Gedeputeerde", "verified": false }
+ ],
+ "appearances": [
+  { "person": "gosen", "event": "b26", "role": "speaker", "topic": "Brightlands Symposium 2026: Europa in beweging: innovatie in een veranderende wereld", "item": "83ff1da5-46e2-47b5-80a2-beb987d8acc4", "words": "Bart Gosen, Directeur strategie en innovatie, Politie, Staf Korpsleiding Den Haag" },
+  { "person": "boswijk", "event": "b26", "role": "speaker", "topic": "Keynote door Staatssecretaris Derk Boswijk", "item": "83ff1da5-46e2-47b5-80a2-beb987d8acc4", "words": "Derk Boswijk, Staatssecretaris van Defensie, over de veranderende veiligheidssituatie" },
+  { "person": "satijn", "event": "b25", "role": "speaker", "topic": "Brightlands TEFAF Symposium 2025: closing words", "item": "84e916b7-1cac-46d2-9a4d-754b3a7bb5db", "words": "Stephan Satijn, Gedeputeerde Provincie Limburg, sloot treffend af" }
+ ],
+ "presences": [
+  { "event": "b26", "account": "Netherlands Police", "country": "NL", "role": "presenter", "item": "83ff1da5-46e2-47b5-80a2-beb987d8acc4", "words": "Bart Gosen, Directeur strategie en innovatie, Politie, Staf Korpsleiding Den Haag" },
+  { "event": "b26", "account": "Ministry of Defence", "country": "NL", "role": "presenter", "item": "83ff1da5-46e2-47b5-80a2-beb987d8acc4", "words": "Derk Boswijk, Staatssecretaris van Defensie, over de veranderende veiligheidssituatie" },
+  { "event": "b26", "account": "Ministry of Defence", "country": "NL", "role": "organiser", "item": "3310278d-ac65-4094-baad-fae6b5818e80", "words": "Het symposium werd georganiseerd in samenwerking met het Ministerie van Defensie, LIOF en de Provincie Limburg." },
+  { "event": "b26", "account": "Province of Limburg", "country": "NL", "role": "organiser", "item": "3310278d-ac65-4094-baad-fae6b5818e80", "words": "Het symposium werd georganiseerd in samenwerking met het Ministerie van Defensie, LIOF en de Provincie Limburg." },
+  { "event": "b25", "account": "Province of Limburg", "country": "NL", "role": "presenter", "item": "84e916b7-1cac-46d2-9a4d-754b3a7bb5db", "words": "Stephan Satijn, Gedeputeerde Provincie Limburg, sloot treffend af" }
+ ] }

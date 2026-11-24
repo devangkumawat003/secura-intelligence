@@ -1,0 +1,20 @@
+{ "events": [
+  { "key": "a24", "item": "f324c533-0265-48aa-bfe5-8d73e4db1b47", "name": "pelastustoimen ajankohtaispäivillä", "join": true, "year": 2024, "city": "Helsinki", "country": "FI" },
+  { "key": "a25", "item": "00751ee7-2a80-4740-998d-8c801967918c", "name": "Pelastustoimen ajankohtaispäivillä", "join": true, "year": 2025, "city": "Mikkeli", "country": "FI" },
+  { "key": "a26", "item": "1e5b0549-9978-4973-97c5-36c5959aef56", "name": "Pelastustoimen ajankohtaispäivät", "year": 2026, "city": "Pori", "country": "FI" } ],
+ "people": [
+  { "key": "pekki", "item": "1e5b0549-9978-4973-97c5-36c5959aef56", "name": "Jaakko Pekki", "fullName": "Jaakko Pekki", "country": "FI", "account": "National Emergency Supply Agency", "titleWords": "Jaakko Pekki, Huoltovarmuuskeskus", "title": "Huoltovarmuuskeskus", "verified": true },
+  { "key": "inna", "item": "1e5b0549-9978-4973-97c5-36c5959aef56", "name": "Lauri Inna", "fullName": "Lauri Inna", "country": "FI", "account": "Pori", "titleWords": "Lauri Inna, Porin kaupunginjohtaja", "title": "kaupunginjohtaja", "verified": true } ],
+ "appearances": [
+  { "person": "pekki", "event": "a26", "role": "speaker", "topic": "Kumppanuudet ja verkostot – kohti kokonaisvaltaista turvallisuutta", "item": "1e5b0549-9978-4973-97c5-36c5959aef56", "words": "9.30–10.00 Kumppanuudet ja verkostot – kohti kokonaisvaltaista turvallisuutta\nJaakko Pekki, Huoltovarmuuskeskus" },
+  { "person": "inna", "event": "a26", "role": "speaker", "topic": "Johdatus varautumiseen", "item": "1e5b0549-9978-4973-97c5-36c5959aef56", "words": "08.35–8.50 Johdatus varautumiseen\nLauri Inna, Porin kaupunginjohtaja" } ],
+ "presences": [
+  { "event": "a25", "account": "Ministry of the Interior", "country": "FI", "role": "presenter", "item": "00751ee7-2a80-4740-998d-8c801967918c", "words": "Palkinnon jakoivat sisäministeriön pelastusylijohtaja Kimmo Kohvakka" },
+  { "event": "a25", "account": "Mikkeli", "country": "FI", "role": "presenter", "item": "e81c7fd1-2095-4bba-b2a4-ead98db415de", "words": "Kaupunginjohtajan puhe pelastustoimen ajankohtaispäivillä 17.9.2025" },
+  { "event": "a26", "account": "Ministry of the Interior", "country": "FI", "role": "organiser", "item": "23488437-eb1b-41d1-b820-b129d73d3d69", "words": "Tilaisuuden järjestävät yhteistyössä sisäministeriö ja Satakunnan pelastuslaitos." },
+  { "event": "a26", "account": "Satakunta Rescue Department", "country": "FI", "role": "organiser", "item": "23488437-eb1b-41d1-b820-b129d73d3d69", "words": "Tilaisuuden järjestävät yhteistyössä sisäministeriö ja Satakunnan pelastuslaitos." },
+  { "event": "a26", "account": "North Ostrobothnia Rescue Department", "country": "FI", "role": "presenter", "item": "1e5b0549-9978-4973-97c5-36c5959aef56", "words": "Petteri Jokelainen – Pohjois-Pohjanmaan pelastuslaitos" },
+  { "event": "a26", "account": "South Karelia Rescue Department", "country": "FI", "role": "presenter", "item": "1e5b0549-9978-4973-97c5-36c5959aef56", "words": "Heidi Huuskonen, Etelä-Karjalan pelastuslaitos" },
+  { "event": "a26", "account": "National Emergency Supply Agency", "country": "FI", "role": "presenter", "item": "1e5b0549-9978-4973-97c5-36c5959aef56", "words": "Jaakko Pekki, Huoltovarmuuskeskus" },
+  { "event": "a26", "account": "Finnish Defence Forces Logistics Command", "country": "FI", "role": "presenter", "item": "1e5b0549-9978-4973-97c5-36c5959aef56", "words": "Timo Heiskanen, Puolustusvoimien logistiikkalaitoksen esikunta" },
+  { "event": "a26", "account": "Pori", "country": "FI", "role": "presenter", "item": "1e5b0549-9978-4973-97c5-36c5959aef56", "words": "Lauri Inna, Porin kaupunginjohtaja" } ] }

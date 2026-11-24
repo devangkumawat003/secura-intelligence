@@ -4,7 +4,7 @@
  * Each row: the saved page ("item") must exist, its words must be on the saved text (checkQuote) and the value must be
  * written in the words (events/rules/figures.ts), or the row is skipped and reported. An "event" row (edition not in the
  * app yet) finds the series' edition of that year, or adds it to that series (create_edition from a mention on the page); a page that
- * would land on another series is skipped. Every figure is written Pending review (add_edition_figure).
+ * would land on another series is skipped. Every figure is written kept (add_edition_figure).
  *   npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/load-edition-figures.mts <figures.json…> [--write]
  */
 import fs from "node:fs";
@@ -105,4 +105,4 @@ for (const f of figs) {
   written++;
 }
 console.log(report.join("\n"));
-console.log(`\n${figs.length} figures · ${ok} pass the checks · ${skipped} skipped${WRITE ? ` · ${written} written Pending review` : " · dry run (add --write)"}`);
+console.log(`\n${figs.length} figures · ${ok} pass the checks · ${skipped} skipped${WRITE ? ` · ${written} written kept` : " · dry run (add --write)"}`);

@@ -1,0 +1,10 @@
+WRITE
+partner Securiton → account [730533f9-e71a-4511-9057-734a069755e2]
+FOUND event s25: 2025 [81a84df0-a2b8-42d7-a92f-56bf7d50d316] · from "European Police Congress"
+  ADDED presence Securiton as exhibitor (booth No. 5) · page 872b6746: "No. 5 10,5m2 Securiton" (kept)
+FOUND event s25b: 2025 [81a84df0-a2b8-42d7-a92f-56bf7d50d316] · from "European Police Congress"
+  ADDED presence Securiton as presenter · page 46d912ad: "Henry Weinert, Sales of Specialised Security Solutions, Securiton" (kept)
+  CREATE person Henry Weinert → [c9574cec-5453-45c9-9b1f-7bd0251cf410] @ Securiton as "Sales of Specialised Security Solutions" · page 46d912ad
+    ADDED appearance Henry Weinert as speaker (kept) · "EU-CIP Emilia Gugliandolo, Senior Researcher at Engineerin Project Coo"
+
+WRITE SUMMARY: 2 editions in the file · loaded 2 (new series 0, joined an existing series 2: European Police Congress) · presences exhibitor 1, presenter 1 · people 1 new, 0 linked · appearances speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0

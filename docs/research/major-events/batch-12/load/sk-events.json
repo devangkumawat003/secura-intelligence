@@ -1,0 +1,21 @@
+{
+ "events": [
+  { "key": "sk25", "item": "219027bf-8d43-4457-814b-3254d02b65b1", "name": "Sikringskonferansen", "year": 2025, "city": "Oslo", "country": "NO", "start": "2025-10-21", "end": "2025-10-22" },
+  { "key": "sk26", "item": "9f900d9d-864d-46f4-b681-56ced67eaa63", "name": "Sikringskonferansen", "year": 2026, "city": "Oslo", "country": "NO", "start": "2026-10-20", "end": "2026-10-21" },
+  { "key": "sk27", "item": "ece8a323-2a4b-445a-9696-7b3ef0b16a5e", "name": "Sikringskonferansen", "year": 2027, "city": "Oslo", "country": "NO", "start": "2027-10-19", "end": "2027-10-20" }
+ ],
+ "people": [
+  { "key": "kristoffersen", "item": "219027bf-8d43-4457-814b-3254d02b65b1", "name": "Eirik Kristoffersen", "fullName": "Eirik Kristoffersen", "country": "NO", "account": "Norwegian Armed Forces", "titleWords": "forsvarssjef", "title": "Chief of Defence (forsvarssjef)", "verified": false },
+  { "key": "engh", "item": "219027bf-8d43-4457-814b-3254d02b65b1", "name": "Inga Bejer Engh", "fullName": "Inga Bejer Engh", "country": "NO", "account": "Norwegian Police Security Service (PST)", "titleWords": "assisterende sjef PST", "title": "Deputy Head (assisterende sjef), PST", "verified": false }
+ ],
+ "appearances": [
+  { "person": "kristoffersen", "event": "sk25", "role": "speaker", "topic": "Trygghet i usikre tider", "item": "219027bf-8d43-4457-814b-3254d02b65b1", "words": "Trygghet i usikre tider v/ forsvarssjef Eirik Kristoffersen" },
+  { "person": "engh", "event": "sk25", "role": "speaker", "topic": "Trusselen fra statlige aktører i Norge", "item": "219027bf-8d43-4457-814b-3254d02b65b1", "words": "Trusselen fra statlige aktører i Norge v/ Inga Bejer Engh, assisterende sjef PST" }
+ ],
+ "presences": [
+  { "event": "sk25", "account": "Norwegian Police Shared Services (PFT)", "country": "NO", "role": "presenter", "item": "219027bf-8d43-4457-814b-3254d02b65b1", "words": "Fra analyse til gjennomføring - effektiv fysisk sikring i Politiet v/ Åsmund Brokke, Politiets fellestjenester" },
+  { "event": "sk25", "account": "Norwegian Directorate for Civil Protection (DSB)", "country": "NO", "role": "presenter", "item": "219027bf-8d43-4457-814b-3254d02b65b1", "words": "Ny tid for dekning v/ Ståle Skudal, Direktoratet for samfunnssikkerhet og beredskap" },
+  { "event": "sk25", "account": "Norwegian Armed Forces", "country": "NO", "role": "presenter", "item": "219027bf-8d43-4457-814b-3254d02b65b1", "words": "Risikovurdering – enkle verktøy og kompetanseheving v/ Truls Hoel, Forsvarets sikkerhetsavdeling" },
+  { "event": "sk26", "account": "Norwegian Water Resources and Energy Directorate (NVE)", "country": "NO", "role": "presenter", "item": "9f900d9d-864d-46f4-b681-56ced67eaa63", "words": "Beskyttelsesevne går foran forsyningsevne – trusselperspektiver og sikkerhetsarbeid i kraftforsyningen Morten Groven, Norges vassdrags- og energidirektorat (NVE)" }
+ ]
+}

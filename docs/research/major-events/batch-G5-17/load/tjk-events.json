@@ -1,0 +1,241 @@
+{
+ "events": [
+  {
+   "key": "t24",
+   "item": "fb1db376-f33f-49df-89cc-9af99bb2a1d8",
+   "name": "Tilanne- ja valmiuskeskusseminaari",
+   "join": true,
+   "year": 2024,
+   "city": "Helsinki",
+   "country": "FI"
+  },
+  {
+   "key": "t25",
+   "item": "4445038d-6645-4a25-a2d1-041c9728c445",
+   "name": "Tilanne- ja johtokeskus- seminaari",
+   "year": 2025,
+   "city": "Helsinki",
+   "country": "FI"
+  },
+  {
+   "key": "t26",
+   "item": "b27d218d-cf9e-4b36-b03e-2ad892d6ec55",
+   "name": "Tilanne- ja johtokeskusseminaari",
+   "year": 2026,
+   "city": "Helsinki",
+   "country": "FI",
+   "join": true
+  }
+ ],
+ "people": [
+  {
+   "key": "luhtaniemi",
+   "item": "fb1db376-f33f-49df-89cc-9af99bb2a1d8",
+   "name": "Tommi Luhtaniemi",
+   "fullName": "Tommi Luhtaniemi",
+   "country": "FI",
+   "account": "Ministry of the Interior",
+   "titleWords": "Pelastusylitarkastaja Tommi Luhtaniemi, Sisäministeriö",
+   "title": "Pelastusylitarkastaja",
+   "verified": false
+  },
+  {
+   "key": "nieminen",
+   "item": "fb1db376-f33f-49df-89cc-9af99bb2a1d8",
+   "name": "Jari Nieminen",
+   "fullName": "Jari Nieminen",
+   "country": "FI",
+   "account": "Pirkanmaa Rescue Department",
+   "titleWords": "Palopäällikkö Jari Nieminen, Pirkanmaan pelastuslaitos",
+   "title": "Palopäällikkö",
+   "verified": false
+  },
+  {
+   "key": "hatonen",
+   "item": "fb1db376-f33f-49df-89cc-9af99bb2a1d8",
+   "name": "Sami Hätönen",
+   "fullName": "Sami Hätönen",
+   "country": "FI",
+   "account": "Police University College",
+   "titleWords": "Ylikomisario Sami Hätönen, Poliisiammattikorkeakoulu",
+   "title": "Ylikomisario",
+   "verified": false
+  },
+  {
+   "key": "ryhanen",
+   "item": "b27d218d-cf9e-4b36-b03e-2ad892d6ec55",
+   "name": "Olli Ryhänen",
+   "fullName": "Olli Ryhänen",
+   "country": "FI",
+   "account": "Ministry of the Interior",
+   "titleWords": "Pelastusylitarkastaja Olli Ryhänen, Sisäministeriö",
+   "title": "Pelastusylitarkastaja",
+   "verified": true
+  },
+  {
+   "key": "luukko",
+   "item": "b27d218d-cf9e-4b36-b03e-2ad892d6ec55",
+   "name": "Teemu Luukko",
+   "fullName": "Teemu Luukko",
+   "country": "FI",
+   "account": "Ministry of the Interior",
+   "titleWords": "Pelastustoimen tietohallintopäällikkö Teemu Luukko, Sisäministeriö",
+   "title": "Pelastustoimen tietohallintopäällikkö",
+   "verified": true
+  },
+  {
+   "key": "hayrinen",
+   "item": "b27d218d-cf9e-4b36-b03e-2ad892d6ec55",
+   "name": "Jarkko Häyrinen",
+   "fullName": "Jarkko Häyrinen",
+   "country": "FI",
+   "account": "Ministry of the Interior",
+   "titleWords": "Pelastusylitarkastaja Jarkko Häyrinen, Sisäministeriö",
+   "title": "Pelastusylitarkastaja",
+   "verified": true
+  },
+  {
+   "key": "virolainen",
+   "item": "b27d218d-cf9e-4b36-b03e-2ad892d6ec55",
+   "name": "Juha Virolainen",
+   "fullName": "Juha Virolainen",
+   "country": "FI",
+   "account": "Ministry of the Interior",
+   "titleWords": "Pelastusylitarkastaja Juha Virolainen, Sisäministeriö",
+   "title": "Pelastusylitarkastaja",
+   "verified": true
+  }
+ ],
+ "appearances": [
+  {
+   "person": "luhtaniemi",
+   "event": "t24",
+   "role": "speaker",
+   "topic": "Sisäministeriön asettaman Pelastustoiminnan yhteistyöryhmän kuulumiset ja mitä tulevaisuudessa?",
+   "item": "fb1db376-f33f-49df-89cc-9af99bb2a1d8",
+   "words": "Pelastusylitarkastaja Tommi Luhtaniemi, Sisäministeriö"
+  },
+  {
+   "person": "nieminen",
+   "event": "t24",
+   "role": "speaker",
+   "topic": "Esimerkki ja kokemukset pelastustoiminnan yhteistyöalueen TIKE-/JOKE-toiminnasta",
+   "item": "fb1db376-f33f-49df-89cc-9af99bb2a1d8",
+   "words": "Palopäällikkö Jari Nieminen, Pirkanmaan pelastuslaitos"
+  },
+  {
+   "person": "hatonen",
+   "event": "t24",
+   "role": "speaker",
+   "topic": "Yhteistyöviranomaisen (Poliisi) näkökulma tilanne- ja johtokeskustoimintaan",
+   "item": "fb1db376-f33f-49df-89cc-9af99bb2a1d8",
+   "words": "Ylikomisario Sami Hätönen, Poliisiammattikorkeakoulu"
+  },
+  {
+   "person": "ryhanen",
+   "event": "t26",
+   "role": "speaker",
+   "topic": "Pelastustoiminnan YT- ja valtakunnallinen TIKE–JOKE-toiminnan tavoitteet",
+   "item": "b27d218d-cf9e-4b36-b03e-2ad892d6ec55",
+   "words": "Pelastusylitarkastaja Olli Ryhänen, Sisäministeriö"
+  },
+  {
+   "person": "luukko",
+   "event": "t26",
+   "role": "speaker",
+   "topic": "Pelastustoimen tietojärjestelmät tiedon ja tilannekuvan tuottajana",
+   "item": "b27d218d-cf9e-4b36-b03e-2ad892d6ec55",
+   "words": "Pelastustoimen tietohallintopäällikkö Teemu Luukko, Sisäministeriö"
+  },
+  {
+   "person": "hayrinen",
+   "event": "t26",
+   "role": "speaker",
+   "topic": "Sisäministeriön käynnistämä tutkinta; Ähtärin moottorikelkkaonnettomuus",
+   "item": "b27d218d-cf9e-4b36-b03e-2ad892d6ec55",
+   "words": "Pelastusylitarkastaja Jarkko Häyrinen, Sisäministeriö"
+  },
+  {
+   "person": "virolainen",
+   "event": "t26",
+   "role": "speaker",
+   "topic": "Suunnittelukeskus johto- ja tilannekeskuksen osana: odotukset ja toiminnallisuudet",
+   "item": "b27d218d-cf9e-4b36-b03e-2ad892d6ec55",
+   "words": "Pelastusylitarkastaja Juha Virolainen, Sisäministeriö"
+  }
+ ],
+ "presences": [
+  {
+   "event": "t24",
+   "account": "Ministry of the Interior",
+   "country": "FI",
+   "role": "presenter",
+   "item": "fb1db376-f33f-49df-89cc-9af99bb2a1d8",
+   "words": "Pelastusylitarkastaja Tommi Luhtaniemi, Sisäministeriö"
+  },
+  {
+   "event": "t24",
+   "account": "Pirkanmaa Rescue Department",
+   "country": "FI",
+   "role": "presenter",
+   "item": "fb1db376-f33f-49df-89cc-9af99bb2a1d8",
+   "words": "Palopäällikkö Jari Nieminen, Pirkanmaan pelastuslaitos"
+  },
+  {
+   "event": "t24",
+   "account": "Police University College",
+   "country": "FI",
+   "role": "presenter",
+   "item": "fb1db376-f33f-49df-89cc-9af99bb2a1d8",
+   "words": "Ylikomisario Sami Hätönen, Poliisiammattikorkeakoulu"
+  },
+  {
+   "event": "t25",
+   "account": "Ministry of the Interior",
+   "country": "FI",
+   "role": "presenter",
+   "item": "4445038d-6645-4a25-a2d1-041c9728c445",
+   "words": "Pelastusylitarkastaja Olli Ryhänen, Sisäministeriö"
+  },
+  {
+   "event": "t25",
+   "account": "Pirkanmaa Rescue Department",
+   "country": "FI",
+   "role": "presenter",
+   "item": "4445038d-6645-4a25-a2d1-041c9728c445",
+   "words": "Palopäällikkö Jari Nieminen, Pirkanmaan pelastuslaitos"
+  },
+  {
+   "event": "t25",
+   "account": "Eastern Uusimaa Rescue Department",
+   "country": "FI",
+   "role": "presenter",
+   "item": "4445038d-6645-4a25-a2d1-041c9728c445",
+   "words": "Palomestari Ilkka Eskelinen, Itä-Uudenmaan pelastuslaitos"
+  },
+  {
+   "event": "t25",
+   "account": "North Ostrobothnia Rescue Department",
+   "country": "FI",
+   "role": "presenter",
+   "item": "4445038d-6645-4a25-a2d1-041c9728c445",
+   "words": "Juha Alahäivälä, Pohjois-Pohjanmaan pelastuslaitos"
+  },
+  {
+   "event": "t25",
+   "account": "Western Uusimaa Rescue Department",
+   "country": "FI",
+   "role": "presenter",
+   "item": "4445038d-6645-4a25-a2d1-041c9728c445",
+   "words": "Pelastuspäällikkö Juha Rajala, Länsi-Uudenmaan pelastuslaitos"
+  },
+  {
+   "event": "t26",
+   "account": "Ministry of the Interior",
+   "country": "FI",
+   "role": "presenter",
+   "item": "b27d218d-cf9e-4b36-b03e-2ad892d6ec55",
+   "words": "Pelastusylitarkastaja Olli Ryhänen, Sisäministeriö"
+  }
+ ]
+}

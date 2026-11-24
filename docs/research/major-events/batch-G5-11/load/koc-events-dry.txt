@@ -1,0 +1,43 @@
+DRY RUN
+event k25: "Kongres Obrony Cywilnej" 2025 Warszawa (no dates on the page)
+event k26: "Kongres Obrony Cywilnej" 2026 Warszawa (no dates on the page)
+event k27: "KONGRES OBRONY CYWILNEJ" 2027  (no dates on the page)
+person Wojciech Kruczek: EXISTS → link @ State Fire Service Headquarters as "Komendant Główny Państwowej Straży Pożarnej" · verified now
+person Piotr Pogorzelski: EXISTS → link @ Police General Headquarters as "zastępca dyrektora Biura Łączności i Informatyki Komendy Głównej Policji" · verified now
+person Zbigniew Muszyński: new @ Government Centre for Security as "dyrektor Rządowego Centrum Bezpieczeństwa" · verified now
+person Tomasz Mencina: EXISTS → link @ City of Warsaw as "zastępca Prezydenta m.st. Warszawy" · verified now
+person Arkadiusz Chęciński: new @ City of Sosnowiec as "prezydent Sosnowca" · verified now
+person Marcin Podgórski: new @ Polish Medical Air Rescue (LPR) as "dyrektor LPR" · verified now
+person Teresa Kubas-Hul: EXISTS → link @ Subcarpathian Voivodeship Office as "wojewoda podkarpacki" · verified now
+person Radosław Król: EXISTS → link @ Warmian-Masurian Voivodeship Office as "wojewoda warmińsko-mazurski" · verified now
+person Wojciech Wołoch: new @ Lublin Voivodeship Office as "pierwszy wicewojewoda lubelski" · verified now
+person Wiesław Leśniakiewicz: EXISTS → link @ Ministry of the Interior and Administration as "podsekretarz stanu w Ministerstwie Spraw Wewnętrznych i Administracji" · verified now
+person Piotr Szychowski: new @ City of Warsaw as "naczelnik wydziału w Urzędzie Miasta Stołecznego Warszawy" · verified now
+appearance kruczek @ k26 as panellist: Nowy system ochrony ludności i obrony cywilnej w Polsce – bilans pierwszego roku · "nadbryg. Wojciech Kruczek, Komendant Główny Państwowej Straży Pożarnej"
+appearance pogorzelski @ k26 as panellist: Infrastruktura obrony cywilnej i inwestycje w system ochrony ludności · "insp. Piotr Pogorzelski, zastępca dyrektora Biura Łączności i Informat"
+appearance muszynski @ k26 as panellist: Nowy system ochrony ludności i obrony cywilnej w Polsce – bilans pierwszego roku · "Zbigniew Muszyński, dyrektor Rządowego Centrum Bezpieczeństwa"
+appearance mencina @ k26 as panellist: Obrona cywilna jako fundament odporności państwa i społeczeństwa · "Tomasz Mencina, zastępca Prezydenta m.st. Warszawy"
+appearance checinski @ k26 as panellist: Nowy system ochrony ludności i obrony cywilnej w Polsce – bilans pierwszego roku · "Arkadiusz Chęciński, prezydent Sosnowca"
+appearance podgorski @ k26 as panellist: Działania ratownicze w systemie ochrony ludności i obrony cywilnej · "Marcin Podgórski (dyrektor LPR)"
+appearance kubas @ k26 as panellist: Infrastruktura obrony cywilnej i inwestycje w system ochrony ludności · "Teresa Kubas-Hul, wojewoda podkarpacki"
+appearance krol @ k26 as panellist: Infrastruktura obrony cywilnej i inwestycje w system ochrony ludności · "Radosław Król, wojewoda warmińsko-mazurski"
+appearance woloch @ k26 as panellist: Rola samorządów terytorialnych i NGO w systemie ochrony ludności · "Wojciech Wołoch, pierwszy wicewojewoda lubelski"
+appearance lesniakiewicz @ k26 as panellist: Nowy system ochrony ludności i obrony cywilnej w Polsce – bilans pierwszego roku · "gen. brygadier PSP w st. spocz. Wiesław Leśniakiewicz, podsekretarz st"
+appearance szychowski @ k26 as panellist: Rola samorządów terytorialnych i NGO w systemie ochrony ludności · "Piotr Szychowski, naczelnik wydziału w Urzędzie Miasta Stołecznego War"
+presence Ministry of the Interior and Administration @ k25 as sponsor: "Kongres odbył się pod patronatem honorowym Ministra Spraw Wewnętrznych"
+presence Ministry of the Interior and Administration @ k25 as delegation: "Wiesław Leśniakiewicz, Podsekretarz Stanu, Ministerstwo Spraw Wewnętrz"
+presence City of Warsaw @ k25 as delegation: "Tomasz Mencina, Zastępca Prezydenta m.st. Warszawy"
+presence Subcarpathian Voivodeship Office @ k25 as delegation: "Teresa Kubas-Hul, Wojewoda Podkarpacki"
+presence Podlaskie Voivodeship Office @ k25 as delegation: "Jacek Brzozowski, Wojewoda Podlaski"
+presence Warmian-Masurian Voivodeship Office @ k25 as presenter: "Podczas panelu dyskusyjnego zatytułowanego „Infrastruktura Obrony Cywi"
+presence Ministry of the Interior and Administration @ k26 as sponsor: "Minister Spraw Wewnętrznych i Administracji objął patronat honorowy na"
+presence Ministry of the Interior and Administration @ k26 as presenter: "Sekretarz stanu w resorcie spraw wewnętrznych i administracji Magdalen"
+presence State Fire Service Headquarters @ k26 as presenter: "nadbryg. Wojciech Kruczek, Komendant Główny Państwowej Straży Pożarnej"
+presence Police General Headquarters @ k26 as presenter: "insp. Piotr Pogorzelski, zastępca dyrektora Biura Łączności i Informat"
+presence Government Centre for Security @ k26 as presenter: "Zbigniew Muszyński, dyrektor Rządowego Centrum Bezpieczeństwa"
+presence City of Warsaw @ k26 as presenter: "Tomasz Mencina, zastępca Prezydenta m.st. Warszawy"
+presence City of Sosnowiec @ k26 as presenter: "Arkadiusz Chęciński, prezydent Sosnowca"
+presence Polish Medical Air Rescue (LPR) @ k26 as presenter: "Marcin Podgórski (dyrektor LPR)"
+presence Subcarpathian Voivodeship Office @ k26 as presenter: "Teresa Kubas-Hul, wojewoda podkarpacki"
+presence Warmian-Masurian Voivodeship Office @ k26 as presenter: "Radosław Król, wojewoda warmińsko-mazurski"
+presence Lublin Voivodeship Office @ k26 as presenter: "Wojciech Wołoch, pierwszy wicewojewoda lubelski"

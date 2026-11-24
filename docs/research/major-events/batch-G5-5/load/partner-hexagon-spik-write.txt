@@ -1,0 +1,18 @@
+WRITE
+partner Hexagon → account [943bf911-a360-429b-8c52-c5b23ca6386d]
+FOUND event hx24e: SPIK 2024 [0447abf6-c6c8-4fe2-8357-5a19771e43bf] · from "SPIK"
+  ADDED presence Hexagon as exhibitor · page ec108d14: "Hexagon ist einer der führenden internationalen Anbietern von Einsatzleitsysteme" (kept)
+FOUND event hx24s: SPIK 2024 [0447abf6-c6c8-4fe2-8357-5a19771e43bf] · from "SPIK"
+  ADDED presence Hexagon as presenter · page a1760298: "Fabian Zwimpfer (HxGN Schweiz AG)" (kept)
+  LINK person Fabian Zwimpfer → [235e6ef1-c935-4eb4-a816-a7039c23e0cd] (already at Hexagon)
+    ADDED appearance Fabian Zwimpfer as speaker (kept) · "Fabian Zwimpfer (HxGN Schweiz AG)"
+FOUND event hx25s: SPIK 2025 [1fcd5d16-dcc2-44d7-93e2-49a3e10cc3dd] · from "SPIK"
+  ADDED presence Hexagon as presenter · page 4a587d45: "Fabian Zwimpfer (HEXAGON Schweiz AG)" (kept)
+  LINK person Fabian Zwimpfer → [235e6ef1-c935-4eb4-a816-a7039c23e0cd] (already at Hexagon)
+    ADDED appearance Fabian Zwimpfer as speaker (kept) · "Fabian Zwimpfer (HEXAGON Schweiz AG)"
+FOUND event hx26e: SPIK 2026 [0725fd2d-e82e-4532-b31e-aeb2e14dbcb3] · from "SPIK"
+  ADDED presence Hexagon as exhibitor · page 19b3d5d8: "Hexagon ist einer der führenden internationalen Anbietern von Einsatzleitsysteme" (kept)
+FOUND event hx26s: SPIK 2026 [0725fd2d-e82e-4532-b31e-aeb2e14dbcb3] · from "SPIK"
+  ADDED presence Hexagon as presenter · page 3ecb3fc4: "Fabian Zwimpfer Hexagon Schweiz AG" (kept)
+
+WRITE SUMMARY: 5 editions in the file · loaded 5 (new series 0, joined an existing series 5: SPIK) · presences exhibitor 2, presenter 3 · people 0 new, 2 linked · appearances speaker 2 · contact only 0 · held 0 · skipped/failed 0 · left out 0

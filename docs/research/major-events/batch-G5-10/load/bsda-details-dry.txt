@@ -1,0 +1,8 @@
+SKIP bsda-details.json website "https://www.bsda.ro/": other_site (page https://web.archive.org/web/20240615070739/https://www.bsda.ro/exhibitor-listing/): "BSDA 2024 List of Exhibitors"
+new edition: "BSDA" 2024 from page f183009c-5e46-495d-93cd-88b7444867f8
+SKIP bsda-details.json start_date "2024-05-22": date_not_in_words (page https://web.archive.org/web/20240419055309/https://www.bsda.ro/): "MAY 22 – 24 , 2024"
+SKIP bsda-details.json end_date "2024-05-24": date_not_in_words (page https://web.archive.org/web/20240419055309/https://www.bsda.ro/): "MAY 22 – 24 , 2024"
+
+Dates: 0 editions would be dated · 0 differ from the app's date (left as is)
+
+5 details · 2 pass the checks · 0 organisers linked to an account · 3 skipped · dry run (add --write)

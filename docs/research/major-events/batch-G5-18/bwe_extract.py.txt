@@ -1,0 +1,32 @@
+# Build plain text from the aanmelder page's own embedded programme / speaker data (publisher's words only).
+import re,html,json,sys
+def strip(s):
+    s=re.sub(r'<br\s*/?>|</p>|</li>|</h\d>','\n',s or '')
+    s=html.unescape(re.sub(r'<[^>]+>','',s)).replace('\xa0',' ')
+    return '\n'.join(l.strip() for l in s.split('\n') if l.strip())
+def sp_line(sp):
+    parts=[x.strip() for x in [sp.get('name'),sp.get('job_title'),sp.get('organisation_name')] if x and x.strip()]
+    return ', '.join(parts)
+def extract(path,title):
+    t=open(path,encoding='utf8').read()
+    out=[title,'']
+    for v in re.findall(r'kwargs-json="(\{[^"]*\})"',t):
+        d=json.loads(html.unescape(v))
+        if 'program' in d:
+            tracks={int(k):x.get('title') for k,x in (d.get('tracks') or {}).items()}
+            for s in d['program']:
+                tn=', '.join(tracks[i] for i in s.get('trackIds',[]) if tracks.get(i))
+                out.append(f"{s['startTime'][:10]} | {tn} | {s['title'].strip()}")
+                desc=strip(s.get('description'))
+                if desc: out.append(desc)
+                for sp in s.get('speakers') or []: out.append('Spreker: '+sp_line(sp))
+                out.append('')
+        elif 'speakers' in d and isinstance(d['speakers'],(list,dict)) and 'program' not in d:
+            sps=d['speakers'].values() if isinstance(d['speakers'],dict) else d['speakers']
+            for sp in sps:
+                if not isinstance(sp,dict): continue
+                ss='; '.join(x.get('title','').strip() for x in sp.get('sessions') or [])
+                out.append(sp_line(sp)+(f" | Sessie: {ss}" if ss else ''))
+    return '\n'.join(out)
+src,title,dst=sys.argv[1:4]
+open(dst,'w').write(extract(src,title))

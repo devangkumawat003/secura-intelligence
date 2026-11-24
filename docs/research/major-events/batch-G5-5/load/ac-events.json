@@ -1,0 +1,198 @@
+{
+ "events": [
+  {
+   "key": "a24",
+   "item": "41db34fb-0688-4250-97d3-299093f07c51",
+   "name": "Aerial Cities",
+   "year": 2024,
+   "city": "London",
+   "country": "GB",
+   "start": "2024-11-13",
+   "end": "2024-11-14"
+  },
+  {
+   "key": "a25",
+   "item": "e7de2054-6b3e-4e84-b685-322d0e168314",
+   "name": "Aerial Cities",
+   "year": 2025,
+   "city": "Dublin",
+   "country": "IE"
+  },
+  {
+   "key": "a26",
+   "item": "daa25a2a-e806-4ca1-9aba-c799976ac779",
+   "name": "Aerial Cities",
+   "year": 2026,
+   "city": "Fuerteventura",
+   "country": "ES"
+  }
+ ],
+ "people": [
+  {
+   "key": "newman",
+   "item": "41db34fb-0688-4250-97d3-299093f07c51",
+   "name": "Lee Newman",
+   "fullName": "Lee Newman",
+   "country": "GB",
+   "account": "London Fire Brigade",
+   "titleWords": "Lee Newman London Fire Brigade",
+   "verified": false
+  },
+  {
+   "key": "hanson",
+   "item": "41db34fb-0688-4250-97d3-299093f07c51",
+   "name": "Phil Hanson",
+   "fullName": "Phil Hanson",
+   "country": "GB",
+   "account": "Maritime and Coastguard Agency",
+   "titleWords": "Phil Hanson Maritime and Coastguard Agency",
+   "verified": false
+  }
+ ],
+ "appearances": [
+  {
+   "person": "newman",
+   "event": "a24",
+   "role": "speaker",
+   "item": "41db34fb-0688-4250-97d3-299093f07c51",
+   "words": "Lee Newman London Fire Brigade"
+  },
+  {
+   "person": "hanson",
+   "event": "a24",
+   "role": "speaker",
+   "item": "41db34fb-0688-4250-97d3-299093f07c51",
+   "words": "Phil Hanson Maritime and Coastguard Agency"
+  }
+ ],
+ "presences": [
+  {
+   "event": "a24",
+   "account": "London Fire Brigade",
+   "country": "GB",
+   "role": "presenter",
+   "item": "41db34fb-0688-4250-97d3-299093f07c51",
+   "words": "Lee Newman London Fire Brigade"
+  },
+  {
+   "event": "a24",
+   "account": "Maritime and Coastguard Agency",
+   "country": "GB",
+   "role": "presenter",
+   "item": "41db34fb-0688-4250-97d3-299093f07c51",
+   "words": "Phil Hanson Maritime and Coastguard Agency"
+  },
+  {
+   "event": "a24",
+   "account": "Dublin City Council",
+   "country": "IE",
+   "role": "presenter",
+   "item": "41db34fb-0688-4250-97d3-299093f07c51",
+   "words": "Tom Curran Dublin City Council"
+  },
+  {
+   "event": "a24",
+   "account": "Madrid City Council",
+   "country": "ES",
+   "role": "presenter",
+   "item": "41db34fb-0688-4250-97d3-299093f07c51",
+   "words": "José Javier Rodríguez Hernández Madrid City Council"
+  },
+  {
+   "event": "a24",
+   "account": "Associated British Ports",
+   "country": "GB",
+   "role": "presenter",
+   "item": "41db34fb-0688-4250-97d3-299093f07c51",
+   "words": "Connor Lyons Associated British Ports"
+  },
+  {
+   "event": "a25",
+   "account": "Dublin City Council",
+   "country": "IE",
+   "role": "presenter",
+   "item": "dcd577ce-a305-4717-94e5-4c916a97762f",
+   "words": "Head of the Survey & Mapping Division at Dublin City Council"
+  },
+  {
+   "event": "a25",
+   "account": "Dublin Fire Brigade",
+   "country": "IE",
+   "role": "presenter",
+   "item": "dcd577ce-a305-4717-94e5-4c916a97762f",
+   "words": "Station Officer Organisational Intelligence Unit, Advanced Paramedic & PHECC Tutor at Dublin Fire Brigade"
+  },
+  {
+   "event": "a25",
+   "account": "An Garda Síochána",
+   "country": "IE",
+   "role": "presenter",
+   "item": "dcd577ce-a305-4717-94e5-4c916a97762f",
+   "words": "Garda Inspector with Special Tactics and Operation Command at An Garda Siochána"
+  },
+  {
+   "event": "a25",
+   "account": "British Transport Police",
+   "country": "GB",
+   "role": "presenter",
+   "item": "dcd577ce-a305-4717-94e5-4c916a97762f",
+   "words": "Head of Drones Programme at British Transport Police"
+  },
+  {
+   "event": "a25",
+   "account": "Madrid City Council",
+   "country": "ES",
+   "role": "presenter",
+   "item": "dcd577ce-a305-4717-94e5-4c916a97762f",
+   "words": "Deputy Director General of Traffic Regulation and Taxi Service at Ayuntamiento de Madrid"
+  },
+  {
+   "event": "a25",
+   "account": "Somerset Council",
+   "country": "GB",
+   "role": "presenter",
+   "item": "dcd577ce-a305-4717-94e5-4c916a97762f",
+   "words": "Energy & Aerospace Sectors Lead at Somerset Council"
+  },
+  {
+   "event": "a26",
+   "account": "Civil Guard",
+   "country": "ES",
+   "role": "presenter",
+   "item": "cb9cdce5-a443-4276-89ad-dc02cdf9c293",
+   "words": "Captain at the Spanish Guardia Civil"
+  },
+  {
+   "event": "a26",
+   "account": "National Police Air Service",
+   "country": "GB",
+   "role": "presenter",
+   "item": "cb9cdce5-a443-4276-89ad-dc02cdf9c293",
+   "words": "Head of Futures and Innovation at the National Police Air Service (NPAS)"
+  },
+  {
+   "event": "a26",
+   "account": "Dublin City Council",
+   "country": "IE",
+   "role": "presenter",
+   "item": "cb9cdce5-a443-4276-89ad-dc02cdf9c293",
+   "words": "Executive Engineer - Drone Unit - Dublin City Council"
+  },
+  {
+   "event": "a26",
+   "account": "Madrid City Council",
+   "country": "ES",
+   "role": "presenter",
+   "item": "cb9cdce5-a443-4276-89ad-dc02cdf9c293",
+   "words": "Deputy Director General of Traffic Regulation and Taxi Service at Ayuntamiento de Madrid"
+  },
+  {
+   "event": "a26",
+   "account": "Somerset Council",
+   "country": "GB",
+   "role": "presenter",
+   "item": "cb9cdce5-a443-4276-89ad-dc02cdf9c293",
+   "words": "Energy & Aerospace Sectors Lead at Somerset Council"
+  }
+ ]
+}

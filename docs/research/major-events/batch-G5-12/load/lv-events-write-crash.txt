@@ -1,0 +1,10 @@
+/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-events-people.mts:70
+  if (pick?.length !== 1 || !pick[0]) throw new Error(`account "${name}": ${a?.length ?? 0} matches`);
+                                            ^
+
+Error: account "State Border Guard (LV)": 0 matches
+    at accountId (/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-events-people.mts:70:45)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async <anonymous> (/Users/flytbasemacbookm5-1/Git/secura-intelligence/scripts/research/load-events-people.mts:144:42)
+
+Node.js v24.21.0

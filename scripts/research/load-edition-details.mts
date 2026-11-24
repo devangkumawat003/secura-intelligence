@@ -5,7 +5,7 @@
  * text (checkQuote) and the value must match the words and the page (events/rules/details.ts), or the row is skipped
  * and reported. An organiser that is an account we hold with exactly that name is linked (organiser_account_id). An
  * "event" row finds the series' edition of that year, or adds it to that series from a mention of the event name on the page (create_edition), as the figures
- * loader does. Every detail is written Pending review (add_edition_detail).
+ * loader does. Every detail is written kept (add_edition_detail).
  *   npx tsx --env-file=.env.local --import ./scripts/seed/real/register.mjs scripts/research/load-edition-details.mts <details.json…> [--write]
  */
 import fs from "node:fs";
@@ -151,5 +151,5 @@ for (const [editionId, dt] of datesFor) {
 }
 console.log(report.join("\n"));
 console.log(`\nDates: ${datesSet} editions ${WRITE ? "dated" : "would be dated"} · ${conflicts} differ from the app's date (left as is)`);
-console.log(`\n${dets.length} details · ${ok} pass the checks · ${linked} organisers linked to an account · ${skipped} skipped${WRITE ? ` · ${written} written Pending review` : " · dry run (add --write)"}`);
+console.log(`\n${dets.length} details · ${ok} pass the checks · ${linked} organisers linked to an account · ${skipped} skipped${WRITE ? ` · ${written} written kept` : " · dry run (add --write)"}`);
 process.exit(0);

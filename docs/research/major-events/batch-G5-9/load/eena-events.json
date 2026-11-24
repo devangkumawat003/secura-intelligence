@@ -1,0 +1,52 @@
+{
+ "events": [
+  { "key": "e24", "item": "334eab28-f8a0-48a8-8976-7e018dd6ffa8", "name": "EENA Conference & Exhibition", "year": 2024, "city": "Valencia", "country": "ES" },
+  { "key": "e25", "item": "b0bdac04-55c8-4b55-a425-2a8f2a3c79c0", "name": "EENA Conference & Exhibition", "year": 2025, "city": "Helsinki", "country": "FI" },
+  { "key": "e26", "item": "e5e44f62-c20b-423f-a947-68afed7c7820", "name": "EENA Conference & Exhibition", "year": 2026, "city": "Riga", "country": "LV" }
+ ],
+ "people": [
+  { "key": "veld", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "name": "Erica in’t Veld", "fullName": "Erica in’t Veld", "country": "NL", "account": "Netherlands Police", "title": "112 Advisor", "titleWords": "Erica in’t Veld - 112 Advisor, Netherlands Police", "verified": false },
+  { "key": "skoglund", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "name": "Björn Skoglund", "fullName": "Björn Skoglund", "country": "SE", "account": "SOS Alarm", "verified": false },
+  { "key": "alcalde", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "name": "Amador Alcalde Vaquero", "fullName": "Amador Alcalde Vaquero", "country": "ES", "account": "Military Emergencies Unit", "title": "Commander", "titleWords": "Amador Alcalde Vaquero, Commander, Military Emergency Unit, Spain", "verified": false },
+  { "key": "helland", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "name": "Trond Helland", "fullName": "Trond Helland", "country": "NO", "account": "Norwegian Directorate for Civil Protection (DSB)", "title": "Chief Engineer", "titleWords": "Trond Helland, Chief Engineer & Kristine Utheim, Project Manager, The Norwegian Directorate for Civil Protection (DSB)", "verified": true },
+  { "key": "utheim", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "name": "Kristine Utheim", "fullName": "Kristine Utheim", "country": "NO", "account": "Norwegian Directorate for Civil Protection (DSB)", "title": "Project Manager", "titleWords": "Kristine Utheim, Project Manager, The Norwegian Directorate for Civil Protection (DSB)", "verified": true }
+ ],
+ "appearances": [
+  { "person": "veld", "event": "e24", "role": "speaker", "topic": "112 in the Netherlands; session chair", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Erica in’t Veld - 112 Advisor, Netherlands Police" },
+  { "person": "skoglund", "event": "e24", "role": "speaker", "topic": "closing session", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Björn Skoglund - 112, Operations Specialist, SOS Alarm, Sweden" },
+  { "person": "alcalde", "event": "e24", "role": "speaker", "topic": "The drone in emergencies: operational use in the Military Emergency Unit", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Amador Alcalde Vaquero, Commander, Military Emergency Unit, Spain" },
+  { "person": "skoglund", "event": "e25", "role": "speaker", "topic": "SOS Alarm Command and Control Centre", "item": "210919ad-4c61-4f6f-b76f-e7862b303840", "words": "Björn Skoglund, Operations Specialist 112 & Crisis Preparedness, SOS Alarm" },
+  { "person": "veld", "event": "e26", "role": "speaker", "topic": "112 Advisor, Netherlands Police", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "words": "Senior Policy Officer, EENA advisor, Netherlands Police" },
+  { "person": "helland", "event": "e26", "role": "speaker", "topic": "Norway's Nødvarsel: implementation, use and lessons learned", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "words": "Trond Helland, Chief Engineer & Kristine Utheim, Project Manager, The Norwegian Directorate for Civil Protection (DSB)" },
+  { "person": "utheim", "event": "e26", "role": "speaker", "topic": "Norway's Nødvarsel: implementation, use and lessons learned", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "words": "Trond Helland, Chief Engineer & Kristine Utheim, Project Manager, The Norwegian Directorate for Civil Protection (DSB)" }
+ ],
+ "presences": [
+  { "event": "e24", "account": "Brussels Fire Brigade", "country": "BE", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Smolders - Major, Brussels Fire and Rescue" },
+  { "event": "e24", "account": "Netherlands Police", "country": "NL", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Erica in’t Veld - 112 Advisor, Netherlands Police" },
+  { "event": "e24", "account": "Valencian Regional Government", "country": "ES", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Engineer, Valencian Regional Government" },
+  { "event": "e24", "account": "SOS Alarm", "country": "SE", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Björn Skoglund - 112, Operations Specialist, SOS Alarm, Sweden" },
+  { "event": "e24", "account": "Madrid 112 Security and Emergencies Agency (ASEM)", "country": "ES", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Security and Emergency Agency, Madrid" },
+  { "event": "e24", "account": "Catalonia Directorate-General for Civil Protection", "country": "ES", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "of Civil Protection, Department of Interior, Catalonia, Spain" },
+  { "event": "e24", "account": "Galician Emergency Agency (AXEGA)", "country": "ES", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Emergencies (AXEGA), Galicia, Spain" },
+  { "event": "e24", "account": "Military Emergencies Unit", "country": "ES", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Amador Alcalde Vaquero, Commander, Military Emergency Unit, Spain" },
+  { "event": "e24", "account": "Piedmont Region", "country": "IT", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Saluzzo, Piedmont Region, Italy" },
+  { "event": "e24", "account": "Ministry of the Interior", "country": "ES", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "Ministry of the Interior, Spain" },
+  { "event": "e24", "account": "London Ambulance Service NHS Trust", "country": "GB", "role": "presenter", "item": "a0c325f4-af82-4f60-88a5-aad27cd4930a", "words": "EOC Newham - London Ambulance Service" },
+  { "event": "e25", "account": "Emergency Response Centre Agency", "country": "FI", "role": "presenter", "item": "210919ad-4c61-4f6f-b76f-e7862b303840", "words": "Taito Vainio, Director General Emergency Response Centre Agency" },
+  { "event": "e25", "account": "Ministry of the Interior", "country": "FI", "role": "presenter", "item": "210919ad-4c61-4f6f-b76f-e7862b303840", "words": "Kimmo Kohvakka, Director General, Ministry of the Interior" },
+  { "event": "e25", "account": "SOS Alarm", "country": "SE", "role": "presenter", "item": "210919ad-4c61-4f6f-b76f-e7862b303840", "words": "Björn Skoglund, Operations Specialist 112 & Crisis Preparedness, SOS Alarm" },
+  { "event": "e25", "account": "Valais Cantonal Police", "country": "CH", "role": "presenter", "item": "210919ad-4c61-4f6f-b76f-e7862b303840", "words": "ICT, Police Cantonale Valaisanne" },
+  { "event": "e25", "account": "Austrian Red Cross", "country": "AT", "role": "presenter", "item": "210919ad-4c61-4f6f-b76f-e7862b303840", "words": "Austrian Red Cross, Regional Branch Upper Austria" },
+  { "event": "e25", "account": "Greater Copenhagen Fire Department", "country": "DK", "role": "presenter", "item": "210919ad-4c61-4f6f-b76f-e7862b303840", "words": "Greater Copenhagen Fire Department, Denmark" },
+  { "event": "e25", "account": "Emergency Line (112 Iceland)", "country": "IS", "role": "presenter", "item": "210919ad-4c61-4f6f-b76f-e7862b303840", "words": "Neyðarlínan ohf - 112" },
+  { "event": "e25", "account": "Ministry of the Interior of Estonia", "country": "EE", "role": "presenter", "item": "210919ad-4c61-4f6f-b76f-e7862b303840", "words": "Ministry of the Interior, Estonia" },
+  { "event": "e25", "account": "London Ambulance Service NHS Trust", "country": "GB", "role": "presenter", "item": "210919ad-4c61-4f6f-b76f-e7862b303840", "words": "London Ambulance Services" },
+  { "event": "e26", "account": "Ministry of the Interior of Latvia", "country": "LV", "role": "presenter", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "words": "Dimitrijs Trofimovs, State Secretary, Ministry of the Interior, Latvia" },
+  { "event": "e26", "account": "State Fire and Rescue Service", "country": "LV", "role": "presenter", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "words": "Civil Protection Department, State Fire and Rescue Service of Latvia" },
+  { "event": "e26", "account": "SOS Alarm", "country": "SE", "role": "presenter", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "words": "Production Support, SOS Alarm" },
+  { "event": "e26", "account": "Netherlands Police", "country": "NL", "role": "presenter", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "words": "Senior Policy Officer, EENA advisor, Netherlands Police" },
+  { "event": "e26", "account": "Norwegian Directorate for Civil Protection (DSB)", "country": "NO", "role": "presenter", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "words": "The Norwegian Directorate for Civil Protection (DSB)" },
+  { "event": "e26", "account": "Ministry of the Interior of Estonia", "country": "EE", "role": "presenter", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "words": "Katerina Mudarissova, Civil protection adviser, Ministry of the Interior, Estonia" },
+  { "event": "e26", "account": "Verisure Group Topholding AB", "country": "SE", "role": "presenter", "item": "f9949d8c-5a8d-40c0-84f9-f848df312d39", "words": "Cooperation between PSAPs and Third-Party Services / Organised with Verisure" }
+ ]
+}

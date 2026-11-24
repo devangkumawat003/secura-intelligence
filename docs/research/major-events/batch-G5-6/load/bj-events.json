@@ -1,0 +1,20 @@
+{ "events": [
+    { "key": "b24", "item": "5e594def-bb2b-42a0-a769-41f1fac898d4", "name": "Björgun", "year": 2024, "country": "IS" },
+    { "key": "b26", "item": "bb779389-6a13-498d-99bb-e86d22f5cbce", "name": "Björgun", "year": 2026, "country": "IS" }
+  ],
+  "people": [
+    { "key": "egilsson", "item": "1e8fa47e-5f5d-4284-8a5f-efb949ac665e", "name": "Arnar Þór Egilsson", "fullName": "Arnar Þór Egilsson", "country": "IS", "account": "National Commissioner of the Icelandic Police", "titleWords": "Hann hefur starfað fyrir embætti ríkislögreglustjóra frá árinu 2005", "title": "rafeindatæknifræðingur", "verified": false },
+    { "key": "kristinsson", "item": "1e8fa47e-5f5d-4284-8a5f-efb949ac665e", "name": "Auðunn Friðrik Kristinsson", "fullName": "Auðunn Friðrik Kristinsson", "country": "IS", "account": "Icelandic Coast Guard", "titleWords": "Framkvæmdastjóri og forstöðumaður siglingasviðs Landhelgisgæslunnar", "title": "Framkvæmdastjóri og forstöðumaður siglingasviðs", "verified": false },
+    { "key": "lajgaard", "item": "1e8fa47e-5f5d-4284-8a5f-efb949ac665e", "name": "Peter Hwan Lajgaard", "fullName": "Peter Hwan Lajgaard", "country": "DK", "account": "Danish Emergency Management Agency", "titleWords": "53 ára gamall skipstjóri hjá almannavarnarstofnun Danmerkur (Danish Emergency Management Agency, DEMA)", "title": "skipstjóri", "verified": false }
+  ],
+  "appearances": [
+    { "person": "egilsson", "event": "b24", "role": "speaker", "topic": "Use of drones in volcanic eruption and crisis situation", "item": "8d9e817c-8176-4ced-b38d-285e7832bd39", "words": "Use of drones in volcanic eruption and crisis situation Arnar Þór Egilsson" },
+    { "person": "kristinsson", "event": "b24", "role": "speaker", "topic": "Mass rescue at Sea / Exercises - Prevention - Response", "item": "8d9e817c-8176-4ced-b38d-285e7832bd39", "words": "Mass rescue at Sea / Exercises - Prevention - Response Audunn Fridrik Kristinsson" },
+    { "person": "lajgaard", "event": "b24", "role": "speaker", "topic": "Arctic Environmental Response after Tsunami in Northwest Greenland 2017", "item": "8d9e817c-8176-4ced-b38d-285e7832bd39", "words": "Arctic Environmental Response after Tsunami in Northwest Greenland 2017 Peter Hwan Lajgaard" }
+  ],
+  "presences": [
+    { "event": "b24", "account": "National Commissioner of the Icelandic Police", "country": "IS", "role": "presenter", "item": "1e8fa47e-5f5d-4284-8a5f-efb949ac665e", "words": "Hann hefur starfað fyrir embætti ríkislögreglustjóra frá árinu 2005" },
+    { "event": "b24", "account": "Icelandic Coast Guard", "country": "IS", "role": "presenter", "item": "1e8fa47e-5f5d-4284-8a5f-efb949ac665e", "words": "Framkvæmdastjóri og forstöðumaður siglingasviðs Landhelgisgæslunnar" },
+    { "event": "b24", "account": "Danish Emergency Management Agency", "country": "DK", "role": "presenter", "item": "1e8fa47e-5f5d-4284-8a5f-efb949ac665e", "words": "skipstjóri hjá almannavarnarstofnun Danmerkur (Danish Emergency Management Agency, DEMA)" },
+    { "event": "b26", "account": "Royal National Lifeboat Institution", "country": "GB", "role": "presenter", "item": "1f1e871f-5047-4879-8b60-111732ac3dd8", "words": "Ross MacLeod works for the Royal National Lifeboat Institution (RNLI)" }
+  ] }

@@ -1,0 +1,45 @@
+{
+ "events": [
+  { "key": "t24", "item": "e1f4fc1d-460d-4796-b0b2-866c5fa45598", "name": "TECNOSEC DRONExpo", "year": 2024, "city": "Madrid", "country": "ES", "start": "2024-05-08", "end": "2024-05-09" },
+  { "key": "t25", "item": "cbb56833-d1ca-4cb3-b98c-fa7caa64808d", "name": "Tecnosec DRONExpo", "year": 2025, "city": "Madrid", "country": "ES" },
+  { "key": "t26", "item": "48ab9be6-06ee-427f-b25f-4152ba9468ed", "name": "TECNOSEC DRONExpo", "year": 2026, "city": "Madrid", "country": "ES" }
+ ],
+ "people": [
+  { "key": "chaparro", "item": "3931c262-6377-4467-8956-118f27bd9024", "name": "David Chaparro Navarro", "fullName": "David Chaparro Navarro", "country": "ES", "account": "National Police", "title": "Unidad Aérea de la Policía (UAP)", "titleWords": "David Chaparro Navarro, Unidad Aérea de la Policía (UAP). Policía Nacional.", "verified": false },
+  { "key": "cuevas", "item": "3931c262-6377-4467-8956-118f27bd9024", "name": "Héctor Cuevas León", "fullName": "Héctor Cuevas León", "country": "ES", "account": "Madrid City Council", "title": "Sección de Apoyo Aéreo de la Comisaría Técnica de Seguridad, Policía Municipal de Madrid", "titleWords": "Héctor Cuevas León, Sección de Apoyo Aéreo de la Comisaría Técnica de Seguridad. Policía Municipal de Madrid.", "verified": false },
+  { "key": "aparicio", "item": "3931c262-6377-4467-8956-118f27bd9024", "name": "María José Aparicio", "fullName": "María José Aparicio", "country": "ES", "account": "Madrid City Council", "title": "Coordinadora General de Movilidad", "titleWords": "María José Aparicio, Coordinadora General de Movilidad. Ayuntamiento de Madrid.", "verified": false },
+  { "key": "humanes", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "name": "Adrián Humanes Cuadrado", "fullName": "Adrián Humanes Cuadrado", "country": "ES", "account": "Civil Guard", "title": "Capitán, Servicio Aéreo", "titleWords": "Cap. Adrián Humanes Cuadrado, Servicio Aéreo. Guardia Civil.", "verified": false },
+  { "key": "mherranz", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "name": "Miguel Ángel Martínez Herranz", "fullName": "Miguel Ángel Martínez Herranz", "country": "ES", "account": "Madrid City Council", "title": "Sección de Apoyo Aéreo, Policía Municipal de Madrid", "titleWords": "Miguel Ángel Martínez Herranz, Sección de Apoyo Aéreo. Policía Municipal de Madrid.", "verified": false },
+  { "key": "habib", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "name": "Habib Abdelouareth Navarro", "fullName": "Habib Abdelouareth Navarro", "country": "ES", "account": "Military Emergencies Unit", "title": "Jefe de la Sección RPAS de la Compañía de Puesto de Mando Desplegable del BTUME", "titleWords": "Habib Abdelouareth Navarro, Jefe de la Sección RPAS de la Compañía de Puesto de Mando Desplegable del BTUME", "verified": false },
+  { "key": "samper", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "name": "Daniel Samper Sánchez", "fullName": "Daniel Samper Sánchez", "country": "ES", "verified": false },
+  { "key": "torres", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "name": "Eduardo Torres Pinilla", "fullName": "Eduardo Torres Pinilla", "country": "ES", "verified": false }
+ ],
+ "appearances": [
+  { "person": "chaparro", "event": "t24", "role": "panellist", "topic": "Sistemas Antidrón en Seguridad y Eventos", "item": "3931c262-6377-4467-8956-118f27bd9024", "words": "David Chaparro Navarro, Unidad Aérea de la Policía (UAP). Policía Nacional." },
+  { "person": "cuevas", "event": "t24", "role": "panellist", "topic": "Sistemas Antidrón en Seguridad y Eventos", "item": "3931c262-6377-4467-8956-118f27bd9024", "words": "Héctor Cuevas León, Sección de Apoyo Aéreo de la Comisaría Técnica de Seguridad. Policía Municipal de Madrid." },
+  { "person": "aparicio", "event": "t24", "role": "panellist", "topic": "Urban Air Mobility: Avance normativo, Infraestructuras y Servicios UAM", "item": "3931c262-6377-4467-8956-118f27bd9024", "words": "María José Aparicio, Coordinadora General de Movilidad. Ayuntamiento de Madrid." },
+  { "person": "humanes", "event": "t25", "role": "panellist", "topic": "Sistemas Antidrón: detección, identificación y neutralización en Seguridad y Eventos", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "words": "Cap. Adrián Humanes Cuadrado, Servicio Aéreo. Guardia Civil." },
+  { "person": "mherranz", "event": "t25", "role": "panellist", "topic": "Los drones como elemento clave en la respuesta a Emergencias", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "words": "Miguel Ángel Martínez Herranz, Sección de Apoyo Aéreo. Policía Municipal de Madrid." },
+  { "person": "habib", "event": "t25", "role": "panellist", "topic": "Los drones como elemento clave en la respuesta a Emergencias", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "words": "Habib Abdelouareth Navarro, Jefe de la Sección RPAS de la Compañía de Puesto de Mando Desplegable del BTUME" },
+  { "person": "samper", "event": "t25", "role": "speaker", "topic": "Experiencias y lecciones aprendidas de las operaciones con drones en la DANA y post DANA de la Comunidad Valenciana", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "words": "Daniel Samper Sánchez, Jefe operaciones Aéreas DANA Valencia 2024. Técnico Forestal. Consorcio Bomberos Provincia de Valencia." },
+  { "person": "torres", "event": "t25", "role": "panellist", "topic": "Advanced Air Mobility: Progreso normativo, Infraestructuras y Servicios AAM", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "words": "Eduardo Torres Pinilla, Técnico de Movilidad. Ayuntamiento de Madrid." }
+ ],
+ "presences": [
+  { "event": "t24", "account": "Civil Guard", "country": "ES", "role": "exhibitor", "item": "c2d7107a-1cb4-4463-830a-3e9550480983", "words": "Grafinta Guardia CIvil High Line Division" },
+  { "event": "t24", "account": "Madrid City Council", "country": "ES", "role": "exhibitor", "item": "c2d7107a-1cb4-4463-830a-3e9550480983", "words": "MVP Cluster Policía Municipal de Madrid" },
+  { "event": "t24", "account": "National Police", "country": "ES", "role": "exhibitor", "item": "c2d7107a-1cb4-4463-830a-3e9550480983", "words": "Policía Nacional Rohde & Schwarz" },
+  { "event": "t24", "account": "Customs Surveillance Service", "country": "ES", "role": "exhibitor", "item": "c2d7107a-1cb4-4463-830a-3e9550480983", "words": "UTEK Vigilancia Aduanera Zelenza" },
+  { "event": "t24", "account": "National Police", "country": "ES", "role": "presenter", "item": "3931c262-6377-4467-8956-118f27bd9024", "words": "David Chaparro Navarro, Unidad Aérea de la Policía (UAP). Policía Nacional." },
+  { "event": "t24", "account": "Madrid City Council", "country": "ES", "role": "presenter", "item": "3931c262-6377-4467-8956-118f27bd9024", "words": "Héctor Cuevas León, Sección de Apoyo Aéreo de la Comisaría Técnica de Seguridad. Policía Municipal de Madrid." },
+  { "event": "t25", "account": "Civil Guard", "country": "ES", "role": "exhibitor", "item": "7617403c-7151-4e1c-b38d-e810f7554f5e", "words": "Grupo Hispa Guardia Civil" },
+  { "event": "t25", "account": "Madrid City Council", "country": "ES", "role": "exhibitor", "item": "7617403c-7151-4e1c-b38d-e810f7554f5e", "words": "Parrot Policía Municipal de Madrid Policía Nacional" },
+  { "event": "t25", "account": "National Police", "country": "ES", "role": "exhibitor", "item": "7617403c-7151-4e1c-b38d-e810f7554f5e", "words": "Policía Municipal de Madrid Policía Nacional Primecor" },
+  { "event": "t25", "account": "Military Emergencies Unit", "country": "ES", "role": "exhibitor", "item": "7617403c-7151-4e1c-b38d-e810f7554f5e", "words": "UME ... Read More Unblur" },
+  { "event": "t25", "account": "Customs Surveillance Service", "country": "ES", "role": "exhibitor", "item": "7617403c-7151-4e1c-b38d-e810f7554f5e", "words": "Vigilancia Aduanera Vivotek" },
+  { "event": "t25", "account": "Valencia Provincial Fire Consortium", "country": "ES", "role": "presenter", "item": "87c0c0af-8a01-47e6-969f-b72e67c36142", "words": "Daniel Samper Sánchez, Jefe operaciones Aéreas DANA Valencia 2024. Técnico Forestal. Consorcio Bomberos Provincia de Valencia." },
+  { "event": "t26", "account": "Autonomous City of Melilla", "country": "ES", "role": "sponsor", "item": "48ab9be6-06ee-427f-b25f-4152ba9468ed", "words": "TECNOSEC DRONExpo cuenta el patrocinio principal de Telefónica, que presentará su propuesta en comunicaciones, conectividad y sistemas antidrón para seguridad pública, junto con Octave, Himesa, Zebra y la Ciudad Autónoma de Melilla" },
+  { "event": "t26", "account": "Autonomous City of Melilla", "country": "ES", "role": "exhibitor", "item": "8ab79d8b-d46f-421c-a42d-f27b3aeaf489", "words": "Melilla" },
+  { "event": "t26", "account": "Sant Josep de sa Talaia Town Council", "country": "ES", "role": "presenter", "item": "bc948a80-2b88-44bf-9f84-c05244afb6e8", "words": "La Policía Local de Sant Josep de sa Talaia (Ibiza) participará el próximo 6 de noviembre en DroneExpo" },
+  { "event": "t26", "account": "Civil Guard", "country": "ES", "role": "presenter", "item": "19eb061d-7406-45e8-839b-cbd08cf844de", "words": "Cap. Andrés Astolfi, Jefatura de Transformación Digital y Ciberseguridad. Guardia Civil." }
+ ]
+}

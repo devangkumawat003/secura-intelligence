@@ -1,0 +1,9 @@
+DRY RUN
+partner Genetec → account [f2196d9c-0c56-4d49-8f6c-d4f6cbe69ad5]
+event r25: "Romanian Security Summit" 2025 București, RO (no dates) · page a8ed7a66 · joins "Romanian Security Summit"
+  presence Genetec as exhibitor · page a8ed7a66: "Genetec · https://www.genetec.com/"
+  person Bogdan Gavril: NEW contact @ Genetec as "Account Executive" · appears as panellist: Keys to the Future: Biometrics, Mobile Access, and Emerging ID Trends · page 0e1399fe
+event b26: "Bulgarian Security Summit" 2026 Sofia, BG (no dates) · page b57afc3c · joins "Bulgarian Security Summit"
+  person Bogdan Gavril: EXISTS at Genetec (created earlier this run, r25) → link · appears as speaker: Keynote: Security, Connected: From Signal to Action · page b57afc3c
+
+DRY RUN SUMMARY: 2 editions in the file · would load 2 (new series 0, joined an existing series 2: Romanian Security Summit; Bulgarian Security Summit) · presences exhibitor 1 · people 1 new, 1 linked · appearances panellist 1, speaker 1 · contact only 0 · held 0 · skipped/failed 0 · left out 0

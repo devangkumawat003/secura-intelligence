@@ -1,0 +1,22 @@
+{
+ "events": [
+  {"key": "a25", "item": "0e1e058b-417d-48cb-8188-90c6f97a1b2b", "name": "Adria Security Summit", "year": 2025, "city": "Skopje", "country": "MK"},
+  {"key": "r25", "item": "a8ed7a66-c4c3-48e9-9842-c23d080f03cc", "name": "Romanian Security Summit", "year": 2025, "city": "București", "country": "RO"},
+  {"key": "b26", "item": "eed4eab9-1743-4d0b-a471-047850f40e08", "name": "Bulgarian Security Summit", "year": 2026, "city": "Sofia", "country": "BG"}
+ ],
+ "people": [
+  {"key": "baltic", "item": "0e1e058b-417d-48cb-8188-90c6f97a1b2b", "name": "Milan Baltić", "fullName": "Milan Baltić", "country": "ME", "account": "Ministry of Interior of Montenegro", "titleWords": "Senior Police Advisor and Head of Security Affairs Directorate", "title": "Senior Police Advisor and Head of Security Affairs Directorate", "verified": false},
+  {"key": "savovski", "item": "0e1e058b-417d-48cb-8188-90c6f97a1b2b", "name": "Goranche Savovski", "fullName": "Goranche Savovski", "country": "MK", "account": "Ministry of Internal Affairs of North Macedonia", "titleWords": "State Advisor, Ministry of Internal Affairs; Chairman, Commission for Oversight of the Chamber of Private Security", "title": "State Advisor, Ministry of Internal Affairs; Chairman, Commission for Oversight of the Chamber of Private Security", "verified": false},
+  {"key": "stanica", "item": "0e1399fe-3635-434f-af2b-2d1f289aa5b8", "name": "Sorin STĂNICĂ", "fullName": "Sorin Stănică", "country": "RO", "account": "General Inspectorate of Romanian Police", "titleWords": "Chief Police Commissioner", "title": "Chief Police Commissioner", "verified": false}
+ ],
+ "appearances": [
+  {"person": "baltic", "event": "a25", "role": "panellist", "topic": "Protecting Critical Infrastructure with Smart Integration and Identity Control", "item": "0e1e058b-417d-48cb-8188-90c6f97a1b2b", "words": "Milan Baltić · Senior Police Advisor and Head of Security Affairs Directorate · Ministry of Interior of Montenegro"},
+  {"person": "savovski", "event": "a25", "role": "panellist", "topic": "Lessons learned from the Incident in North Macedonia", "item": "0e1e058b-417d-48cb-8188-90c6f97a1b2b", "words": "Goranche Savovski · State Advisor, Ministry of Internal Affairs; Chairman, Commission for Oversight of the Chamber of Private Security · Cabinet of the Minister of Internal Affairs of North Macedonia."},
+  {"person": "stanica", "event": "r25", "role": "panellist", "topic": "From Central Europe to the Balkans: Regional Drivers of the Security Market", "item": "0e1399fe-3635-434f-af2b-2d1f289aa5b8", "words": "Sorin STĂNICĂ · Chief Police Commissioner · Politia Romana"}
+ ],
+ "presences": [
+  {"event": "r25", "account": "Johnson Controls International plc", "country": "IE", "role": "exhibitor", "item": "a8ed7a66-c4c3-48e9-9842-c23d080f03cc", "words": "Johnson Controls · https://www.johnsoncontrols.com/security#Products"},
+  {"event": "r25", "account": "Convergint Technologies", "country": "US", "role": "sponsor", "item": "a8ed7a66-c4c3-48e9-9842-c23d080f03cc", "words": "Convergint · https://www.convergint.com/"},
+  {"event": "b26", "account": "Johnson Controls International plc", "country": "IE", "role": "exhibitor", "item": "eed4eab9-1743-4d0b-a471-047850f40e08", "words": "Johnson Controls · https://www.johnsoncontrols.com/security/intrusion-detection"}
+ ]
+}

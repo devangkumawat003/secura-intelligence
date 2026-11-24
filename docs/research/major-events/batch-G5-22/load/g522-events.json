@@ -1,0 +1,546 @@
+{
+ "events": [
+  {
+   "key": "sam24",
+   "item": "8dae1a74-4151-4a6f-ab74-4242427682ea",
+   "name": "Samfunnssikkerhetskonferansen",
+   "year": 2024,
+   "city": "Stavanger",
+   "country": "NO",
+   "join": true
+  },
+  {
+   "key": "sam25",
+   "item": "dfaa3244-5769-4f83-8e43-3e1f4a08d4a9",
+   "name": "Samfunnssikkerhetskonferansen",
+   "year": 2025,
+   "city": "Stavanger",
+   "country": "NO",
+   "join": true
+  },
+  {
+   "key": "sam26",
+   "item": "03639d53-16db-43c6-b6c8-2b6132c53e81",
+   "name": "Samfunnssikkerhetskonferansen",
+   "year": 2026,
+   "city": "Stavanger",
+   "country": "NO",
+   "join": true
+  },
+  {
+   "key": "skb26",
+   "item": "96a14c7b-32ab-458d-96a8-c48996079501",
+   "name": "Skogsbrand",
+   "year": 2026,
+   "country": "SE",
+   "join": true
+  },
+  {
+   "key": "skd25",
+   "item": "478cdb4e-720d-4154-a9d7-05ecc515d522",
+   "name": "SäkerhetsDagen",
+   "year": 2025,
+   "city": "Stockholm",
+   "country": "SE",
+   "join": true
+  },
+  {
+   "key": "skd26",
+   "item": "d1bf6cdf-54e5-486f-9f68-013b5c6078c4",
+   "name": "SäkerhetsDagen",
+   "year": 2026,
+   "city": "Stockholm",
+   "country": "SE",
+   "join": true
+  },
+  {
+   "key": "tp25",
+   "item": "39a7d1a0-4911-4f24-87f4-7f736cc047ab",
+   "name": "Taktiskais pārspēks",
+   "year": 2025,
+   "city": "Rīga",
+   "country": "LV",
+   "join": true
+  },
+  {
+   "key": "uas25",
+   "item": "8fd2457f-408b-4be6-a29b-ced67eef2d53",
+   "name": "UAS Forum Sweden",
+   "year": 2025,
+   "city": "Västervik",
+   "country": "SE",
+   "join": true
+  },
+  {
+   "key": "uas26",
+   "item": "67feffb9-b970-45ae-85b9-82081c12d3ea",
+   "name": "UAS Forum Sweden",
+   "year": 2026,
+   "city": "Västervik",
+   "country": "SE",
+   "join": true
+  },
+  {
+   "key": "vir25",
+   "item": "43e25bd5-2617-4533-ac3d-50e619637040",
+   "name": "Viranomaispäivät",
+   "year": 2025,
+   "city": "Helsinki",
+   "country": "FI",
+   "join": true
+  },
+  {
+   "key": "vir26",
+   "item": "98c650c4-c54b-44f6-9dcc-04c7bf7eb742",
+   "name": "Viranomaispäivät",
+   "year": 2026,
+   "city": "Helsinki",
+   "country": "FI",
+   "join": true
+  }
+ ],
+ "people": [],
+ "appearances": [],
+ "presences": [
+  {
+   "event": "sam24",
+   "account": "County Governor of Rogaland",
+   "country": "NO",
+   "role": "organiser",
+   "item": "1f35dfb3-d683-4ba8-89ce-2e32f10a38c3",
+   "words": "Universitet i Stavanger, Statsforvalteren i Rogaland, Helse Stavanger, Sør-Vest politidistrikt og Forsvaret HV-08 ønsker deg velkommen til Samfunnssikkerhetskonferansen 2024."
+  },
+  {
+   "event": "sam24",
+   "account": "Stavanger Health Trust",
+   "country": "NO",
+   "role": "organiser",
+   "item": "1f35dfb3-d683-4ba8-89ce-2e32f10a38c3",
+   "words": "Universitet i Stavanger, Statsforvalteren i Rogaland, Helse Stavanger, Sør-Vest politidistrikt og Forsvaret HV-08 ønsker deg velkommen til Samfunnssikkerhetskonferansen 2024."
+  },
+  {
+   "event": "sam24",
+   "account": "Sør-Vest Police District",
+   "country": "NO",
+   "role": "organiser",
+   "item": "1f35dfb3-d683-4ba8-89ce-2e32f10a38c3",
+   "words": "Universitet i Stavanger, Statsforvalteren i Rogaland, Helse Stavanger, Sør-Vest politidistrikt og Forsvaret HV-08 ønsker deg velkommen til Samfunnssikkerhetskonferansen 2024."
+  },
+  {
+   "event": "sam24",
+   "account": "Norwegian Home Guard",
+   "country": "NO",
+   "role": "organiser",
+   "item": "1f35dfb3-d683-4ba8-89ce-2e32f10a38c3",
+   "words": "Universitet i Stavanger, Statsforvalteren i Rogaland, Helse Stavanger, Sør-Vest politidistrikt og Forsvaret HV-08 ønsker deg velkommen til Samfunnssikkerhetskonferansen 2024."
+  },
+  {
+   "event": "sam24",
+   "account": "Stavanger Municipality",
+   "country": "NO",
+   "role": "presenter",
+   "item": "8dae1a74-4151-4a6f-ab74-4242427682ea",
+   "words": "Torstein Nielsen, beredskapssjef i Stavanger kommune"
+  },
+  {
+   "event": "sam24",
+   "account": "Norwegian Directorate for Civil Protection (DSB)",
+   "country": "NO",
+   "role": "presenter",
+   "item": "8dae1a74-4151-4a6f-ab74-4242427682ea",
+   "words": "Elisabeth Aarsæther, direktør DSB"
+  },
+  {
+   "event": "sam24",
+   "account": "County Governor of Vestland",
+   "country": "NO",
+   "role": "presenter",
+   "item": "8dae1a74-4151-4a6f-ab74-4242427682ea",
+   "words": "Liv Signe Narvarsete, Statsforvaltaren i Vestland"
+  },
+  {
+   "event": "sam24",
+   "account": "Norwegian Armed Forces",
+   "country": "NO",
+   "role": "presenter",
+   "item": "8dae1a74-4151-4a6f-ab74-4242427682ea",
+   "words": "Øystein Fossum Nielsen, Forsvaret"
+  },
+  {
+   "event": "sam24",
+   "account": "Sør-Vest Police District",
+   "country": "NO",
+   "role": "presenter",
+   "item": "8dae1a74-4151-4a6f-ab74-4242427682ea",
+   "words": "Hans Vik, politimester i Sør-Vest politidistrikt"
+  },
+  {
+   "event": "sam25",
+   "account": "County Governor of Rogaland",
+   "country": "NO",
+   "role": "organiser",
+   "item": "dfaa3244-5769-4f83-8e43-3e1f4a08d4a9",
+   "words": "Statsforvalteren i Rogaland"
+  },
+  {
+   "event": "sam25",
+   "account": "Stavanger Health Trust",
+   "country": "NO",
+   "role": "organiser",
+   "item": "dfaa3244-5769-4f83-8e43-3e1f4a08d4a9",
+   "words": "Helse Stavanger (SUS)"
+  },
+  {
+   "event": "sam25",
+   "account": "Norwegian Home Guard",
+   "country": "NO",
+   "role": "organiser",
+   "item": "dfaa3244-5769-4f83-8e43-3e1f4a08d4a9",
+   "words": "Forsvaret HV-08"
+  },
+  {
+   "event": "sam25",
+   "account": "Sør-Vest Police District",
+   "country": "NO",
+   "role": "organiser",
+   "item": "dfaa3244-5769-4f83-8e43-3e1f4a08d4a9",
+   "words": "Sør-Vest politidistrikt"
+  },
+  {
+   "event": "sam25",
+   "account": "Civil Defence District Rogaland",
+   "country": "NO",
+   "role": "presenter",
+   "item": "dfaa3244-5769-4f83-8e43-3e1f4a08d4a9",
+   "words": "Rogaland sivilforsvarsdistrikt"
+  },
+  {
+   "event": "sam25",
+   "account": "National Criminal Investigation Service (Kripos)",
+   "country": "NO",
+   "role": "presenter",
+   "item": "dfaa3244-5769-4f83-8e43-3e1f4a08d4a9",
+   "words": "(NC3), Kripos"
+  },
+  {
+   "event": "sam25",
+   "account": "Stavanger Health Trust",
+   "country": "NO",
+   "role": "presenter",
+   "item": "dfaa3244-5769-4f83-8e43-3e1f4a08d4a9",
+   "words": "Helse Stavanger HF"
+  },
+  {
+   "event": "sam25",
+   "account": "County Governor of Rogaland",
+   "country": "NO",
+   "role": "presenter",
+   "item": "dfaa3244-5769-4f83-8e43-3e1f4a08d4a9",
+   "words": "Avslutningsinnlegg Bent Høie, statsforvalter Rogaland"
+  },
+  {
+   "event": "sam26",
+   "account": "County Governor of Rogaland",
+   "country": "NO",
+   "role": "organiser",
+   "item": "03639d53-16db-43c6-b6c8-2b6132c53e81",
+   "words": "Siden 2004 har Universitetet i Stavanger vært vertskap for Samfunnssikkerhetskonferansen som arrangeres i samarbeid med Statsforvalteren i Rogaland, Sør-Vest politidistrikt, Forsvaret HV-08 (tidligere NATO JWC) og Stavanger universitetssjukehus."
+  },
+  {
+   "event": "sam26",
+   "account": "Stavanger Health Trust",
+   "country": "NO",
+   "role": "organiser",
+   "item": "03639d53-16db-43c6-b6c8-2b6132c53e81",
+   "words": "Siden 2004 har Universitetet i Stavanger vært vertskap for Samfunnssikkerhetskonferansen som arrangeres i samarbeid med Statsforvalteren i Rogaland, Sør-Vest politidistrikt, Forsvaret HV-08 (tidligere NATO JWC) og Stavanger universitetssjukehus."
+  },
+  {
+   "event": "sam26",
+   "account": "Sør-Vest Police District",
+   "country": "NO",
+   "role": "organiser",
+   "item": "03639d53-16db-43c6-b6c8-2b6132c53e81",
+   "words": "Siden 2004 har Universitetet i Stavanger vært vertskap for Samfunnssikkerhetskonferansen som arrangeres i samarbeid med Statsforvalteren i Rogaland, Sør-Vest politidistrikt, Forsvaret HV-08 (tidligere NATO JWC) og Stavanger universitetssjukehus."
+  },
+  {
+   "event": "sam26",
+   "account": "Norwegian Home Guard",
+   "country": "NO",
+   "role": "organiser",
+   "item": "03639d53-16db-43c6-b6c8-2b6132c53e81",
+   "words": "Siden 2004 har Universitetet i Stavanger vært vertskap for Samfunnssikkerhetskonferansen som arrangeres i samarbeid med Statsforvalteren i Rogaland, Sør-Vest politidistrikt, Forsvaret HV-08 (tidligere NATO JWC) og Stavanger universitetssjukehus."
+  },
+  {
+   "event": "sam26",
+   "account": "Norwegian Armed Forces",
+   "country": "NO",
+   "role": "presenter",
+   "item": "03639d53-16db-43c6-b6c8-2b6132c53e81",
+   "words": "Brigadér Kåre Haugen, sjef for investeringsavdelingen i Forsvarsstaben"
+  },
+  {
+   "event": "sam26",
+   "account": "Norwegian Directorate for Civil Protection (DSB)",
+   "country": "NO",
+   "role": "presenter",
+   "item": "03639d53-16db-43c6-b6c8-2b6132c53e81",
+   "words": "Elisabeth Longva, avdelingsdirektør i Totalforsvar og analyse, DSB"
+  },
+  {
+   "event": "sam26",
+   "account": "Stavanger Health Trust",
+   "country": "NO",
+   "role": "presenter",
+   "item": "03639d53-16db-43c6-b6c8-2b6132c53e81",
+   "words": "Elisabeth Farbu, viseadministrerende direktør ved Stavanger universitetssjukehus (SUS)"
+  },
+  {
+   "event": "sam26",
+   "account": "County Governor of Rogaland",
+   "country": "NO",
+   "role": "presenter",
+   "item": "03639d53-16db-43c6-b6c8-2b6132c53e81",
+   "words": "Statsforvalter i Rogaland Bent Høie avslutter konferansen"
+  },
+  {
+   "event": "skb26",
+   "account": "Swedish Civil Defence Agency",
+   "country": "SE",
+   "role": "presenter",
+   "item": "96a14c7b-32ab-458d-96a8-c48996079501",
+   "words": "Jenny Sander - Myndigheten för civilt försvar"
+  },
+  {
+   "event": "skb26",
+   "account": "Luleå Rescue Service",
+   "country": "SE",
+   "role": "presenter",
+   "item": "96a14c7b-32ab-458d-96a8-c48996079501",
+   "words": "Oskar Lind - Räddninstjänsten Luleå"
+  },
+  {
+   "event": "skb26",
+   "account": "Storstockholms brandförsvar",
+   "country": "SE",
+   "role": "presenter",
+   "item": "96a14c7b-32ab-458d-96a8-c48996079501",
+   "words": "Mikael Aspelin - Storstockholms brandförsvar"
+  },
+  {
+   "event": "skb26",
+   "account": "Halmstad Rescue Service",
+   "country": "SE",
+   "role": "presenter",
+   "item": "96a14c7b-32ab-458d-96a8-c48996079501",
+   "words": "Tina Nordlund - Räddningstjänsten Halmstad"
+  },
+  {
+   "event": "skd25",
+   "account": "Swedish Security Service",
+   "country": "SE",
+   "role": "presenter",
+   "item": "478cdb4e-720d-4154-a9d7-05ecc515d522",
+   "words": "Säkerhetspolischef Charlotte von Essen delar Säpos aktuella lägesbild av hoten mot Sverige."
+  },
+  {
+   "event": "skd25",
+   "account": "Swedish Armed Forces",
+   "country": "SE",
+   "role": "presenter",
+   "item": "478cdb4e-720d-4154-a9d7-05ecc515d522",
+   "words": "GD Mikael Granholm om hur Försvarsmakten ser på omvärldsläget och hur vi stärker Sveriges försvar."
+  },
+  {
+   "event": "skd26",
+   "account": "Swedish Police Authority",
+   "country": "SE",
+   "role": "presenter",
+   "item": "d1bf6cdf-54e5-486f-9f68-013b5c6078c4",
+   "words": "Rikspolischef Petra Lundh kommer att prata om säkerhetsläget och Polismyndighetens arbete för den inre säkerheten."
+  },
+  {
+   "event": "skd26",
+   "account": "Storstockholms brandförsvar",
+   "country": "SE",
+   "role": "presenter",
+   "item": "d1bf6cdf-54e5-486f-9f68-013b5c6078c4",
+   "words": "Mikael Aspelin, flygsystemansvarig, Storstockholms brandförsvar"
+  },
+  {
+   "event": "tp25",
+   "account": "State Police",
+   "country": "LV",
+   "role": "organiser",
+   "item": "abd02e2d-8bd2-4e1f-a678-8352034b41a8",
+   "words": "the first drone competition organised by the State Police took place at the Biķernieki Complex Sports Base"
+  },
+  {
+   "event": "tp25",
+   "account": "State Fire and Rescue Service",
+   "country": "LV",
+   "role": "delegation",
+   "item": "abd02e2d-8bd2-4e1f-a678-8352034b41a8",
+   "words": "Eight teams participated, representing the State Police, the State Fire and Rescue Service, the State Border Guard, and the National Guard."
+  },
+  {
+   "event": "tp25",
+   "account": "State Border Guard",
+   "country": "LV",
+   "role": "delegation",
+   "item": "abd02e2d-8bd2-4e1f-a678-8352034b41a8",
+   "words": "Eight teams participated, representing the State Police, the State Fire and Rescue Service, the State Border Guard, and the National Guard."
+  },
+  {
+   "event": "uas25",
+   "account": "Swedish Police Authority",
+   "country": "SE",
+   "role": "presenter",
+   "item": "8fd2457f-408b-4be6-a29b-ced67eef2d53",
+   "words": "Processledare C-UAS, Nationella operativa avdelningen (NOA), Polismyndigheten"
+  },
+  {
+   "event": "uas25",
+   "account": "Swedish Defence Materiel Administration",
+   "country": "SE",
+   "role": "presenter",
+   "item": "8fd2457f-408b-4be6-a29b-ced67eef2d53",
+   "words": "Programansvarig UAS, FMV (Försvarets Materielverk)"
+  },
+  {
+   "event": "uas26",
+   "account": "Swedish Armed Forces",
+   "country": "SE",
+   "role": "presenter",
+   "item": "67feffb9-b970-45ae-85b9-82081c12d3ea",
+   "words": "Magnus Frykvall Chef Utvecklingsavdelningen/Strategienheten Försvarsmakten"
+  },
+  {
+   "event": "uas26",
+   "account": "Swedish Civil Defence Agency",
+   "country": "SE",
+   "role": "presenter",
+   "item": "67feffb9-b970-45ae-85b9-82081c12d3ea",
+   "words": "Åke Holmgren Direktör för cybersäkerhet och säkra kommunikationer Myndigheten för civilt försvar (MCF)"
+  },
+  {
+   "event": "uas26",
+   "account": "Swedish Defence Materiel Administration",
+   "country": "SE",
+   "role": "presenter",
+   "item": "67feffb9-b970-45ae-85b9-82081c12d3ea",
+   "words": "Johan Gullman-Strand Forsknings och utvecklingschef innovation Försvarets materielverk (FMV)"
+  },
+  {
+   "event": "uas26",
+   "account": "Västervik Municipality",
+   "country": "SE",
+   "role": "presenter",
+   "item": "67feffb9-b970-45ae-85b9-82081c12d3ea",
+   "words": "Harald Hjalmarson Kommunalråd (M) Västerviks Kommun"
+  },
+  {
+   "event": "vir25",
+   "account": "Ministry of the Interior",
+   "country": "FI",
+   "role": "presenter",
+   "item": "43e25bd5-2617-4533-ac3d-50e619637040",
+   "words": "Sisäministerin avauspuheenvuoro Mari Rantanen, sisäministeri, Valtioneuvosto"
+  },
+  {
+   "event": "vir25",
+   "account": "National Bureau of Investigation",
+   "country": "FI",
+   "role": "presenter",
+   "item": "43e25bd5-2617-4533-ac3d-50e619637040",
+   "words": "Heidi Ruotsalainen , ylitarkastaja, Keskusrikospoliisi"
+  },
+  {
+   "event": "vir25",
+   "account": "Pohjois-Pohjanmaan hyvinvointialue",
+   "country": "FI",
+   "role": "presenter",
+   "item": "43e25bd5-2617-4533-ac3d-50e619637040",
+   "words": "Ilkka Luoma, hyvinvointialuejohtaja, Pohjois-Pohjanmaan hyvinvointialue"
+  },
+  {
+   "event": "vir25",
+   "account": "Finnish Border Guard",
+   "country": "FI",
+   "role": "presenter",
+   "item": "43e25bd5-2617-4533-ac3d-50e619637040",
+   "words": "Jarkko Alén, eversti, Rajavartiolaitoksen esikunta"
+  },
+  {
+   "event": "vir25",
+   "account": "National Police Board",
+   "country": "FI",
+   "role": "presenter",
+   "item": "43e25bd5-2617-4533-ac3d-50e619637040",
+   "words": "Sanna Heikinheimo, poliisijohtaja, Poliisihallitus"
+  },
+  {
+   "event": "vir25",
+   "account": "Finnish Customs",
+   "country": "FI",
+   "role": "presenter",
+   "item": "43e25bd5-2617-4533-ac3d-50e619637040",
+   "words": "Samy Gardemeister , johtaja, valvontaosasto, Tulli"
+  },
+  {
+   "event": "vir25",
+   "account": "Finnish Lifeboat Institution",
+   "country": "FI",
+   "role": "presenter",
+   "item": "43e25bd5-2617-4533-ac3d-50e619637040",
+   "words": "Marko Stenberg, Turvallisuus- ja valmiuspäällikkö, Suomen Meripelastusseura"
+  },
+  {
+   "event": "vir25",
+   "account": "Vantaan ja Keravan hyvinvointialue",
+   "country": "FI",
+   "role": "presenter",
+   "item": "43e25bd5-2617-4533-ac3d-50e619637040",
+   "words": "Katariina Halonen, Sosiaali- ja kriisipäivystyksen koordinaattori, Vantaan ja Keravan hyvinvointialue"
+  },
+  {
+   "event": "vir25",
+   "account": "Helsinki City Rescue Department",
+   "country": "FI",
+   "role": "presenter",
+   "item": "43e25bd5-2617-4533-ac3d-50e619637040",
+   "words": "Juho Paakkala, palotarkastaja, Helsingin kaupungin pelastuslaitos"
+  },
+  {
+   "event": "vir26",
+   "account": "Päijät-Häme Rescue Department",
+   "country": "FI",
+   "role": "presenter",
+   "item": "98c650c4-c54b-44f6-9dcc-04c7bf7eb742",
+   "words": "pelastusjohtaja, Päijät-Hämeen pelastuslaitos"
+  },
+  {
+   "event": "vir26",
+   "account": "Finnish Customs",
+   "country": "FI",
+   "role": "presenter",
+   "item": "98c650c4-c54b-44f6-9dcc-04c7bf7eb742",
+   "words": "johtaja, tullirikostutkintaosasto, Tulli"
+  },
+  {
+   "event": "vir26",
+   "account": "Criminal Sanctions Agency",
+   "country": "FI",
+   "role": "presenter",
+   "item": "98c650c4-c54b-44f6-9dcc-04c7bf7eb742",
+   "words": "operatiivisen toiminnan vastuualueen johtaja, Rikosseuraamuslaitos"
+  },
+  {
+   "event": "vir26",
+   "account": "FinnHEMS",
+   "country": "FI",
+   "role": "presenter",
+   "item": "98c650c4-c54b-44f6-9dcc-04c7bf7eb742",
+   "words": "Mielenhallintavalmentaja, FinnHEMS60"
+  }
+ ]
+}
