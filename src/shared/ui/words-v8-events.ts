@@ -197,6 +197,8 @@ export const EVENTS_V9_WORDS = {
   accountsN: (n: number) => (n === 0 ? "no accounts" : `${n.toLocaleString("en-GB")} ${n === 1 ? "account" : "accounts"}`),
   // By partner
   partnersPage: {
+    /** Owner, 10 Dec 2026: the one figure left on By partner, in the line under the title. */
+    withPartnerLine: (n: number, of: number) => `${n.toLocaleString("en-GB")} of ${of.toLocaleString("en-GB")} events with a partner`,
     kpiPartners: "Partners attending",
     kpiPartnersSub: (p: number, o: number) => `${p} priority · ${o} other`,
     kpiEvents: "Events with a partner",
