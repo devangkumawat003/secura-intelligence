@@ -394,8 +394,14 @@
 .fcount { color: var(--muted); font-variant-numeric: tabular-nums; }
 .fchip { height: 32px; padding: 0 8px 0 12px; border-radius: var(--radius-pill); border: 1px solid var(--lime-strong); background: var(--tint-lime); color: var(--ink); font: inherit; font-size: var(--fs-small); line-height: 1; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .fchip span[aria-hidden] { font-size: 15px; color: var(--lime-deep); }
-.undoBar { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--s3); margin-top: 8px; padding: 6px 6px 6px 16px; border-radius: var(--radius-tag); background: var(--ink); color: var(--surface); font-size: var(--fs-small); }
+/* delete notice: bottom right, above the page, gone after a few seconds */
+.undoRegion { position: fixed; right: var(--s5); bottom: var(--s5); z-index: 60; pointer-events: none; }
+.undoBar { pointer-events: auto; display: inline-flex; align-items: center; gap: var(--s3); max-width: min(480px, calc(100vw - 48px)); padding: 6px 6px 6px 16px; border-radius: var(--radius-tag); background: var(--ink); color: var(--surface); font-size: var(--fs-small); box-shadow: var(--shadow-pop); }
 .undoBar button { min-height: 32px; padding: 0 12px; border: 0; background: none; color: var(--lime); font-family: var(--font-mono); font-size: var(--fs-button); letter-spacing: var(--tracking-mono); text-transform: uppercase; cursor: pointer; }
+.undoBar .undoClose { padding: 0 8px; color: var(--surface); font-family: inherit; font-size: 18px; letter-spacing: 0; }
+.undoBar button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* All events table: room between every column and the divider beside the sticky When column */
+.ovTable th:not(:first-child), .ovTable td:not(:first-child) { padding-left: 16px; }
 .table tr[data-not-going="yes"] td { background: var(--paper-250); }
 .attPair { display: inline-flex; border: 1px solid var(--line-control); }
 .attPair button { min-height: 32px; padding: 0 10px; border: 0; background: var(--surface); font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--ink); cursor: pointer; white-space: nowrap; }

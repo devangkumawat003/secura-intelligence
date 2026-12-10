@@ -36,6 +36,8 @@ import st from "./events-v9.module.css";
 const W = EVENTS_V9_WORDS.overview;
 /** Month view: bands per week before the rest show as "+N more". */
 const MONTH_LANES = 2;
+/** How long the delete notice (with Undo) stays. */
+const UNDO_MS = 6000;
 const WP = EVENTS_V9_WORDS.priority;
 
 type Country = { code: string; name: string };
@@ -420,6 +422,12 @@ export function AllEventsList({ events, partners, countries, today }: { events: 
   const [att, setAtt] = useState<Record<string, AttendanceValue>>({});
   const [gone, setGone] = useState<string[]>([]);
   const [last, setLast] = useState<{ seriesId: string; name: string } | null>(null);
+  // The delete notice clears itself (UNDO_MS); a new delete restarts the time.
+  useEffect(() => {
+    if (!last) return;
+    const t = setTimeout(() => setLast(null), UNDO_MS);
+    return () => clearTimeout(t);
+  }, [last]);
   const [pending, start] = useTransition();
   const toast = useToast();
 
@@ -554,17 +562,9 @@ export function AllEventsList({ events, partners, countries, today }: { events: 
               </button>
             ) : null}
           </div>
-          {last ? (
-            <div role="status" className={st.undoBar}>
-              {W.all.deletedBar(last.name)}
-              <button type="button" onClick={undo} disabled={pending}>
-                {W.all.undo}
-              </button>
-            </div>
-          ) : null}
         </div>
         <div className={st.tableWrap}>
-          <table className={st.table} style={{ minWidth: 1000 }}>
+          <table className={`${st.table} ${st.ovTable}`} style={{ minWidth: 1000 }}>
             <thead>
               <tr>
                 <th>{W.all.cols.when}</th>
@@ -586,6 +586,20 @@ export function AllEventsList({ events, partners, countries, today }: { events: 
           </table>
           {listed.length === 0 ? <p className={`${st.small} ${st.listEmpty}`}>{W.all.empty}</p> : null}
         </div>
+      </div>
+      {/* Owner, 10 Dec 2026: the delete notice shows bottom right and goes after a few seconds (Undo while it shows). */}
+      <div className={st.undoRegion} role="status" aria-live="polite">
+        {last ? (
+          <div className={st.undoBar}>
+            {W.all.deletedBar(last.name)}
+            <button type="button" onClick={undo} disabled={pending}>
+              {W.all.undo}
+            </button>
+            <button type="button" className={st.undoClose} aria-label={W.all.dismiss} onClick={() => setLast(null)}>
+              ×
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );
