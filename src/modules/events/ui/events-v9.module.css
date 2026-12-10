@@ -323,8 +323,19 @@
 .calMonthGrid { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .calDow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--hairline); }
 .calDow span { padding: 8px 12px; font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--muted); }
-.calDays { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.calDay { min-height: 0; overflow: hidden; border-right: 1px solid var(--fill); border-bottom: 1px solid var(--fill); padding: 4px 8px; display: flex; flex-direction: column; gap: 3px; }
+.calDays { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* one week: the day cells fill every row; bands sit on lanes 2-3, "+N more" on row 4 */
+.calWeekRow { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 30px repeat(2, 20px) 16px minmax(0, 1fr); row-gap: 3px; }
+.calWeekRow > .calDay { grid-row: 1 / -1; }
+.calBand { position: relative; z-index: 1; min-width: 0; margin: 0 6px; padding: 0 8px; border-radius: 4px; font-size: 12px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; background: var(--fill); color: var(--ink); }
+.calBand[data-cont-left="yes"] { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.calBand[data-cont-right="yes"] { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.calBand[data-look="target"] { background: var(--forest); color: var(--surface); }
+.calBand[data-look="going"] { background: var(--lime); color: var(--on-lime); }
+.calBand:hover { filter: brightness(0.96); text-decoration: underline; }
+.calBand:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.calWeekRow > .calMore { position: relative; z-index: 1; padding: 0 8px; }
+.calDay { min-height: 0; overflow: hidden; border-right: 1px solid var(--fill); border-bottom: 1px solid var(--fill); padding: 4px 8px; display: flex; flex-direction: column; gap: 3px; box-sizing: border-box; }
 .calDay[data-out="yes"] { background: var(--paper-250); }
 .calDay[data-out="yes"] .calNum { color: var(--faint); }
 .calNum { align-self: flex-start; min-width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }

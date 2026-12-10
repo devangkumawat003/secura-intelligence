@@ -129,3 +129,34 @@ export const inWeek = <T extends Pick<OverviewEvent, "start" | "end">>(rows: rea
   const sunday = addDays(monday, 6);
   return rows.filter((r) => r.start !== "" && r.start <= sunday && (r.end || r.start) >= monday);
 };
+
+/**
+ * Month calendar (owner, 10 Dec 2026: "one event that is across multiple days should be a band, not a pill in the days").
+ * Lays the events of one week (Monday … Sunday) out as bands: each event takes one lane from its first to its last day in
+ * the week; earlier and longer events get the upper lanes. Events past `maxLanes` are counted per day as "+N more".
+ */
+export type WeekBand<T> = { e: T; from: number; to: number; lane: number; startsBefore: boolean; endsAfter: boolean };
+export function weekBands<T extends Pick<OverviewEvent, "start" | "end">>(rows: readonly T[], week: readonly string[], maxLanes: number): { bands: WeekBand<T>[]; hidden: number[] } {
+  const first = week[0] ?? "";
+  const last = week[week.length - 1] ?? "";
+  const items = rows
+    .filter((r) => r.start !== "" && r.start <= last && (r.end || r.start) >= first)
+    .map((e) => {
+      const end = e.end || e.start;
+      const from = e.start < first ? 0 : week.indexOf(e.start);
+      const to = end > last ? week.length - 1 : week.indexOf(end);
+      return { e, from, to, startsBefore: e.start < first, endsAfter: end > last };
+    })
+    .sort((a, b) => a.from - b.from || b.to - b.from - (a.to - a.from));
+  const lanes: number[] = []; // last day taken in each lane
+  const bands: WeekBand<T>[] = [];
+  const hidden = week.map(() => 0);
+  for (const it of items) {
+    let lane = lanes.findIndex((lastDay) => lastDay < it.from);
+    if (lane === -1) lane = lanes.length;
+    lanes[lane] = it.to;
+    if (lane < maxLanes) bands.push({ ...it, lane });
+    else for (let d = it.from; d <= it.to; d++) hidden[d] = (hidden[d] ?? 0) + 1;
+  }
+  return { bands, hidden };
+}

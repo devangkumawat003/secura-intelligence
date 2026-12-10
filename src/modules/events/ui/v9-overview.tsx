@@ -19,6 +19,7 @@ import {
   onDay,
   startingIn,
   weekDays,
+  weekBands,
   weekStart,
   yearMonths,
   type CalendarView,
@@ -33,6 +34,8 @@ import { setEventAttendanceAction, setSeriesRemovedAction } from "../server/v9-a
 import st from "./events-v9.module.css";
 
 const W = EVENTS_V9_WORDS.overview;
+/** Month view: bands per week before the rest show as "+N more". */
+const MONTH_LANES = 2;
 const WP = EVENTS_V9_WORDS.priority;
 
 type Country = { code: string; name: string };
@@ -146,14 +149,6 @@ const countryOptions = (events: OverviewEvent[], countries: Country[]): Option[]
 
 type Look = "going" | "target" | "other";
 const lookOf = (e: OverviewEvent): Look => (isAttending(e.attendance) ? "going" : e.priority === "high" ? "target" : "other");
-
-function Chip({ e, size = "s" }: { e: OverviewEvent; size?: "s" | "m" }) {
-  return (
-    <Link href={`/events/${e.id}`} className={st.calChip} data-look={lookOf(e)} data-size={size} title={e.title}>
-      {e.title}
-    </Link>
-  );
-}
 
 export function EventsCalendar({ events, countries, today }: { events: OverviewEvent[]; countries: Country[]; today: string }) {
   const [view, setView] = useState<CalendarView>("year");
@@ -295,18 +290,40 @@ export function EventsCalendar({ events, countries, today }: { events: OverviewE
                 <span key={d}>{d}</span>
               ))}
             </div>
-            <div className={st.calDays} style={{ gridTemplateRows: `repeat(${weeks.length}, minmax(0, 1fr))` }}>
-              {weeks.flat().map((day) => {
-                const list = onDay(shown, day);
+            <div className={st.calDays}>
+              {weeks.map((week) => {
+                // One band per event across its days in the week (owner, 10 Dec 2026), 2 lanes, the rest as "+N more".
+                const { bands, hidden } = weekBands(shown, week, MONTH_LANES);
                 return (
-                  <div key={day} className={st.calDay} data-out={day.slice(0, 7) !== mKey ? "yes" : undefined}>
-                    <span className={st.calNum} data-today={day === today ? "yes" : undefined}>
-                      {Number(day.slice(8, 10))}
-                    </span>
-                    {list.slice(0, 2).map((e) => (
-                      <Chip key={e.id} e={e} />
+                  <div key={week[0]} className={st.calWeekRow}>
+                    {week.map((day, i) => (
+                      <div key={day} className={st.calDay} style={{ gridColumn: i + 1 }} data-out={day.slice(0, 7) !== mKey ? "yes" : undefined}>
+                        <span className={st.calNum} data-today={day === today ? "yes" : undefined}>
+                          {Number(day.slice(8, 10))}
+                        </span>
+                      </div>
                     ))}
-                    {list.length > 2 ? <span className={st.calMore}>{W.more(list.length - 2)}</span> : null}
+                    {bands.map((b) => (
+                      <Link
+                        key={b.e.id}
+                        href={`/events/${b.e.id}`}
+                        className={st.calBand}
+                        data-look={lookOf(b.e)}
+                        data-cont-left={b.startsBefore ? "yes" : undefined}
+                        data-cont-right={b.endsAfter ? "yes" : undefined}
+                        style={{ gridColumn: `${b.from + 1} / ${b.to + 2}`, gridRow: b.lane + 2 }}
+                        title={`${b.e.title} · ${dateRange(b.e.start, b.e.end)}`}
+                      >
+                        {b.e.title}
+                      </Link>
+                    ))}
+                    {hidden.map((n, i) =>
+                      n ? (
+                        <span key={`more-${week[i]}`} className={st.calMore} style={{ gridColumn: i + 1, gridRow: MONTH_LANES + 2 }}>
+                          {W.more(n)}
+                        </span>
+                      ) : null,
+                    )}
                   </div>
                 );
               })}

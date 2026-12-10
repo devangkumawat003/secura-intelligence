@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  weekBands,
   addDays,
   anyListFilter,
   confirmQueue,
@@ -125,5 +126,35 @@ describe("calendar helpers", () => {
     expect(onDay(rows, "2027-02-02").map((r) => r.id)).toEqual(["b"]);
     expect(inWeek(rows, "2027-02-01").map((r) => r.id)).toEqual(["b"]);
     expect(inWeek(rows, "2027-01-25").map((r) => r.id)).toEqual(["a", "b"]);
+  });
+});
+
+describe("weekBands (month calendar bands)", () => {
+  const week = ["2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15", "2027-01-16", "2027-01-17"];
+  const e = (id: string, start: string, end: string) => ({ id, start, end });
+
+  it("one band per event across its days, clipped to the week", () => {
+    const { bands } = weekBands([e("intersec", "2027-01-12", "2027-01-14"), e("long", "2027-01-08", "2027-01-20")], week, 2);
+    const byId = Object.fromEntries(bands.map((b) => [b.e.id, b]));
+    expect(byId.long).toMatchObject({ from: 0, to: 6, lane: 0, startsBefore: true, endsAfter: true });
+    expect(byId.intersec).toMatchObject({ from: 1, to: 3, lane: 1, startsBefore: false, endsAfter: false });
+  });
+
+  it("events that do not overlap share a lane", () => {
+    const { bands } = weekBands([e("a", "2027-01-11", "2027-01-12"), e("b", "2027-01-14", "2027-01-15")], week, 2);
+    expect(bands.map((b) => b.lane)).toEqual([0, 0]);
+  });
+
+  it("counts events past the last lane per day", () => {
+    const rows = [e("a", "2027-01-11", "2027-01-13"), e("b", "2027-01-12", "2027-01-12"), e("c", "2027-01-12", "2027-01-13")];
+    const { bands, hidden } = weekBands(rows, week, 2);
+    expect(bands).toHaveLength(2);
+    // a takes lane 0, c (longer) lane 1, so the one-day b is the one counted.
+    expect(hidden).toEqual([0, 1, 0, 0, 0, 0, 0]);
+  });
+
+  it("a one-day event without an end date", () => {
+    const { bands } = weekBands([e("one", "2027-01-17", "")], week, 2);
+    expect(bands[0]).toMatchObject({ from: 6, to: 6 });
   });
 });
