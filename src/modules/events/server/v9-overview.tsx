@@ -5,7 +5,7 @@ import { countryName } from "@/shared/shell/scope";
 import { EVENTS_V9_WORDS } from "@/shared/ui/words-v8-events";
 import { CONFIRM_CARDS, confirmQueue, type OverviewEvent, type OverviewPartner } from "../rules/overview";
 import { dateRange, daysUntil } from "../rules/v8";
-import { AllEventsList, ConfirmYesNo, EventsCalendar } from "../ui/v9-overview";
+import { AllEventsList, ConfirmYesNo, EventsCalendar, OverviewRemoved, UnlessRemoved } from "../ui/v9-overview";
 import st from "../ui/events-v9.module.css";
 import type { EventRow, EventsBoard } from "./v9-queries";
 
@@ -74,34 +74,36 @@ function ConfirmCards({ events, today }: { events: OverviewEvent[]; today: strin
             const n = daysUntil(e.start, today);
             const priority = e.partners.filter((p) => p.isPriority).map((p) => p.name);
             return (
-              <article key={e.id} className={`${st.dc} ${st.dcFloat}`}>
-                <div className={st.dcHead}>
-                  <span className={st.chip} data-when={n <= 0 ? "now" : n <= 7 ? "soon" : "later"}>
-                    {EVENTS_V9_WORDS.inDays(n)}
-                  </span>
-                  <span className={`${st.small} ${st.num}`}>{dateRange(e.start, e.end).replace(/ \d{4}$/, "")}</span>
-                </div>
-                <div className={st.dcTitle}>
-                  <h3 className={st.h3}>
-                    <Link className={st.link} href={`/events/${e.id}`}>
-                      {e.title}
-                    </Link>
-                  </h3>
-                  <span className={st.small}>{[e.city, e.countryName].filter(Boolean).join(", ")}</span>
-                </div>
-                <div className={st.stat} data-cols="2">
-                  <div>
-                    <b data-zero={e.partners.length ? undefined : "yes"}>{e.partners.length}</b>
-                    <span className={st.small}>{W.confirm.partners}</span>
+              <UnlessRemoved key={e.id} seriesId={e.seriesId}>
+                <article className={`${st.dc} ${st.dcFloat}`}>
+                  <div className={st.dcHead}>
+                    <span className={st.chip} data-when={n <= 0 ? "now" : n <= 7 ? "soon" : "later"}>
+                      {EVENTS_V9_WORDS.inDays(n)}
+                    </span>
+                    <span className={`${st.small} ${st.num}`}>{dateRange(e.start, e.end).replace(/ \d{4}$/, "")}</span>
                   </div>
-                  <div>
-                    <b data-zero={e.accounts ? undefined : "yes"}>{e.accounts}</b>
-                    <span className={st.small}>{W.confirm.accounts}</span>
+                  <div className={st.dcTitle}>
+                    <h3 className={st.h3}>
+                      <Link className={st.link} href={`/events/${e.id}`}>
+                        {e.title}
+                      </Link>
+                    </h3>
+                    <span className={st.small}>{[e.city, e.countryName].filter(Boolean).join(", ")}</span>
                   </div>
-                </div>
-                <span className={`${st.small} ${st.why}`}>{W.confirm.why(priority.length ? priority : e.partners.map((p) => p.name), e.accounts)}</span>
-                <ConfirmYesNo editionId={e.id} name={e.title} />
-              </article>
+                  <div className={st.stat} data-cols="2">
+                    <div>
+                      <b data-zero={e.partners.length ? undefined : "yes"}>{e.partners.length}</b>
+                      <span className={st.small}>{W.confirm.partners}</span>
+                    </div>
+                    <div>
+                      <b data-zero={e.accounts ? undefined : "yes"}>{e.accounts}</b>
+                      <span className={st.small}>{W.confirm.accounts}</span>
+                    </div>
+                  </div>
+                  <span className={`${st.small} ${st.why}`}>{W.confirm.why(priority.length ? priority : e.partners.map((p) => p.name), e.accounts)}</span>
+                  <ConfirmYesNo editionId={e.id} name={e.title} />
+                </article>
+              </UnlessRemoved>
             );
           })}
         </div>
@@ -114,10 +116,10 @@ export function OverviewView({ board, rows, undatedRows }: { board: EventsBoard;
   const dated = rows.map(toOverview);
   const all = [...dated, ...undatedRows.map(toOverview)];
   return (
-    <>
+    <OverviewRemoved>
       <EventsCalendar events={dated} countries={countriesOf(dated)} today={board.today} />
       <ConfirmCards events={dated} today={board.today} />
       <AllEventsList events={all} partners={partnersOf(all)} countries={countriesOf(all)} today={board.today} />
-    </>
+    </OverviewRemoved>
   );
 }

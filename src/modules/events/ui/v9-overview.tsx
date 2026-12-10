@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, useTransition, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { CountryFlag, useToast } from "@/shared/kit";
 import { EVENTS_V9_WORDS } from "@/shared/ui/words-v8-events";
 import { isAttending, type AttendanceValue } from "../rules/attendance";
@@ -41,6 +41,33 @@ const UNDO_MS = 6000;
 const WP = EVENTS_V9_WORDS.priority;
 
 type Country = { code: string; name: string };
+
+/* ---------------- deleted events, shared by the calendar, Confirm attendance and All events ---------------- */
+
+/**
+ * Owner, 10 Dec 2026: an event deleted in All events leaves the calendar and the Confirm attendance cards at once, not
+ * only after the page reloads (the server leaves deleted series out of the board; this covers the time until then).
+ */
+type Removed = { gone: string[]; setGone: Dispatch<SetStateAction<string[]>> };
+const RemovedContext = createContext<Removed | null>(null);
+
+export function OverviewRemoved({ children }: { children: ReactNode }) {
+  const [gone, setGone] = useState<string[]>([]);
+  const value = useMemo(() => ({ gone, setGone }), [gone]);
+  return <RemovedContext.Provider value={value}>{children}</RemovedContext.Provider>;
+}
+
+function useRemoved(): Removed {
+  const shared = useContext(RemovedContext);
+  const [gone, setGone] = useState<string[]>([]);
+  return shared ?? { gone, setGone };
+}
+
+/** Shows its children unless the event's series was just deleted (a Confirm attendance card). */
+export function UnlessRemoved({ seriesId, children }: { seriesId: string; children: ReactNode }) {
+  const { gone } = useRemoved();
+  return gone.includes(seriesId) ? null : <>{children}</>;
+}
 
 /* ---------------- a multi-select dropdown with search (calendar country, list partner and country) ---------------- */
 
@@ -159,7 +186,9 @@ export function EventsCalendar({ events, countries, today }: { events: OverviewE
   const [[y, m], setMonth] = useState<[number, number]>([Number(today.slice(0, 4)), Number(today.slice(5, 7))]);
   const [monday, setMonday] = useState(weekStart(today));
 
-  const dated = useMemo(() => events.filter((e) => e.start !== "" && e.attendance !== "not_going"), [events]);
+  const { gone } = useRemoved();
+  // Not going and deleted events never show on the calendar.
+  const dated = useMemo(() => events.filter((e) => e.start !== "" && e.attendance !== "not_going" && !gone.includes(e.seriesId)), [events, gone]);
   const byScope = mine ? dated.filter((e) => isAttending(e.attendance)) : dated;
   const shown = picked.length ? byScope.filter((e) => picked.includes(e.countryCode ?? "")) : byScope;
 
@@ -420,7 +449,7 @@ function Pill({ on, onClick, children, count }: { on: boolean; onClick: () => vo
 export function AllEventsList({ events, partners, countries, today }: { events: OverviewEvent[]; partners: OverviewPartner[]; countries: Country[]; today: string }) {
   const [f, setF] = useState<ListFilters>(NO_LIST_FILTERS);
   const [att, setAtt] = useState<Record<string, AttendanceValue>>({});
-  const [gone, setGone] = useState<string[]>([]);
+  const { gone, setGone } = useRemoved();
   const [last, setLast] = useState<{ seriesId: string; name: string } | null>(null);
   // The delete notice clears itself (UNDO_MS); a new delete restarts the time.
   useEffect(() => {
