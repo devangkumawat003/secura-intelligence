@@ -120,7 +120,7 @@ export async function EventsV9Panel({ searchParams }: { searchParams: Promise<Se
 
   return (
     <div className={st.page}>
-      <PageHeader title="Events" description={W.description(formatDay(board.today))} actions={<AddEventButton />} />
+      <PageHeader title="Industry Events" description={W.description(formatDay(board.today))} actions={<AddEventButton />} />
       <div className={st.switches}>
         <Tabs label={W.viewsLabel} items={viewItems} active={viewActive} />
         {/* Owner, 19 Nov 2026: one search for an event or a partner, on every tab; results open in All events. */}
