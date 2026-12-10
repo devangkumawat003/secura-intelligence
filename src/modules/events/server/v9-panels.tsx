@@ -88,17 +88,12 @@ export async function EventsV9Panel({ searchParams }: { searchParams: Promise<Se
   const q = lp.get("q") || null;
   const rows = filterRows(board.rows, { scope, segment, q: view === "all" ? q : null });
 
-  const segItems = [
-    { label: "All", href: lp.href({ seg: null }) },
-    { label: "DFR", href: lp.href({ seg: "dfr" }) },
-    { label: "SSP", href: lp.href({ seg: "ssp" }) },
-  ];
-  const segActive = segItems[segment === "dfr" ? 1 : segment === "ssp" ? 2 : 0]?.href ?? "";
   const keepSeg = segment ? `?seg=${segment}` : "";
   const viewItems = [
     { label: W.views.overview, href: `/events${keepSeg}` },
     { label: W.views.partners, href: `/events?view=partners${segment ? `&seg=${segment}` : ""}` },
-    { label: W.views.all, href: `/events?view=all${segment ? `&seg=${segment}` : ""}` },
+    // Owner, 10 Dec 2026: All events opens the All events section on the Overview (the older list stays at ?view=all for search).
+    { label: W.views.all, href: `/events${keepSeg}#all-events` },
   ];
   const viewActive = viewItems[VIEWS.indexOf(view)]?.href ?? "";
 
@@ -121,7 +116,7 @@ export async function EventsV9Panel({ searchParams }: { searchParams: Promise<Se
   const body =
     view === "partners" ? <ByPartnerView board={board} rows={rows} priorityList={await listPriorityPartners()} />
     : view === "all" ? <AllEventsView rows={allRows} undatedRows={undatedRows} seriesHits={seriesHits} today={board.today} lp={lp} />
-    : <OverviewView board={board} rows={rows} mine={lp.get("mine") === "1"} mineHref={lp.href({ mine: "1" })} allHref={lp.href({ mine: null })} />;
+    : <OverviewView board={board} rows={rows} undatedRows={filterRows(board.undatedRows, { scope, segment, q: null })} />;
 
   return (
     <div className={st.page}>
@@ -143,7 +138,6 @@ export async function EventsV9Panel({ searchParams }: { searchParams: Promise<Se
             {W.search.button}
           </button>
         </form>
-        <Tabs label="Segment" items={segItems} active={segActive} />
         </div>
       </div>
       {view === "all" && q ? (

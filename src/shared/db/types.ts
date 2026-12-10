@@ -7109,6 +7109,8 @@ export type Database = {
           name: string
           organiser_account_id: string | null
           relevance_tier: number | null
+          removed_at: string | null
+          removed_by: string | null
           segments: string[] | null
           updated_at: string
           usual_city: string | null
@@ -7136,6 +7138,8 @@ export type Database = {
           name: string
           organiser_account_id?: string | null
           relevance_tier?: number | null
+          removed_at?: string | null
+          removed_by?: string | null
           segments?: string[] | null
           updated_at?: string
           usual_city?: string | null
@@ -7163,6 +7167,8 @@ export type Database = {
           name?: string
           organiser_account_id?: string | null
           relevance_tier?: number | null
+          removed_at?: string | null
+          removed_by?: string | null
           segments?: string[] | null
           updated_at?: string
           usual_city?: string | null
@@ -18085,6 +18091,10 @@ export type Database = {
           p_source_item_id?: string
           p_words?: string
         }
+        Returns: undefined
+      }
+      set_series_removed: {
+        Args: { p_removed: boolean; p_series_id: string }
         Returns: undefined
       }
       set_series_segments: {
