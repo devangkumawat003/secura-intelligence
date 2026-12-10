@@ -17936,6 +17936,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_edition_info: {
+        Args: {
+          p_city?: string
+          p_country_code?: string
+          p_edition_id: string
+          p_end?: string
+          p_start?: string
+          p_url?: string
+        }
+        Returns: undefined
+      }
       set_email_status: {
         Args: { p_email_id: string; p_status: string }
         Returns: undefined
