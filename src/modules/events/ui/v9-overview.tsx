@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, useTransition, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { CountryFlag, useToast } from "@/shared/kit";
 import { EVENTS_V9_WORDS } from "@/shared/ui/words-v8-events";
 import { isAttending, type AttendanceValue } from "../rules/attendance";
@@ -19,6 +19,7 @@ import {
   onDay,
   startingIn,
   weekDays,
+  weekBands,
   weekStart,
   yearMonths,
   type CalendarView,
@@ -33,9 +34,40 @@ import { setEventAttendanceAction, setSeriesRemovedAction } from "../server/v9-a
 import st from "./events-v9.module.css";
 
 const W = EVENTS_V9_WORDS.overview;
+/** Month view: bands per week before the rest show as "+N more". */
+const MONTH_LANES = 2;
+/** How long the delete notice (with Undo) stays. */
+const UNDO_MS = 6000;
 const WP = EVENTS_V9_WORDS.priority;
 
 type Country = { code: string; name: string };
+
+/* ---------------- deleted events, shared by the calendar, Confirm attendance and All events ---------------- */
+
+/**
+ * Owner, 10 Dec 2026: an event deleted in All events leaves the calendar and the Confirm attendance cards at once, not
+ * only after the page reloads (the server leaves deleted series out of the board; this covers the time until then).
+ */
+type Removed = { gone: string[]; setGone: Dispatch<SetStateAction<string[]>> };
+const RemovedContext = createContext<Removed | null>(null);
+
+export function OverviewRemoved({ children }: { children: ReactNode }) {
+  const [gone, setGone] = useState<string[]>([]);
+  const value = useMemo(() => ({ gone, setGone }), [gone]);
+  return <RemovedContext.Provider value={value}>{children}</RemovedContext.Provider>;
+}
+
+function useRemoved(): Removed {
+  const shared = useContext(RemovedContext);
+  const [gone, setGone] = useState<string[]>([]);
+  return shared ?? { gone, setGone };
+}
+
+/** Shows its children unless the event's series was just deleted (a Confirm attendance card). */
+export function UnlessRemoved({ seriesId, children }: { seriesId: string; children: ReactNode }) {
+  const { gone } = useRemoved();
+  return gone.includes(seriesId) ? null : <>{children}</>;
+}
 
 /* ---------------- a multi-select dropdown with search (calendar country, list partner and country) ---------------- */
 
@@ -147,14 +179,6 @@ const countryOptions = (events: OverviewEvent[], countries: Country[]): Option[]
 type Look = "going" | "target" | "other";
 const lookOf = (e: OverviewEvent): Look => (isAttending(e.attendance) ? "going" : e.priority === "high" ? "target" : "other");
 
-function Chip({ e, size = "s" }: { e: OverviewEvent; size?: "s" | "m" }) {
-  return (
-    <Link href={`/events/${e.id}`} className={st.calChip} data-look={lookOf(e)} data-size={size} title={e.title}>
-      {e.title}
-    </Link>
-  );
-}
-
 export function EventsCalendar({ events, countries, today }: { events: OverviewEvent[]; countries: Country[]; today: string }) {
   const [view, setView] = useState<CalendarView>("year");
   const [mine, setMine] = useState(false);
@@ -162,7 +186,9 @@ export function EventsCalendar({ events, countries, today }: { events: OverviewE
   const [[y, m], setMonth] = useState<[number, number]>([Number(today.slice(0, 4)), Number(today.slice(5, 7))]);
   const [monday, setMonday] = useState(weekStart(today));
 
-  const dated = useMemo(() => events.filter((e) => e.start !== "" && e.attendance !== "not_going"), [events]);
+  const { gone } = useRemoved();
+  // Not going and deleted events never show on the calendar.
+  const dated = useMemo(() => events.filter((e) => e.start !== "" && e.attendance !== "not_going" && !gone.includes(e.seriesId)), [events, gone]);
   const byScope = mine ? dated.filter((e) => isAttending(e.attendance)) : dated;
   const shown = picked.length ? byScope.filter((e) => picked.includes(e.countryCode ?? "")) : byScope;
 
@@ -295,18 +321,40 @@ export function EventsCalendar({ events, countries, today }: { events: OverviewE
                 <span key={d}>{d}</span>
               ))}
             </div>
-            <div className={st.calDays} style={{ gridTemplateRows: `repeat(${weeks.length}, minmax(0, 1fr))` }}>
-              {weeks.flat().map((day) => {
-                const list = onDay(shown, day);
+            <div className={st.calDays}>
+              {weeks.map((week) => {
+                // One band per event across its days in the week (owner, 10 Dec 2026), 2 lanes, the rest as "+N more".
+                const { bands, hidden } = weekBands(shown, week, MONTH_LANES);
                 return (
-                  <div key={day} className={st.calDay} data-out={day.slice(0, 7) !== mKey ? "yes" : undefined}>
-                    <span className={st.calNum} data-today={day === today ? "yes" : undefined}>
-                      {Number(day.slice(8, 10))}
-                    </span>
-                    {list.slice(0, 2).map((e) => (
-                      <Chip key={e.id} e={e} />
+                  <div key={week[0]} className={st.calWeekRow}>
+                    {week.map((day, i) => (
+                      <div key={day} className={st.calDay} style={{ gridColumn: i + 1 }} data-out={day.slice(0, 7) !== mKey ? "yes" : undefined}>
+                        <span className={st.calNum} data-today={day === today ? "yes" : undefined}>
+                          {Number(day.slice(8, 10))}
+                        </span>
+                      </div>
                     ))}
-                    {list.length > 2 ? <span className={st.calMore}>{W.more(list.length - 2)}</span> : null}
+                    {bands.map((b) => (
+                      <Link
+                        key={b.e.id}
+                        href={`/events/${b.e.id}`}
+                        className={st.calBand}
+                        data-look={lookOf(b.e)}
+                        data-cont-left={b.startsBefore ? "yes" : undefined}
+                        data-cont-right={b.endsAfter ? "yes" : undefined}
+                        style={{ gridColumn: `${b.from + 1} / ${b.to + 2}`, gridRow: b.lane + 2 }}
+                        title={`${b.e.title} · ${dateRange(b.e.start, b.e.end)}`}
+                      >
+                        {b.e.title}
+                      </Link>
+                    ))}
+                    {hidden.map((n, i) =>
+                      n ? (
+                        <span key={`more-${week[i]}`} className={st.calMore} style={{ gridColumn: i + 1, gridRow: MONTH_LANES + 2 }}>
+                          {W.more(n)}
+                        </span>
+                      ) : null,
+                    )}
                   </div>
                 );
               })}
@@ -401,8 +449,14 @@ function Pill({ on, onClick, children, count }: { on: boolean; onClick: () => vo
 export function AllEventsList({ events, partners, countries, today }: { events: OverviewEvent[]; partners: OverviewPartner[]; countries: Country[]; today: string }) {
   const [f, setF] = useState<ListFilters>(NO_LIST_FILTERS);
   const [att, setAtt] = useState<Record<string, AttendanceValue>>({});
-  const [gone, setGone] = useState<string[]>([]);
+  const { gone, setGone } = useRemoved();
   const [last, setLast] = useState<{ seriesId: string; name: string } | null>(null);
+  // The delete notice clears itself (UNDO_MS); a new delete restarts the time.
+  useEffect(() => {
+    if (!last) return;
+    const t = setTimeout(() => setLast(null), UNDO_MS);
+    return () => clearTimeout(t);
+  }, [last]);
   const [pending, start] = useTransition();
   const toast = useToast();
 
@@ -537,17 +591,9 @@ export function AllEventsList({ events, partners, countries, today }: { events: 
               </button>
             ) : null}
           </div>
-          {last ? (
-            <div role="status" className={st.undoBar}>
-              {W.all.deletedBar(last.name)}
-              <button type="button" onClick={undo} disabled={pending}>
-                {W.all.undo}
-              </button>
-            </div>
-          ) : null}
         </div>
         <div className={st.tableWrap}>
-          <table className={st.table} style={{ minWidth: 1000 }}>
+          <table className={`${st.table} ${st.ovTable}`} style={{ minWidth: 1000 }}>
             <thead>
               <tr>
                 <th>{W.all.cols.when}</th>
@@ -569,6 +615,20 @@ export function AllEventsList({ events, partners, countries, today }: { events: 
           </table>
           {listed.length === 0 ? <p className={`${st.small} ${st.listEmpty}`}>{W.all.empty}</p> : null}
         </div>
+      </div>
+      {/* Owner, 10 Dec 2026: the delete notice shows bottom right and goes after a few seconds (Undo while it shows). */}
+      <div className={st.undoRegion} role="status" aria-live="polite">
+        {last ? (
+          <div className={st.undoBar}>
+            {W.all.deletedBar(last.name)}
+            <button type="button" onClick={undo} disabled={pending}>
+              {W.all.undo}
+            </button>
+            <button type="button" className={st.undoClose} aria-label={W.all.dismiss} onClick={() => setLast(null)}>
+              ×
+            </button>
+          </div>
+        ) : null}
       </div>
     </section>
   );

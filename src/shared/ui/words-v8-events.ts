@@ -394,6 +394,7 @@ export const EVENTS_V9_WORDS = {
       deleteOf: (name: string) => `Delete ${name}`,
       deletedBar: (name: string) => `Deleted ${name}`,
       undo: "Undo",
+      dismiss: "Dismiss",
     },
     deleted: "Event deleted.",
     restored: "Event back in the lists.",
